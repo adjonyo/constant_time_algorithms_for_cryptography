@@ -1,0 +1,179 @@
+
+
+%\documentclass[a4paper,oneside]{book}
+
+\documentclass[
+  headings=big,
+  chapterprefix=true%% like in standard class "report"
+]{scrreprt}
+
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\hypersetup{breaklinks=true}
+
+\usepackage{pgfplots}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\lfoot[UNCLASSIFIED]{UNCLASSIFIED}
+\rfoot[TII - Crypto Team]{TII - Crypto Team}
+\lhead[\textit{\nouppercase{\leftmark}}]{\textit{\nouppercase{\leftmark}}}
+\rhead{\includegraphics[height=0.45cm]{tii_logo.png}}
+
+
+%% layout of chapter title by @Speravir
+\usepackage{xcolor}
+\addtokomafont{chapterprefix}{\raggedleft}
+\renewcommand*{\chapterformat}{%
+\mbox{\chapappifchapterprefix{\nobreakspace}%
+\scalebox{5}{\color{gray}\thechapter\autodot}\enskip}%
+}
+
+\usepackage{minitoc}
+
+\usepackage{bm}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multirow}
+%\usepackage{cleveref}
+\usepackage{textcomp} 
+
+%https://tex.stackexchange.com/questions/22751/how-to-force-table-caption-on-top
+\usepackage{floatrow}
+\floatsetup[table]{capposition=top}
+\usepackage{booktabs}
+
+\usepackage{pifont}
+
+%https://tex.stackexchange.com/questions/12703/how-to-create-fixed-width-table-columns-with-text-raggedright-centered-raggedlef
+\usepackage{array}
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\definecolor{ashgrey}{rgb}{0.7, 0.75, 0.71}
+\newcommand\mycommfont[1]{\scriptsize\ttfamily\textcolor{blue}{#1}}
+\SetCommentSty{mycommfont}
+
+\usepackage{listings}
+\lstset{ %
+language=C,           % choose the language of the code
+% numbers=left,           % where to put the line-numbers
+% numberstyle=\tiny,          % the size of the fonts that are used for the line-numbers
+% basicstyle=\footnotesize    % the size of the fonts that are used for the line-numbers
+}
+
+\usepackage{color}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+\lstdefinestyle{mystyle}{
+    basicstyle=\footnotesize\ttfamily,
+    keywordstyle=\color{blue}\ttfamily,
+    commentstyle=\color{gray}\ttfamily,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=4,
+    frame=lines
+}
+ 
+\lstset{style=mystyle}
+
+\usepackage{fancyvrb}
+
+\usepackage{hyperref}
+\usepackage{hyperxmp}
+\hypersetup{colorlinks=true,
+      citecolor=black!70!green,
+      linkcolor=black!70!red}
+\setcounter{secnumdepth}{3}
+
+%https://tex.stackexchange.com/questions/408868/how-to-change-hline-thickness-in-tabular/408882?sfb=2
+\makeatletter
+\def\thickhline{%
+  \noalign{\ifnum0=`}\fi\hrule \@height \thickarrayrulewidth \futurelet
+   \reserved@a\@xthickhline}
+\def\@xthickhline{\ifx\reserved@a\thickhline
+               \vskip\doublerulesep
+               \vskip-\thickarrayrulewidth
+             \fi
+      \ifnum0=`{\fi}}
+\makeatother
+
+\newlength{\thickarrayrulewidth}
+\setlength{\thickarrayrulewidth}{2\arrayrulewidth}
+
+\subject{UNCLASSIFIED}
+\title{Constant-time algorithms for mathematical structures used in cryptography}
+\subtitle{With C code examples}
+\author{Technology Innovation Institute}
+\date{\today, Abu Dhabi, UAE}
+\publishers{
+\vspace{5cm}
+% \includegraphics[width=10cm]{darkmatter.png}
+\includegraphics[width=5cm]{tii.png}
+}
+
+\newcommand{\cev}[1]{\reflectbox{\ensuremath{\vec{\reflectbox{\ensuremath{#1}}}}}}
+\newcommand{\f}[0]{\mathsf{f}}
+\newcommand{\x}[1]{\mathsf{x#1}}
+\newcommand{\y}[1]{\mathsf{y#1}}
+\newcommand{\z}[1]{\mathsf{z#1}}
+\newcommand{\OR}{\vee}
+\newcommand{\AND}{\wedge}
+\newcommand{\NOT}{\neg}
+\newcommand{\XOR}{\oplus}
+\newcommand{\hmac}{\mathsf{HMAC}}
+
+\newcommand{\myminitoc}{\ifdefined
+	\HCode
+	\else
+	\minitoc
+	\fi}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+
+\pgfplotsset{compat=1.16}
+\begin{document}
+
+\maketitle
+
+\ifdefined\HCode
+\else
+\dominitoc
+\fi
+
+\tableofcontents
+
+\ifdefined\HCode
+\TocAt{chapter,section,subsection}  %do it before chapter
+\fi
+
+\listoffigures
+\listoftables
+
+\include{introduction}
+
+\include{chapters}
+
+% \include{appendix}
+
+\Urlmuskip=0mu plus 1mu\relax
+\bibliography{biblio} 
+\bibliographystyle{alpha}
+
+\end{document}

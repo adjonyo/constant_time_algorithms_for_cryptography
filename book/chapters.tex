@@ -1,0 +1,1481 @@
+\chapter{Basic utilities}
+\label{sec:util}
+
+{\itshape
+TODO: brief summary of the chapter
+}
+
+\myminitoc
+
+
+\section{Constant time branching}
+
+TODO: if a=something then a=x otherwise a=y...
+
+\subsection{Conditional assignment}
+
+Suppose we want to update a certain variable depending on the bit value of another variable.
+
+\begin{lstlisting}[numbers=none,frame=none]
+/*
+ * if j-th bit of a is not 0 then
+ *   b = b + c
+ */
+int8_t utils_conditional_assignment(uint8_t a, uint8_t b, uint8_t c, uint8_t j) {
+    if ((uint8_t) (a >> j) & 0x1u)
+        b = b + c;
+    return b;
+}
+\end{lstlisting}
+
+Clearly, the code will run one extra instruction if the condition is true.
+To force the code running the same number of instructions we can proceed as follows:
+
+\begin{lstlisting}[numbers=none,frame=none]
+int8_t utils_constant_time_conditional_assignment(uint8_t a, uint8_t b, uint8_t c, uint8_t j) {
+    uint8_t mask;
+    mask = -((uint8_t) (a >> j) & 1u); // all ones or all zeros
+    b = (uint8_t) ( b + (uint8_t) (c & mask));
+    return b;
+}
+\end{lstlisting}
+
+
+\section{Byte array comparison}
+
+TODO: explain the use of "volatile"
+
+\begin{lstlisting}[numbers=none]
+int8_t constant_time_memcmp(const void * in_a, const void * in_b, uint16_t len)
+{
+    uint8_t i;
+    const volatile unsigned char *a = in_a;
+    const volatile unsigned char *b = in_b;
+    unsigned char ret = 0;
+
+    for(i = 0; i < len; ++i)
+        ret = ret | (unsigned char) (a[i] ^ b[i]);
+
+    return ret;
+}
+\end{lstlisting}
+
+
+\section{Comparison}
+\label{sec:comparison}
+
+TODO: \\
+compare two elements \\
+check if an element is equal to zero or to one (or to another constant)
+
+
+\section{Is greater than}
+\label{sec:greater_than}
+
+
+
+The following function
+is equivalent to the code
+\texttt{a>b},
+i.e. it returns
+1 if \texttt{a>b}, and
+0 if \texttt{a<=b}.
+\begin{lstlisting}[numbers=none]
+// return
+//  1, if a >  b
+//  0, if a <= b
+int8_t utils_is_greater_than(uint8_t a, uint8_t b) {
+	return ((b - a) >> 8) & 0x1u;
+}
+\end{lstlisting}
+
+At
+\url{https://crypto.stackexchange.com/questions/39429/why-not-use-or-in-constant-time-comparison},
+the following question has been asked:
+
+Why not use \texttt{<}, \texttt{>} or \texttt{==} in constant time comparison?
+
+
+\section{Lookup table}
+\label{sec:lookuptable}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\chapter{Binary finite fields}
+\label{sec:binary_fiels}
+
+{\itshape
+TODO: brief summary of the chapter
+}
+
+\myminitoc
+
+In this chapter,
+we will use the binary field $GF(2^{23})$of size $2^{23}$
+as an illustrative example.
+
+
+\section{Element representation}
+\label{sec:representation}
+
+\subsection{Macros}
+\label{sec:represenation_macros}
+
+\begin{lstlisting}[numbers=none]
+#define BINARY_FIELD_DEGREE 23u
+#define BINARY_FIELD_UNDERLYING_TYPE_BIT_SIZE 16u
+#define BINARY_FIELD_NUMBER_OF_WORDS 2u
+#define BINARY_FIELD_MASK_MOST_SIGNIFICANT_WORD ((1u << (BINARY_FIELD_DEGREE-BINARY_FIELD_UNDERLYING_TYPE_BIT_SIZE)) - 1u)
+\end{lstlisting}
+
+\subsection{Binary field element structure}
+\label{sec:representation_structure}
+
+\begin{lstlisting}[numbers=none]
+// this structure can be used for the following field degrees:
+// 17, 19, 23, 29, 31
+// for field degree less than 17 it is better to use only one element
+typedef struct {
+    uint16_t value[2];
+} binary_field_element_t;
+
+\end{lstlisting}
+
+
+\section{Is zero}
+\label{sec:iszero}
+
+\begin{lstlisting}[numbers=none]
+// return 1 if a is 0, 0 otherwise
+int binary_field_is_zero(const binary_field_element_t *a) {
+    uint8_t result = 0;
+    uint16_t tmp_result = 0;
+    uint8_t i = 0;
+    // first, OR the word
+    for (i = 0; i < BINARY_FIELD_NUMBER_OF_WORDS; ++i)
+        tmp_result |= a->value[i];
+    // second, OR the accumulated bits
+    for (i = 0; i < BINARY_FIELD_UNDERLYING_TYPE_BIT_SIZE; ++i)
+        result |= (uint8_t) (tmp_result >> i) & 0x1u;
+    return (uint8_t) (result ^ 0x1u); // flip last bit
+}
+\end{lstlisting}
+
+Note: In the second step, if the bit word size is large, e.g. 128, one can save shifts by
+halving the word until 8 bits, and then perform the last 8 shifts.
+
+
+\section{Equality}
+\label{sec:equality}
+
+\subsection{Common mistake}
+\label{sec:equality_common_mistake}
+
+A common mistake to implement equality between two arrays is the following:
+%
+\begin{lstlisting}[numbers=none,label={lst:are_equal}]
+// inputs are two arrays of 3 elements
+// returns 1 if a = b, 0 if false
+int are_equal(uint8_t *a, uint8_t *b) {
+    return ((a[0] == b[0]) && (a[1] == b[1]) && (a[2] == b[2]));
+}
+\end{lstlisting}
+%
+This code does not run in constant time, since, for example, if
+\begin{lstlisting}[numbers=none,frame=none]
+a[0] != b[0]
+\end{lstlisting}
+the other two clauses will not be checked.
+
+
+\section{Field addition}
+\label{sec:addition}
+
+In a binary extension field $GF(2^m)$,
+the operation of addition is simply the bitwise addition of the binary field $GF(2)$ with two elements,
+i.e. the bitwise XOR of the two inputs.
+
+\begin{lstlisting}[numbers=none,label={lst:binary_field_add}]
+// inputs are two binary_field_element_t a and b
+// output is the binary_field_element_t representing c = a + b
+// c = a + b, in the field
+uint8_t binary_field_add(binary_field_element_t *c, const binary_field_element_t *a, const binary_field_element_t *b) {
+    c->value[0] = a->value[0] ^ b->value[0];
+    c->value[1] = a->value[1] ^ b->value[1];
+
+    return SUCCESS;
+}
+\end{lstlisting}
+
+
+\section{Carryless multiplication}
+\label{sec:carryless_multiplication}
+
+By \emph{carryless multiplication}, one usually refers to either an integer or polynomial multiplication,
+not followed by a reduction.
+In the case of a binary extension field $GF(2^m)$,
+the elements of the field can be interpreted as polynomials with binary coefficients,
+so the carryless multiplication is the multiplications between two binary polynomials.
+If the input polynomials have degree less than or equal to $m-1$,
+the output of the carryless multiplication will have a degree less than or equal to $2m-2$.
+There exists different methods to perform this operation.
+In general, to choose which method to select, one has to understand the type of architecture he is dealing with,
+or if there is any instruction set available (e.g. AVX2 or NEON instructions).
+
+\subsection{School book method}
+\label{sec:school_book}
+
+The most basic approach to multiply two polynomials is usually referred to as
+the \emph{school book} approach, as this technique is usually taught at school.
+
+The school book approach can be divided in subroutines.
+For example here we first show how to multiply two polynomials that
+fit an integer type of 16 bit in C.
+Then we show a simplified version of this subroutine,
+used to multiply only 7 bit polinomials.
+Recall that the elements of our binary field extensions are polynomials of
+$23 = 7 + 16$ bits.
+Once this subroutines are defined,
+we can compute the product of two polynomials \texttt{a} and \texttt{b}
+as follows:
+%\footnotesize{
+%\begin{verbatim}
+\begin{Verbatim}[fontsize=\small]
+a   = 0x0018 3c55  = 0011000 0011110001010101
+b   = 0x000c dbe2  = 0001100 1101101111100010
+a[1] a[0] =                                   0000000000011000 0011110001010101
+b[1] b[0] =                                   0000000000001100 1101101111100010
+
+a[0]*b[0] =                                   0001001101001010 0000101011001010
+a[0]*b[1] =                  0000000000000001 0001001111111100
+a[1]*b[0] =                  0000000000001011 0110000100110000
+a[1]*b[1] = 0000000000000000 0000000010100000
+
+a * b     = 0000000000000000 0000000010101010 0110000110000110 0000101011001010
+          = 0x0000 00aa 6186 0aca
+\end{Verbatim}
+%\end{verbatim}
+%}
+
+In the previous example the values
+\texttt{a[0]*b[0], a[0]*b[1], a[1]*b[0]}
+can be computed with \autoref{lst:multiply_16_bits_elements},
+while the value
+\texttt{a[1]*b[1]}
+with \autoref{lst:multiply_7_bits_elements}.
+
+The idea behind \autoref{lst:multiply_16_bits_elements}
+is to scan the bits of the polynomial \texttt{b} from the least significant
+to the most significant, and whenever the $i$-th bit is 1
+we keep a copy of the polynomial \texttt{a} left-shifted by $i$.
+We accumulate all the shifted values of \texttt{a} until all bits in \texttt{b} are scanned.
+Notice that in \autoref{lst:multiply_16_bits_elements},
+the check on the $i$-th bit is achieved by the use of a mask.
+An example of this simple technique can be found below,
+where two 4-bit binary polynomials are multiplied together:
+\begin{verbatim}
+ a =  1011 *
+ b =  0110 =
+      ----
+      0000  LSB of b is 0
+    1 011   LSB of b is 1, so we store a << 1
+   10 11    LSB of b is 1, so we store a << 2
+  000 0     LSB of b is 0
+ ---------
+ 0011 1010
+\end{verbatim}
+
+%\begin{lstlisting}[numbers=none,label={lst:multiply_16_bits_elements}]
+\begin{lstlisting}[
+caption={16-bit binary polynomial multiplications.},
+label={lst:multiply_16_bits_elements}
+]
+// inputs are two degree-less-than_16 binary polynomial a and b
+// output is the degree-less-than_32 binary polynomial representing c = a + b
+// c = a * b, as degree-less-than_32 binary polynomials
+void multiply_16_bits_elements(uint16_t result[2], const uint16_t *input_a, const uint16_t *input_b) {
+    uint16_t shifted_a[2] = {0};
+    shifted_a[0] = *input_a;
+    uint16_t control_bit;
+    uint16_t mask;
+    result[0] = 0;
+    result[1] = 0;
+    for (uint16_t i = 0; i < BINARY_FIELD_UNDERLYING_TYPE_BIT_SIZE - 0x1u; i++) {
+        // check if i-th bit of b is 1 or 0
+        control_bit = (uint16_t) (*input_b >> i) & 0x01u;
+        mask = 0 - control_bit;
+        result[0] = result[0] ^ (uint16_t) (shifted_a[0] & mask);
+        result[1] = result[1] ^ (uint16_t) (shifted_a[1] & mask);
+
+        // shift input_a to the left by 1 bit
+        uint16_t shifted_out_bit = shifted_a[0] >> (BINARY_FIELD_UNDERLYING_TYPE_BIT_SIZE - 0x1u);
+        shifted_a[0] <<= 0x1u;
+        shifted_a[1] <<= 0x1u;
+        shifted_a[1] ^= shifted_out_bit;
+    }
+    control_bit = (uint16_t) (*input_b >> (BINARY_FIELD_UNDERLYING_TYPE_BIT_SIZE - 0x1u)) & 0x01u;
+    mask = 0 - control_bit;
+    result[0] = result[0] ^ (uint16_t) (shifted_a[0] & mask);
+    result[1] = result[1] ^ (uint16_t) (shifted_a[1] & mask);
+}
+\end{lstlisting}
+
+The operations in \autoref{lst:multiply_7_bits_elements} are simpler than the ones in
+\autoref{lst:multiply_16_bits_elements}, as we know that the output of 7 bits will always fit
+in the 16 bit integer type used to contain the output, so we do not need to use an array of two such integers.
+
+\begin{lstlisting}[
+caption={7-bit binary polynomial multiplications.},
+label={lst:multiply_7_bits_elements}
+]
+// inputs are two degree-less-than_7 binary polynomial a and b
+// output is the degree-less-than_14 binary polynomial representing c = a + b
+// c = a * b, as degree-less-than_14 binary polynomials
+void multiply_7_bits_elements(uint16_t *result, const uint16_t *input_a, const uint16_t *input_b) {
+    uint16_t x, y;
+    x = *input_a;
+    y = *input_b;
+    *result = 0;
+
+    for (uint16_t i = 0; i < 7; ++i) {
+        *result = *result ^ (y * ((uint16_t) (x >> i) & 0x1u));
+        y <<= 0x1u;
+    }
+}
+\end{lstlisting}
+
+%\begin{lstlisting}[numbers=none,label={lst:binary_field_carryless_multiplication_schoolbook}]
+\begin{lstlisting}[
+caption={Binary field carryless multiplication: school book method.},
+label={lst:binary_field_carryless_multiplication_schoolbook}
+]
+// inputs are two binary_field_element_t a and b
+// output is a binary polynomial of degree 2*m-2 representing c = a * b
+// c = a * b, as binary polynomials
+uint8_t binary_field_carryless_multiplication(binary_field_double_element_t *c, const binary_field_element_t *b,
+                                              const binary_field_element_t *a) {
+    uint16_t tmp[2], tmp2[2];
+
+    c->value[0] = 0;
+    c->value[1] = 0;
+    c->value[2] = 0;
+    c->value[3] = 0;
+
+    multiply_16_bits_elements(&c->value[0], &a->value[0], &b->value[0]);
+    multiply_16_bits_elements(tmp, &a->value[0], &b->value[1]);
+    multiply_16_bits_elements(tmp2, &a->value[1], &b->value[0]);
+
+    tmp[0] ^= tmp2[0];
+    tmp[1] ^= tmp2[1];
+    multiply_7_bits_elements(&c->value[2], &a->value[1], &b->value[1]);
+
+    c->value[1] ^= tmp[0];
+    c->value[2] ^= tmp[1];
+
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\subsection{Karatsuba method}
+\label{sec:karatsuba}
+
+When the subroutine described in \autoref{lst:multiply_16_bits_elements}
+(16-bit block multiplication in our example)
+is much slower then the binary field addition,
+it is usually more convenient to perform the subroutine the least number of times as possible.
+In the school book method, the 16-bit block multiplication is applied 4 times
+(in our example the 4th time is actually performed on only 7-bit blocks,
+but this is due to the particular form of the binary field degree, 23 = 7 + 16).
+Another method, known as the Karatsuba method, allows to perform the 16-bit block multiplication
+only 3 times, at the expense of adding some extra field additions (and some shifting).
+The basic idea of Karatsuba method relies on the fact that
+\[
+    x_0 y_1 + x_1 y_0 = x_0 x_1 + y_0 y_1 - (x_0 + x_1)(y_0 + y_1)\,.
+\]
+Note that in a binary field, the minus sign is equivalent to a plus sign.
+
+As in the school book method,
+when multiplying two binary polynomials \texttt{a} and \texttt{b},
+one can split each polynomial in two halves, which we call
+\texttt{aH}, \texttt{aL}, \texttt{bH}, and \texttt{bL}.
+In the school book method the multiplications is performed as follows:
+\begin{Verbatim}[fontsize=\small]
+          | aH | aL | *
+          | bH | bL | =
+          -------------
+          |  aL*bL  | +
+     |  aL*bH  |      +
+     |  aH*bL  |      +
+|  aH*bH  |           =
+-----------------------
+|        a*b        |
+\end{Verbatim}
+
+In Karatsuba method, rather than performing the two multiplcations
+\texttt{aL*bH} and \texttt{aH*bL}, and adding them together,
+one can
+first precompute the values
+\texttt{aLbL} and \texttt{aHbH}
+(which are needed anyway), and then
+perform only one multiplication and three binary field additions as
+\texttt{aLbL + aHbH + (aL + aH)*(bL + bH)}.
+Thus,
+in the Karatsuba method the multiplications is performed as follows:
+\begin{Verbatim}[fontsize=\small]
+              |   aH  |   aL  | *
+              |   bH  |   bL  | =
+              -----------------
+              |     aL*bL     | +
+      |     aL*bL     |         +
+      |(aL+aH)*(bL+bH)|         +
+      |     aH*bH     |         +
+|    aH*bH    |                 =
+-------------------------------
+|            a*b              |
+\end{Verbatim}
+
+Below, we also report a concrete example of Karatsuba multiplication
+performed in the binary extension field $GF(2^m)$, with $m=23$.
+
+\begin{Verbatim}[fontsize=\footnotesize]
+a = aH aL  = 0x0033 3747  = 0110011 0011011101000111
+b = bH bL  = 0x0017 4111  = 0010111 0100000100010001
+
+aH aL            =                                   0000000000110011 0011011101000111
+bH bL            =                                   0000000000010111 0100000100010001
+
+aL*bL            =                                   0000110111100101 1100010000110111
+aL*bL << 32      =                  0000110111100101 1100010000110111
+aH*bH << 32      =                  0000000000000000 0000001110101001
+aL*bL+aH*bH
++(aL+aH)*(bL+bH) =                  0000110111101010 1100011100111000
+aHbH             = 0000000000000000 0000001110101001
+
+a * b            = 0000000000000000 0000001110100110 0000110101000011 1100010000110111
+                 = 0x0000 03a6 0d43 c437
+\end{Verbatim}
+
+We also report the C code needed to implement Karatsuba multiplication,
+see \autoref{lst:binary_field_carryless_multiplication_karatsuba}.
+
+\begin{lstlisting}[
+caption={Binary field carryless multiplication: Karatsuba method.},
+label={lst:binary_field_carryless_multiplication_karatsuba}
+]
+// inputs are two binary_field_element_t a and b
+// output is a binary polynomial of degree 2*m-2 representing c = a * b
+// c = a * b, as binary polynomials
+uint8_t binary_field_carryless_multiplication(binary_field_double_element_t *c, const binary_field_element_t *b,
+                                              const binary_field_element_t *a) {
+    uint16_t aLbL[2] = {0};
+    uint16_t aHbH[2] = {0};
+    uint16_t a0_plus_a1_times_b0_plus_b1[2] = {0};
+    uint16_t a0_plus_a1, b0_plus_b1;
+    uint8_t verb = 0;
+
+    c->value[0] = 0; c->value[1] = 0; c->value[2] = 0; c->value[3] = 0;
+
+    // aL * bL
+    multiply_16_bits_elements(aLbL, &a->value[0], &b->value[0]);
+
+    // aH * bH
+    multiply_7_bits_elements(&aHbH[0], &a->value[1], &b->value[1]);
+
+    // al * bL + aH * bH - (aL + aH) * (bL + bH)
+    a0_plus_a1 = a->value[0] ^ a->value[1];
+    b0_plus_b1 = b->value[0] ^ b->value[1];
+    multiply_16_bits_elements(a0_plus_a1_times_b0_plus_b1, &a0_plus_a1, &b0_plus_b1);
+
+    c->value[0] = aLbL[0];
+    c->value[1] = aLbL[1] ^ aLbL[0] ^ aHbH[0] ^ a0_plus_a1_times_b0_plus_b1[0];
+    c->value[2] = aHbH[0] ^ aLbL[1] ^ aHbH[1] ^ a0_plus_a1_times_b0_plus_b1[1];
+    c->value[3] = aHbH[1]; // notice that this will always be 0 for GF(2^23)
+
+    return SUCCESS;
+}
+\end{lstlisting}
+
+Note that Karatsuba method can also be applied recursively.
+One could, for example, perform the 16-bit block multiplication of \autoref{lst:multiply_16_bits_elements},
+by dividing the two 16-bit input blocks in two 8-bit blocks and apply Karatsuba using the new
+four 8-bit blocks.
+This, in general, is convenient if
+the block multiplication is much slower than the addition
+(XOR in the case of biinary field extensions).
+
+
+\section{Reduction}
+\label{sec:reduction}
+
+The output of the carryless multiplication is not a field element.
+Since the carryless multiplication is a multiplication between two polynomials of degree at most $m-1$,
+then the output of this operation is a polynomial $c$ of degree at most $2m-2$.
+To reduce $c$ to a field element it is necessary
+to compute the reminder of the division of $c$ by the irreducible polynomial belonging to the field.
+We refer to this operation as the \emph{binary field reduction}.
+Let us recall that in the field we are considering, $GF(2^{23})$, the irreducible polynomial is
+$x^{23} + x^5 + 1$, which can be represented as the bitstring
+\texttt{0b1000 0000 0000 0000 0010 0001}, or the hex string
+\texttt{0x800021}.
+In general,
+it is always possible to find an irreducible polynomial of the form
+$x^m + x^C + x^B + x^A + 1$, with $c>b>a$.
+Sometimes, as in our case, it is also possible to find a trinomial
+$x^m + x^A + 1$.
+Furthermore, it is also desirable to select such polynomials so that
+the non-leading terms $C,B,A$ have low degree.
+This is useful, as we can exploit the fact that in the binary field
+$x^m = x^C + x^B + x^A + 1$.
+In our example, $x^{23} = x^5 + 1$.
+This means, that the binary string \texttt{0b1000 0000 0000 0000 0000 0000},
+corresponding to $x^{24}$,
+which is not a field element (since it has 24 bits),
+can be reduced to the field element
+\begin{align*}
+x^{24} = (x^5+1) = \texttt{0b000 0000 0000 0000 0010 0001}\,.
+\end{align*}
+Similarly, the 25 bit string \texttt{0b1 0000 0000 0000 0000 0000 0000},
+corresponding to $x^{25}$,
+can be reduced to the field element
+\begin{align*}
+x^{24} \cdot x = (x^5+1) \cdot x = x^6 + x = \texttt{0b000 0000 0000 0000 0100 0010}\,.
+\end{align*}
+More in general, the result of a polynomial carryless multiplication, will be a polynomial $a(x)$ of degree $2m-2 = 44$, i.e.
+$a(x) = a_{44} x^{44} + \ldots + a_{1} x + a_{0}$.
+By using the relation  $x^{23} = x^5 + 1$, we can compute
+\begin{align*}
+& a(x) \\
+=
+& a_{44} x^{44} + a_{43} x^{43} + \ldots + a_{24} x^{24} + a_{23} x^{23} + a_{22} x^{22} + a_{1} x + a_{0} \\
+=
+& a_{44} (x^{23} x^{21}) + a_{43} (x^{23} x^{20}) + \ldots + a_{24} x^{23} x + a_{23} x^{23} + a_{22} x^{22} + a_{1} x + a_{0} \\
+%=_{\mod (x^{23} + x^5 + 1})
+\equiv
+& a_{44} ((x^5 + 1) x^{21}) + a_{43} ((x^5 + 1) x^{20}) + \ldots + a_{24} (x^5 + 1) x + a_{23} (x^5 + 1) + \\
+& a_{22} x^{22} + a_{1} x + a_{0} \\
+=
+& a_{44} x^{26} + a_{44} x^{21} +
+a_{43} x^{25} + a_{43} x^{20} +
+%a_{42} x^{24} + a_{42} x^{19} +
+%a_{41} x^{23} + a_{41} x^{18} +
+%a_{40} x^{22} + a_{40} x^{17} +
+\ldots +
+a_{24} x^6 + a_{24}  x +
+a_{23} x^5 + a_{23}    + \\
+& a_{22} x^{22} +
+a_{1} x +
+a_{0}
+\\
+=
+& a_{44} x^{23} x^3 + a_{44} x^{21} +
+a_{43} x^{23} x^2 + a_{43} x^{20} +
+%a_{42} x^{23} x  + a_{42} x^{19} +
+%a_{41} x^{23} + a_{41} x^{18} +
+%a_{40} x^{22} + a_{40} x^{17} +
+\ldots +
+a_{24} x^6 + a_{24} x +
+a_{23} x^5 + a_{23}   + \\
+& a_{22} x^{22} +
+a_{1} x +
+a_{0}
+\\
+=
+& a_{44} (x^5+1) x^3 + a_{44} x^{21} +
+a_{43} (x^5+1) x^2 + a_{43} x^{20} +
+%a_{42} (x^5+1) x  + a_{42} x^{19} +
+%a_{41} (x^5+1) + a_{41} x^{18} +
+%a_{40} x^{22} + a_{40} x^{17} +
+\ldots +
+a_{24} x^6 + a_{24} x +
+a_{23} x^5 + a_{23}   + \\
+& a_{22} x^{22} +
+a_{1} x +
+a_{0}
+\\
+=
+& a_{44} x^8 + a_{44} x^3 + a_{44} x^{21} +
+a_{43} x^7 + a_{43} x^2 + a_{43} x^{20} +
+%a_{42} x^6 + a_{42} x   + a_{42} x^{19} +
+%a_{41} x^5 + a_{41}     + a_{41} x^{18} +
+%a_{40} x^{22} + a_{40} x^{17} +
+\ldots +
+a_{24} x^6 + a_{24} x +
+a_{23} x^5 + a_{23}   + \\
+& a_{22} x^{22} +
+a_{1} x +
+a_{0}
+\\
+=
+& (a_{22} + a_{40}) x^{22} + \\
+& (a_{21} + a_{39} + a_{44}) x^{21} +
+%(a_{20} + a_{38} + a_{43}) x^{20} +
+%(a_{19} + a_{37} + a_{42}) x^{19} +
+\ldots +
+(a_{9}  + a_{27} + a_{32}) x^{9} + \\
+& (a_{8} + a_{26} + a_{31} + a_{44}) x^8 +
+%(a_{7} + a_{25} + a_{30} + a_{43}) x^7 +
+%(a_{6} + a_{24} + a_{29} + a_{42}) x^6 +
+\ldots +
+(a_{5} + a_{23} + a_{28} + a_{41}) x^5 + \\
+& (a_{4} + a_{27})          x^4 + \\
+& (a_{3} + a_{26} + a_{44}) x^3 +
+%(a_{2} + a_{25} + a_{43}) x^2 +
+%(a_{1} + a_{24} + a_{42}) x   +
+\ldots +
+(a_{0} + a_{23} + a_{41})
+\\
+\end{align*}
+
+The entire reduction process of $GF(2^{23})$
+is described in \autoref{lst:binary_field_reduction},
+and can be visualized in detail in the following example:
+
+\begin{Verbatim}[fontsize=\tiny]
+m = 23
+w = 16
+e = 5
+a[0] = a15 a14 a13 a12 a11 a10 a09 a08 a07 a06 a05 a04 a03 a02 a01 a00
+a[1] = a31 a30 a29 a28 a27 a26 a25 a24 a23 a22 a21 a20 a19 a18 a17 a16
+a[2] = 000 000 000 a44 a43 a42 a41 a40 a39 a38 a37 a36 a35 a34 a33 a32
+
+a[1] % (2^(m-w)-1)                     = |000 000 000 000 000 000 000 000 000 a22 a21 a20 a19 a18 a17 a16|
+
+t1 = a[1] >> (m-w)                     = |000 000 000 000 000 000 000 a31 a30 a29 a28 a27 a26 a25 a24 a23|
+t2 = (a[2] % (2^(m-w)-1)) << (w-m % w) = |a38 a37 a36 a35 a34 a33 a32 000 000 000 000 000 000 000 000 000|
+t3 = a[2] >> (m-w)                     = |000 000 000 000 000 000 000 000 000:000 a44 a43 a42 a41 a40 a39| = t6 >> e
+
+t1 ^ t2 ^ t3 = (a44,...,a23) * x^0
+
+t4 =                                   = |000 000 000 000 000 000 000 a26 a25 a24 a23 000 000 000 000 000|
+t5 =                                   = |000 000 a31 a30 a29 a28 a27 000 000 000 000 000 000 000 000 000|
+
+t4 = t1 << e                           = |000 000 a31 a30 a29 a28 a27 a26 a25 a24 a23 000 000 000 000 000|
+t5 = t2 << e                           = |a33 a32 000 000 000 000 000 000 000 000 000 000 000 000 000 000|
+t6 = a[2] >> ((m-w)-e)                 = |000 000 000 000 000 a44 a43 a42 a41:a40 a39 a38 a37 a36 a35 a34|
+
+t4 ^ t5 ^ t6 = (a44,...,a23) * x^5
+
+t7 = a[2] >> ((w-m) % w)               = |000 000 000 000 000 000 000 000 000 000 000 000 a44 a43 a42 a41|
+
+t7 = (a44,...,a41) * x^0
+
+t8 = t7 << e                           = |000 000 000 000 000 000 000 a44 a43 a42 a41 000 000 000 000 000|
+
+t8 = (a44,...,a41) * x^5
+              2w                                  m                           w                                           e                   0
+                                                   :                           |                                                               |
+               |a31 a30 a29 a28 a27 a26 a25 a24 a23:a22 a21 a20 a19 a18 a17 a16|a15 a14 a13 a12 a11 a10 a09 a08 a07 a06 a05 a04 a03 a02 a01 a00| ^
+               |                                   :                           |                                                               |
+t1 =           |                                   :                           |000 000 000 000 000 000 000 a31 a30 a29 a28 a27 a26 a25 a24 a23| ^
+t2 =           |                                   :                           |a38 a37 a36 a35 a34 a33 a32 000 000 000 000 000 000 000 000 000| ^
+t3 =           |000 000 000 000 000 000 000 000 000:000 a44 a43 a42 a41 a40 a39|                                                               | ^
+               |                                   :                           |                                                               |
+t4 = t1 << e = |                                   :                           |000 000 a31 a30 a29 a28 a27 a26 a25 a24 a23 000 000 000 000 000| ^
+t5 = t2 << e = |                                   :                           |a33 a32 000 000 000 000 000 000 000 000 000 000 000 000 000 000| ^
+t6 =           |000 000 000 000 000 a44 a43 a42 a41:a40 a39 a38 a37 a36 a35 a34|                                                               | ^
+t7 =           |                                   :                           |000 000 000 000 000 000 000 000 000 000 000 000 a44 a43 a42 a41| ^
+t8 =           |                                   :                           |000 000 000 000 000 000 000 a44 a43 a42 a41 000 000 000 000 000| ^
+               |000 000 000 000 000 000 000 000 000:        c[1]               |                              c[0]                             |
+\end{Verbatim}
+
+
+\begin{lstlisting}[
+caption={Binary field reduction.},
+label={lst:binary_field_reduction}
+]
+// input is a binary_field_element_t a binary polynomial of degree 2*m-2 (usually coming from the carryless multiplication c = a * b)
+// output is a binary_field_element_t c
+// c = a mod x^23 + x^5 + 1
+uint8_t binary_field_reduction(binary_field_element_t *c, const binary_field_double_element_t *a) {
+
+    uint8_t verb = 1;
+
+    uint16_t t1 = a->value[1] >> 7u;
+    uint16_t t2 = (a->value[2] & 0x7Fu) << 9u;
+    uint16_t t3 = (a->value[2] >> 7u);
+    uint16_t t4 = t1 << 5u;
+    uint16_t t5 = t2 << 5u;
+    uint16_t t6 = (a->value[2] >> 2u);
+    uint16_t t7 = (a->value[2] >> 9u);
+    uint16_t t8 = t7 << 5u;
+
+    c->value[0] = (uint16_t) ((uint16_t) ((uint16_t) ((uint16_t)
+        ((uint16_t) (a->value[0] ^ t1) ^ t2) ^ t4) ^ t5) ^ t7) ^ t8;
+    c->value[1] = (uint16_t) ((uint16_t)
+        (a->value[1] ^ t3) ^ t6) & 0x7Fu;
+
+    return SUCCESS;
+}
+
+\end{lstlisting}
+
+Below, two concrete examples are reported.
+
+Example 1:
+$x^{23} \mod x^{23} + x^5 + 1$:
+\begin{Verbatim}[fontsize=\footnotesize]
+in[2] =  |0000000000000000|
+in[1]|in[0] =  |0000000010000000|0000000000000000| ^
+
+t1 =           |                |0000000000000001| ^
+t2 =           |                |0000000000000000| ^
+t3 =           |0000000000000000|                | ^
+
+t4 = t1 << e = |                |0000000000100000| ^
+t5 = t2 << e = |                |0000000000000000| ^
+t6 =           |0000000000000000|                | ^
+
+t7 =           |                |0000000000000000| ^
+t8 =           |                |0000000000000000| ^
+out[1]|out[0] =|0000000000000000|0000000000100001
+
+a              = 0x0000 0000 0080 0000  = 000000000000000000000100000000000000000000000
+a mod irr_poly =           0x0000 0021  =                       00000000000000000100001
+\end{Verbatim}
+
+
+Example 2:
+$x^{40} + x^{38} + x^{28} + x^{22} + x^{16} + x^{12} + x^{8} + x^{4} \mod x^{23} + x^5 + 1$:
+\begin{Verbatim}[fontsize=\footnotesize]
+in[2] =  |0000000101000000|
+in[1]|in[0] =  |0001000001000001|0001000100010000| ^
+
+t1 =           |                |0000000000100000| ^
+t2 =           |                |1000000000000000| ^
+t3 =           |0000000000000010|                | ^
+
+t4 = t1 << e = |                |0000010000000000| ^
+t5 = t2 << e = |                |0000000000000000| ^
+t6 =           |0000000001010000|                | ^
+
+t7 =           |                |0000000000000000| ^
+t8 =           |                |0000000000000000| ^
+out[1]|out[0] =|0000000000010011|1001010100110000
+
+a              = 0x0000 0140 1041 1110  = 000010100000000010000010000010001000100010000
+a mod irr_poly =           0x0013 9530  =                       00100111001010100110000
+    \end{Verbatim}
+
+\section{Field multiplication [TODO]}
+\label{sec:multiplication}
+
+
+\section{Field squaring [TODO]}
+\label{sec:square}
+
+
+\section{Inversion [TODO]}
+\label{sec:inversion}
+
+\subsection{Addition chains [TODO]}
+\label{sec:addition_chain}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\chapter{Prime finite fields [TODO]}
+\label{sec:prime_fiels}
+
+{\itshape
+TODO: brief summary of the chapter
+}
+
+\myminitoc
+
+
+\section{[TODO]}
+
+TODO: target elliptic curves \\
+describe generic prime and special prime case
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\chapter{Binary vector spaces}
+\label{sec:binary_vector_spaces}
+
+{\itshape
+TODO: brief summary of the chapter\\
+binary matrix operations like inverse or transpose
+}
+
+\myminitoc
+
+
+\section{Gaussian elimination}
+\label{sec:gaussian_elimination}
+
+With the term \emph{Gaussian elimination}, or \emph{row reduction},
+we refer to a set of algorithms used to manipulate matrices by linearly combining their rows.
+To perform row reduction on a matrix,
+one uses a sequence of elementary row operations
+to modify the matrix until the lower left-hand
+(or lower right-hand, depending on the convention adopted)
+corner of the matrix is filled with zeros,
+as much as possible.
+There are three types of elementary row operations:
+swapping two rows,
+multiplying a row by a nonzero number (in the binary case we only have 1),
+adding a multiple of one row to another row (in the binary case there are no multiples,
+so this translates to only add two rows).
+
+In cryptography, one might want to reduce a matrix to at least the following forms:
+\begin{itemize}
+    \item \emph{Row echelon form}
+    \item \emph{Reduced row echelon form}
+    \item \emph{Systematic form}
+\end{itemize}
+
+\subsection{Row echelon form}
+\label{sec:row_echelon_form}
+
+A matrix is in \emph{row echelon form} (REF)
+if it has the shape resulting from a Gaussian elimination applied on the rows.
+Specifically, a matrix is in row echelon form if
+\begin{itemize}
+    \item all rows consisting of only zeroes are at the bottom,
+    \item the leading coefficient (also called the pivot) of a nonzero row is always strictly to the right of the leading coefficient of the row above it.
+\end{itemize}
+
+Some texts add the condition that the leading coefficient must be 1
+~\cite[p.13]{leon2015linear}.
+In the binary case this is the only option.
+
+The two previous conditions imply that all entries in a column below a leading coefficient are zeros
+~\cite[p.44]{meyer2000matrix}.
+
+Many properties of matrices may be easily deduced from their row echelon form, such as the rank and the kernel.
+
+Example of a binary matrix in row echelon form:
+\begin{verbatim}
+1 0 0 1 1
+0 1 1 1 1
+0 0 0 1 0
+\end{verbatim}
+
+\subsection{Reduced Row echelon form}
+\label{sec:reduced_row_echelon_form}
+
+A matrix is in \emph{reduced row echelon form} (RREF),
+also called row canonical form,
+if it satisfies the following conditions\cite[p.48]{meyer2000matrix}.:
+\begin{itemize}
+    \item It is in row echelon form.
+    \item The leading entry in each nonzero row is a 1 (called a leading 1).
+    \item Each column containing a leading 1 has zeros in all its other entries.
+\end{itemize}
+The reduced row echelon form of a matrix may be computed by Gauss–Jordan elimination.
+Unlike the row echelon form, the reduced row echelon form of a matrix is unique and
+does not depend on the algorithm used to compute it
+~\cite[p.21]{anton2013elementary}.
+For a given matrix, despite the row echelon form not being unique,
+all row echelon forms and the reduced row echelon form
+have the same number of zero rows and the pivots are located in the same indices
+~\cite[p.21]{anton2013elementary}.
+
+Example of a binary matrix in reduced row echelon form:
+\begin{verbatim}
+1 0 0 0 1
+0 1 1 0 1
+0 0 0 1 0
+\end{verbatim}
+Notice that all columns containing a pivot element contain only zeros except the pivot element.
+
+When the pivot elements form a perfect diagonal, the matrix is said to be in \emph{systematic form}.
+
+Example of a binary matrix in systematic form:
+\begin{verbatim}
+1 0 0 0 1
+0 1 0 1 1
+0 0 1 1 0
+\end{verbatim}
+
+\subsection{Algorithms for Gaussian elimination}
+
+\newcommand{\nrows}{\mathsf{r}}
+\newcommand{\ncols}{\mathsf{c}}
+
+The authors of ~\cite{aguilar2020constant}
+introduce an algorithm to perform constant time Gaussian elimination
+to convert any binary matrix to a (not necessarily reduced) row echelon form and
+its extension to convert it to reduced row echelon form.
+Their algorithm is somehow a generalization of the one presented in
+~\cite{bernstein2013mcbits}, where
+Gaussian elimination was used to convert the binary matrix to a systematic form.
+
+\subsubsection{To systematic form}
+\label{sec:to_systematic_form}
+
+In ~\cite{bernstein2013mcbits}, if, at certain point,
+the matrix can not be converted to systematic form,
+the algorithm breaks.
+Otherwise,
+for each column, the algorithm
+first sets to 1 the bits of the diagonal, by
+scanning the rows of the matrix from below the current pivot
+to the bottom of the matrix,
+then sets to 0 the bits in the current column, except the diagonal,
+by scanning the full set of rows again.
+This is done in a constant time manner,
+due to the fact that, being the matrix systematic,
+the number of rows under the pivot are always the same for each column step.
+
+In \autoref{alg:gauss_to_systematic_not_constant_time},
+we show the (not constant-time) pseudo code to convert a binary matrix into systematic form.
+
+\begin{lstlisting}[
+caption={Reduce a matrix to systematic form (not constant time).},
+label={alg:gauss_to_systematic_not_constant_time},
+escapeinside={(*}{*)}
+]
+(*$\mathsf{to\_reduced\_systematic\_form\_no\_ct}(M)$*):
+
+Input:
+- M: matrix with (*$\texttt{r}$*) rows and (*$\texttt{c}$*) columns
+Output:
+- M: matrix with (*$\texttt{r}$*) rows and (*$\texttt{c}$*) columns reduced in systematic form
+- is_systematic: a flag equal to 1 when the input matrix M is systematic, 0 otherwise
+
+is_systematic = 1
+for row = 0, ..., min(r,c) - 1
+
+    // insert 1 in the diagonal (swap rows)
+    if M[row][row] = 0 then
+        for k = row + 1, ...,  r - 1
+            if M[k][row] = 1 then
+                swap(M[row], M[k])
+                break
+
+	// check if the matrix is systematic
+    if (M[row][row] = 0) then is_systematic = 0;
+
+	// remove 1's (in the current column)
+    for k = 0, ..., r - 1
+        if k != row
+            if M[k][row] != 0 then
+                M[k] = M[k] xor M[row]
+
+return M, is_systematic;
+\end{lstlisting}
+
+To convert \autoref{alg:gauss_to_systematic_not_constant_time} to a constant time algorithm,
+we follow the ideas in
+~\cite{bernstein2013mcbits}.
+To remove the if condition in the \texttt{swap rows} step,
+one can xor the current row with all the other rows
+only if the current diagonal bit is 0.
+This condition can be easily checked using a mask.
+Similarly, to remove the if condition in the \texttt{remove 1's} step,
+one can use a mask.
+Not that the condition
+\texttt{if k != row} is not an issue for the constant time execution of the algorithm,
+as this condition is entered always the same number of times at each cycle.
+Alternatively, one can break the for cycle,
+by first removing the 1's above the current row,
+and then the 1's below it.
+Indeed, by removing the first of this two steps,
+one obtains a constant time algorithm to compute
+the not reduced echelon form of the matrix (if the matrix has a perfect diagonal).
+The pseudocode of the algorithm can be found in
+\autoref{alg:gauss_to_systematic} (\cite{bernstein2013mcbits}).
+
+\begin{lstlisting}[
+caption={Reduce a matrix to systematic form.},
+label={alg:gauss_to_systematic},
+escapeinside={(*}{*)}
+]
+(*$\mathsf{to\_systematic\_form}(M)$*):
+
+Input:
+- M: matrix with (*$\texttt{r}$*) rows and (*$\texttt{c}$*) columns
+Output:
+- M: matrix with (*$\texttt{r}$*) rows and (*$\texttt{c}$*) columns row echelon form
+- is_systematic: a flag specifying if the final matrix is systematic (1) or not (0)
+
+is_systematic = 1
+for row = 0, ..., r - 1
+    for k = row + 1, ..., r - 1
+        // if m[r][j] ^ m[k][j] != 0 then m[r] = m[r] + m[k]
+        bit = ((matrix[row] ^ matrix[k]) >> row) & 0x1u
+        mask = -bit
+        matrix[row] = matrix[row] ^ (matrix[k] & mask)
+
+    bit = (matrix[row] >> row) & 0x1u
+    is_systematic = is_systematic & bit
+
+    // if m[k][j] != 0 then m[k] = m[k] + m[r]
+    // put 0 in column row and in the rows before row
+    for k = 0, ..., row - 1
+        mask = -((matrix[k] >> row) & 0x1u)
+        mask = matrix[row] & mask
+        matrix[k] = matrix[k] ^ mask
+
+    // put 0 in column row and in the rows after row
+    for k = row + 1, ..., r - 1
+        mask = -((matrix[k] >> row) & 0x1u)
+        mask = matrix[row] & mask
+        matrix[k] = matrix[k] ^ mask
+
+return M, is_systematic
+\end{lstlisting}
+
+\subsubsection{To row echelon form}
+\label{sec:to_ref}
+
+In ~\cite{bernstein2013mcbits},
+it is not defined how one could force the algorithm to continue when
+it is not possible to fix a 1 in the diagonal, i.e.
+when the matrix is not systematic.
+The problem can be solved by always scanning all rows for each column,
+and by keeping track of the current pivot position, not necessarily in the diagonal.
+Let
+\texttt{row} be the current pivot row position,
+\texttt{i} is the current scanned row and \texttt{j} the current scanned column.
+Then we perform
+\begin{lstlisting}
+M[row] = M[row] + mask1 * mask2 * mask3 * M[i]
+M[i] = mask1 * mask3 * M[row] + M[i]
+\end{lstlisting}
+where
+\texttt{mask1} is set to 1 if
+the current row is above the pivot (\texttt{i > r}),
+\texttt{mask2} is set to 1 if
+the the bit \texttt{M[i,j]} is 0, and
+\texttt{mask3} is set to 1 if
+the bit \texttt{M[row,j]} in the intersection of the current scanned row and column is 1.
+The steps above have the effect to leave the rows unchanged
+either when the current row is above the pivot row \texttt{M[row]} or, otherwise,
+when the bit \texttt{M[i,j]} is 0.
+On the other hand, when \texttt{M[i,j]} is 1,
+if the pivot bit \texttt{M[row,j]} is 0,
+then the current row is swapped with the pivot row,
+and if the pivot bit \texttt{M[r,j]} is 1,
+then the 1 in position \texttt{(i,j)} is flipped.
+Notice that, at the end of the algorithm,
+the pivot position is also the rank of the matrix.
+
+The pseudocode of the algorithm can be found in
+\autoref{alg:gauss_to_ref} (\cite{aguilar2020constant}).
+
+\begin{lstlisting}[
+caption={Reduce a matrix to row echelon form.},
+label={alg:gauss_to_ref},
+escapeinside={(*}{*)}
+]
+(*$\mathsf{to\_row\_echelon\_form}(M)$*):
+
+Input:
+- M: matrix with (*$\texttt{r}$*) rows and (*$\texttt{c}$*) columns
+Output:
+- M: matrix with (*$\texttt{r}$*) rows and (*$\texttt{c}$*) columns row echelon form
+- row: an integer representing the rank of the matrix
+
+for i = 0, ..., r - 1
+    pivot_col_position[i] = 0
+    pivot_row_position[i] = 0
+
+row = 0
+for col = 0, ..., c - 1
+    for i = 0, ..., r - 1
+        // if M[row][col] == 0 then mask1 = 1...1
+        mask1 = -(0x1u - ((M[row] >> col) & 0x1u))
+        // if M[i][col] == 1 then mask2 = 1...1
+        mask2 = -((M[i] >> col) & 0x1u)
+        // if i < row then mask3 = 1...1
+        mask3 = -is_greater_than(i, row) TODO
+
+        M[row] = M[row] ^ (M[i] & mask1 & mask2 & mask3)
+        M[i] = M[i] ^ (M[row] & mask2 & mask3)
+
+    // if M[row][col] = 1 and row < r then row = row + 1
+    // increase if the pivot is 1 and row has not reached the end of the matrix
+    bit1 = 0x1u - ((M[row] >> col) & 0x1u)
+    bit2 = is_zero(row ^ r)
+    row = row + ((bit1 & bit2) ^ bit1 ^ bit2 ^ 0x1u)
+
+return M, row;
+\end{lstlisting}
+
+Notice that the functions \texttt{is\_zero} and \texttt{is\_greater\_than()}
+have to be implemented in a constant-time manner too
+(see \autoref{sec:iszero} and \autoref{sec:greater_than}).
+
+\subsubsection{To reduced row echelon form}
+\label{sec:to_rref}
+
+The above described method of ~\cite{aguilar2020constant}
+can be easily extended to compute the \emph{reduced} row echelon form,
+by storing the pivot positions and then scanning all the rows $\nrows$ times,
+where $\nrows$ is the number of rows,
+to remove the 1's above the pivots.
+
+The pseudocode of the algorithm can be found in
+\autoref{alg:gauss_to_rref} (\cite{aguilar2020constant}).
+
+\begin{lstlisting}[
+caption={Reduce a matrix to reduced row echelon form.},
+label={alg:gauss_to_rref},
+escapeinside={(*}{*)}
+]
+(*$\mathsf{to\_reduced\_row\_echelon\_form}(M)$*):
+
+Input:
+- M: matrix with (*$\texttt{r}$*) rows and (*$\texttt{c}$*) columns
+Output:
+- M: matrix with (*$\texttt{r}$*) rows and (*$\texttt{c}$*) columns reduced row echelon form
+- row: an integer representing the rank of the matrix
+
+for i = 0, ..., r - 1
+    pivot_col_position[i] = 0
+    pivot_row_position[i] = 0
+
+row = 0
+for col = 0, ..., c - 1
+    for i = 0, ..., r - 1
+        mask1 = -(0x1u - ((M[row] >> col) & 0x1u))
+        mask2 = -((M[i] >> col) & 0x1u)
+        mask3 = -is_greater_than(i, row) TODO
+
+        M[row] = M[row] ^ (M[i] & mask1 & mask2 & mask3)
+        M[i] = M[i] ^ (M[row] & mask2 & mask3)
+
+    // check if if M[row][col] = 1 and save pivot positions
+    bit1 = (M[row] >> col) & 0x1u
+    pivot_col_position[row] = col*bit1
+    pivot_row_position[row] = row
+    bit1 = 0x1u - bit1
+
+    // check if row-r is 0, i.e. if row reached the end of the matrix
+    bit2 = is_zero(row ^ r)
+
+    // increase if the pivot is 1 and row has not reached the end of the matrix
+    row = row + ((bit1 & bit2) ^ bit1 ^ bit2 ^ 0x1u)
+
+// remove 1s above the pivots
+for j = 0, ..., r - 1
+    for i = 0, ..., r - 1
+        mask1 = -is_greater_than(pivot_row_position[j], i);
+        mask1 = mask1 & M[pivot_row_position[j]];
+        mask2 = -((M[i] >> pivot_col_position[j]) & 0x1u);
+        M[i] = M[i] ^ (uint8_t) (mask1 & mask2);
+
+return M, row;
+\end{lstlisting}
+
+\subsubsection{Comparison of the three methods}
+
+Compared to ~\cite{bernstein2013mcbits},
+for each scan of the full set of rows,
+in ~\cite{aguilar2020constant}, fewer XOR operations are performed,
+but more masks have to be computed.
+In ~\cite{aguilar2020constant}, they also have to scan all columns,
+while for the method from ~\cite{bernstein2013mcbits}
+it is sufficient to scan the minimum between the number of rows and the number of columns.
+This makes the method of ~\cite{bernstein2013mcbits} much faster for matrices with a small number of rows.
+We stress again that the method of ~\cite{bernstein2013mcbits}
+only computes the systematic form of a matrix, and for this reason is, in general, faster.
+
+The differences between the methods of ~\cite{aguilar2020constant} and ~\cite{bernstein2013mcbits}
+are summarized in
+the following table:
+%\autoref{tab:gauss_comparison} and
+%\autoref{tab:gauss_performance}.
+
+%\begin{table}[t]
+%    \centering
+\noindent
+\resizebox{\textwidth}{!}{
+\begin{tabular}{cccccc}
+    \toprule
+    Algorithm & \#loops & \#XOR & \#masks & Output form & Input matrix \\
+    \midrule
+    \cite{bernstein2013mcbits} &
+    $\nrows(\nrows + (\nrows-1)/2)$ &
+    $\nrows(\nrows + (\nrows-1)/2)$ &
+    $\nrows(\nrows + (\nrows-1)/2)$ &
+    systematic &
+    systematic
+    \\
+    \cite{aguilar2020constant} ref &
+    $\nrows\ncols$ &
+    $\nrows\ncols$ &
+    $3\nrows\ncols$ &
+    row echelon form &
+    any rank
+    \\
+    \cite{aguilar2020constant} rref &
+    $\nrows\ncols + \nrows^2$ &
+    $\nrows\ncols + \nrows^2$ &
+    $3\nrows\ncols + 2\nrows^2$ &
+    reduced row echelon form &
+    any rank
+    \\
+    \bottomrule
+\end{tabular}
+}
+%    \caption{Comparison of the Gaussian elimination algorithms from Aguilar et. al ~\cite{aguilar2020constant} and Bernstein et al. \cite{bernstein2013mcbits}, for a matrix with $\nrows$ rows and $\ncols$ columns.}
+%    \label{tab:gauss_comparison}
+%\end{table}
+
+%\begin{table}[t]
+%    \centering
+%\noindent
+%    \resizebox{\columnwidth}{!}{
+%\begin{tabular}{crrrr}
+%    \toprule
+%    Algorithm & 10 rows & 20 rows & 30 rows & 100 rows \\
+%    \midrule
+%    \cite{bernstein2013mcbits} &
+%    2,241.31 &
+%    9,547.64 &
+%    21,030.64 &
+%    230,444.41
+%    \\
+%    \cite{aguilar2020constant} ref &
+%    33,358.83 &
+%    61,325.96 &
+%    90,379.98 &
+%    296,578.26
+%    \\
+%    \cite{aguilar2020constant} rref &
+%    35,669.20 &
+%    74,649.81 &
+%    117,940.18 &
+%    590,984.32
+%    \\
+%    \bottomrule
+%\end{tabular}
+%    }
+%    \caption{Clock cycles comparison of the Gaussian elimination algorithms from Aguilar et. al ~\cite{aguilar2020constant} and Bernstein et al. \cite{bernstein2013mcbits}, for a matrix with $\nrows=10,20,30,100$ rows and $\ncols=67$ columns.}
+%    \label{tab:gauss_performance}
+%\end{table}
+%
+
+\subsubsection{Example of Gaussian elimination}
+
+In this section we provide a full example to show
+the single steps required to reduce a binary matrix to its reduced row echelon form.
+
+\begin{verbatim}
+M =
+[0 1 1 1 0]
+[0 1 1 0 1]
+[1 1 1 0 1]
+[1 0 1 1 0]
+
+Start from row i=0.
+    Since M[0,0] = 0 and M[2,0] = 1, 
+    we swap row 0 with row 2, and we get
+	
+    M =
+    [1 1 1 0 1] = M[0] = swap(M[0],M[2])
+    [0 1 1 0 1]
+    [0 1 1 1 0] = M[2] = swap(M[0],M[2])
+    [1 0 1 1 0]
+	
+    Now we want to remove the 1 in M[3][0], 
+    so we xor M[0] and M[3] and assign it to M[3].
+	
+    M =
+    [1 1 1 0 1] 
+    [0 1 1 0 1] 
+    [0 1 1 1 0]
+    [0 1 0 1 1] = M[3] = M[0] xor M[3]
+
+Now we proceed to row i=1
+    Since M[1,1] = 1
+    we do not need to swap antything.
+	
+    To remove the 1 in M[0][1], in M[2][1], and M[3][1] we
+    xor M[1] and M[0] and assign it to M[0], and
+    xor M[1] and M[2] and assign it to M[2], and
+    xor M[1] and M[3] and assign it to M[3].
+	
+    M =
+    [1 0 0 0 0] 
+    [0 1 1 0 1]
+    [0 0 0 1 1] = M[2] = M[1] xor M[2]
+    [0 0 1 1 0] = M[3] = M[1] xor M[3]
+	
+Now we proceed to row i=2
+    Since M[2,2] = 0 and M[3,2] = 1
+    we swap row 2 with row 3, and we get
+	
+    M =
+    [1 0 0 0 0] 
+    [0 1 1 0 1]
+    [0 0 1 1 0] = M[2] = swap(M[2],M[3])
+    [0 0 0 1 1] = M[3] = swap(M[2],M[3])
+		
+    To remove the 1 in M[1][2] we
+    xor M[2] and M[1] and assign it to M[1].
+	
+    M =
+    [1 0 0 0 0] 
+    [0 1 0 1 1] = M[1] = M[1] xor M[2]
+    [0 0 1 1 0] 
+    [0 0 0 1 1] 
+
+Now we proceed to row i=3
+    Since M[3,3] = 1 
+    we do not need to swap antything.
+	
+    To remove the 1 in M[1][3], and M[2][3] we
+    xor M[3] and M[1] and assign it to M[1], and	
+    xor M[3] and M[2] and assign it to M[2].
+	
+    M =
+    [1 0 0 0 0] 
+    [0 1 0 0 0] = M[1] = M[1] xor M[3]
+    [0 0 1 0 1] = M[2] = M[2] xor M[3]
+    [0 0 0 1 1] 
+
+Which is our matrix reduced to reduced row echelon form.
+In this case, the matrix is also in systematic form.
+\end{verbatim}
+
+\subsection{Solving linear system of equations}
+\label{sec:solving_linear_system}
+
+In this section,
+we want to analyze the problem of solving the linear system
+A*x = z,
+given A and z.
+
+\begin{verbatim}
+We want to solve A * (x||y) = z
+with respect to x = (x0,x1) and y = (y0,y1,y2)
+A;
+[1 0 1 1 0]
+[1 1 1 0 0]
+[0 0 1 1 1]
+[1 1 0 1 0]
+[0 0 0 1 0]
+[0 1 0 1 1]
+[1 0 0 1 0]
+z;
+[0]
+[1]
+[0]
+[0]
+[1]
+[0]
+[0]
+// Concatenate horizontally A and z
+HorizontalJoin(A,z);
+[1 0 1 1 0 0]
+[1 1 1 0 0 1]
+[0 0 1 1 1 0]
+[1 1 0 1 0 0]
+[0 0 0 1 0 1]
+[0 1 0 1 1 0]
+[1 0 0 1 0 0]
+// reduce the augmented matrix in echelon form
+EchelonForm(HorizontalJoin(A,z));
+[1 0 0 0 0 1]
+[0 1 0 0 0 0]
+[0 0 1 0 0 0]
+[0 0 0 1 0 1]
+[0 0 0 0 1 1]
+[0 0 0 0 0 0]
+[0 0 0 0 0 0]
+// the reduced matrix will have the solution in the rightmost columns
+// precisely
+x;
+[ 1, 0 ]
+y;
+[ 0, 1, 1 ]
+// NOTE: Whene there is exactly one solution,
+//       the echelon form has the shape:
+//       [1 0 0 0 0   1]
+//       [0 1 0 0 0   0]
+//       [0 0 1 0 0   0]     | Identity matrix || solution |
+//       [0 0 0 1 0   1]  =  | --------------------------- |
+//       [0 0 0 0 1   1]     |           zero rows         |
+//
+//       [0 0 0 0 0   0]
+//       [0 0 0 0 0   0]
+//       This works if exactly one solution exists.
+//       If the solution does not exists you get something like
+//       [1 0 0 0 0 0]
+//       [0 1 0 0 0 0]
+//       [0 0 1 0 0 0]
+//       [0 0 0 1 0 0]
+//       [0 0 0 0 1 0]
+//       [0 0 0 0 0 1]
+//       [0 0 0 0 0 0]
+//       or
+//       [1 0 0 1 0 0]
+//       [0 1 0 1 0 0]
+//       [0 0 1 0 0 0]
+//       [0 0 0 0 1 0]
+//       [0 0 0 0 0 1]
+//       [0 0 0 0 0 0]
+//       [0 0 0 0 0 0]
+//       In particular what makes the solution "not existing"
+//       is the presence of the line
+//       [0 0 0 0 0 1]
+//       (which means 0 = 1)
+//
+//       One last case (the trikiest one),
+//       is if you get a echelon form of the type:
+//       [1 0 0 0 0 1]
+//       [0 1 0 0 0 1]
+//       [0 0 1 0 0 1]
+//       [0 0 0 0 1 0]
+//       [0 0 0 0 0 0]
+//       [0 0 0 0 0 0]
+//       [0 0 0 0 0 0]
+//       without the line [0 0 0 0 0 1].
+//       In this case you have multiple solutions.
+\end{verbatim}
+
+
+\section{Zassenhaus algorithm [TODO]}
+\label{sec:zassenhaus}
+
+
+\section{Generation of vectors of given Hamming weight [TODO]}
+\label{sec:gen_vector_with_given_weight}
+
+
+\section{Generation of matrices of given rank [TODO]}
+\label{sec:gen_vector_with_given_rank}
+TODO: maybe to be put in another chapter...
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\chapter{Polynomial rings [TODO]}
+\label{sec:polynomial rings}
+
+{\itshape
+TODO: \\
+- multiplication with lazy reduction
+- inversion with constant time GCD
+- double circulant vs ideal codes
+}
+
+\myminitoc
+
+
+\section{[TODO]}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\chapter{Lattices [TODO]}
+\label{sec:lattices}
+
+{\itshape
+TODO: brief summary of the chapter
+}
+
+\myminitoc
+
+
+\section{[TODO]}
+
+TODO: 

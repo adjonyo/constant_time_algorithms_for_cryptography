@@ -1,0 +1,67 @@
+\chapter{Introduction}
+\label{sec:introduction}
+
+
+{\itshape 
+TODO: brief summary of the chapter
+}
+
+\myminitoc
+
+\section{Related works and external resources}
+
+Websites:
+\begin{itemize}
+	\item \textit{Bit Twiddling Hacks}
+			  \cite{anderson2005bit}
+	          \url{https://graphics.stanford.edu/~seander/bithacks.html}.
+	          Collection of code snippets from Sean Eron Anderson.
+	          
+	\item \textit{Cryptocoding}
+			  \url{https://github.com/veorq/cryptocoding}.
+			  Github page containing a list of general coding rules for implementations of cryptographic operations, and more generally for operations involving secret or sensitive values.
+			  
+	\item \textit{Why Constant-Time Crypto?}
+		 	  \url{https://www.bearssl.org/constanttime.html}. 
+		 	  Short article on constant-time crypto by the author of BearSSL, Thomas Pornin.
+		 	  
+	\item \textit{A beginner's guide to constant-time cryptography}
+			  \url{https://www.chosenplaintext.ca/articles/beginners-guide-constant-time-cryptography.html}. 
+			  Short blog article on constant time cryptography.
+    \item \textit{Hacker's Delight 2nd Edition}
+            \cite{warren2013hacker}
+            \url{https://github.com/lancetw/ebook-1/blob/master/02_algorithm/Hacker's%20Delight%202nd%20Edition.pdf}.
+            A collection of small programming tricks that the author collected over many years.
+            Most of them work on computers that represent integers in two's complement form.
+
+\end{itemize}
+
+Tools:
+\begin{itemize}
+	\item \textit{ctverif}
+	          \url{https://github.com/michael-emmi/ctverif}. 
+	          A tool for verifying constant-time code.
+	          The corresponding paper from 2016: 
+	          \textit{Verifying Constant-Time Implementations}
+	          \cite{almeida2016verifying}, 
+	          \url{https://michael-emmi.github.io/papers/conf-uss-AlmeidaBBDE16.pdf}.
+	\item \textit{Compiler Explorer} 
+			  \url{https://godbolt.org/}. 
+			  A generator of assembly code for different compilers.
+	\item \textit{dudect}
+	          \cite{reparaz2017dude}
+	          \url{https://github.com/oreparaz/dudect}.
+	          A tool to determine whether a piece of code runs in constant time or not.
+	          The approach is easy: run it with different inputs, measure execution time and apply statistics.
+\end{itemize}
+
+\section{Summary}
+\label{sec:summary}
+
+TODO
+
+\section{Outline of the book}
+\label{sec:outline}
+
+TODO
+
