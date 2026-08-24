@@ -1,7 +1,3 @@
-// ======================================
-// == Classification: TII UNCLASSIFIED ==
-// ======================================
-
 #include <stdio.h>
 #include <string.h>
 #include "../tests/utils/test_utils.h"
@@ -46,7 +42,6 @@ int main(int argc, char **argv) {
         printf("Usage: %s <arguments>, where you select one of:\n"
                "    test-all -> To run all tests.\n"
                "    test-unit -> To run all unit tests.\n"
-               "    test-unit-.DS_Store -> To run unit tests for the module: .DS_Store.\n"
                "    test-unit-utils -> To run unit tests for the module: utils.\n"
                "    test-unit-binary_field -> To run unit tests for the module: binary_field.\n"
                "    test-unit-binary_vector_space -> To run unit tests for the module: binary_vector_space.\n"
@@ -165,11 +160,6 @@ int main(int argc, char **argv) {
         result = (int16_t) example_binary_vector_space_to_systematic_form();
         total_failed += result;
         print_example_result(result);
-
-    }
-
-    if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-.DS_Store") == 0)) {
-        printf("\nEXECUTING ALL .DS_Store TESTS: \n");
 
     }
 

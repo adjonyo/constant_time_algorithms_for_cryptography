@@ -1,7 +1,3 @@
-// =============================================
-// ==    Classification: TII CONFIDENTIAL     ==
-// =============================================
-
 #include <stdio.h>
 #include <main/constants.h>
 #include "binary_vector_space.h"

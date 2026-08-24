@@ -1,7 +1,3 @@
-// =============================================
-// ==    Classification: TII CONFIDENTIAL     ==
-// =============================================
-
 #include <stdio.h>
 #include "../../main/constants.h"
 #include "test_binary_field.h"

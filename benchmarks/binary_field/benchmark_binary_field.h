@@ -1,7 +1,3 @@
-// =============================================
-// ==    Classification: TII CONFIDENTIAL     ==
-// =============================================
-
 #ifndef CONSTANT_TIME_ALGORITHMS_FOR_CRYPTOGRAPHY_BENCHMARK_BINARY_FIELD_H
 #define CONSTANT_TIME_ALGORITHMS_FOR_CRYPTOGRAPHY_BENCHMARK_BINARY_FIELD_H
 

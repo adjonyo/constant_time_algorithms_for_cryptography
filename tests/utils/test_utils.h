@@ -1,7 +1,3 @@
-// =============================================
-// ==    Classification: TII CONFIDENTIAL     ==
-// =============================================
-
 #ifndef CT_ALGO_TEST_UTILS_IS_GREATER_THAN_H
 #define CT_ALGO_TEST_UTILS_IS_GREATER_THAN_H
 

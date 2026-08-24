@@ -1,8 +1,3 @@
-// =============================================
-// ==    Classification: TII CONFIDENTIAL     ==
-// =============================================
-
-
 #include "utils.h"
 
 // byte array comparison

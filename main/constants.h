@@ -1,7 +1,3 @@
-// =============================================
-// ==    Classification: TII CONFIDENTIAL     ==
-// =============================================
-
 #ifndef CONSTANT_TIME_ALGORITHMS_FOR_CRYPTOGRAPHY_CONSTANTS_H
 #define CONSTANT_TIME_ALGORITHMS_FOR_CRYPTOGRAPHY_CONSTANTS_H
 

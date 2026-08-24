@@ -1,7 +1,3 @@
-// =============================================
-// ==    Classification: TII CONFIDENTIAL     ==
-// =============================================
-
 #ifndef CT_ALGO_BINARY_VECTOR_SPACE_H
 #define CT_ALGO_BINARY_VECTOR_SPACE_H
 

@@ -1,7 +1,3 @@
-
-// =============================================
-// ==    Classification: TII CONFIDENTIAL     ==
-// =============================================
 #include <stdlib.h>
 #include <memory.h>
 #include "../../src/binary_field/binary_field.h"

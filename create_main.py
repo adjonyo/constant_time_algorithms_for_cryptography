@@ -7,9 +7,6 @@ import re
 print("Creating main file\n")
 
 f = open("./main/main.c", "w")
-f.write('// ======================================\n' +
-        '// == Classification: TII UNCLASSIFIED ==\n' +
-        '// ======================================\n\n')
 
 f.write('#include <stdio.h>\n')
 f.write('#include <string.h>\n')

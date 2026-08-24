@@ -1,7 +1,3 @@
-// =============================================
-// ==    Classification: TII CONFIDENTIAL     ==
-// =============================================
-
 #ifndef CT_ALGO_TEST_BINARY_FIELD_H
 #define CT_ALGO_TEST_BINARY_FIELD_H
 

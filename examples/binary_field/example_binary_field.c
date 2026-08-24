@@ -1,7 +1,3 @@
-// =============================================
-// ==    Classification: TII CONFIDENTIAL     ==
-// =============================================
-
 #include <stdio.h>
 #include <time.h>
 #include "../../main/constants.h"
