@@ -1087,3 +1087,63 @@ int8_t test_binary_vector_space_to_reduced_row_echelon_form() {
     }
 }
 
+
+// Vectors of given Hamming weight
+
+#define TEST_VECTOR_LENGTH 1000u
+#define TEST_VECTOR_WEIGHT 40u
+#define TEST_VECTOR_BYTE_SIZE ((TEST_VECTOR_LENGTH + 7u) / 8u)
+
+int8_t test_binary_vector_space_fixed_weight_vector_has_the_expected_weight() {
+    uint32_t random_words[TEST_VECTOR_WEIGHT];
+    uint32_t support[TEST_VECTOR_WEIGHT];
+    uint8_t vector[TEST_VECTOR_BYTE_SIZE];
+
+    for (uint16_t i = 0; i < 500; ++i) {
+        for (uint16_t j = 0; j < TEST_VECTOR_WEIGHT; ++j)
+            random_words[j] = ((uint32_t) rand() << 17u) ^ ((uint32_t) rand() << 3u) ^ (uint32_t) rand();
+        binary_vector_space_fixed_weight_support(support, TEST_VECTOR_WEIGHT, TEST_VECTOR_LENGTH, random_words);
+        for (uint16_t j = 0; j < TEST_VECTOR_WEIGHT; ++j) {
+            if (support[j] >= TEST_VECTOR_LENGTH)
+                return TEST_FAILURE;
+        }
+        binary_vector_space_support_to_vector(vector, TEST_VECTOR_LENGTH, support, TEST_VECTOR_WEIGHT);
+        if (binary_vector_space_hamming_weight(vector, TEST_VECTOR_LENGTH) != TEST_VECTOR_WEIGHT) {
+            printf("\nweight = %d\n", binary_vector_space_hamming_weight(vector, TEST_VECTOR_LENGTH));
+            return TEST_FAILURE;
+        }
+    }
+    return TEST_SUCCESS;
+}
+
+// the worst cases: all the random words are equal
+int8_t test_binary_vector_space_fixed_weight_support_with_collisions() {
+    uint32_t random_words[TEST_VECTOR_WEIGHT];
+    uint32_t support[TEST_VECTOR_WEIGHT];
+    uint8_t vector[TEST_VECTOR_BYTE_SIZE];
+    const uint32_t values[3] = {0x00000000u, 0x80000000u, 0xFFFFFFFFu};
+
+    for (uint8_t k = 0; k < 3; ++k) {
+        for (uint16_t j = 0; j < TEST_VECTOR_WEIGHT; ++j)
+            random_words[j] = values[k];
+        binary_vector_space_fixed_weight_support(support, TEST_VECTOR_WEIGHT, TEST_VECTOR_LENGTH, random_words);
+        binary_vector_space_support_to_vector(vector, TEST_VECTOR_LENGTH, support, TEST_VECTOR_WEIGHT);
+        if (binary_vector_space_hamming_weight(vector, TEST_VECTOR_LENGTH) != TEST_VECTOR_WEIGHT)
+            return TEST_FAILURE;
+    }
+
+    // weight equal to the length: the only possible vector is the all ones vector
+    binary_vector_space_fixed_weight_support(support, 8, 8, random_words);
+    binary_vector_space_support_to_vector(vector, 8, support, 8);
+    if (vector[0] != 0xFFu)
+        return TEST_FAILURE;
+    return TEST_SUCCESS;
+}
+
+int8_t test_binary_vector_space_hamming_weight() {
+    const uint8_t vector[4] = {0x00u, 0xFFu, 0x01u, 0xA5u};
+
+    if (binary_vector_space_hamming_weight(vector, 32) != 13)
+        return TEST_FAILURE;
+    return TEST_SUCCESS;
+}

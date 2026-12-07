@@ -26,5 +26,8 @@ int8_t test_binary_vector_space_to_row_echelon_form_rows_less_than_columns();
 
 int8_t test_binary_vector_space_to_reduced_row_echelon_form();
 
+int8_t test_binary_vector_space_fixed_weight_vector_has_the_expected_weight();
+int8_t test_binary_vector_space_fixed_weight_support_with_collisions();
+int8_t test_binary_vector_space_hamming_weight();
 
 #endif //CT_ALGO_TEST_BINARY_VECTOR_SPACE_H

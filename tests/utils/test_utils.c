@@ -130,3 +130,140 @@ int8_t test_utils_is_greater_than_uint16_t() {
 
     return TEST_SUCCESS;
 }
+// masks and selection
+
+// values close to the boundaries, where carries and borrows are most likely to go wrong
+static const uint32_t test_utils_edge_values[] = {
+        0x00000000u, 0x00000001u, 0x00000002u, 0x0000FFFFu, 0x00010000u,
+        0x7FFFFFFEu, 0x7FFFFFFFu, 0x80000000u, 0x80000001u, 0xFFFFFFFEu, 0xFFFFFFFFu
+};
+#define TEST_UTILS_NUMBER_OF_EDGE_VALUES (sizeof(test_utils_edge_values) / sizeof(test_utils_edge_values[0]))
+#define TEST_UTILS_NUMBER_OF_RANDOM_TESTS 10000
+
+static uint32_t test_utils_random_uint32_t() {
+    return ((uint32_t) rand() << 17u) ^ ((uint32_t) rand() << 3u) ^ (uint32_t) rand();
+}
+
+int8_t test_utils_mask_uint32_t() {
+    for (uint16_t i = 0; i < TEST_UTILS_NUMBER_OF_EDGE_VALUES; ++i) {
+        uint32_t a = test_utils_edge_values[i];
+        if (utils_mask_uint32_t(a) != (a ? 0xFFFFFFFFu : 0u))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_utils_select_uint32_t() {
+    for (uint16_t i = 0; i < TEST_UTILS_NUMBER_OF_RANDOM_TESTS; ++i) {
+        uint32_t a = test_utils_random_uint32_t();
+        uint32_t b = test_utils_random_uint32_t();
+        if (utils_select_uint32_t(a, b, 1) != a || utils_select_uint32_t(a, b, 0) != b)
+            return TEST_FAILURE;
+        if (utils_select_uint32_t(a, b, 0x80000000u) != a)
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+// comparison of 32-bit words
+
+int8_t test_utils_is_zero_uint32_t() {
+    for (uint16_t i = 0; i < TEST_UTILS_NUMBER_OF_EDGE_VALUES; ++i) {
+        uint32_t a = test_utils_edge_values[i];
+        if (utils_is_zero_uint32_t(a) != (a == 0))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_utils_are_equal_uint32_t() {
+    for (uint16_t i = 0; i < TEST_UTILS_NUMBER_OF_EDGE_VALUES; ++i) {
+        for (uint16_t j = 0; j < TEST_UTILS_NUMBER_OF_EDGE_VALUES; ++j) {
+            uint32_t a = test_utils_edge_values[i];
+            uint32_t b = test_utils_edge_values[j];
+            if (utils_are_equal_uint32_t(a, b) != (a == b))
+                return TEST_FAILURE;
+        }
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_utils_is_less_than_uint32_t() {
+    for (uint16_t i = 0; i < TEST_UTILS_NUMBER_OF_EDGE_VALUES; ++i) {
+        for (uint16_t j = 0; j < TEST_UTILS_NUMBER_OF_EDGE_VALUES; ++j) {
+            uint32_t a = test_utils_edge_values[i];
+            uint32_t b = test_utils_edge_values[j];
+            if (utils_is_less_than_uint32_t(a, b) != (a < b)) {
+                printf("\n%x < %x\n", a, b);
+                return TEST_FAILURE;
+            }
+        }
+    }
+    for (uint16_t i = 0; i < TEST_UTILS_NUMBER_OF_RANDOM_TESTS; ++i) {
+        uint32_t a = test_utils_random_uint32_t();
+        uint32_t b = test_utils_random_uint32_t();
+        if (utils_is_less_than_uint32_t(a, b) != (a < b))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+// conditional copy and swap
+
+int8_t test_utils_conditional_copy() {
+    uint8_t a[5] = {1, 2, 3, 4, 5};
+    const uint8_t b[5] = {9, 8, 7, 6, 5};
+    const uint8_t original_a[5] = {1, 2, 3, 4, 5};
+
+    utils_conditional_copy(a, b, 5, 0);
+    if (memcmp(a, original_a, 5) != 0)
+        return TEST_FAILURE;
+    utils_conditional_copy(a, b, 5, 1);
+    if (memcmp(a, b, 5) != 0)
+        return TEST_FAILURE;
+    return TEST_SUCCESS;
+}
+
+int8_t test_utils_conditional_swap() {
+    uint8_t a[5] = {1, 2, 3, 4, 5};
+    uint8_t b[5] = {9, 8, 7, 6, 5};
+    const uint8_t original_a[5] = {1, 2, 3, 4, 5};
+    const uint8_t original_b[5] = {9, 8, 7, 6, 5};
+
+    utils_conditional_swap(a, b, 5, 0);
+    if (memcmp(a, original_a, 5) != 0 || memcmp(b, original_b, 5) != 0)
+        return TEST_FAILURE;
+    utils_conditional_swap(a, b, 5, 1);
+    if (memcmp(a, original_b, 5) != 0 || memcmp(b, original_a, 5) != 0)
+        return TEST_FAILURE;
+    return TEST_SUCCESS;
+}
+
+// lookup table
+
+int8_t test_utils_lookup_uint8_t() {
+    uint8_t table[256];
+
+    for (uint16_t i = 0; i < 256; ++i)
+        table[i] = (uint8_t) (7u * i + 3u);
+    for (uint16_t i = 0; i < 256; ++i) {
+        if (utils_lookup_uint8_t(table, 256, i) != table[i])
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+// memory cleaning
+
+int8_t test_utils_secure_zero() {
+    uint8_t secret[32];
+
+    for (uint8_t i = 0; i < 32; ++i)
+        secret[i] = (uint8_t) (i + 1u);
+    utils_secure_zero(secret, 32);
+    for (uint8_t i = 0; i < 32; ++i) {
+        if (secret[i] != 0)
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}

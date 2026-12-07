@@ -93,6 +93,9 @@ uint8_t binary_field_red(binary_field_element_t *c, const binary_field_double_el
 // c = a * b, in the field
 uint8_t binary_field_mul(binary_field_element_t *c, const binary_field_element_t *b, const binary_field_element_t *a);
 
+// c = a^2, as polynomials
+uint8_t binary_field_carryless_squaring(binary_field_double_element_t *c, const binary_field_element_t *a);
+
 // c = a^2, in the field
 uint8_t binary_field_sqr(binary_field_element_t *c, const binary_field_element_t *a);
 
@@ -103,7 +106,7 @@ uint8_t binary_field_set_to_primitive_element(binary_field_element_t *a);
 //c = a*generator in GF(2^23)
 uint8_t binary_field_mul_generator(binary_field_element_t *c, const binary_field_element_t *a);
 
-//Compute c = a^d, for an integer d, using square and multiply method.
+//Compute c = a^d, for an integer d, using a constant-time square and multiply method.
 uint8_t binary_field_square_multiply(binary_field_element_t *c, const binary_field_element_t *a, uint32_t d);
 
 // Compute c = a^-1, in the field using addition chain exponentiation
@@ -115,7 +118,7 @@ uint8_t binary_field_exponentiation_inv(binary_field_element_t *c, const binary_
 //take a binary field element a and returning its degree in deg
 uint8_t binary_field_deg(uint8_t *deg, const binary_field_element_t *a);
 
-//inverse using gcd
+//inverse using the constant-time gcd of Bernstein and Yang (the inverse of 0 is 0)
 uint8_t binary_field_gcd_inv(binary_field_element_t *c, const binary_field_element_t *a);
 
 

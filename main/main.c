@@ -1,6 +1,12 @@
 #include <stdio.h>
 #include <string.h>
+#include "../tests/prime_field/test_prime_field.h"
+#include "../examples/prime_field/example_prime_field.h"
+#include "../tests/polynomial_ring/test_polynomial_ring.h"
+#include "../examples/polynomial_ring/example_polynomial_ring.h"
 #include "../tests/utils/test_utils.h"
+#include "../tests/lattice/test_lattice.h"
+#include "../examples/lattice/example_lattice.h"
 #include "../tests/binary_field/test_binary_field.h"
 #include "../examples/binary_field/example_binary_field.h"
 #include "../benchmarks/binary_field/benchmark_binary_field.h"
@@ -42,18 +48,83 @@ int main(int argc, char **argv) {
         printf("Usage: %s <arguments>, where you select one of:\n"
                "    test-all -> To run all tests.\n"
                "    test-unit -> To run all unit tests.\n"
+               "    test-unit-prime_field -> To run unit tests for the module: prime_field.\n"
+               "    test-unit-polynomial_ring -> To run unit tests for the module: polynomial_ring.\n"
                "    test-unit-utils -> To run unit tests for the module: utils.\n"
+               "    test-unit-lattice -> To run unit tests for the module: lattice.\n"
                "    test-unit-binary_field -> To run unit tests for the module: binary_field.\n"
                "    test-unit-binary_vector_space -> To run unit tests for the module: binary_vector_space.\n"
                "    example-all -> To run all examples.\n"
+               "    example-prime_field -> To print examples for the module: prime_field.\n"
+               "    example-polynomial_ring -> To print examples for the module: polynomial_ring.\n"
+               "    example-lattice -> To print examples for the module: lattice.\n"
                "    example-binary_field -> To print examples for the module: binary_field.\n"
                "    example-binary_vector_space -> To print examples for the module: binary_vector_space.\n"
                "    benchmark-all -> To run all benchmarks.\n"
+               "    benchmark-prime_field -> To print benchmarks for the module: prime_field.\n"
+               "    benchmark-polynomial_ring -> To print benchmarks for the module: polynomial_ring.\n"
+               "    benchmark-lattice -> To print benchmarks for the module: lattice.\n"
                "    benchmark-binary_field -> To print benchmarks for the module: binary_field.\n"
                "    benchmark-binary_vector_space -> To print benchmarks for the module: binary_vector_space.\n"
                , argv[0]);
         printf("\n");
     }
+    if (argc > 1 && (strcmp(argv[1], "example-all") == 0 || strcmp(argv[1], "example-prime_field") == 0)) {
+        printf("\nEXECUTING ALL prime_field EXAMPLES: \n");
+
+        printf("\n===== example_prime_field.h Examples ===== \n\n");
+
+        printf("\nExecuting example_prime_field_p256_mul... ");
+        result = (int16_t) example_prime_field_p256_mul();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_prime_field_25519_weak_representation... ");
+        result = (int16_t) example_prime_field_25519_weak_representation();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_prime_field_x25519... ");
+        result = (int16_t) example_prime_field_x25519();
+        total_failed += result;
+        print_example_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "example-all") == 0 || strcmp(argv[1], "example-polynomial_ring") == 0)) {
+        printf("\nEXECUTING ALL polynomial_ring EXAMPLES: \n");
+
+        printf("\n===== example_polynomial_ring.h Examples ===== \n\n");
+
+        printf("\nExecuting example_polynomial_ring_reductions... ");
+        result = (int16_t) example_polynomial_ring_reductions();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_polynomial_ring_mul... ");
+        result = (int16_t) example_polynomial_ring_mul();
+        total_failed += result;
+        print_example_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "example-all") == 0 || strcmp(argv[1], "example-lattice") == 0)) {
+        printf("\nEXECUTING ALL lattice EXAMPLES: \n");
+
+        printf("\n===== example_lattice.h Examples ===== \n\n");
+
+        printf("\nExecuting example_lattice_compress... ");
+        result = (int16_t) example_lattice_compress();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_lattice_sample_gaussian... ");
+        result = (int16_t) example_lattice_sample_gaussian();
+        total_failed += result;
+        print_example_result(result);
+
+    }
+
     if (argc > 1 && (strcmp(argv[1], "example-all") == 0 || strcmp(argv[1], "example-binary_field") == 0)) {
         printf("\nEXECUTING ALL binary_field EXAMPLES: \n");
 
@@ -163,6 +234,135 @@ int main(int argc, char **argv) {
 
     }
 
+    if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-prime_field") == 0)) {
+        printf("\nEXECUTING ALL prime_field TESTS: \n");
+
+        printf("\n===== test_prime_field.h Tests ===== \n\n");
+
+        printf("Executing test_prime_field_conditional_copy_and_swap... ");
+        result = (int16_t) test_prime_field_conditional_copy_and_swap();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_bytes_round_trip... ");
+        result = (int16_t) test_prime_field_bytes_round_trip();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_p256_known_values... ");
+        result = (int16_t) test_prime_field_p256_known_values();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_p256_add_then_sub... ");
+        result = (int16_t) test_prime_field_p256_add_then_sub();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_p256_montgomery_round_trip... ");
+        result = (int16_t) test_prime_field_p256_montgomery_round_trip();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_p256_mul_is_commutative_and_distributive... ");
+        result = (int16_t) test_prime_field_p256_mul_is_commutative_and_distributive();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_p256_inv... ");
+        result = (int16_t) test_prime_field_p256_inv();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_25519_known_values... ");
+        result = (int16_t) test_prime_field_25519_known_values();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_25519_edge_values... ");
+        result = (int16_t) test_prime_field_25519_edge_values();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_25519_mul_is_commutative_and_distributive... ");
+        result = (int16_t) test_prime_field_25519_mul_is_commutative_and_distributive();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_25519_inv... ");
+        result = (int16_t) test_prime_field_25519_inv();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_x25519_rfc7748_vector... ");
+        result = (int16_t) test_prime_field_x25519_rfc7748_vector();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_x25519_known_value... ");
+        result = (int16_t) test_prime_field_x25519_known_value();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_x25519_diffie_hellman... ");
+        result = (int16_t) test_prime_field_x25519_diffie_hellman();
+        total_failed += result;
+        print_test_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-polynomial_ring") == 0)) {
+        printf("\nEXECUTING ALL polynomial_ring TESTS: \n");
+
+        printf("\n===== test_polynomial_ring.h Tests ===== \n\n");
+
+        printf("Executing test_polynomial_ring_montgomery_reduce... ");
+        result = (int16_t) test_polynomial_ring_montgomery_reduce();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_polynomial_ring_barrett_reduce... ");
+        result = (int16_t) test_polynomial_ring_barrett_reduce();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_polynomial_ring_to_positive... ");
+        result = (int16_t) test_polynomial_ring_to_positive();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_polynomial_ring_ntt_then_inverse_ntt... ");
+        result = (int16_t) test_polynomial_ring_ntt_then_inverse_ntt();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_polynomial_ring_mul_x_to_the_power_of_n... ");
+        result = (int16_t) test_polynomial_ring_mul_x_to_the_power_of_n();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_polynomial_ring_mul_equals_mul_schoolbook... ");
+        result = (int16_t) test_polynomial_ring_mul_equals_mul_schoolbook();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_polynomial_ring_ntt_coefficients_are_bounded... ");
+        result = (int16_t) test_polynomial_ring_ntt_coefficients_are_bounded();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_polynomial_ring_cyclic_mul_is_commutative... ");
+        result = (int16_t) test_polynomial_ring_cyclic_mul_is_commutative();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_polynomial_ring_cyclic_mul_equals_sparse... ");
+        result = (int16_t) test_polynomial_ring_cyclic_mul_equals_sparse();
+        total_failed += result;
+        print_test_result(result);
+
+    }
+
     if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-utils") == 0)) {
         printf("\nEXECUTING ALL utils TESTS: \n");
 
@@ -205,6 +405,98 @@ int main(int argc, char **argv) {
 
         printf("Executing test_utils_is_greater_than_uint16_t... ");
         result = (int16_t) test_utils_is_greater_than_uint16_t();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_utils_mask_uint32_t... ");
+        result = (int16_t) test_utils_mask_uint32_t();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_utils_select_uint32_t... ");
+        result = (int16_t) test_utils_select_uint32_t();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_utils_is_zero_uint32_t... ");
+        result = (int16_t) test_utils_is_zero_uint32_t();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_utils_are_equal_uint32_t... ");
+        result = (int16_t) test_utils_are_equal_uint32_t();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_utils_is_less_than_uint32_t... ");
+        result = (int16_t) test_utils_is_less_than_uint32_t();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_utils_conditional_copy... ");
+        result = (int16_t) test_utils_conditional_copy();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_utils_conditional_swap... ");
+        result = (int16_t) test_utils_conditional_swap();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_utils_lookup_uint8_t... ");
+        result = (int16_t) test_utils_lookup_uint8_t();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_utils_secure_zero... ");
+        result = (int16_t) test_utils_secure_zero();
+        total_failed += result;
+        print_test_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-lattice") == 0)) {
+        printf("\nEXECUTING ALL lattice TESTS: \n");
+
+        printf("\n===== test_lattice.h Tests ===== \n\n");
+
+        printf("Executing test_lattice_compress_equals_division... ");
+        result = (int16_t) test_lattice_compress_equals_division();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_lattice_compress_then_decompress... ");
+        result = (int16_t) test_lattice_compress_then_decompress();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_lattice_message_to_polynomial... ");
+        result = (int16_t) test_lattice_message_to_polynomial();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_lattice_message_round_trip... ");
+        result = (int16_t) test_lattice_message_round_trip();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_lattice_message_round_trip_with_noise... ");
+        result = (int16_t) test_lattice_message_round_trip_with_noise();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_lattice_sample_centered_binomial... ");
+        result = (int16_t) test_lattice_sample_centered_binomial();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_lattice_sample_gaussian... ");
+        result = (int16_t) test_lattice_sample_gaussian();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_lattice_implicit_rejection... ");
+        result = (int16_t) test_lattice_implicit_rejection();
         total_failed += result;
         print_test_result(result);
 
@@ -292,6 +584,26 @@ int main(int argc, char **argv) {
 
         printf("Executing test_mul_is_commutative... ");
         result = (int16_t) test_mul_is_commutative();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_field_sqr_equals_mul... ");
+        result = (int16_t) test_binary_field_sqr_equals_mul();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_field_square_multiply... ");
+        result = (int16_t) test_binary_field_square_multiply();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_field_deg... ");
+        result = (int16_t) test_binary_field_deg();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_field_gcd_inv_equals_ac_inv... ");
+        result = (int16_t) test_binary_field_gcd_inv_equals_ac_inv();
         total_failed += result;
         print_test_result(result);
 
@@ -384,6 +696,21 @@ int main(int argc, char **argv) {
 
         printf("Executing test_binary_vector_space_to_reduced_row_echelon_form... ");
         result = (int16_t) test_binary_vector_space_to_reduced_row_echelon_form();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_vector_space_fixed_weight_vector_has_the_expected_weight... ");
+        result = (int16_t) test_binary_vector_space_fixed_weight_vector_has_the_expected_weight();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_vector_space_fixed_weight_support_with_collisions... ");
+        result = (int16_t) test_binary_vector_space_fixed_weight_support_with_collisions();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_vector_space_hamming_weight... ");
+        result = (int16_t) test_binary_vector_space_hamming_weight();
         total_failed += result;
         print_test_result(result);
 

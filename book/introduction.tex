@@ -2,11 +2,180 @@
 \label{sec:introduction}
 
 
-{\itshape 
-TODO: brief summary of the chapter
+{\itshape
+This chapter explains what a timing attack is,
+what it means for a piece of code to run in \emph{constant time},
+and which programming rules follow from this requirement.
+It then lists the external resources on which the book builds,
+and closes with an outline of the chapters.
 }
 
 \myminitoc
+
+\section{Timing attacks}
+\label{sec:timing_attacks}
+
+A cryptographic algorithm is usually analysed as a mathematical function:
+the attacker sees the inputs and the outputs that the protocol makes public,
+and nothing else.
+An implementation, however, runs on a physical machine.
+It takes time, it uses the caches and the branch predictors of the processor,
+it consumes power and it emits electromagnetic radiation.
+Each of these quantities may depend on the values being processed,
+and each of them can be observed by an attacker who is close enough.
+An attack that exploits such an observation is called a \emph{side-channel attack}.
+
+Among the side channels, time is the easiest one to observe,
+because it requires no physical access to the device:
+a clock is enough, and the measurement can sometimes be performed over a network.
+This is the reason why this book concentrates on it.
+
+The idea goes back to the paper of Kocher~\cite{kocher1996timing},
+which showed that the private exponent of Diffie-Hellman, RSA and DSS
+can be recovered from the time taken by the modular exponentiation.
+Since then, the same story has been repeated many times:
+\begin{itemize}
+	\item Brumley and Boneh~\cite{brumley2003remote}
+	      extracted an RSA private key from a web server over a local network,
+	      showing that timing attacks are practical against real servers.
+	\item Bernstein~\cite{bernstein2005cache} and
+	      Osvik, Shamir and Tromer~\cite{osvik2006cache}
+	      recovered AES keys from the time taken by table lookups,
+	      which depends on the state of the cache
+	      (see \autoref{sec:lookuptable}).
+	\item Brumley and Tuveri~\cite{brumley2011remote}
+	      recovered the private key of a TLS server from the bit length of the ECDSA nonce,
+	      which was leaked by a loop whose number of iterations depended on it.
+	\item AlFardan and Paterson~\cite{alfardan2013lucky}
+	      decrypted TLS records by measuring how long the verification of the padding
+	      and of the message authentication code took (the \emph{Lucky Thirteen} attack).
+	\item The \emph{Minerva}~\cite{jancar2020minerva} and
+	      \emph{TPM-Fail}~\cite{moghimi2020tpmfail} attacks
+	      found, in 2019, the leak of the bit length of the ECDSA nonce again,
+	      this time in certified smart cards, in trusted platform modules
+	      and in several open-source libraries.
+	\item Guo, Johansson and Nilsson~\cite{guo2020key}
+	      recovered the secret key of a post-quantum key encapsulation mechanism
+	      from a comparison of two byte arrays which stopped at the first difference
+	      (see \autoref{sec:memcmp}).
+	\item \emph{KyberSlash}~\cite{bernstein2025kyberslash} and
+	      \emph{Clangover}~\cite{purnal2024clangover}
+	      recovered the secret key of implementations of ML-KEM,
+	      the first from a division whose execution time depends on its operands,
+	      the second from a branch that was not in the source code,
+	      but that the compiler introduced
+	      (see \autoref{sec:mlkem}).
+\end{itemize}
+
+The last three items show that the problem did not disappear
+with the new generation of post-quantum algorithms:
+this is the motivation for the second part of this book.
+
+A survey of 44 developers of 27 cryptographic libraries~\cite{jancar2022they,jancar2021need}
+found that the developers are well aware of timing attacks,
+but that the tools to detect them are seldom used:
+at the time of the survey, 11 out of 15 popular libraries tested the correctness of their code
+in their continuous integration pipelines, and only 4 of them tested its resistance to timing attacks.
+We come back to the tools in \autoref{sec:verification}.
+
+\section{The constant-time discipline}
+\label{sec:discipline}
+
+\subsection{Secret and public values}
+\label{sec:secret_public}
+
+Every value handled by a cryptographic implementation is either \emph{secret} or \emph{public}.
+Private keys, nonces, plaintexts before encryption, shared secrets
+and all the intermediate values computed from them are secret.
+Public keys, ciphertexts, signatures, the lengths of the buffers
+and the parameters of the algorithm are public.
+
+A piece of code is said to run in \emph{constant time}
+when the observations that the attacker can make do not depend on the secret values.
+The term is slightly misleading:
+the execution time does not have to be the same at each run,
+and it is perfectly acceptable that it depends on public values.
+For example, the time needed to hash a message depends on its length,
+and the exponentiation of \autoref{sec:inversion} branches on the bits of an exponent
+which is a public constant.
+
+\subsection{The three rules}
+\label{sec:three_rules}
+
+The observations of a realistic attacker are captured by a simple model:
+the attacker learns the sequence of the instructions which are executed,
+and the sequence of the memory addresses which are accessed.
+Under this model, a program is constant time if it obeys three rules
+~\cite{jancar2021need,intel2022guidelines,pornin2018constant}.
+
+\begin{enumerate}
+	\item \textbf{No secret-dependent control flow.}
+	      A secret value never decides which instruction is executed next:
+	      it is not used in the condition of an \texttt{if}, of a \texttt{while} or of a \texttt{for},
+	      nor in an operator which hides a branch,
+	      such as \texttt{\&\&}, \texttt{||} and \texttt{?:}.
+	      The replacement of branches by masks is the subject of \autoref{sec:branching}.
+	\item \textbf{No secret-dependent memory access.}
+	      A secret value is never used as an index of an array or as an offset of a pointer,
+	      because the time of the access depends on whether the address is in the cache.
+	      See \autoref{sec:lookuptable}.
+	\item \textbf{No secret operand to a variable-time instruction.}
+	      On many processors the time taken by a division depends on its operands;
+	      on some of them the same holds for multiplications,
+	      for shifts and rotations by a variable amount, and for floating-point operations.
+	      See \autoref{sec:variable_time_instructions}.
+\end{enumerate}
+
+Operations which obey the three rules on all the mainstream processors are
+the bitwise operations (\texttt{\&}, \texttt{|}, \texttt{\^{}}, \texttt{\~{}}),
+the additions and the subtractions,
+the shifts by a public amount and, with the caveat above, the multiplications.
+All the algorithms of this book are built from these operations.
+
+\subsection{What the rules do not cover}
+
+The rules are stated on the source code, but the attacker observes the machine code.
+A compiler is free to transform a sequence of bitwise operations into a branch,
+if it can prove that the result is the same, and this does happen in practice
+~\cite{kaufmann2016constant,purnal2024clangover,geimer2025fun}.
+Constant-time source code is therefore necessary but not sufficient:
+the binary has to be checked,
+see \autoref{sec:compiler} and \autoref{sec:verification}.
+
+The model also ignores the attackers who measure the power consumption or the electromagnetic emissions,
+who inject faults, or who exploit the speculative execution of the processor.
+Constant-time code is the first line of defence against these attacks, but not a complete one:
+masking, redundancy and the mitigations of the speculative execution attacks
+are outside the scope of this book.
+
+\subsection{Coding rules beyond timing}
+\label{sec:coding_rules}
+
+The \emph{Cryptocoding} guidelines~\cite{cryptocoding} collect eleven rules
+for the implementation of cryptographic operations.
+The first four are the constant-time rules discussed above
+(compare secret strings in constant time,
+avoid branchings controlled by secret data,
+avoid table lookups indexed by secret data,
+avoid secret-dependent loop bounds).
+The others are not about timing, but they are worth recalling here,
+since a library which follows the first four and ignores the rest is not secure:
+\begin{itemize}
+	\item prevent the compiler from interfering with security-critical operations
+	      (\autoref{sec:compiler});
+	\item prevent the confusion between secure and insecure interfaces:
+	      in this library, the functions which are not constant time carry the suffix
+	      \texttt{\_not\_constant\_time}, and the random generators which are not cryptographically secure
+	      the suffix \texttt{\_not\_secure};
+	\item avoid mixing security and abstraction levels of cryptographic primitives in the same interface;
+	\item use unsigned bytes to represent binary data;
+	\item clean the memory of secret data (\autoref{sec:secure_zero});
+	\item use strong randomness;
+	\item always typecast shifted values:
+	      in C, an operand narrower than \texttt{int} is promoted to a \emph{signed} \texttt{int}
+	      before a shift, which makes \texttt{(uint8\_t) 0x80 << 24} an undefined operation.
+	      This is the reason for the many explicit casts in the listings of this book.
+\end{itemize}
 
 \section{Related works and external resources}
 
@@ -16,52 +185,126 @@ Websites:
 			  \cite{anderson2005bit}
 	          \url{https://graphics.stanford.edu/~seander/bithacks.html}.
 	          Collection of code snippets from Sean Eron Anderson.
-	          
+
 	\item \textit{Cryptocoding}
+			  \cite{cryptocoding}
 			  \url{https://github.com/veorq/cryptocoding}.
 			  Github page containing a list of general coding rules for implementations of cryptographic operations, and more generally for operations involving secret or sensitive values.
-			  
+
 	\item \textit{Why Constant-Time Crypto?}
-		 	  \url{https://www.bearssl.org/constanttime.html}. 
+			  \cite{pornin2018constant}
+		 	  \url{https://www.bearssl.org/constanttime.html}.
 		 	  Short article on constant-time crypto by the author of BearSSL, Thomas Pornin.
-		 	  
+
 	\item \textit{A beginner's guide to constant-time cryptography}
-			  \url{https://www.chosenplaintext.ca/articles/beginners-guide-constant-time-cryptography.html}. 
+			  \url{https://www.chosenplaintext.ca/articles/beginners-guide-constant-time-cryptography.html}.
 			  Short blog article on constant time cryptography.
     \item \textit{Hacker's Delight 2nd Edition}
             \cite{warren2013hacker}
             \url{https://github.com/lancetw/ebook-1/blob/master/02_algorithm/Hacker's%20Delight%202nd%20Edition.pdf}.
             A collection of small programming tricks that the author collected over many years.
             Most of them work on computers that represent integers in two's complement form.
-
+	\item \textit{The need for constant-time cryptography}
+			  \cite{jancar2021need}
+			  \url{https://research.redhat.com/blog/article/the-need-for-constant-time-cryptography/}.
+			  Article of the Red Hat Research Quarterly on timing attacks, on the Minerva attack,
+			  and on the gap between the available tools and their use by the developers.
+	\item \textit{Guidelines for Mitigating Timing Side Channels Against Cryptographic Implementations}
+			  \cite{intel2022guidelines}.
+			  The recommendations of Intel for the developers of cryptographic software.
+	\item \textit{KyberSlash}
+			  \cite{bernstein2025kyberslash}
+			  \url{https://kyberslash.cr.yp.to}.
+			  Web page of the attack on the secret-dependent divisions of the implementations of Kyber,
+			  with the list of the affected libraries and a list of frequently asked questions.
 \end{itemize}
 
 Tools:
 \begin{itemize}
 	\item \textit{ctverif}
-	          \url{https://github.com/michael-emmi/ctverif}. 
+	          \url{https://github.com/michael-emmi/ctverif}.
 	          A tool for verifying constant-time code.
-	          The corresponding paper from 2016: 
+	          The corresponding paper from 2016:
 	          \textit{Verifying Constant-Time Implementations}
-	          \cite{almeida2016verifying}, 
+	          \cite{almeida2016verifying},
 	          \url{https://michael-emmi.github.io/papers/conf-uss-AlmeidaBBDE16.pdf}.
-	\item \textit{Compiler Explorer} 
-			  \url{https://godbolt.org/}. 
+	\item \textit{Compiler Explorer}
+			  \url{https://godbolt.org/}.
 			  A generator of assembly code for different compilers.
 	\item \textit{dudect}
 	          \cite{reparaz2017dude}
 	          \url{https://github.com/oreparaz/dudect}.
 	          A tool to determine whether a piece of code runs in constant time or not.
 	          The approach is easy: run it with different inputs, measure execution time and apply statistics.
+	\item \textit{ctgrind}
+	          \cite{langley2010ctgrind}
+	          \url{https://github.com/agl/ctgrind}.
+	          The first tool, and still a popular one:
+	          it uses Valgrind to detect the branches and the memory accesses which depend on secret data.
+	\item \textit{Constant-timeness verification tools}
+	          \cite{cttools}
+	          \url{https://crocs-muni.github.io/ct-tools}.
+	          A list of more than thirty tools, maintained by the authors of the survey~\cite{jancar2022they},
+	          with their target, their technique and the guarantees they offer.
 \end{itemize}
+
+The tools are described in more detail in \autoref{sec:verification}.
 
 \section{Summary}
 \label{sec:summary}
 
-TODO
+This book is a collection of constant-time algorithms for the mathematical structures
+on which cryptography is built:
+integers and byte arrays, finite fields, vector spaces, polynomial rings and lattices.
+Each algorithm is presented together with the reason why its natural implementation leaks,
+and with C code which avoids the leak.
+
+The code of the listings is taken from the library which accompanies the book.
+The library is organised in modules
+(\texttt{utils}, \texttt{binary\_field}, \texttt{prime\_field}, \texttt{binary\_vector\_space},
+\texttt{polynomial\_ring} and \texttt{lattice}),
+and each module comes with its tests and its examples.
+The functions of the library are named \texttt{<module>\_<action>},
+they write their result through their first pointer argument,
+and, unless otherwise stated, they return \texttt{SUCCESS} $=1$ or \texttt{FAILURE} $=0$.
+
+The library has been written to be read.
+It prefers a simple representation of the data and a clear sequence of operations
+to the fastest possible code, and it uses small parameters
+(for example the binary field $GF(2^{23})$)
+so that the examples can be followed by hand.
+It is not meant to be used in production.
 
 \section{Outline of the book}
 \label{sec:outline}
 
-TODO
+The book is divided in three parts.
 
+\autoref{part:building_blocks} describes the building blocks.
+\autoref{sec:util} introduces the basic tools which are used everywhere else:
+masks, selections, comparisons, table lookups and the cleaning of the memory.
+\autoref{sec:binary_fiels} covers the arithmetic of binary fields,
+from the carryless multiplication to three different ways of computing an inverse.
+\autoref{sec:prime_fiels} covers the arithmetic of prime fields,
+for a generic prime and for a prime of special form,
+and the scalar multiplication on an elliptic curve.
+\autoref{sec:binary_vector_spaces} is dedicated to binary matrices and vectors:
+Gaussian elimination, the Zassenhaus algorithm,
+and the generation of vectors of given weight and of matrices of given rank.
+\autoref{sec:polynomial rings} covers the polynomial rings of lattice-based and code-based cryptography,
+with the modular reductions and the number theoretic transform.
+\autoref{sec:lattices} covers the operations which are specific to lattice-based schemes:
+sampling, compression and the encoding of the messages.
+
+\autoref{part:pqc} applies the building blocks to the post-quantum algorithms.
+\autoref{sec:pqc_overview} gives the common picture:
+which algorithms have been standardised, what is secret in each of them,
+and where the Fujisaki-Okamoto transform requires care.
+\autoref{sec:mlkem} goes through ML-KEM,
+\autoref{sec:pqc_signatures} through the signature schemes ML-DSA, FN-DSA and SLH-DSA,
+and \autoref{sec:code_based} through the code-based key encapsulation mechanisms
+HQC, BIKE and Classic McEliece.
+
+\autoref{part:verification} consists of \autoref{sec:verification},
+which explains how to check that a piece of code,
+once compiled, is still constant time.

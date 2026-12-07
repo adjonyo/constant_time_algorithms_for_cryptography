@@ -1,0 +1,376 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "../../main/constants.h"
+#include "test_prime_field.h"
+
+#define NUMBER_OF_TESTS 200
+
+static const prime_field_element_t zero = {{0, 0, 0, 0, 0, 0, 0, 0}};
+static const prime_field_element_t one = {{1, 0, 0, 0, 0, 0, 0, 0}};
+
+static const prime_field_element_t p256 = {
+        {0xffffffffu, 0xffffffffu, 0xffffffffu, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000001u, 0xffffffffu}
+};
+static const prime_field_element_t p25519 = {
+        {0xffffffedu, 0xffffffffu, 0xffffffffu, 0xffffffffu, 0xffffffffu, 0xffffffffu, 0xffffffffu, 0x7fffffffu}
+};
+
+static void random_element_not_secure(prime_field_element_t *a) {
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i)
+        a->value[i] = ((uint32_t) rand() << 17u) ^ ((uint32_t) rand() << 3u) ^ (uint32_t) rand();
+}
+
+// random integer in [0, p256)
+static void random_p256_element_not_secure(prime_field_element_t *a) {
+    random_element_not_secure(a);
+    a->value[7] &= 0x7fffffffu;
+}
+
+int8_t test_prime_field_conditional_copy_and_swap() {
+    prime_field_element_t a, b, original_a, original_b;
+
+    random_element_not_secure(&a);
+    random_element_not_secure(&b);
+    original_a = a;
+    original_b = b;
+
+    prime_field_conditional_swap(&a, &b, 0);
+    if (!prime_field_are_equal(&a, &original_a) || !prime_field_are_equal(&b, &original_b))
+        return TEST_FAILURE;
+    prime_field_conditional_swap(&a, &b, 1);
+    if (!prime_field_are_equal(&a, &original_b) || !prime_field_are_equal(&b, &original_a))
+        return TEST_FAILURE;
+    prime_field_conditional_copy(&a, &b, 0);
+    if (!prime_field_are_equal(&a, &original_b))
+        return TEST_FAILURE;
+    prime_field_conditional_copy(&a, &b, 1);
+    if (!prime_field_are_equal(&a, &original_a))
+        return TEST_FAILURE;
+    if (prime_field_is_zero(&one) || !prime_field_is_zero(&zero))
+        return TEST_FAILURE;
+    return TEST_SUCCESS;
+}
+
+int8_t test_prime_field_bytes_round_trip() {
+    prime_field_element_t a, b;
+    uint8_t bytes[PRIME_FIELD_ELEMENT_BYTE_SIZE];
+
+    random_element_not_secure(&a);
+    prime_field_to_bytes(bytes, &a);
+    prime_field_from_bytes(&b, bytes);
+    if (!prime_field_are_equal(&a, &b) || bytes[0] != (uint8_t) a.value[0])
+        return TEST_FAILURE;
+    return TEST_SUCCESS;
+}
+
+// Generic prime
+
+// values computed with an independent big integer implementation
+int8_t test_prime_field_p256_known_values() {
+    const prime_field_element_t a = {
+            {0x1e7ea419u, 0x51c9bc70u, 0x80a4df5au, 0xf38b2ffcu, 0x8306d03bu, 0xa5aec797u, 0xdc28ff90u, 0xf3f49249u}
+    };
+    const prime_field_element_t b = {
+            {0x1a466884u, 0xe255accbu, 0x39292d22u, 0xe5121482u, 0x99dd251du, 0x9f199504u, 0x8e7aa6e9u, 0x6bad6be2u}
+    };
+    const prime_field_element_t a_times_b = {
+            {0x5baf8e06u, 0x4fef9d47u, 0x85050e8du, 0xa7968757u, 0x1d823e62u, 0xc42da37fu, 0xe9a92d09u, 0x9d1f59adu}
+    };
+    const prime_field_element_t a_plus_b = {
+            {0x38c50c9eu, 0x341f693bu, 0xb9ce0c7du, 0xd89d447du, 0x1ce3f559u, 0x44c85c9cu, 0x6aa3a679u, 0x5fa1fe2du}
+    };
+    const prime_field_element_t a_minus_b = {
+            {0x04383b95u, 0x6f740fa5u, 0x477bb237u, 0x0e791b7au, 0xe929ab1eu, 0x06953292u, 0x4dae58a7u, 0x88472667u}
+    };
+    const prime_field_element_t b_minus_a = {
+            {0xfbc7c46au, 0x908bf05au, 0xb8844dc8u, 0xf186e486u, 0x16d654e1u, 0xf96acd6du, 0xb251a759u, 0x77b8d997u}
+    };
+    prime_field_element_t c;
+
+    prime_field_p256_mul(&c, &a, &b);
+    if (!prime_field_are_equal(&c, &a_times_b)) {
+        printf("\na * b = ");
+        prime_field_print_element(&c);
+        return TEST_FAILURE;
+    }
+    prime_field_p256_add(&c, &a, &b);
+    if (!prime_field_are_equal(&c, &a_plus_b))
+        return TEST_FAILURE;
+    prime_field_p256_sub(&c, &a, &b);
+    if (!prime_field_are_equal(&c, &a_minus_b))
+        return TEST_FAILURE;
+    prime_field_p256_sub(&c, &b, &a);
+    if (!prime_field_are_equal(&c, &b_minus_a))
+        return TEST_FAILURE;
+    return TEST_SUCCESS;
+}
+
+int8_t test_prime_field_p256_add_then_sub() {
+    prime_field_element_t a, b, c, p_minus_one;
+
+    for (uint16_t i = 0; i < NUMBER_OF_TESTS; ++i) {
+        random_p256_element_not_secure(&a);
+        random_p256_element_not_secure(&b);
+        prime_field_p256_add(&c, &a, &b);
+        prime_field_p256_sub(&c, &c, &b);
+        if (!prime_field_are_equal(&c, &a))
+            return TEST_FAILURE;
+    }
+
+    // (p - 1) + 1 = 0 and 0 - 1 = p - 1
+    prime_field_sub_words(&p_minus_one, &p256, &one);
+    prime_field_p256_add(&c, &p_minus_one, &one);
+    if (!prime_field_is_zero(&c))
+        return TEST_FAILURE;
+    prime_field_p256_sub(&c, &zero, &one);
+    if (!prime_field_are_equal(&c, &p_minus_one))
+        return TEST_FAILURE;
+    // (p - 1) + (p - 1) = p - 2
+    prime_field_p256_add(&c, &p_minus_one, &p_minus_one);
+    prime_field_p256_add(&c, &c, &one);
+    if (!prime_field_are_equal(&c, &p_minus_one))
+        return TEST_FAILURE;
+    return TEST_SUCCESS;
+}
+
+int8_t test_prime_field_p256_montgomery_round_trip() {
+    prime_field_element_t a, b;
+
+    for (uint16_t i = 0; i < NUMBER_OF_TESTS; ++i) {
+        random_p256_element_not_secure(&a);
+        prime_field_p256_to_montgomery(&b, &a);
+        prime_field_p256_from_montgomery(&b, &b);
+        if (!prime_field_are_equal(&a, &b))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_prime_field_p256_mul_is_commutative_and_distributive() {
+    prime_field_element_t a, b, c, ab, ba, left, right, tmp, p_minus_one;
+
+    for (uint16_t i = 0; i < NUMBER_OF_TESTS; ++i) {
+        random_p256_element_not_secure(&a);
+        random_p256_element_not_secure(&b);
+        random_p256_element_not_secure(&c);
+
+        prime_field_p256_mul(&ab, &a, &b);
+        prime_field_p256_mul(&ba, &b, &a);
+        if (!prime_field_are_equal(&ab, &ba))
+            return TEST_FAILURE;
+
+        // a * (b + c) = a * b + a * c
+        prime_field_p256_add(&tmp, &b, &c);
+        prime_field_p256_mul(&left, &a, &tmp);
+        prime_field_p256_mul(&tmp, &a, &c);
+        prime_field_p256_add(&right, &ab, &tmp);
+        if (!prime_field_are_equal(&left, &right))
+            return TEST_FAILURE;
+    }
+
+    // (p - 1) * (p - 1) = (-1) * (-1) = 1
+    prime_field_sub_words(&p_minus_one, &p256, &one);
+    prime_field_p256_mul(&ab, &p_minus_one, &p_minus_one);
+    if (!prime_field_are_equal(&ab, &one))
+        return TEST_FAILURE;
+    return TEST_SUCCESS;
+}
+
+int8_t test_prime_field_p256_inv() {
+    prime_field_element_t a, a_inv, product;
+
+    for (uint16_t i = 0; i < 20; ++i) {
+        random_p256_element_not_secure(&a);
+        a.value[0] |= 0x1u; // a != 0
+        prime_field_p256_inv(&a_inv, &a);
+        prime_field_p256_mul(&product, &a, &a_inv);
+        if (!prime_field_are_equal(&product, &one)) {
+            printf("\na * a^(-1) = ");
+            prime_field_print_element(&product);
+            return TEST_FAILURE;
+        }
+    }
+    prime_field_p256_inv(&a_inv, &zero);
+    if (!prime_field_is_zero(&a_inv))
+        return TEST_FAILURE;
+    return TEST_SUCCESS;
+}
+
+// Special prime
+
+// values computed with an independent big integer implementation
+int8_t test_prime_field_25519_known_values() {
+    const prime_field_element_t a = {
+            {0xc5e818fau, 0x96263ae6u, 0x70eb9a0au, 0x3d6c51e3u, 0x00a61f93u, 0x9d3c7decu, 0x14aa4e71u, 0x1c593af5u}
+    };
+    const prime_field_element_t b = {
+            {0x5071950eu, 0x35d14880u, 0x65b00a2du, 0x406329bcu, 0x59001ac9u, 0xfadb8908u, 0xffb88309u, 0xede7bd0cu}
+    };
+    const prime_field_element_t a_times_b = {
+            {0xcbdbd958u, 0xaf78fb64u, 0xc939a658u, 0x549bbd66u, 0x5f62c937u, 0xbc2a7adeu, 0x6bf55589u, 0x475e5fabu}
+    };
+    const prime_field_element_t a_plus_b = {
+            {0x1659ae2eu, 0xcbf78367u, 0xd69ba437u, 0x7dcf7b9fu, 0x59a63a5cu, 0x981806f4u, 0x1462d17bu, 0x0a40f802u}
+    };
+    const prime_field_element_t a_minus_b = {
+            {0x757683c6u, 0x6054f266u, 0x0b3b8fddu, 0xfd092827u, 0xa7a604c9u, 0xa260f4e3u, 0x14f1cb67u, 0x2e717de8u}
+    };
+    prime_field_element_t c;
+
+    prime_field_25519_mul(&c, &a, &b);
+    prime_field_25519_reduce(&c, &c);
+    if (!prime_field_are_equal(&c, &a_times_b)) {
+        printf("\na * b = ");
+        prime_field_print_element(&c);
+        return TEST_FAILURE;
+    }
+    prime_field_25519_add(&c, &a, &b);
+    prime_field_25519_reduce(&c, &c);
+    if (!prime_field_are_equal(&c, &a_plus_b))
+        return TEST_FAILURE;
+    prime_field_25519_sub(&c, &a, &b);
+    prime_field_25519_reduce(&c, &c);
+    if (!prime_field_are_equal(&c, &a_minus_b))
+        return TEST_FAILURE;
+    return TEST_SUCCESS;
+}
+
+int8_t test_prime_field_25519_edge_values() {
+    const prime_field_element_t all_ones = {
+            {0xffffffffu, 0xffffffffu, 0xffffffffu, 0xffffffffu, 0xffffffffu, 0xffffffffu, 0xffffffffu, 0xffffffffu}
+    };
+    // 2^256 - 1 = 2p + 37, 2 * 37 = 74, 37 * 37 = 1369
+    const prime_field_element_t thirty_seven = {{37, 0, 0, 0, 0, 0, 0, 0}};
+    const prime_field_element_t seventy_four = {{74, 0, 0, 0, 0, 0, 0, 0}};
+    const prime_field_element_t thirty_seven_squared = {{1369, 0, 0, 0, 0, 0, 0, 0}};
+    prime_field_element_t c, p_minus_one;
+
+    prime_field_25519_reduce(&c, &all_ones);
+    if (!prime_field_are_equal(&c, &thirty_seven))
+        return TEST_FAILURE;
+    prime_field_25519_reduce(&c, &p25519);
+    if (!prime_field_is_zero(&c))
+        return TEST_FAILURE;
+
+    // the largest inputs, which produce the largest carries
+    prime_field_25519_add(&c, &all_ones, &all_ones);
+    prime_field_25519_reduce(&c, &c);
+    if (!prime_field_are_equal(&c, &seventy_four))
+        return TEST_FAILURE;
+    prime_field_25519_mul(&c, &all_ones, &all_ones);
+    prime_field_25519_reduce(&c, &c);
+    if (!prime_field_are_equal(&c, &thirty_seven_squared))
+        return TEST_FAILURE;
+
+    // 0 - 1 = p - 1, and 0 - (2^256 - 1) = -37 = p - 37
+    prime_field_sub_words(&p_minus_one, &p25519, &one);
+    prime_field_25519_sub(&c, &zero, &one);
+    prime_field_25519_reduce(&c, &c);
+    if (!prime_field_are_equal(&c, &p_minus_one))
+        return TEST_FAILURE;
+    prime_field_25519_sub(&c, &zero, &all_ones);
+    prime_field_25519_add(&c, &c, &thirty_seven);
+    prime_field_25519_reduce(&c, &c);
+    if (!prime_field_is_zero(&c))
+        return TEST_FAILURE;
+    return TEST_SUCCESS;
+}
+
+int8_t test_prime_field_25519_mul_is_commutative_and_distributive() {
+    prime_field_element_t a, b, c, ab, ba, left, right, tmp;
+
+    for (uint16_t i = 0; i < NUMBER_OF_TESTS; ++i) {
+        random_element_not_secure(&a);
+        random_element_not_secure(&b);
+        random_element_not_secure(&c);
+
+        prime_field_25519_mul(&ab, &a, &b);
+        prime_field_25519_mul(&ba, &b, &a);
+        if (!prime_field_are_equal(&ab, &ba))
+            return TEST_FAILURE;
+
+        // a * (b - c) = a * b - a * c
+        prime_field_25519_sub(&tmp, &b, &c);
+        prime_field_25519_mul(&left, &a, &tmp);
+        prime_field_25519_mul(&tmp, &a, &c);
+        prime_field_25519_sub(&right, &ab, &tmp);
+        prime_field_25519_reduce(&left, &left);
+        prime_field_25519_reduce(&right, &right);
+        if (!prime_field_are_equal(&left, &right))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_prime_field_25519_inv() {
+    prime_field_element_t a, a_inv, product;
+
+    for (uint16_t i = 0; i < 20; ++i) {
+        random_element_not_secure(&a);
+        a.value[1] |= 0x1u; // a != 0 mod p
+        prime_field_25519_inv(&a_inv, &a);
+        prime_field_25519_mul(&product, &a, &a_inv);
+        prime_field_25519_reduce(&product, &product);
+        if (!prime_field_are_equal(&product, &one))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+// Elliptic curve scalar multiplication
+
+// first test vector of Section 5.2 of RFC 7748
+int8_t test_prime_field_x25519_rfc7748_vector() {
+    const uint8_t scalar[32] = {0xa5, 0x46, 0xe3, 0x6b, 0xf0, 0x52, 0x7c, 0x9d, 0x3b, 0x16, 0x15, 0x4b, 0x82, 0x46, 0x5e, 0xdd,
+                                0x62, 0x14, 0x4c, 0x0a, 0xc1, 0xfc, 0x5a, 0x18, 0x50, 0x6a, 0x22, 0x44, 0xba, 0x44, 0x9a, 0xc4};
+    const uint8_t u[32] = {0xe6, 0xdb, 0x68, 0x67, 0x58, 0x30, 0x30, 0xdb, 0x35, 0x94, 0xc1, 0xa4, 0x24, 0xb1, 0x5f, 0x7c,
+                           0x72, 0x66, 0x24, 0xec, 0x26, 0xb3, 0x35, 0x3b, 0x10, 0xa9, 0x03, 0xa6, 0xd0, 0xab, 0x1c, 0x4c};
+    const uint8_t expected[32] = {0xc3, 0xda, 0x55, 0x37, 0x9d, 0xe9, 0xc6, 0x90, 0x8e, 0x94, 0xea, 0x4d, 0xf2, 0x8d, 0x08, 0x4f,
+                                  0x32, 0xec, 0xcf, 0x03, 0x49, 0x1c, 0x71, 0xf7, 0x54, 0xb4, 0x07, 0x55, 0x77, 0xa2, 0x85, 0x52};
+    uint8_t output[32];
+
+    prime_field_x25519(output, scalar, u);
+    if (memcmp(output, expected, 32) != 0) {
+        printf("\noutput = ");
+        for (uint8_t i = 0; i < 32; ++i)
+            printf("%02x", output[i]);
+        printf("\n");
+        return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+// value computed with an independent implementation; the u-coordinate has its highest bit set
+int8_t test_prime_field_x25519_known_value() {
+    const uint8_t scalar[32] = {0xc0, 0x27, 0xae, 0x2d, 0x95, 0x93, 0xea, 0x48, 0x9e, 0x0c, 0xbc, 0xba, 0xec, 0xd8, 0x2e, 0xcc,
+                                0xff, 0x3b, 0xd9, 0xfb, 0xcb, 0x84, 0xd7, 0xf5, 0x0c, 0x72, 0x42, 0x19, 0x34, 0xdb, 0xf0, 0x48};
+    const uint8_t u[32] = {0xf6, 0x75, 0x3e, 0xe9, 0xf0, 0x80, 0xcd, 0x9d, 0xf5, 0xcd, 0xdd, 0x67, 0x96, 0x89, 0x04, 0x10,
+                           0x4c, 0xea, 0xfa, 0xb8, 0x66, 0x85, 0xf8, 0xee, 0xfe, 0xde, 0x11, 0x94, 0xa2, 0xea, 0x32, 0xe0};
+    const uint8_t expected[32] = {0x0b, 0x81, 0x17, 0x6c, 0xa0, 0x10, 0x78, 0xce, 0x06, 0xac, 0xf3, 0x94, 0xf8, 0xfd, 0x04, 0x75,
+                                  0x7b, 0x59, 0xdb, 0x88, 0x18, 0x11, 0x92, 0x36, 0x2b, 0xbd, 0xa9, 0xe8, 0xeb, 0x1f, 0x7a, 0x4f};
+    uint8_t output[32];
+
+    prime_field_x25519(output, scalar, u);
+    if (memcmp(output, expected, 32) != 0)
+        return TEST_FAILURE;
+    return TEST_SUCCESS;
+}
+
+// Alice and Bob compute the same shared secret
+int8_t test_prime_field_x25519_diffie_hellman() {
+    const uint8_t base_point[32] = {9};
+    uint8_t alice_secret[32], bob_secret[32], alice_public[32], bob_public[32], alice_shared[32], bob_shared[32];
+
+    for (uint8_t i = 0; i < 32; ++i) {
+        alice_secret[i] = (uint8_t) rand();
+        bob_secret[i] = (uint8_t) rand();
+    }
+    prime_field_x25519(alice_public, alice_secret, base_point);
+    prime_field_x25519(bob_public, bob_secret, base_point);
+    prime_field_x25519(alice_shared, alice_secret, bob_public);
+    prime_field_x25519(bob_shared, bob_secret, alice_public);
+    if (memcmp(alice_shared, bob_shared, 32) != 0)
+        return TEST_FAILURE;
+    return TEST_SUCCESS;
+}

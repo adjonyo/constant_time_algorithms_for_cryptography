@@ -2,15 +2,73 @@
 \label{sec:util}
 
 {\itshape
-TODO: brief summary of the chapter
+This chapter introduces the tools on which all the other chapters rely.
+The first one is the mask, which replaces the branches:
+both alternatives are computed, and the mask selects the one to keep.
+Then come the comparisons, which produce the bits from which the masks are built,
+the lookup in a table at a secret index, and the cleaning of the memory.
+The chapter ends with two warnings:
+on the instructions whose execution time depends on their operands,
+and on the transformations that a compiler may apply to constant-time code.
 }
 
 \myminitoc
 
 
 \section{Constant time branching}
+\label{sec:branching}
 
-TODO: if a=something then a=x otherwise a=y...
+Consider the statement
+\begin{lstlisting}[numbers=none,frame=none]
+if (bit) a = x; else a = y;
+\end{lstlisting}
+where \texttt{bit} is secret.
+A processor executes it with a conditional jump:
+depending on \texttt{bit}, a different sequence of instructions is run.
+The two sequences may take a different time, and, even when they do not,
+the branch predictor of the processor records which one was taken.
+
+The standard solution is to compute both alternatives, and to combine them with a \emph{mask},
+i.e. a word whose bits are all equal to \texttt{bit}:
+\begin{lstlisting}[numbers=none,frame=none]
+mask = -bit;                  // 0xFF...FF if bit = 1, 0x00...00 if bit = 0
+a = (x & mask) | (y & ~mask);
+\end{lstlisting}
+The first line relies on the fact that unsigned integers are computed modulo a power of two,
+so that $-1$ is the word with all the bits set.
+The second line can be rewritten with one operation less as
+\texttt{a = y \^{} (mask \& (x \^{} y))}:
+if the mask is zero then \texttt{y} is left untouched,
+otherwise \texttt{y \^{} x \^{} y = x}.
+
+\autoref{lst:utils_select} shows the functions of the library.
+The function \texttt{utils\_mask\_uint32\_t} accepts any value, not only 0 and 1:
+it first maps all the nonzero values to 1,
+using the fact that the most significant bit of \texttt{bit | -bit} is set
+if and only if \texttt{bit} is not zero.
+The call to \texttt{utils\_value\_barrier\_uint32\_t} is explained in \autoref{sec:compiler}.
+
+\begin{lstlisting}[
+caption={Mask and selection.},
+label={lst:utils_select}
+]
+// return
+//  0xFFFFFFFF, if bit != 0
+//  0x00000000, if bit == 0
+uint32_t utils_mask_uint32_t(uint32_t bit) {
+    // the most significant bit of (bit | -bit) is 1 if and only if bit != 0
+    uint32_t is_non_zero = (bit | (0u - bit)) >> 31u;
+    return 0u - utils_value_barrier_uint32_t(is_non_zero);
+}
+
+// return
+//  a, if bit != 0
+//  b, if bit == 0
+uint32_t utils_select_uint32_t(uint32_t a, uint32_t b, uint32_t bit) {
+    uint32_t mask = utils_mask_uint32_t(bit);
+    return b ^ (mask & (a ^ b));
+}
+\end{lstlisting}
 
 \subsection{Conditional assignment}
 
@@ -40,15 +98,69 @@ int8_t utils_constant_time_conditional_assignment(uint8_t a, uint8_t b, uint8_t 
 }
 \end{lstlisting}
 
+Here the addition is always executed:
+when the bit is zero, the value which is added is zero.
+
+\subsection{Conditional copy and conditional swap}
+\label{sec:cswap}
+
+The same technique applies to arrays.
+\autoref{lst:utils_cswap} shows the conditional copy and the conditional swap of two byte arrays.
+The conditional copy is the last step of the decapsulation of a key encapsulation mechanism
+(\autoref{sec:fo_transform}),
+and the conditional swap is the core of the Montgomery ladder (\autoref{sec:ladder})
+and of the constant-time computation of the greatest common divisor (\autoref{sec:gcd_inversion}).
+
+\begin{lstlisting}[
+caption={Conditional copy and conditional swap of byte arrays.},
+label={lst:utils_cswap}
+]
+// if bit != 0 then destination = source
+void utils_conditional_copy(uint8_t *destination, const uint8_t *source, uint16_t len, uint8_t bit) {
+    uint8_t mask = (uint8_t) utils_mask_uint32_t(bit);
+
+    for (uint16_t i = 0; i < len; ++i)
+        destination[i] ^= (uint8_t) (mask & (uint8_t) (destination[i] ^ source[i]));
+}
+
+// if bit != 0 then (a, b) = (b, a)
+void utils_conditional_swap(uint8_t *a, uint8_t *b, uint16_t len, uint8_t bit) {
+    uint8_t mask = (uint8_t) utils_mask_uint32_t(bit);
+    uint8_t tmp;
+
+    for (uint16_t i = 0; i < len; ++i) {
+        tmp = (uint8_t) (mask & (uint8_t) (a[i] ^ b[i]));
+        a[i] ^= tmp;
+        b[i] ^= tmp;
+    }
+}
+\end{lstlisting}
+
+Note that swapping two pointers instead of the content of the arrays would be faster,
+but it would not be constant time:
+all the following memory accesses would depend on the secret bit.
+
 
 \section{Byte array comparison}
+\label{sec:memcmp}
 
-TODO: explain the use of "volatile"
+The function \texttt{memcmp} of the standard library compares two arrays byte by byte,
+and returns as soon as it finds a difference.
+Its execution time therefore reveals the position of the first difference.
+When one of the two arrays is secret and the other one is chosen by the attacker,
+this is enough to recover the secret array one byte at a time:
+the attacker tries the 256 possible values of the first byte, keeps the one for which the comparison takes longer,
+and moves to the next byte.
+This is how message authentication codes have been forged in the past~\cite{cryptocoding},
+and how the secret key of FrodoKEM was recovered in~\cite{guo2020key}.
+
+The constant-time version accumulates the differences of all the bytes with a bitwise OR,
+and inspects the result only at the end:
 
 \begin{lstlisting}[numbers=none]
 int8_t constant_time_memcmp(const void * in_a, const void * in_b, uint16_t len)
 {
-    uint8_t i;
+    uint16_t i;
     const volatile unsigned char *a = in_a;
     const volatile unsigned char *b = in_b;
     unsigned char ret = 0;
@@ -60,19 +172,93 @@ int8_t constant_time_memcmp(const void * in_a, const void * in_b, uint16_t len)
 }
 \end{lstlisting}
 
+The function returns 0 if the two arrays are equal, and a nonzero value otherwise.
+Unlike \texttt{memcmp}, it does not say which of the two arrays is the smaller one.
+
+The two pointers are declared \texttt{volatile}.
+This keyword tells the compiler that the value of an object may change at any moment
+for reasons that the compiler cannot see, so that each read which appears in the source code
+has to be performed, and in the order in which it appears.
+Its purpose here is to prevent the compiler from being too clever:
+without it, a compiler which recognises the pattern of a comparison
+is allowed to replace the loop with a call to \texttt{memcmp},
+or to leave the loop as soon as \texttt{ret} is equal to \texttt{0xFF},
+since no further iteration can change the result.
+The price is that the compiler cannot vectorise the loop either.
+
+A common mistake is to use the result of the function in a branch
+which is itself observable, or to convert it to a boolean with an operator such as \texttt{!= 0}
+before the selection of \autoref{sec:fo_transform}.
+The functions of \autoref{sec:comparison} convert the result to a single bit without any branch.
+
 
 \section{Comparison}
 \label{sec:comparison}
 
-TODO: \\
-compare two elements \\
-check if an element is equal to zero or to one (or to another constant)
+The comparisons produce the bits from which the masks of \autoref{sec:branching} are built.
+In C, the result of the operators \texttt{==}, \texttt{!=}, \texttt{<} and \texttt{>} is the integer 0 or 1,
+and on most processors a compiler can compute it without a jump.
+However, nothing in the language guarantees it,
+and these operators are precisely the ones that a compiler associates with a branch:
+as soon as the result is used in a selection,
+the compiler is likely to merge the comparison and the selection into a conditional jump.
+For this reason, the comparisons of secret values are written with arithmetic and bitwise operations only.
+
+The functions of \autoref{lst:utils_comparison}
+follow the ones collected in~\cite{cryptocoding} and in~\cite{warren2013hacker}.
+
+\begin{lstlisting}[
+caption={Comparison of 32-bit words.},
+label={lst:utils_comparison}
+]
+// return
+//  1, if a == 0
+//  0, if a != 0
+int8_t utils_is_zero_uint32_t(uint32_t a) {
+    return (int8_t) (0x1u ^ ((a | (0u - a)) >> 31u));
+}
+
+// return
+//  1, if a == b
+//  0, if a != b
+int8_t utils_are_equal_uint32_t(uint32_t a, uint32_t b) {
+    return utils_is_zero_uint32_t(a ^ b);
+}
+
+// return
+//  1, if a <  b
+//  0, if a >= b
+int8_t utils_is_less_than_uint32_t(uint32_t a, uint32_t b) {
+    // the most significant bit of the expression is the borrow of the subtraction a - b
+    return (int8_t) ((a ^ ((a ^ b) | ((a - b) ^ b))) >> 31u);
+}
+\end{lstlisting}
+
+\paragraph{Is zero.}
+If \texttt{a} is not zero, then either \texttt{a} or its opposite \texttt{-a} has the most significant bit set
+(the only value which is equal to its opposite, apart from 0, is $2^{31}$, which has it set too).
+If \texttt{a} is zero, both are zero.
+Thus the most significant bit of \texttt{a | -a} tells whether \texttt{a} is different from zero,
+and it is enough to flip it.
+
+\paragraph{Equality.}
+Two words are equal if and only if their bitwise XOR is zero.
+The same reduction is used for objects made of several words:
+the XOR of each pair of words is accumulated with a bitwise OR,
+exactly as in \autoref{sec:memcmp}, and the result is compared with zero once.
+
+\paragraph{Less than.}
+The comparison \texttt{a < b} of two unsigned words is true exactly when the subtraction \texttt{a - b} needs a borrow.
+The expression of the listing computes this borrow:
+when \texttt{a} and \texttt{b} have the same most significant bit,
+the borrow is the most significant bit of the difference \texttt{a - b};
+when they differ, it is the most significant bit of \texttt{b}.
+When the operands are narrower than the largest integer type,
+there is a simpler way, which is shown in the next section.
 
 
 \section{Is greater than}
 \label{sec:greater_than}
-
-
 
 The following function
 is equivalent to the code
@@ -84,10 +270,20 @@ i.e. it returns
 // return
 //  1, if a >  b
 //  0, if a <= b
-int8_t utils_is_greater_than(uint8_t a, uint8_t b) {
-	return ((b - a) >> 8) & 0x1u;
+int8_t utils_is_greater_than_uint8_t(uint8_t a, uint8_t b) {
+    return ((int16_t) ((int16_t) (b - a) >> 8u)) & 0x1u;
 }
 \end{lstlisting}
+
+The two operands have 8 bits, and the subtraction is computed with at least 16 bits:
+in C, the operands of an arithmetic operator which are narrower than \texttt{int}
+are converted to \texttt{int} before the operation.
+The difference \texttt{b - a} is therefore a number between $-255$ and $255$,
+which is negative if and only if \texttt{a > b}.
+In two's complement, a negative number of this size has all the bits from the 8th upwards set,
+so that the 8th bit is the answer.
+The library contains the analogous function for two 16-bit operands,
+which computes the difference with 32 bits and extracts the 16th bit.
 
 At
 \url{https://crypto.stackexchange.com/questions/39429/why-not-use-or-in-constant-time-comparison},
@@ -95,9 +291,212 @@ the following question has been asked:
 
 Why not use \texttt{<}, \texttt{>} or \texttt{==} in constant time comparison?
 
+The answer has been given in \autoref{sec:comparison}:
+the C standard does not say how these operators are compiled,
+and a compiler is free to use a conditional jump.
+
 
 \section{Lookup table}
 \label{sec:lookuptable}
+
+Reading \texttt{table[i]} with a secret index \texttt{i} violates the second rule of \autoref{sec:three_rules}.
+The time of the read depends on whether the line of the cache which contains \texttt{table[i]}
+is already loaded, and an attacker who shares the processor with the victim
+can find out which lines have been loaded.
+The attacks on the implementations of AES which use tables indexed by the bytes of the state and of the key
+are the classical example~\cite{bernstein2005cache,osvik2006cache}.
+
+There are two ways out.
+The first one is to avoid the table altogether, and to compute its entries with logical operations:
+this is what the \emph{bitsliced} implementations of block ciphers do,
+and what the field arithmetic of the following chapters does.
+The second one is to read \emph{all} the entries of the table,
+and to keep the right one with a mask, as in \autoref{lst:utils_lookup}.
+
+\begin{lstlisting}[
+caption={Lookup in a table at a secret index.},
+label={lst:utils_lookup}
+]
+// return table[secret_index], reading all the entries of the table
+uint8_t utils_lookup_uint8_t(const uint8_t *table, uint16_t table_len, uint16_t secret_index) {
+    uint8_t result = 0;
+    uint8_t mask;
+
+    for (uint16_t i = 0; i < table_len; ++i) {
+        mask = (uint8_t) (0u - (uint8_t) utils_are_equal_uint32_t(i, secret_index));
+        result |= (uint8_t) (table[i] & mask);
+    }
+    return result;
+}
+\end{lstlisting}
+
+The cost is linear in the size of the table,
+which makes this technique practical for small tables only:
+the precomputed multiples of a point in a windowed scalar multiplication,
+the cumulative distribution table of \autoref{sec:gaussian_sampling},
+or the rows of a matrix (\autoref{sec:to_ref}).
+The same idea applies to writes:
+to write at a secret position, all the positions are rewritten,
+each of them with either its old value or the new one
+(see \autoref{sec:gen_vector_with_given_weight}).
+
+
+\section{Cleaning the memory}
+\label{sec:secure_zero}
+
+Secret values should not outlive their use.
+The memory of a process can end up in a core dump or in the swap area,
+it can be read through a bug of the same process, as in the Heartbleed vulnerability,
+and it can be recovered from the hardware.
+The buffers which contained secrets are therefore overwritten before they are released~\cite{cryptocoding}.
+
+The obvious way to do it does not work:
+\begin{lstlisting}[numbers=none,frame=none]
+void f(void) {
+    uint8_t secret[32];
+    ...
+    memset(secret, 0, sizeof(secret));  // the compiler may remove this call
+}
+\end{lstlisting}
+Since \texttt{secret} is never read after the call to \texttt{memset},
+the compiler is allowed to consider the call useless and to remove it.
+This is called \emph{dead store elimination}.
+
+When the platform offers a function which is guaranteed not to be removed, it should be used:
+\texttt{memset\_s} of C11 (when the optional Annex K is available),
+\texttt{explicit\_bzero} on the BSD systems and in glibc,
+\texttt{SecureZeroMemory} on Windows.
+The portable fallback of \autoref{lst:utils_secure_zero} writes the zeros through a pointer to \texttt{volatile}:
+as explained in \autoref{sec:memcmp}, the compiler has to perform all the accesses to a volatile object.
+
+\begin{lstlisting}[
+caption={Cleaning a buffer.},
+label={lst:utils_secure_zero}
+]
+// set len bytes of buffer to zero, in a way that the compiler is not allowed to remove
+void utils_secure_zero(void *buffer, uint16_t len) {
+    volatile unsigned char *p = buffer;
+
+    for (uint16_t i = 0; i < len; ++i)
+        p[i] = 0;
+}
+\end{lstlisting}
+
+Note that this cleans the buffer, but not the copies of the secret that the compiler may have left
+in the registers or in other positions of the stack.
+In languages with a garbage collector or with immutable strings
+there is virtually no way of cleaning the memory reliably.
+
+
+\section{Instructions with a variable execution time}
+\label{sec:variable_time_instructions}
+
+The third rule of \autoref{sec:three_rules} forbids the use of secret operands
+in the instructions whose execution time depends on the operands.
+Which instructions these are depends on the processor.
+
+\begin{description}
+	\item[Division and remainder.]
+	      On most processors, the time taken by the division instruction depends on the value of its operands.
+	      The operators \texttt{/} and \texttt{\%} must never be applied to a secret value.
+	      This holds even when the divisor is a constant:
+	      a compiler usually replaces the division by a constant with a multiplication and a shift,
+	      but whether it does so depends on the compiler, on its options and on the target processor.
+	      The KyberSlash attack~\cite{bernstein2025kyberslash} exploited exactly such a division by a constant;
+	      see \autoref{sec:compression} for the details and for the way to avoid it.
+	\item[Multiplication.]
+	      On the processors found in desktops, servers and phones, multiplication takes a constant time.
+	      This is not true for some small processors, such as the ARM Cortex-M3,
+	      whose multiplication with a 64-bit result terminates early when the operands are small,
+	      nor for some older processors~\cite{pornin2018constant}.
+	      When such processors are a target, the multiplications by secret values have to be rewritten.
+	\item[Shifts and rotations by a secret amount.]
+	      A processor without a barrel shifter shifts one bit at a time.
+	      In this library, the amounts of all the shifts are public.
+	\item[Floating-point operations.]
+	      Their execution time may depend on the operands, in particular for subnormal numbers,
+	      divisions and square roots. See \autoref{sec:fndsa}.
+\end{description}
+
+The vendors of processors have started to document which instructions
+are guaranteed to take a time which does not depend on the data.
+On the Arm processors this guarantee holds when the \emph{Data Independent Timing} bit is set~\cite{armdit},
+and on the recent Intel processors when the \emph{Data Operand Independent Timing Mode} is enabled~\cite{inteldoit}.
+An implementation which relies on these guarantees has to enable the mode before handling secrets.
+The guarantee covers the value of the operands only:
+the time of a load or of a store still depends on its address,
+and conditional branches are not covered.
+
+
+\section{The compiler}
+\label{sec:compiler}
+
+A compiler is required to preserve the result of a program, not its execution time.
+It is therefore allowed to undo the work of this chapter.
+
+The typical example is the selection of \autoref{sec:branching}.
+If the compiler can deduce that \texttt{mask} is either all zeros or all ones,
+it recognises that \texttt{y \^{} (mask \& (x \^{} y))} is a selection between \texttt{x} and \texttt{y},
+and it compiles it as it considers best,
+which may be a conditional move, harmless, or a conditional jump.
+This is not a theoretical concern:
+\begin{itemize}
+	\item the constant-time code of Curve25519 was compiled by Microsoft Visual C++ 2015
+	      into a binary which calls a variable-time routine for the 64-bit multiplications~\cite{kaufmann2016constant};
+	\item in 2024, several versions of Clang compiled the function of the reference implementation of Kyber
+	      which converts a message into a polynomial,
+	      and which was written with a mask, into a branch on the bits of the message~\cite{purnal2024clangover}
+	      (see \autoref{sec:message_encoding});
+	\item a systematic study of GCC and LLVM identified the optimisation passes which introduce such leaks,
+	      and showed that the same source code can be safe or not
+	      depending on the options of the compiler~\cite{geimer2025fun}.
+\end{itemize}
+
+The following countermeasures are used in practice.
+
+\paragraph{Value barrier.}
+The compiler is prevented from learning that a value is a bit, or a mask,
+by passing the value through an operation that it cannot see through.
+The function of \autoref{lst:utils_value_barrier} combines its input with a volatile variable which is always zero:
+the output is equal to the input, but the compiler has to assume that it can be anything.
+In this library the barrier is placed inside \texttt{utils\_mask\_uint32\_t},
+so that every mask built with this function is protected.
+
+\begin{lstlisting}[
+caption={Value barrier.},
+label={lst:utils_value_barrier}
+]
+// The compiler does not know the value of this variable at compile time,
+// and, being volatile, it has to read it each time it is used.
+static volatile uint32_t utils_optimization_blocker = 0;
+
+// return a, hiding from the compiler the fact that the output is equal to the input
+uint32_t utils_value_barrier_uint32_t(uint32_t a) {
+    return a ^ utils_optimization_blocker;
+}
+\end{lstlisting}
+
+\paragraph{Assembly.}
+The functions which are most at risk are written directly in assembly, or with inline assembly.
+This gives full control, at the price of one implementation for each processor.
+
+\paragraph{Support from the compiler.}
+Compilers are starting to offer primitives with a guaranteed behaviour.
+An example is the builtin \texttt{\_\_builtin\_ct\_select} proposed for LLVM,
+which is guaranteed to be compiled into a conditional move or into bitwise operations,
+at all the optimisation levels~\cite{trailofbits2025llvm}.
+
+\paragraph{Inspection of the binary.}
+None of the above removes the need to look at what the compiler produced.
+For a small function, reading the assembly is feasible
+(Compiler Explorer, \url{https://godbolt.org/}, makes it easy to compare compilers and options);
+for a library, tools are needed. They are the subject of \autoref{sec:verification}.
+
+The compiler interferes in other ways too.
+We have seen that it can remove the cleaning of a buffer (\autoref{sec:secure_zero}).
+It can also remove a check which, according to the rules of the language, can never fail:
+if a pointer is dereferenced and then compared with \texttt{NULL},
+the comparison may be removed, because dereferencing a null pointer is undefined~\cite{cryptocoding}.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -107,7 +506,13 @@ Why not use \texttt{<}, \texttt{>} or \texttt{==} in constant time comparison?
 \label{sec:binary_fiels}
 
 {\itshape
-TODO: brief summary of the chapter
+This chapter covers the arithmetic of the binary fields $GF(2^m)$,
+whose elements are polynomials with binary coefficients.
+Addition is a bitwise XOR and is trivially constant time.
+The chapter then builds the multiplication, from the carryless multiplication of two words
+to the reduction modulo the irreducible polynomial, the squaring,
+and three ways of computing an inverse:
+two exponentiations and a constant-time version of the Euclidean algorithm.
 }
 
 \myminitoc
@@ -758,37 +1163,982 @@ a              = 0x0000 0140 1041 1110  = 00001010000000001000001000001000100010
 a mod irr_poly =           0x0013 9530  =                       00100111001010100110000
     \end{Verbatim}
 
-\section{Field multiplication [TODO]}
+\section{Field multiplication}
 \label{sec:multiplication}
 
+The multiplication in the field is the composition of the two operations described above:
+a carryless multiplication (\autoref{sec:carryless_multiplication}),
+which produces a polynomial of degree at most $2m-2$,
+followed by a reduction modulo the irreducible polynomial (\autoref{sec:reduction}).
 
-\section{Field squaring [TODO]}
+\begin{lstlisting}[
+caption={Binary field multiplication.},
+label={lst:binary_field_mul}
+]
+// c = a * b, in the field
+uint8_t binary_field_mul(binary_field_element_t *c, const binary_field_element_t *b, const binary_field_element_t *a) {
+    binary_field_double_element_t result;
+    //Do carryless multiplication
+    binary_field_carryless_multiplication_karatsuba(&result, b, a);
+    //Do reduction
+    binary_field_red(c, &result);
+    return SUCCESS;
+}
+\end{lstlisting}
+
+Both steps are constant time.
+The carryless multiplication scans all the bits of one operand,
+and uses each of them to build a mask (\autoref{lst:multiply_16_bits_elements}):
+the number of iterations is fixed and no bit is used in a branch.
+The reduction is a fixed sequence of shifts and XORs.
+As a consequence, the field multiplication is constant time too,
+and so is every algorithm which calls it a number of times that does not depend on the secrets.
+
+Two alternatives are common in practice, and both need care.
+\begin{itemize}
+	\item Many processors offer an instruction for the carryless multiplication of two words
+	      (\texttt{PCLMULQDQ} on x86, \texttt{PMULL} on Arm).
+	      When it is available, it is both the fastest and the safest choice,
+	      as its execution time does not depend on the operands.
+	\item For small fields, a multiplication can be computed with tables of logarithms and antilogarithms:
+	      $a \cdot b = g^{\log_g a + \log_g b}$.
+	      The tables are indexed by the operands,
+	      and the product by zero needs a special case:
+	      this method violates both the first and the second rule of \autoref{sec:three_rules},
+	      and must not be used with secret operands.
+\end{itemize}
+
+
+\section{Field squaring}
 \label{sec:square}
 
+A squaring could be computed as a multiplication of an element by itself.
+In a binary field, however, there is a much cheaper way, because squaring is a linear map:
+all the mixed terms of the square of a sum appear twice, and they cancel out,
+\[
+    \left(\sum_{i=0}^{m-1} a_i x^i\right)^2 = \sum_{i=0}^{m-1} a_i x^{2i}\,.
+\]
+In other words, the square of a binary polynomial is obtained by inserting a zero
+between each pair of consecutive coefficients:
+\begin{Verbatim}[fontsize=\small]
+a   =                 1 1 0 1  =  x^3 + x^2 + 1
+a^2 =         1 0 1 0 0 0 1    =  x^6 + x^4 + 1
+\end{Verbatim}
 
-\section{Inversion [TODO]}
+Software implementations often perform this expansion with a table of 256 entries,
+which maps each byte to the corresponding 16 bits.
+A table indexed by the bytes of a secret element is exactly what \autoref{sec:lookuptable} warns against.
+\autoref{lst:binary_field_sqr} spreads the bits of a 16-bit word with four steps of shifts and masks instead:
+at each step, the groups of bits are split in two halves, and the upper half is moved away from the lower one.
+
+\begin{Verbatim}[fontsize=\small]
+x                               = 0000 0000 0000 0000 abcd efgh ijkl mnop
+(x | (x << 8)) & 0x00FF00FF     = 0000 0000 abcd efgh 0000 0000 ijkl mnop
+(x | (x << 4)) & 0x0F0F0F0F     = 0000 abcd 0000 efgh 0000 ijkl 0000 mnop
+(x | (x << 2)) & 0x33333333     = 00ab 00cd 00ef 00gh 00ij 00kl 00mn 00op
+(x | (x << 1)) & 0x55555555     = 0a0b 0c0d 0e0f 0g0h 0i0j 0k0l 0m0n 0o0p
+\end{Verbatim}
+
+\begin{lstlisting}[
+caption={Binary field squaring.},
+label={lst:binary_field_sqr}
+]
+// insert a zero bit between each pair of consecutive bits of a 16-bit word:
+// (b15 ... b1 b0) -> (0 b15 ... 0 b1 0 b0)
+static uint32_t binary_field_spread_bits(uint16_t word) {
+    uint32_t x = word;
+    x = (x | (x << 8u)) & 0x00FF00FFu;
+    x = (x | (x << 4u)) & 0x0F0F0F0Fu;
+    x = (x | (x << 2u)) & 0x33333333u;
+    x = (x | (x << 1u)) & 0x55555555u;
+    return x;
+}
+
+// c = a^2, as polynomials.
+uint8_t binary_field_carryless_squaring(binary_field_double_element_t *c, const binary_field_element_t *a) {
+    uint32_t low = binary_field_spread_bits(a->value[0]);
+    uint32_t high = binary_field_spread_bits(a->value[1]);
+
+    c->value[0] = (uint16_t) low;
+    c->value[1] = (uint16_t) (low >> 16u);
+    c->value[2] = (uint16_t) high;
+    c->value[3] = (uint16_t) (high >> 16u);
+
+    return SUCCESS;
+}
+
+// c = a^2, in the field
+uint8_t binary_field_sqr(binary_field_element_t *c, const binary_field_element_t *a) {
+    binary_field_double_element_t result;
+    binary_field_carryless_squaring(&result, a);
+    binary_field_red(c, &result);
+    return SUCCESS;
+}
+\end{lstlisting}
+
+The squaring is thus much cheaper than a multiplication:
+no loop over the bits of the operand is needed.
+This asymmetry is what makes the addition chains of \autoref{sec:addition_chain} attractive.
+
+
+\section{Inversion}
 \label{sec:inversion}
 
-\subsection{Addition chains [TODO]}
+The inverse of a nonzero element $a$ is the element $a^{-1}$ such that $a \cdot a^{-1} = 1$.
+Inversion is the most expensive operation of the field, and the one where
+constant-time implementations differ most from the variable-time ones.
+We describe three methods, all implemented in the library:
+\begin{itemize}
+	\item exponentiation with the square and multiply method;
+	\item exponentiation with an addition chain;
+	\item a constant-time variant of the extended Euclidean algorithm.
+\end{itemize}
+
+The first two rely on Fermat's little theorem.
+The multiplicative group of $GF(2^m)$ has $2^m - 1$ elements,
+so that $a^{2^m - 1} = 1$ for each nonzero $a$, and therefore
+\[
+    a^{-1} = a^{2^m - 2}\,.
+\]
+In our example, $a^{-1} = a^{2^{23}-2} = a^{8388606}$.
+Note that this formula maps $0$ to $0$, without any special case.
+
+\subsection{Square and multiply}
+\label{sec:square_and_multiply}
+
+The square and multiply method computes $a^d$ by scanning the bits of the exponent $d$:
+\begin{lstlisting}[numbers=none,frame=none]
+result = 1, power = a
+for i = 0, ..., number of bits of d - 1
+    if the i-th bit of d is 1 then result = result * power
+    power = power * power
+\end{lstlisting}
+The multiplication is executed only for the bits of $d$ which are equal to 1.
+If $d$ is secret, the sequence of squarings and multiplications reveals it:
+this is the attack of Kocher~\cite{kocher1996timing}.
+
+In the inversion the exponent $2^m-2$ is a public constant, and the branch is harmless.
+The function of the library is nevertheless written for a generic exponent,
+and it is therefore implemented in constant time:
+the multiplication is always computed, and its result is kept or discarded with a mask.
+
+\begin{lstlisting}[
+caption={Binary field exponentiation: constant-time square and multiply.},
+label={lst:binary_field_square_multiply}
+]
+uint8_t binary_field_square_multiply(binary_field_element_t *c, const binary_field_element_t *a, uint32_t d) {
+    binary_field_element_t temp1;
+    binary_field_element_t temp2;
+    binary_field_element_t product;
+    uint16_t mask;
+
+    //initialization
+    binary_field_set_to_one(&temp1);
+    binary_field_copy(&temp2, a);
+
+    for (uint8_t i = 0; i <= BINARY_FIELD_DEGREE; i++) {
+        //multiply (always)
+        binary_field_mul(&product, &temp1, &temp2);
+        //keep the product only if the i-th bit of d is 1
+        mask = (uint16_t) (0u - (uint16_t) ((d >> i) & 0x1u));
+        for (uint8_t j = 0; j < BINARY_FIELD_NUMBER_OF_WORDS; ++j) {
+            temp1.value[j] ^= (uint16_t) (mask & (uint16_t) (temp1.value[j] ^ product.value[j]));
+        }
+        //square
+        binary_field_sqr(&temp2, &temp2);
+    }
+    binary_field_copy(c, &temp1);
+
+    return SUCCESS;
+}
+\end{lstlisting}
+
+The cost is one multiplication and one squaring for each bit of the exponent,
+i.e. 24 multiplications and 24 squarings in our example.
+
+\subsection{Addition chains}
 \label{sec:addition_chain}
+
+When the exponent is a public constant, the sequence of operations can be chosen in advance,
+so as to minimise the number of multiplications.
+An \emph{addition chain} for the integer $d$ is a sequence
+$1 = e_0, e_1, \ldots, e_k = d$
+where each element is the sum of two previous ones.
+Each element of the chain corresponds to a power of $a$:
+if $e_i = e_j + e_l$ then $a^{e_i} = a^{e_j} \cdot a^{e_l}$,
+which is a squaring when $j = l$ and a multiplication otherwise.
+The length of the chain is thus the number of field operations.
+
+The binary expansion of $2^m - 2$ is made of $m-1$ ones followed by a zero.
+Chains for exponents of this form can be built with the idea of Itoh and Tsujii~\cite{itoh1988fast}:
+from $a^{2^i-1}$ and $a^{2^j-1}$, the power $a^{2^{i+j}-1}$ is obtained
+with $j$ squarings and a single multiplication, since
+\[
+    2^{i+j} - 1 = (2^i - 1) \cdot 2^j + (2^j - 1)\,.
+\]
+
+The library uses the following chain of length 29 for $2^{23}-2$:
+\begin{Verbatim}[fontsize=\small]
+1, 2, 3, 6, 12, 24, 30, 60, 63, 126, 252, 504, 1008, 2016, 2046, 4092, 4095,
+8190, 16380, 32760, 65520, 131040, 262080, 524160, 1048320, 2096640, 4193280,
+8386560, 8388606
+\end{Verbatim}
+It consists of 22 doublings, which are squarings in the field, and only 6 additions, which are multiplications:
+\begin{Verbatim}[fontsize=\small]
+      3 =       2 +    1         63 =      60 +    3       4095 =    4092 +    3
+     30 =      24 +    6       2046 =    2016 +   30    8388606 = 8386560 + 2046
+\end{Verbatim}
+
+\begin{lstlisting}[
+caption={Binary field inversion with an addition chain.},
+label={lst:binary_field_ac_inv}
+]
+// Compute c = a^-1, in the field using addition chain exponentiation
+// number of operations: 22 squares and 6 multiplications
+uint8_t binary_field_ac_inv(binary_field_element_t *c, const binary_field_element_t *a) {
+    binary_field_element_t temp[ADDITION_CHAIN_LENGTH-2]={0};
+
+    binary_field_sqr(&temp[0], a);                    // a^2
+    binary_field_mul(&temp[1], &temp[0], a);          // a^3
+    binary_field_sqr(&temp[2], &temp[1]);             // a^6
+    binary_field_sqr(&temp[3], &temp[2]);             // a^12
+    binary_field_sqr(&temp[4], &temp[3]);             // a^24
+    binary_field_mul(&temp[5], &temp[4], &temp[2]);   // a^30
+    binary_field_sqr(&temp[6], &temp[5]);             // a^60
+    binary_field_mul(&temp[7], &temp[6], &temp[1]);   // a^63
+    binary_field_sqr(&temp[8], &temp[7]);             // a^126
+    binary_field_sqr(&temp[9], &temp[8]);             // a^252
+    binary_field_sqr(&temp[10], &temp[9]);            // a^504
+    binary_field_sqr(&temp[11], &temp[10]);           // a^1008
+    binary_field_sqr(&temp[12], &temp[11]);           // a^2016
+    binary_field_mul(&temp[13], &temp[12], &temp[5]); // a^2046
+    binary_field_sqr(&temp[14], &temp[13]);           // a^4092
+    binary_field_mul(&temp[15], &temp[14], &temp[1]); // a^4095
+    binary_field_sqr(&temp[16], &temp[15]);           // a^8190
+    // ... 10 more squarings, up to temp[26] = a^8386560
+    binary_field_mul(c, &temp[26], &temp[13]);        // a^8388606
+
+    return SUCCESS;
+}
+\end{lstlisting}
+
+The sequence of operations is fixed, and each operation is constant time:
+no further precaution is needed.
+Since squarings are cheap (\autoref{sec:square}), the cost is dominated by the 6 multiplications,
+against the 24 of the square and multiply method.
+
+\subsection{Constant-time greatest common divisor}
+\label{sec:gcd_inversion}
+
+The classical alternative to the exponentiation is the extended Euclidean algorithm.
+Given $a$ and the irreducible polynomial $f$, it computes two polynomials $g_1, g_2$ such that
+$g_1 a + g_2 f = \gcd(a, f) = 1$, so that $g_1 = a^{-1} \bmod f$.
+The version for binary polynomials of~\cite{hankerson2004guide} is the following:
+\begin{lstlisting}[numbers=none,frame=none]
+u = a, v = f, g1 = 1, g2 = 0
+while u != 1
+    j = deg(u) - deg(v)
+    if j < 0 then swap(u, v), swap(g1, g2), j = -j
+    u = u + x^j * v
+    g1 = g1 + x^j * g2
+return g1
+\end{lstlisting}
+This algorithm is fast, and it is as far from constant time as an algorithm can be:
+the number of iterations of the loop, the branch inside it, the computation of the degrees
+and the amounts of the shifts all depend on the input.
+
+Bernstein and Yang~\cite{bernstein2019fast} showed how to reorganise the computation
+so that it becomes a fixed number of identical steps.
+Their algorithm works on the polynomials with the order of the coefficients \emph{reversed},
+so that the divisions by the leading terms become divisions by $x$, i.e. shifts by one position.
+It is built on a single operation, the \emph{division step}, which acts on
+an integer $\delta$ and two polynomials $f, g$, with $f(0) = 1$:
+\[
+\mathrm{divstep}(\delta, f, g) =
+\begin{cases}
+	(1 - \delta,\; g,\; (g - f)/x) & \text{if } \delta > 0 \text{ and } g(0) = 1, \\
+	(1 + \delta,\; f,\; (g - g(0) f)/x) & \text{otherwise.}
+\end{cases}
+\]
+The two cases differ only by a swap of $f$ and $g$ and by a change of sign of $\delta$:
+both can be implemented with a mask.
+The integer $\delta$ plays the role of the difference of the degrees in the classical algorithm,
+but it is updated without ever computing a degree.
+For a modulus of degree $m$, exactly $2m - 1$ division steps are enough to bring $g$ to zero,
+whatever the input: the loop has a fixed length.
+The same steps are applied to two more polynomials, $v$ and $r$, which keep track of the inverse.
+
+\autoref{lst:binary_field_gcd_inv} is the implementation of the library.
+Since the polynomials have at most 24 coefficients, each of them fits in a 32-bit word.
+
+\begin{lstlisting}[
+caption={Binary field inversion with the constant-time gcd of Bernstein and Yang.},
+label={lst:binary_field_gcd_inv}
+]
+uint8_t binary_field_gcd_inv(binary_field_element_t *c, const binary_field_element_t *a) {
+    // irreducible polynomial x^23 + x^5 + 1, with the order of the coefficients reversed
+    uint32_t f = 0x840001u;
+    uint32_t g = 0;
+    uint32_t v = 0;
+    uint32_t r = 1;
+    uint32_t swap, g0, t, result = 0;
+    int32_t delta = 1;
+    int32_t delta_mask;
+
+    // g = x^(m-1) * a(1/x): the input with the order of the coefficients reversed
+    for (uint8_t i = 0; i < BINARY_FIELD_DEGREE; ++i) {
+        g |= (uint32_t) binary_field_ith_coefficient(a, i) << (BINARY_FIELD_DEGREE - 1u - i);
+    }
+
+    for (uint8_t i = 0; i < 2u * BINARY_FIELD_DEGREE - 1u; ++i) {
+        v <<= 1u;
+
+        // swap = 1...1 if delta > 0 and g(0) != 0, 0...0 otherwise
+        swap = (uint32_t) (((uint32_t) (-delta)) >> 31u) & (g & 0x1u);
+        swap = 0u - swap;
+
+        // if swap then delta = -delta
+        delta_mask = (int32_t) swap;
+        delta = (delta ^ delta_mask) - delta_mask;
+        delta = delta + 1;
+
+        // if swap then (f, g) = (g, f) and (v, r) = (r, v)
+        t = swap & (f ^ g);
+        f ^= t;
+        g ^= t;
+        t = swap & (v ^ r);
+        v ^= t;
+        r ^= t;
+
+        // g = (g - g(0) * f) / x, r = r - g(0) * v
+        g0 = 0u - (g & 0x1u);
+        g = (g ^ (g0 & f)) >> 1u;
+        r = r ^ (g0 & v);
+    }
+
+    // c = x^(m-1) * v(1/x)
+    for (uint8_t i = 0; i < BINARY_FIELD_DEGREE; ++i) {
+        result |= ((v >> (BINARY_FIELD_DEGREE - 1u - i)) & 0x1u) << i;
+    }
+    c->value[0] = (uint16_t) result;
+    c->value[1] = (uint16_t) (result >> BINARY_FIELD_UNDERLYING_TYPE_BIT_SIZE) & BINARY_FIELD_MASK_MOST_SIGNIFICANT_WORD;
+
+    return SUCCESS;
+}
+\end{lstlisting}
+
+Some remarks on the listing.
+\begin{itemize}
+	\item The test $\delta > 0$ is computed as the sign bit of $-\delta$,
+	      with the technique of \autoref{sec:greater_than}.
+	\item The conditional negation of $\delta$ uses the identity
+	      $-\delta = (\delta \oplus \mathtt{1\ldots1}) - \mathtt{1\ldots1}$ of two's complement arithmetic,
+	      and leaves $\delta$ unchanged when the mask is zero.
+	\item When the input is zero, $g$ stays zero during the whole computation and the output is zero:
+	      as for the exponentiation, no special case is needed.
+\end{itemize}
+
+\subsection{Comparison of the three methods}
+
+\begin{center}
+\begin{tabular}{lccl}
+    \toprule
+    Method & Multiplications & Squarings & Other operations \\
+    \midrule
+    Square and multiply (\autoref{lst:binary_field_square_multiply}) & 24 & 24 & \\
+    Addition chain (\autoref{lst:binary_field_ac_inv}) & 6 & 22 & \\
+    Constant-time gcd (\autoref{lst:binary_field_gcd_inv}) & 0 & 0 & 45 division steps \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+For a small field such as $GF(2^{23})$, where a field element fits in a machine word,
+the division steps are a handful of word operations each, and the gcd method is very competitive.
+For large fields the comparison depends on the cost of the multiplication,
+and the fastest implementations of the gcd method process many division steps at once~\cite{bernstein2019fast}.
+The tests of the library check that the three methods return the same result.
+
+\subsection{Degree of a polynomial}
+\label{sec:degree}
+
+The classical Euclidean algorithm needs the degree of a polynomial,
+i.e. the position of its most significant nonzero coefficient.
+The natural implementation scans the coefficients from the top and stops at the first one which is not zero,
+and the instructions of the processors which count the leading zeros of a word
+are not guaranteed to be constant time on all the processors.
+\autoref{lst:binary_field_deg} scans all the coefficients from the bottom,
+and overwrites the result, by means of a mask, each time it meets a nonzero coefficient.
+
+\begin{lstlisting}[
+caption={Degree of a binary polynomial.},
+label={lst:binary_field_deg}
+]
+// all the bits are scanned, and the degree is updated with a mask: deg(0) is defined as 0
+uint8_t binary_field_deg(uint8_t *deg, const binary_field_element_t *a) {
+    uint8_t result = 0;
+    uint8_t mask;
+
+    for (uint8_t i = 0; i < BINARY_FIELD_DEGREE; ++i) {
+        // all ones if the i-th coefficient of a is 1
+        mask = (uint8_t) (0u - binary_field_ith_coefficient(a, i));
+        // if the i-th coefficient is 1 then result = i
+        result = (uint8_t) ((uint8_t) (result & (uint8_t) ~mask) | (uint8_t) (i & mask));
+    }
+    *deg = result;
+
+    return SUCCESS;
+}
+\end{lstlisting}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-\chapter{Prime finite fields [TODO]}
+\chapter{Prime finite fields}
 \label{sec:prime_fiels}
 
 {\itshape
-TODO: brief summary of the chapter
+This chapter covers the arithmetic modulo a prime $p$ of the size used by elliptic curves.
+Two cases are considered: a generic prime, for which the Montgomery multiplication is used,
+and a prime of special form, for which the reduction is a few additions.
+In both cases, the difficulty is the same:
+the result of an operation has to be brought back below $p$ without revealing whether a correction was needed.
+The chapter ends with the Montgomery ladder, which uses the field arithmetic
+to compute a scalar multiplication on an elliptic curve.
 }
 
 \myminitoc
 
+The target of this chapter are the fields used by elliptic curve cryptography.
+As illustrative examples, we use two primes of 256 and 255 bits:
+\begin{itemize}
+	\item $p = 2^{256} - 2^{224} + 2^{192} + 2^{96} - 1$,
+	      the prime of the curve NIST P-256, which we treat as a \emph{generic} prime,
+	      i.e. without exploiting its form;
+	\item $p = 2^{255} - 19$, the prime of Curve25519~\cite{bernstein2006curve25519},
+	      as an example of a \emph{special} prime.
+\end{itemize}
 
-\section{[TODO]}
 
-TODO: target elliptic curves \\
-describe generic prime and special prime case
+\section{Element representation}
+\label{sec:prime_representation}
+
+An element of the field is an integer of 256 bits, stored as 8 words of 32 bits,
+the least significant word first.
+The words are chosen of 32 bits, so that the product of two of them fits in the 64-bit integer type of C.
+
+\begin{lstlisting}[numbers=none]
+#define PRIME_FIELD_UNDERLYING_TYPE_BIT_SIZE 32u
+#define PRIME_FIELD_NUMBER_OF_WORDS 8u
+
+// a 256-bit integer, stored as 8 words of 32 bits, least significant word first
+typedef struct {
+    uint32_t value[PRIME_FIELD_NUMBER_OF_WORDS];
+} prime_field_element_t;
+\end{lstlisting}
+
+This is called a \emph{saturated} representation: all the bits of each word are used.
+Its drawback is that each addition of two words can produce a carry, which has to be propagated to the next word.
+C has no access to the carry flag of the processor:
+the carry is obtained by performing the addition in a type which is twice as large.
+Many implementations use instead an \emph{unsaturated} representation, with fewer bits for each word
+(for example 5 words of 51 bits for $2^{255}-19$),
+in which the carries accumulate in the unused bits and are propagated only from time to time.
+
+\subsection{Addition and subtraction of the words}
+
+\autoref{lst:prime_field_add_words} shows the addition and the subtraction of two 256-bit integers.
+Both return the bit which goes out of the most significant word, the carry or the borrow.
+The loops have a fixed length, and the carry is propagated through all the words:
+a function which stops when the carry becomes zero would reveal how far it travelled.
+
+\begin{lstlisting}[
+caption={Addition and subtraction of 256-bit integers.},
+label={lst:prime_field_add_words}
+]
+// c = a + b, as 256-bit integers, the carry is returned
+uint32_t prime_field_add_words(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b) {
+    uint64_t accumulator = 0;
+
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i) {
+        accumulator += (uint64_t) a->value[i] + b->value[i];
+        c->value[i] = (uint32_t) accumulator;
+        accumulator >>= PRIME_FIELD_UNDERLYING_TYPE_BIT_SIZE;
+    }
+    return (uint32_t) accumulator;
+}
+
+// c = a - b, as 256-bit integers, the borrow is returned
+uint32_t prime_field_sub_words(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b) {
+    uint64_t accumulator;
+    uint32_t borrow = 0;
+
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i) {
+        accumulator = (uint64_t) a->value[i] - b->value[i] - borrow;
+        c->value[i] = (uint32_t) accumulator;
+        // the subtraction wrapped around if and only if the upper half is not zero
+        borrow = (uint32_t) (accumulator >> 63u);
+    }
+    return borrow;
+}
+\end{lstlisting}
+
+
+\section{Modular addition and subtraction}
+\label{sec:prime_addition}
+
+The sum of two integers smaller than $p$ is smaller than $2p$:
+to reduce it modulo $p$, it is enough to subtract $p$ \emph{if} the sum is not smaller than $p$.
+The usual way of writing it,
+\begin{lstlisting}[numbers=none,frame=none]
+c = a + b
+if c >= p then c = c - p
+\end{lstlisting}
+has a branch which depends on the secret operands.
+The constant-time version always computes both $c$ and $c - p$,
+and selects one of them with the conditional copy of \autoref{sec:cswap}.
+The condition $c \geq p$ does not need a separate comparison:
+it is given by the carry of the addition and by the borrow of the subtraction.
+
+\begin{lstlisting}[
+caption={Addition and subtraction modulo a generic prime.},
+label={lst:prime_field_add}
+]
+// c = a + b mod p
+uint8_t prime_field_p256_add(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b) {
+    prime_field_element_t sum, sum_minus_p;
+    uint32_t carry, borrow;
+
+    carry = prime_field_add_words(&sum, a, b);
+    borrow = prime_field_sub_words(&sum_minus_p, &sum, &prime_field_p256_modulus);
+    // sum >= p if and only if the addition overflowed or the subtraction did not borrow
+    *c = sum;
+    prime_field_conditional_copy(c, &sum_minus_p, carry | (0x1u ^ borrow));
+    return SUCCESS;
+}
+
+// c = a - b mod p
+uint8_t prime_field_p256_sub(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b) {
+    prime_field_element_t difference, difference_plus_p;
+    uint32_t borrow;
+
+    borrow = prime_field_sub_words(&difference, a, b);
+    prime_field_add_words(&difference_plus_p, &difference, &prime_field_p256_modulus);
+    // a < b if and only if the subtraction borrowed
+    *c = difference;
+    prime_field_conditional_copy(c, &difference_plus_p, borrow);
+    return SUCCESS;
+}
+\end{lstlisting}
+
+This pattern, \emph{compute the correction, then select}, is the answer to all the conditional corrections
+of modular arithmetic. It is used again at the end of the Montgomery multiplication.
+
+
+\section{Generic prime: Montgomery multiplication}
+\label{sec:montgomery}
+
+The product of two integers smaller than $p$ is an integer of up to 512 bits,
+which has to be reduced modulo $p$.
+The definition of the reduction is a division: the remainder of the division by $p$.
+We have seen in \autoref{sec:variable_time_instructions} that divisions must be avoided;
+moreover, a division of multi-word integers is slow.
+
+Montgomery~\cite{montgomery1985modular} observed that the division by $p$
+can be replaced by a division by a power of two, which is a shift,
+provided that the elements are represented in a different way.
+Let $R = 2^{256}$. The \emph{Montgomery form} of $a$ is $\tilde{a} = a R \bmod p$.
+The \emph{Montgomery product} of two integers is
+\[
+    \mathrm{MontMul}(x, y) = x \, y \, R^{-1} \bmod p\,.
+\]
+The Montgomery product of two elements in Montgomery form is the Montgomery form of their product,
+\[
+    \mathrm{MontMul}(\tilde{a}, \tilde{b}) = (aR)(bR)R^{-1} = (ab)R = \widetilde{ab} \pmod p\,,
+\]
+so that a whole computation can be carried out in Montgomery form,
+converting the inputs at the beginning and the output at the end.
+The conversions are Montgomery products too:
+$\mathrm{MontMul}(a, R^2 \bmod p) = \tilde{a}$ and $\mathrm{MontMul}(\tilde{a}, 1) = a$.
+Addition and subtraction work on the Montgomery form without any change.
+
+The division by $R$ is made exact by adding a suitable multiple of $p$, one word at a time.
+Let $t$ be the value to be divided by $2^{32}$.
+With $p' = -p^{-1} \bmod 2^{32}$ and $m = t_0 \, p' \bmod 2^{32}$, where $t_0$ is the least significant word of $t$,
+the least significant word of $t + m p$ is zero:
+the sum can be shifted by one word, and its value modulo $p$ has only been multiplied by $2^{-32}$.
+Repeating this for the 8 words gives the division by $R$.
+
+\autoref{lst:prime_field_montgomery_mul} interleaves the multiplication and the reduction, word by word:
+this arrangement is known as \emph{Coarsely Integrated Operand Scanning}~\cite{koc1996analyzing}.
+
+\begin{lstlisting}[
+caption={Montgomery multiplication.},
+label={lst:prime_field_montgomery_mul}
+]
+// c = a * b * 2^(-256) mod p
+uint8_t prime_field_p256_montgomery_mul(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b) {
+    uint32_t t[PRIME_FIELD_NUMBER_OF_WORDS + 2] = {0};
+    prime_field_element_t result, result_minus_p;
+    uint64_t accumulator;
+    uint32_t carry, m, borrow;
+
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i) {
+        // t = t + a * b[i]
+        carry = 0;
+        for (uint8_t j = 0; j < PRIME_FIELD_NUMBER_OF_WORDS; ++j) {
+            accumulator = (uint64_t) a->value[j] * b->value[i] + t[j] + carry;
+            t[j] = (uint32_t) accumulator;
+            carry = (uint32_t) (accumulator >> 32u);
+        }
+        accumulator = (uint64_t) t[PRIME_FIELD_NUMBER_OF_WORDS] + carry;
+        t[PRIME_FIELD_NUMBER_OF_WORDS] = (uint32_t) accumulator;
+        t[PRIME_FIELD_NUMBER_OF_WORDS + 1] = (uint32_t) (accumulator >> 32u);
+
+        // t = (t + m * p) / 2^32, where m is chosen so that the division is exact
+        m = t[0] * PRIME_FIELD_P256_MINUS_INVERSE_OF_MODULUS;
+        accumulator = (uint64_t) m * prime_field_p256_modulus.value[0] + t[0];
+        carry = (uint32_t) (accumulator >> 32u);
+        for (uint8_t j = 1; j < PRIME_FIELD_NUMBER_OF_WORDS; ++j) {
+            accumulator = (uint64_t) m * prime_field_p256_modulus.value[j] + t[j] + carry;
+            t[j - 1] = (uint32_t) accumulator;
+            carry = (uint32_t) (accumulator >> 32u);
+        }
+        accumulator = (uint64_t) t[PRIME_FIELD_NUMBER_OF_WORDS] + carry;
+        t[PRIME_FIELD_NUMBER_OF_WORDS - 1] = (uint32_t) accumulator;
+        t[PRIME_FIELD_NUMBER_OF_WORDS] = t[PRIME_FIELD_NUMBER_OF_WORDS + 1] + (uint32_t) (accumulator >> 32u);
+    }
+
+    // t < 2p: final conditional subtraction
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i)
+        result.value[i] = t[i];
+    borrow = prime_field_sub_words(&result_minus_p, &result, &prime_field_p256_modulus);
+    prime_field_conditional_copy(&result, &result_minus_p, t[PRIME_FIELD_NUMBER_OF_WORDS] | (0x1u ^ borrow));
+    *c = result;
+
+    return SUCCESS;
+}
+\end{lstlisting}
+
+At the end of the loop the result is smaller than $2p$, and one subtraction of $p$ may be needed.
+This is the \emph{final subtraction} of the Montgomery multiplication:
+performing it only when it is needed creates a difference in the execution time
+which depends on the operands, and which is the basis of several of the attacks of \autoref{sec:timing_attacks}.
+As for the addition, the listing always computes the subtraction and selects the result.
+
+Nothing in the listing depends on the form of $p$:
+it works for every odd modulus of 256 bits, once the three constants
+$p$, $p' = -p^{-1} \bmod 2^{32}$ and $R^2 \bmod p$ are replaced.
+For the prime of P-256, $p \equiv -1 \pmod{2^{32}}$, so that $p' = 1$.
+
+
+\section{Special prime: $2^{255}-19$}
+\label{sec:special_prime}
+
+When the prime is close to a power of two, the reduction becomes much simpler.
+For $p = 2^{255} - 19$ we have $2^{255} \equiv 19$ and therefore
+\[
+    2^{256} \equiv 38 \pmod p\,.
+\]
+A 512-bit product, written as $h \cdot 2^{256} + l$ with $h$ and $l$ of 256 bits,
+is congruent to $38 h + l$: the upper half is multiplied by a small constant and added to the lower half.
+No Montgomery form is needed.
+
+\subsection{Weak reduction}
+\label{sec:weak_reduction}
+
+The result of $38 h + l$ has a few bits more than 256.
+The extra bits are folded again in the same way,
+until the result fits in 256 bits.
+The functions of the library stop here:
+their output is an integer in $[0, 2^{256})$ which is congruent to the result,
+but which is not necessarily smaller than $p$.
+Such a representation is called \emph{weak}, or \emph{lazy}, and it is accepted as input by all the functions.
+Postponing the complete reduction saves time, and it removes the conditional subtractions from the inner operations.
+
+\begin{lstlisting}[
+caption={Multiplication modulo $2^{255}-19$.},
+label={lst:prime_field_25519_mul}
+]
+// 2^256 = 2 * 2^255 = 2 * 19 = 38 mod p
+#define PRIME_FIELD_25519_TWO_TO_THE_256 38u
+
+// c = a * b mod p
+uint8_t prime_field_25519_mul(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b) {
+    uint32_t product[2 * PRIME_FIELD_NUMBER_OF_WORDS] = {0};
+    prime_field_element_t result;
+    uint64_t accumulator;
+    uint32_t carry;
+
+    // schoolbook multiplication: product = a * b, a 512-bit integer
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i) {
+        carry = 0;
+        for (uint8_t j = 0; j < PRIME_FIELD_NUMBER_OF_WORDS; ++j) {
+            accumulator = (uint64_t) a->value[j] * b->value[i] + product[i + j] + carry;
+            product[i + j] = (uint32_t) accumulator;
+            carry = (uint32_t) (accumulator >> 32u);
+        }
+        product[i + PRIME_FIELD_NUMBER_OF_WORDS] = carry;
+    }
+
+    // reduction: high * 2^256 + low = high * 38 + low mod p
+    accumulator = 0;
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i) {
+        accumulator += (uint64_t) product[i + PRIME_FIELD_NUMBER_OF_WORDS] * PRIME_FIELD_25519_TWO_TO_THE_256 + product[i];
+        result.value[i] = (uint32_t) accumulator;
+        accumulator >>= 32u;
+    }
+    // the carry is at most 38: fold it again, twice
+    carry = prime_field_add_small(&result, &result, PRIME_FIELD_25519_TWO_TO_THE_256 * (uint32_t) accumulator);
+    prime_field_add_small(&result, &result, PRIME_FIELD_25519_TWO_TO_THE_256 * carry);
+    *c = result;
+
+    return SUCCESS;
+}
+\end{lstlisting}
+
+The helper \texttt{prime\_field\_add\_small} adds a single word to a 256-bit integer and returns the carry;
+\texttt{prime\_field\_sub\_small} is its analogue for the subtraction.
+
+The folding is repeated a \emph{fixed} number of times, which is enough in the worst case:
+after the first folding the carry is at most 38;
+after the second one it is at most 1, and, if it is 1, the remaining value is so small
+that the third folding cannot produce a carry.
+A loop of the form \emph{repeat while there is a carry} would be shorter to write,
+and it would leak the number of its iterations.
+
+Addition and subtraction are treated in the same way (\autoref{lst:prime_field_25519_add}):
+the carry of the addition, which has weight $2^{256}$, is replaced by the addition of 38,
+and the borrow of the subtraction by the subtraction of 38.
+
+\begin{lstlisting}[
+caption={Addition and subtraction modulo $2^{255}-19$.},
+label={lst:prime_field_25519_add}
+]
+// c = a + b mod p
+uint8_t prime_field_25519_add(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b) {
+    uint32_t carry;
+
+    // a + b = carry * 2^256 + c = carry * 38 + c mod p
+    carry = prime_field_add_words(c, a, b);
+    carry = prime_field_add_small(c, c, PRIME_FIELD_25519_TWO_TO_THE_256 * carry);
+    // if there is a second carry, then c < 38, and a third carry is impossible
+    prime_field_add_small(c, c, PRIME_FIELD_25519_TWO_TO_THE_256 * carry);
+    return SUCCESS;
+}
+
+// c = a - b mod p
+uint8_t prime_field_25519_sub(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b) {
+    uint32_t borrow;
+
+    // a - b = c - borrow * 2^256 = c - borrow * 38 mod p
+    borrow = prime_field_sub_words(c, a, b);
+    borrow = prime_field_sub_small(c, c, PRIME_FIELD_25519_TWO_TO_THE_256 * borrow);
+    // if there is a second borrow, then c >= 2^256 - 38, and a third borrow is impossible
+    prime_field_sub_small(c, c, PRIME_FIELD_25519_TWO_TO_THE_256 * borrow);
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\subsection{Complete reduction}
+\label{sec:complete_reduction}
+
+An element in weak form has several representations:
+for example $0$, $p$ and $2p$ are the same element.
+Before an element is compared with another one, or written to an output buffer,
+it has to be brought to its unique representative in $[0, p)$.
+Forgetting this step leads to wrong comparisons,
+and comparing or serialising the weak form leaks which representative was reached.
+
+Since $2^{256} = 2p + 38$, at most two subtractions of $p$ are needed.
+Both are always computed, and each one is kept only if it did not borrow.
+
+\begin{lstlisting}[
+caption={Complete reduction modulo $2^{255}-19$.},
+label={lst:prime_field_25519_reduce}
+]
+// c = a mod p, with c in [0, p)
+uint8_t prime_field_25519_reduce(prime_field_element_t *c, const prime_field_element_t *a) {
+    prime_field_element_t result = *a, result_minus_p;
+    uint32_t borrow;
+
+    // a < 2^256 = 2p + 38: at most two subtractions of p are needed
+    for (uint8_t i = 0; i < 2; ++i) {
+        borrow = prime_field_sub_words(&result_minus_p, &result, &prime_field_25519_modulus);
+        prime_field_conditional_copy(&result, &result_minus_p, 0x1u ^ borrow);
+    }
+    *c = result;
+    return SUCCESS;
+}
+\end{lstlisting}
+
+
+\section{Inversion}
+\label{sec:prime_inversion}
+
+As in the binary case (\autoref{sec:inversion}), the inverse can be computed with Fermat's little theorem:
+$a^{-1} = a^{p-2} \bmod p$.
+The exponent $p - 2$ is a public constant, hence the exponentiation is allowed to branch on its bits:
+the sequence of multiplications is the same for all the inputs.
+The function of the library is explicit about this assumption.
+
+\begin{lstlisting}[
+caption={Exponentiation with a public exponent.},
+label={lst:prime_field_public_exponentiation}
+]
+// c = a^exponent, where the exponent is PUBLIC.
+// Since the exponent is public, branching on its bits does not leak anything.
+static void prime_field_public_exponentiation(prime_field_element_t *c, const prime_field_element_t *a,
+                                              const prime_field_element_t *one,
+                                              const prime_field_element_t *public_exponent,
+                                              uint8_t (*multiply)(prime_field_element_t *,
+                                                                  const prime_field_element_t *,
+                                                                  const prime_field_element_t *)) {
+    prime_field_element_t result = *one;
+
+    for (int16_t i = 8 * PRIME_FIELD_ELEMENT_BYTE_SIZE - 1; i >= 0; --i) {
+        multiply(&result, &result, &result);
+        if ((public_exponent->value[i / 32] >> (i % 32)) & 0x1u)
+            multiply(&result, &result, a);
+    }
+    *c = result;
+}
+\end{lstlisting}
+
+This function must never be called with a secret exponent.
+For a secret exponent, such as the private key of RSA or of a Diffie-Hellman exchange in a multiplicative group,
+the multiplication has to be executed for all the bits and its result selected with a mask,
+as in \autoref{lst:binary_field_square_multiply},
+or the exponent has to be processed in windows of fixed size, with the lookup of \autoref{sec:lookuptable}.
+
+Optimised implementations replace the generic loop with an addition chain (\autoref{sec:addition_chain}),
+or with the constant-time gcd of \autoref{sec:gcd_inversion}, which has a version for integers~\cite{bernstein2019fast}.
+The classical extended Euclidean algorithm and its binary variant are not constant time,
+and they must not be used to invert a secret value:
+this includes the inversion of the nonce in the ECDSA signature.
+
+
+\section{Elliptic curves: the Montgomery ladder}
+\label{sec:ladder}
+
+The main operation of elliptic curve cryptography is the \emph{scalar multiplication}:
+given a point $P$ and an integer $k$, compute $kP = P + P + \cdots + P$.
+In a key exchange, $k$ is the private key.
+
+The textbook algorithm is the \emph{double and add} method,
+the additive version of the square and multiply method of \autoref{sec:square_and_multiply}:
+the point is doubled for each bit of $k$, and added to the result only when the bit is 1.
+It leaks the bits of the scalar for the same reason.
+Even an implementation which performs a dummy addition for the bits equal to 0 is delicate,
+because the formulas for the addition of two points of a curve in Weierstrass form
+have special cases for the point at infinity and for the addition of a point to itself.
+
+A further leak is specific to the scalars.
+If the loop starts from the most significant \emph{nonzero} bit of $k$,
+the number of its iterations reveals the bit length of $k$.
+In the ECDSA signature the scalar is a nonce, and the knowledge of the bit length of the nonces of
+a few hundreds or thousands of signatures is enough to recover the private key with a lattice attack.
+This is the leak exploited in~\cite{brumley2011remote},
+and found again, years later, in~\cite{jancar2020minerva,moghimi2020tpmfail}.
+The loop must have a number of iterations which depends on the size of the group only.
+
+The \emph{Montgomery ladder}~\cite{montgomery1987speeding} solves these problems.
+It maintains two points whose difference is always $P$,
+and for each bit of the scalar it performs one differential addition and one doubling.
+The value of the bit decides only which of the two points is doubled:
+this choice is implemented with a conditional swap before the two operations.
+On a curve in Montgomery form, such as Curve25519, the two operations need only the $x$-coordinates of the points,
+and their formulas have no special cases.
+
+\autoref{lst:prime_field_x25519} is the X25519 function of RFC~7748~\cite{rfc7748},
+written with the field arithmetic of \autoref{sec:special_prime}.
+The loop has 255 iterations for all the scalars.
+The format of the scalar is designed with constant-time implementations in mind:
+its bit 254 is always set, so that an implementation which skips the leading zeros
+would find the same bit length for all the keys.
+
+\begin{lstlisting}[
+caption={The X25519 function: Montgomery ladder on Curve25519.},
+label={lst:prime_field_x25519}
+]
+uint8_t prime_field_x25519(uint8_t output[PRIME_FIELD_ELEMENT_BYTE_SIZE],
+                           const uint8_t scalar[PRIME_FIELD_ELEMENT_BYTE_SIZE],
+                           const uint8_t u_coordinate[PRIME_FIELD_ELEMENT_BYTE_SIZE]) {
+    const prime_field_element_t a24 = {{121665, 0, 0, 0, 0, 0, 0, 0}};
+    prime_field_element_t k, x1, x2 = {{1}}, z2 = {{0}}, x3, z3 = {{1}};
+    prime_field_element_t a, aa, b, bb, e, c, d, da, cb, tmp;
+    uint32_t swap = 0, bit;
+
+    // decode the scalar: clear the 3 lowest bits and the highest bit, set the second highest bit
+    prime_field_from_bytes(&k, scalar);
+    k.value[0] &= 0xfffffff8u;
+    k.value[7] &= 0x7fffffffu;
+    k.value[7] |= 0x40000000u;
+
+    // decode the u-coordinate: the highest bit is ignored
+    prime_field_from_bytes(&x1, u_coordinate);
+    x1.value[7] &= 0x7fffffffu;
+    x3 = x1;
+
+    for (int16_t t = 254; t >= 0; --t) {
+        bit = (k.value[t / 32] >> (t % 32)) & 0x1u;
+        swap ^= bit;
+        prime_field_conditional_swap(&x2, &x3, swap);
+        prime_field_conditional_swap(&z2, &z3, swap);
+        swap = bit;
+
+        prime_field_25519_add(&a, &x2, &z2);
+        prime_field_25519_mul(&aa, &a, &a);
+        prime_field_25519_sub(&b, &x2, &z2);
+        prime_field_25519_mul(&bb, &b, &b);
+        prime_field_25519_sub(&e, &aa, &bb);
+        prime_field_25519_add(&c, &x3, &z3);
+        prime_field_25519_sub(&d, &x3, &z3);
+        prime_field_25519_mul(&da, &d, &a);
+        prime_field_25519_mul(&cb, &c, &b);
+
+        prime_field_25519_add(&tmp, &da, &cb);
+        prime_field_25519_mul(&x3, &tmp, &tmp);
+        prime_field_25519_sub(&tmp, &da, &cb);
+        prime_field_25519_mul(&tmp, &tmp, &tmp);
+        prime_field_25519_mul(&z3, &x1, &tmp);
+        prime_field_25519_mul(&x2, &aa, &bb);
+        prime_field_25519_mul(&tmp, &a24, &e);
+        prime_field_25519_add(&tmp, &aa, &tmp);
+        prime_field_25519_mul(&z2, &e, &tmp);
+    }
+    prime_field_conditional_swap(&x2, &x3, swap);
+    prime_field_conditional_swap(&z2, &z3, swap);
+
+    // output = x2 / z2
+    prime_field_25519_inv(&z2, &z2);
+    prime_field_25519_mul(&x2, &x2, &z2);
+    prime_field_25519_reduce(&x2, &x2);
+    prime_field_to_bytes(output, &x2);
+
+    return SUCCESS;
+}
+\end{lstlisting}
+
+Some remarks on the listing.
+\begin{itemize}
+	\item The position \texttt{t} of the bit of the scalar which is read is public:
+	      the access \texttt{k.value[t / 32]} and the shift by \texttt{t \% 32} are allowed,
+	      and the division and the remainder are applied to a public loop counter.
+	\item The two swaps of each iteration are merged with the ones of the next iteration:
+	      the points are swapped only when the current bit differs from the previous one.
+	\item The point at infinity does not need a special case:
+	      it is represented by $z = 0$, and since the inversion maps $0$ to $0$ (\autoref{sec:prime_inversion})
+	      the output is $0$, as required by the specification.
+	\item The output is completely reduced before being written (\autoref{sec:complete_reduction}).
+\end{itemize}
+
+The tests of the library check the function against the first test vector of RFC~7748,
+and check that two parties who exchange their public keys obtain the same shared secret.
+
+For the curves in Weierstrass form, such as P-256, the same goals are reached
+with a ladder or with a fixed window method, in which the precomputed multiples of the point
+are read with the lookup of \autoref{sec:lookuptable},
+together with \emph{complete} addition formulas, which are valid for all the pairs of points.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -797,8 +2147,13 @@ describe generic prime and special prime case
 \label{sec:binary_vector_spaces}
 
 {\itshape
-TODO: brief summary of the chapter\\
-binary matrix operations like inverse or transpose
+This chapter covers the operations on binary matrices and vectors which are used by code-based
+and rank-metric cryptography.
+The main one is Gaussian elimination, which the textbook describes as a sequence of decisions:
+find a pivot, swap two rows, add a row to another one only if needed.
+The chapter shows how to turn each decision into a mask, for matrices of any rank.
+It then covers the Zassenhaus algorithm, which is an application of Gaussian elimination,
+and the generation of random vectors of given weight and of random matrices of given rank.
 }
 
 \myminitoc
@@ -1084,7 +2439,7 @@ for col = 0, ..., c - 1
         // if M[i][col] == 1 then mask2 = 1...1
         mask2 = -((M[i] >> col) & 0x1u)
         // if i < row then mask3 = 1...1
-        mask3 = -is_greater_than(i, row) TODO
+        mask3 = -is_greater_than(i, row)
 
         M[row] = M[row] ^ (M[i] & mask1 & mask2 & mask3)
         M[i] = M[i] ^ (M[row] & mask2 & mask3)
@@ -1101,6 +2456,28 @@ return M, row;
 Notice that the functions \texttt{is\_zero} and \texttt{is\_greater\_than()}
 have to be implemented in a constant-time manner too
 (see \autoref{sec:iszero} and \autoref{sec:greater_than}).
+
+\begin{remark}
+\label{rem:pivot_row}
+Two details of \autoref{alg:gauss_to_ref} need attention in an implementation.
+
+First, when the rank of the matrix is equal to the number of rows,
+the variable \texttt{row} reaches the value \texttt{r} before the last column has been processed,
+and \texttt{M[row]} is no longer a row of the matrix.
+At that point all the masks are zero and the matrix is not modified any more,
+but the memory access has to be valid:
+the implementation of the library accesses the last row instead,
+by computing the index as \texttt{row - is\_zero(row \^{} r)}.
+
+Second, \texttt{row} is the number of pivots found so far, which depends on the content of the matrix.
+The access \texttt{M[row]} is therefore a memory access at a secret-dependent position.
+The pseudocode above, and the implementation of the library, accept this:
+the sequence of the instructions which are executed does not depend on the matrix,
+but an attacker who can observe the memory accesses learns, column after column, how the rank grows.
+When this information has to be protected as well,
+the pivot row has to be read and written with the full scan of \autoref{sec:lookuptable},
+at the price of a factor \texttt{r} in the cost.
+\end{remark}
 
 \subsubsection{To reduced row echelon form}
 \label{sec:to_rref}
@@ -1136,7 +2513,7 @@ for col = 0, ..., c - 1
     for i = 0, ..., r - 1
         mask1 = -(0x1u - ((M[row] >> col) & 0x1u))
         mask2 = -((M[i] >> col) & 0x1u)
-        mask3 = -is_greater_than(i, row) TODO
+        mask3 = -is_greater_than(i, row)
 
         M[row] = M[row] ^ (M[i] & mask1 & mask2 & mask3)
         M[i] = M[i] ^ (M[row] & mask2 & mask3)
@@ -1433,49 +2810,944 @@ y;
 \end{verbatim}
 
 
-\section{Zassenhaus algorithm [TODO]}
+\section{Zassenhaus algorithm}
 \label{sec:zassenhaus}
 
+Given two subspaces $U$ and $W$ of the same vector space,
+the Zassenhaus algorithm computes at the same time a basis of their sum $U + W$
+and a basis of their intersection $U \cap W$.
+In rank-metric cryptography, where the support of a vector is a subspace,
+the intersection of two subspaces is the central step of the decoding algorithm~\cite{aguilar2020constant}.
 
-\section{Generation of vectors of given Hamming weight [TODO]}
+Let $u_1, \ldots, u_s$ be generators of $U$ and $w_1, \ldots, w_t$ generators of $W$,
+all of them vectors of length $n$.
+The algorithm builds the following matrix with $s + t$ rows and $2n$ columns,
+\[
+\begin{pmatrix}
+	u_1 & u_1 \\
+	\vdots & \vdots \\
+	u_s & u_s \\
+	w_1 & 0 \\
+	\vdots & \vdots \\
+	w_t & 0
+\end{pmatrix}
+\]
+and reduces it to row echelon form.
+The result has the shape
+\[
+\begin{pmatrix}
+	c_1 & * \\
+	\vdots & \vdots \\
+	c_k & * \\
+	0 & d_1 \\
+	\vdots & \vdots \\
+	0 & d_l \\
+	0 & 0
+\end{pmatrix}
+\]
+where $c_1, \ldots, c_k$ are nonzero vectors which form a basis of $U + W$,
+and $d_1, \ldots, d_l$ are nonzero vectors which form a basis of $U \cap W$.
+
+Example, with two subspaces of dimension 3 of $GF(2)^5$:
+\begin{verbatim}
+U is generated by          W is generated by
+[1 0 1 0 0]                [1 1 0 0 1]
+[0 1 1 0 1]                [0 0 1 1 0]
+[0 0 0 1 1]                [0 0 0 1 1]
+
+Block matrix:
+[1 0 1 0 0 | 1 0 1 0 0]
+[0 1 1 0 1 | 0 1 1 0 1]
+[0 0 0 1 1 | 0 0 0 1 1]
+[1 1 0 0 1 | 0 0 0 0 0]
+[0 0 1 1 0 | 0 0 0 0 0]
+[0 0 0 1 1 | 0 0 0 0 0]
+
+Reduced row echelon form:
+[1 0 0 0 1 | 0 1 1 0 1]
+[0 1 0 0 0 | 0 1 1 0 1]    the left halves of these 4 rows
+[0 0 1 0 1 | 0 0 0 0 0]    are a basis of U + W
+[0 0 0 1 1 | 0 0 0 0 0]
+[0 0 0 0 0 | 1 1 0 0 1]    the right halves of these 2 rows
+[0 0 0 0 0 | 0 0 0 1 1]    are a basis of the intersection of U and W
+\end{verbatim}
+The dimensions agree with the formula
+$\dim U + \dim W = \dim (U + W) + \dim (U \cap W)$, i.e. $3 + 3 = 4 + 2$.
+
+The only non-trivial operation of the algorithm is the Gaussian elimination.
+It can therefore be made constant time by using the algorithms of \autoref{sec:to_ref} or of \autoref{sec:to_rref},
+which work for matrices of any rank.
+Two details need attention.
+\begin{itemize}
+	\item The dimensions of $U + W$ and of $U \cap W$ are, in general, secret.
+	      The algorithm of \autoref{sec:to_ref} does not reveal the rank through its execution time,
+	      but the caller must not reveal it afterwards, for example by looping over the first $k$ rows only.
+	\item The rows which contain the basis of the intersection are the ones whose left half is zero.
+	      Their position depends on the rank of the left half.
+	      To extract them in constant time, all the rows are scanned, and each row is kept or discarded with a mask
+	      built from the constant-time test of \autoref{sec:iszero} applied to its left half.
+\end{itemize}
+The library does not contain an implementation of this algorithm.
+
+
+\section{Generation of vectors of given Hamming weight}
 \label{sec:gen_vector_with_given_weight}
 
+Code-based schemes need random binary vectors of length $n$ with exactly $w$ nonzero coordinates:
+the error vectors, and the sparse secret keys of HQC and BIKE.
+The vector is described by its \emph{support}, the list of the positions of its nonzero coordinates.
 
-\section{Generation of matrices of given rank [TODO]}
+\subsection{Rejection sampling, and why it leaks}
+
+The natural algorithm samples the positions one at a time, and discards the repetitions:
+\begin{lstlisting}[numbers=none,frame=none]
+i = 0
+while i < w
+    position = random integer in [0, n)
+    if position is not in support[0], ..., support[i-1] then
+        support[i] = position
+        i = i + 1
+\end{lstlisting}
+The number of iterations, and hence the amount of randomness which is consumed and the execution time,
+depend on the number of repetitions.
+This is harmless when the randomness is fresh and never used again.
+It is not harmless in the decapsulation of a key encapsulation mechanism,
+where the vector is derived deterministically from the decrypted message (see \autoref{sec:fo_transform}):
+the execution time then becomes a function of the message,
+and an attacker who submits chosen ciphertexts learns something about the result of the decryption.
+The attack of~\cite{guo2022dont} recovers the secret keys of HQC and BIKE in this way.
+
+\subsection{Sampling without rejection}
+
+The solution adopted by BIKE and HQC, proposed in~\cite{sendrier2021secure},
+samples exactly $w$ integers and never rejects.
+The $i$-th position is sampled in the interval $[i, n)$, which shrinks as $i$ grows.
+Then the positions are examined from the last one to the first one:
+if the $i$-th position is equal to one of the following ones, it is replaced with $i$.
+The replacement cannot create a new repetition,
+since the $j$-th position is always at least $j$, and hence all the following positions are larger than $i$.
+The result is always a set of $w$ distinct positions.
+The price is that the distribution is not exactly uniform,
+and the deviation has to be taken into account in the security analysis of the scheme~\cite{sendrier2021secure}.
+
+\begin{lstlisting}[
+caption={Support of a random vector of given weight.},
+label={lst:fixed_weight_support}
+]
+int16_t binary_vector_space_fixed_weight_support(uint32_t *support, uint16_t weight, uint32_t length, const uint32_t *random_words) {
+    uint32_t found, mask;
+
+    // support[i] is sampled in the interval [i, length)
+    for (uint16_t i = 0; i < weight; ++i) {
+        // map the random word to [0, length - i) with a multiplication and a shift, instead of a modular reduction
+        support[i] = i + (uint32_t) (((uint64_t) random_words[i] * (length - i)) >> 32u);
+    }
+
+    // from the last position to the first one:
+    // if support[i] is equal to one of the following positions, replace it with i
+    for (int32_t i = (int32_t) weight - 1; i >= 0; --i) {
+        found = 0;
+        for (uint16_t j = (uint16_t) (i + 1); j < weight; ++j)
+            found |= (uint32_t) utils_are_equal_uint32_t(support[j], support[i]);
+        mask = utils_mask_uint32_t(found);
+        support[i] = (mask & (uint32_t) i) ^ (~mask & support[i]);
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+Three points of \autoref{lst:fixed_weight_support} deserve a comment.
+\begin{itemize}
+	\item A random word $r$ of 32 bits is mapped to the interval $[0, m)$ as $\lfloor r \cdot m / 2^{32} \rfloor$,
+	      and not as $r \bmod m$: the remainder would be computed with a division whose numerator is secret
+	      (\autoref{sec:variable_time_instructions}).
+	      The multiplication introduces a small bias, as the reduction would.
+	\item The search of a repetition compares \texttt{support[i]} with \emph{all} the following positions,
+	      and does not stop at the first match.
+	\item The number of random words is exactly $w$, for all the inputs.
+\end{itemize}
+
+\subsection{From the support to the vector}
+
+The last step sets the coordinates listed in the support.
+The direct way,
+\begin{lstlisting}[numbers=none,frame=none]
+for i = 0, ..., w - 1
+    vector[support[i] / 8] |= 1 << (support[i] % 8)
+\end{lstlisting}
+uses the secret positions as memory addresses, against the second rule of \autoref{sec:three_rules}.
+\autoref{lst:support_to_vector} applies the idea of \autoref{sec:lookuptable} to a write:
+for each byte of the vector, the whole support is scanned.
+The cost grows from $w$ to $w \cdot n / 8$ operations.
+
+\begin{lstlisting}[
+caption={From the support to the vector.},
+label={lst:support_to_vector}
+]
+int16_t binary_vector_space_support_to_vector(uint8_t *vector, uint32_t length, const uint32_t *support, uint16_t weight) {
+    uint8_t byte, mask;
+
+    for (uint32_t i = 0; i < (length + 7u) / 8u; ++i) {
+        byte = 0;
+        for (uint16_t j = 0; j < weight; ++j) {
+            // if the j-th position falls in the i-th byte then set the corresponding bit
+            mask = (uint8_t) (0u - (uint8_t) utils_are_equal_uint32_t(support[j] >> 3u, i));
+            byte |= (uint8_t) (mask & (uint8_t) (1u << (support[j] & 0x7u)));
+        }
+        vector[i] = byte;
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+The shift \texttt{1u << (support[j] \& 0x7u)} is a shift by a secret amount:
+on the processors where this is a concern (\autoref{sec:variable_time_instructions}),
+the eight possible values have to be selected with masks.
+
+An alternative which gives an exactly uniform distribution is used by Classic McEliece:
+a list of $n$ elements, $w$ of which are marked, is paired with $n$ random integers
+and sorted according to them with a sorting network,
+i.e. with a sorting algorithm whose sequence of comparisons does not depend on the data~\cite{djbsort}
+(see \autoref{sec:code_based}).
+
+
+\section{Generation of matrices of given rank}
 \label{sec:gen_vector_with_given_rank}
-TODO: maybe to be put in another chapter...
+
+Rank-metric schemes need random matrices of a given rank $r$,
+or, equivalently, random subspaces of a given dimension.
+A random matrix with $\nrows$ rows and $\ncols$ columns and rank exactly $r$ can be obtained as the product
+\[
+    M = A \cdot B
+\]
+of a matrix $A$ with $\nrows$ rows and $r$ columns and a matrix $B$ with $r$ rows and $\ncols$ columns,
+both of rank $r$.
+If $A$ and $B$ are uniformly distributed among the matrices of rank $r$ of their size,
+then $M$ is uniformly distributed among the matrices of rank $r$:
+each such matrix has the same number of factorisations.
+
+\begin{lstlisting}[
+caption={Generation of a random binary matrix of given rank.}
+]
+random_matrix_of_rank(rows, cols, rank):
+
+repeat
+    A = random matrix with rows rows and rank columns
+until rank(A) = rank      // rank computed with to_row_echelon_form
+repeat
+    B = random matrix with rank rows and cols columns
+until rank(B) = rank
+
+// M = A * B: row i of M is the sum of the rows of B selected by row i of A
+for i = 0, ..., rows - 1
+    M[i] = 0
+    for j = 0, ..., rank - 1
+        mask = -((A[i] >> j) & 0x1u)
+        M[i] = M[i] ^ (B[j] & mask)
+
+return M
+\end{lstlisting}
+
+The two loops which reject the matrices of smaller rank have a variable number of iterations.
+This is acceptable, under two conditions.
+First, the rank has to be computed in constant time, with the algorithm of \autoref{sec:to_ref}:
+the only information which leaves the computation is the single bit \emph{accept or reject}.
+Second, each attempt has to use fresh randomness, independent from the previous attempts:
+then the rejected matrices tell nothing about the accepted one,
+and the number of attempts is independent of it.
+This is the general criterion for the rejection sampling of secret values,
+and it is the same which was violated in \autoref{sec:gen_vector_with_given_weight},
+where the randomness was derived from the secret message.
+The product $A \cdot B$ is computed with masks:
+all the rows of $B$ are read for each row of $A$.
+The library does not contain an implementation of this algorithm.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-\chapter{Polynomial rings [TODO]}
+\chapter{Polynomial rings}
 \label{sec:polynomial rings}
 
 {\itshape
-TODO: \\
-- multiplication with lazy reduction
-- inversion with constant time GCD
-- double circulant vs ideal codes
+This chapter covers the arithmetic of the polynomial rings used by lattice-based and code-based cryptography.
+The first part deals with the ring $\mathbb{Z}_q[x]/(x^n+1)$ of ML-KEM:
+the modular reductions of Montgomery and Barrett, which replace the division by $q$,
+the lazy reduction, and the multiplication with the number theoretic transform.
+The second part deals with the rings of binary polynomials modulo $x^n - 1$ of the quasi-cyclic codes,
+where the difficulty is the multiplication by a sparse polynomial.
 }
 
 \myminitoc
 
 
-\section{[TODO]}
+\section{The ring $\mathbb{Z}_q[x]/(x^n+1)$}
+\label{sec:negacyclic_ring}
+
+The elements of the ring $R_q = \mathbb{Z}_q[x]/(x^n+1)$ are the polynomials of degree less than $n$
+with coefficients modulo $q$.
+They are added coefficient by coefficient, and multiplied as polynomials,
+replacing $x^n$ with $-1$.
+As an illustrative example we use the parameters of ML-KEM~\cite{fips203}:
+$n = 256$ and $q = 3329$.
+
+\begin{lstlisting}[numbers=none]
+#define POLYNOMIAL_RING_DEGREE 256u
+#define POLYNOMIAL_RING_MODULUS 3329
+
+typedef struct {
+    int16_t coefficients[POLYNOMIAL_RING_DEGREE];
+} polynomial_ring_element_t;
+\end{lstlisting}
+
+The coefficients are stored as \emph{signed} 16-bit integers.
+A coefficient is a class modulo $q$, and it is not required to be in $[0, q)$:
+which representative is stored depends on the last operation, as explained below.
+
+In lattice-based schemes the secret key, the noise and the message are all elements of this ring:
+almost every coefficient which is handled is secret.
+
+
+\section{Reduction of the coefficients}
+\label{sec:coefficient_reduction}
+
+The reduction modulo $q$ is, by definition, the remainder of a division by $q$.
+The operator \texttt{\%} of C must not be used on secret values (\autoref{sec:variable_time_instructions}).
+Three techniques replace it.
+
+\subsection{Montgomery reduction}
+\label{sec:montgomery_reduction}
+
+The Montgomery reduction is the single-word version of the algorithm of \autoref{sec:montgomery}.
+Given an integer $a$ of 32 bits, it returns $a \cdot 2^{-16} \bmod q$.
+With $t = a \, q^{-1} \bmod 2^{16}$, the difference $a - t q$ is a multiple of $2^{16}$,
+and the division by $2^{16}$ is exact.
+
+\begin{lstlisting}[
+caption={Montgomery reduction modulo $q = 3329$.},
+label={lst:montgomery_reduce}
+]
+// q^(-1) mod 2^16, as a signed 16-bit integer
+#define POLYNOMIAL_RING_INVERSE_OF_MODULUS (-3327)
+
+// return a * 2^(-16) mod q, in the interval (-q, q), for |a| < q * 2^15
+int16_t polynomial_ring_montgomery_reduce(int32_t a) {
+    int16_t t;
+
+    // t = a * q^(-1) mod 2^16, so that a - t * q is a multiple of 2^16
+    t = (int16_t) ((int16_t) a * POLYNOMIAL_RING_INVERSE_OF_MODULUS);
+    t = (int16_t) ((a - (int32_t) t * POLYNOMIAL_RING_MODULUS) >> 16);
+    return t;
+}
+\end{lstlisting}
+
+The output is in the interval $(-q, q)$: with signed integers there is no final conditional subtraction.
+It is used after each multiplication of two coefficients.
+The factor $2^{-16}$ is compensated by keeping one of the two operands multiplied by $2^{16}$:
+this is the case of the constants of the number theoretic transform.
+
+\subsection{Barrett reduction}
+\label{sec:barrett_reduction}
+
+The Barrett reduction~\cite{barrett1986implementing} is used when no multiplication is involved,
+to bring a coefficient which has grown after some additions back to a small interval.
+The quotient $a / q$ is approximated by the product of $a$ with a precomputed approximation of $1/q$:
+\[
+    \left\lfloor \frac{a}{q} \right\rceil \approx \left\lfloor \frac{a \cdot v}{2^{26}} \right\rceil
+    \qquad\text{with}\qquad v = \left\lfloor \frac{2^{26}}{q} \right\rceil = 20159\,.
+\]
+The division by $q$ has become a multiplication and a shift.
+
+\begin{lstlisting}[
+caption={Barrett reduction modulo $q = 3329$.},
+label={lst:barrett_reduce}
+]
+// return a mod q, in the interval [-(q-1)/2, (q-1)/2]
+int16_t polynomial_ring_barrett_reduce(int16_t a) {
+    int16_t t;
+    // v = round(2^26 / q)
+    const int16_t v = ((1 << 26) + POLYNOMIAL_RING_MODULUS / 2) / POLYNOMIAL_RING_MODULUS;
+
+    // t = round(a / q)
+    t = (int16_t) (((int32_t) v * a + (1 << 25)) >> 26);
+    t = (int16_t) (t * POLYNOMIAL_RING_MODULUS);
+    return (int16_t) (a - t);
+}
+\end{lstlisting}
+
+The division which appears in the definition of \texttt{v} involves public constants only,
+and it is evaluated by the compiler.
+The tests of the library check the function on all the $2^{16}$ possible inputs.
+
+\subsection{Conditional addition of $q$}
+\label{sec:conditional_addition}
+
+The two reductions above return a representative which may be negative.
+When the canonical representative in $[0, q)$ is needed,
+for example before the compression of \autoref{sec:compression} or before the serialisation,
+$q$ is added to the negative values.
+The arithmetic shift of a negative 16-bit integer by 15 positions is a word of all ones:
+the mask comes for free.
+
+\begin{lstlisting}[
+caption={From the interval $(-q, q)$ to the interval $[0, q)$.},
+label={lst:to_positive}
+]
+// return a mod q, in the interval [0, q), for a in (-q, q)
+int16_t polynomial_ring_to_positive(int16_t a) {
+    // a >> 15 is all ones if a is negative, all zeros otherwise
+    return (int16_t) (a + ((a >> 15) & POLYNOMIAL_RING_MODULUS));
+}
+\end{lstlisting}
+
+\begin{remark}
+The C standard leaves the result of the right shift of a negative integer to the implementation.
+All the mainstream compilers implement it as an arithmetic shift, which replicates the sign bit,
+and the three listings of this section rely on it, as the reference implementations of ML-KEM and ML-DSA do.
+On a compiler which behaves differently, the shifts have to be rewritten.
+\end{remark}
+
+\subsection{Lazy reduction}
+\label{sec:lazy_reduction}
+
+Reducing after each addition is not necessary.
+A signed 16-bit integer can hold values up to $2^{15} > 9q$ in absolute value:
+several additions can be performed before the coefficients overflow.
+\emph{Lazy reduction} consists in keeping track of the bounds of the coefficients,
+and in reducing only when the bound is about to be exceeded.
+
+This is a performance technique, with two consequences for constant-time code.
+The first one is positive:
+the reductions are placed at fixed points of the algorithm,
+decided once and for all from the worst-case bounds,
+and never by looking at the actual value of a coefficient.
+The second one is a warning:
+a bound which is wrong leads to an overflow for some rare inputs only,
+which the tests with random inputs are unlikely to find.
+In the number theoretic transform of the next section, the bound grows by $q$ at each of the 7 layers:
+starting from coefficients smaller than $q$ in absolute value, the output is bounded by $8q < 2^{15}$,
+and no reduction of the sums is needed inside the transform.
+The tests of the library check this bound.
+
+
+\section{Multiplication}
+\label{sec:polynomial_multiplication}
+
+\subsection{School book method}
+
+The school book multiplication computes the $n^2$ products of the coefficients,
+and uses $x^n = -1$ to fold the upper half of the result onto the lower one, with a change of sign.
+It is the two-nested-loops analogue of \autoref{sec:school_book}, with integer coefficients,
+and it is naturally constant time:
+all the pairs of coefficients are multiplied, whatever their value.
+The implementation of the library, \texttt{polynomial\_ring\_mul\_schoolbook},
+is used as a reference in the tests.
+
+An implementation which skips the products by the coefficients which are zero is not constant time.
+The temptation is real, because the secret polynomials of lattice-based schemes have many small or zero coefficients.
+
+\subsection{Number theoretic transform}
+\label{sec:ntt}
+
+The number theoretic transform (NTT) is the analogue of the fast Fourier transform over a finite field.
+Since $q - 1 = 3328 = 2^8 \cdot 13$, the field $\mathbb{Z}_q$ contains a primitive 256-th root of unity, $\zeta = 17$,
+and the polynomial $x^{256} + 1$ factors into 128 polynomials of degree 2,
+\[
+    x^{256} + 1 = \prod_{i=0}^{127} \left(x^2 - \zeta^{2 \mathrm{br}(i) + 1}\right)\,,
+\]
+where $\mathrm{br}(i)$ is the integer obtained by reversing the 7 bits of $i$.
+The NTT maps a polynomial to its 128 remainders modulo these factors.
+In this representation, the product of two polynomials is computed factor by factor:
+128 products of polynomials of degree 1, instead of $256^2$ products of coefficients.
+
+The transform is computed in 7 layers.
+Each layer splits the polynomials modulo $x^{2l} - \zeta^{2k}$
+into their remainders modulo $x^{l} - \zeta^{k}$ and $x^{l} + \zeta^{k}$,
+with $l$ multiplications by $\zeta^k$, $l$ additions and $l$ subtractions:
+the \emph{butterflies}.
+
+\begin{lstlisting}[
+caption={Number theoretic transform.},
+label={lst:ntt}
+]
+// in-place number theoretic transform
+// input in standard order, output in bit-reversed order
+// if the input coefficients are bounded by q in absolute value, the output ones are bounded by 8q
+uint8_t polynomial_ring_ntt(polynomial_ring_element_t *a) {
+    uint16_t length, start, j, k = 1;
+    int16_t t, zeta;
+
+    for (length = 128; length >= 2; length >>= 1u) {
+        for (start = 0; start < POLYNOMIAL_RING_DEGREE; start = j + length) {
+            zeta = polynomial_ring_zetas[k++];
+            for (j = start; j < start + length; ++j) {
+                // Cooley-Tukey butterfly, without any modular reduction of the sum and of the difference
+                t = polynomial_ring_coefficient_mul(zeta, a->coefficients[j + length]);
+                a->coefficients[j + length] = (int16_t) (a->coefficients[j] - t);
+                a->coefficients[j] = (int16_t) (a->coefficients[j] + t);
+            }
+        }
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+From the point of view of this book, the NTT is a friendly algorithm.
+\begin{itemize}
+	\item The three nested loops depend on the public parameters only.
+	\item The table \texttt{polynomial\_ring\_zetas} contains the powers of $\zeta$, multiplied by $2^{16}$
+	      for the Montgomery reduction. It is indexed by the loop counter \texttt{k}, which is public:
+	      this lookup does not violate the second rule of \autoref{sec:three_rules}.
+	\item The only operation on the secret coefficients which is not an addition
+	      is the product \texttt{polynomial\_ring\_coefficient\_mul},
+	      a multiplication followed by the Montgomery reduction of \autoref{sec:montgomery_reduction}.
+\end{itemize}
+The inverse transform, \texttt{polynomial\_ring\_inverse\_ntt}, runs through the layers in the opposite order,
+and has the same properties.
+
+The complete multiplication is shown in \autoref{lst:polynomial_ring_mul}.
+
+\begin{lstlisting}[
+caption={Multiplication modulo $x^n+1$ with the number theoretic transform.},
+label={lst:polynomial_ring_mul}
+]
+// c = a * b mod (x^n + 1), with the number theoretic transform
+// the coefficients of a and b have to be in (-q, q); the coefficients of c are in [0, q)
+uint8_t polynomial_ring_mul(polynomial_ring_element_t *c, const polynomial_ring_element_t *a, const polynomial_ring_element_t *b) {
+    polynomial_ring_element_t a_ntt = *a, b_ntt = *b;
+
+    polynomial_ring_ntt(&a_ntt);
+    polynomial_ring_ntt(&b_ntt);
+    polynomial_ring_reduce(&a_ntt);
+    polynomial_ring_reduce(&b_ntt);
+    polynomial_ring_mul_ntt_domain(c, &a_ntt, &b_ntt);
+    // the factor 2^16 of the inverse transform cancels the factor 2^(-16) of the product
+    polynomial_ring_inverse_ntt(c);
+    polynomial_ring_to_canonical(c);
+    return SUCCESS;
+}
+\end{lstlisting}
+
+The tests of the library check that this function and the school book method return the same polynomial.
+
+\begin{remark}
+Constant time is not the whole story for the NTT.
+Since it processes the secret key in a very regular way,
+it is a favourite target of the attacks which measure the power consumption,
+and the implementations for embedded devices protect it with masking.
+This is outside the scope of this book.
+\end{remark}
+
+
+\section{Binary polynomials modulo $x^n - 1$}
+\label{sec:cyclic_ring}
+
+Code-based schemes such as HQC and BIKE work in the ring $GF(2)[x]/(x^n - 1)$.
+Its elements are binary polynomials of degree less than $n$, i.e. vectors of $n$ bits.
+Addition is the bitwise XOR, as in \autoref{sec:addition},
+and the multiplication by $x$ is a cyclic rotation of the bits, since $x^n = 1$.
+In the real schemes $n$ is a prime of several thousand or tens of thousands of bits;
+as an illustrative example we use $n = 61$, so that an element fits in a 64-bit word.
+
+\subsection{Double circulant and ideal codes}
+\label{sec:double_circulant}
+
+The multiplication by a fixed polynomial $h$ is a linear map,
+whose matrix is \emph{circulant}: each row is the cyclic rotation of the previous one.
+A circulant matrix is described by its first row only,
+and the product of a vector by the matrix is a product of two polynomials.
+A \emph{double circulant} code is a code with a parity-check matrix of the form $(I \mid H)$,
+where $I$ is the identity matrix and $H$ is circulant:
+it is described by the single polynomial $h$, and its syndrome is computed as $e_0 + h \cdot e_1$.
+This is the structure used by HQC and BIKE, and the reason why their keys are small.
+
+Replacing the modulus $x^n - 1$ with another polynomial $P$ of degree $n$ gives the \emph{ideal} codes.
+The matrix of the multiplication by $h$ modulo $P$ is no longer circulant, but it is still described by $h$ alone.
+The rank-metric scheme ROLLO uses ideal codes over an extension field,
+with an irreducible modulus~\cite{aguilar2020constant}.
+From the implementation point of view the difference is in the reduction:
+modulo $x^n - 1$ the reduction is a rotation,
+modulo a sparse polynomial $P$ it is the reduction of \autoref{sec:reduction}.
+In both cases the reduction is a fixed sequence of shifts and XORs, and it is constant time.
+
+\subsection{Multiplication}
+\label{sec:cyclic_multiplication}
+
+\autoref{lst:cyclic_mul} is the cyclic version of \autoref{lst:multiply_16_bits_elements}:
+all the coefficients of $b$ are scanned, and for each of them a rotation of $a$
+is added to the result or not, by means of a mask.
+
+\begin{lstlisting}[
+caption={Multiplication of binary polynomials modulo $x^{61}-1$.},
+label={lst:cyclic_mul}
+]
+// return a * b mod (x^61 - 1), for binary polynomials a and b of degree less than 61
+uint64_t polynomial_ring_cyclic_mul(uint64_t a, uint64_t b) {
+    uint64_t result = 0;
+    uint64_t mask;
+
+    for (uint8_t i = 0; i < POLYNOMIAL_RING_CYCLIC_DEGREE; ++i) {
+        mask = 0ull - ((b >> i) & 0x1ull);
+        result ^= a & mask;
+        // a = a * x mod (x^61 - 1), i.e. a rotation of the 61 coefficients
+        a = ((a << 1u) | (a >> (POLYNOMIAL_RING_CYCLIC_DEGREE - 1u))) & POLYNOMIAL_RING_CYCLIC_MASK;
+    }
+    return result;
+}
+\end{lstlisting}
+
+In HQC and BIKE one of the two factors is always \emph{sparse}:
+it has a few tens or hundreds of nonzero coefficients out of tens of thousands, and it is secret.
+A sparse polynomial is naturally stored as the list of the positions of its nonzero coefficients,
+and the natural multiplication adds to the result one rotation of the dense factor for each position:
+\begin{lstlisting}[numbers=none,frame=none]
+for i = 0, ..., weight - 1
+    result = result ^ rotate(a, support[i])
+\end{lstlisting}
+This is much faster than \autoref{lst:cyclic_mul}, and it is not constant time.
+The library implements it only as a reference for the tests, in the function
+\begin{center}
+\texttt{polynomial\_ring\_cyclic\_mul\_sparse\_not\_constant\_time}.
+\end{center}
+For a polynomial of several words, the rotation by a secret amount is a sequence of memory accesses
+at secret offsets: the positions of the nonzero coefficients of the secret key leak through the cache.
+
+The implementations which claim to be constant time follow one of two approaches.
+\begin{itemize}
+	\item Forget the sparsity, and use a dense multiplication:
+	      \autoref{lst:cyclic_mul} for small sizes, the Karatsuba method of \autoref{sec:karatsuba}
+	      on top of the carryless multiplication instruction of the processor for the real sizes.
+	\item Keep the sparse representation, and make the rotation constant time:
+	      the amount of the rotation is decomposed in binary,
+	      and for each bit a rotation by a fixed power of two is computed on the whole polynomial
+	      and selected with a mask.
+\end{itemize}
+
+\subsection{Inversion}
+\label{sec:cyclic_inversion}
+
+The key generation of BIKE inverts a secret polynomial in $GF(2)[x]/(x^n - 1)$.
+The two families of algorithms of \autoref{sec:inversion} apply.
+The exponentiation needs an exponent adapted to the structure of the ring,
+and an addition chain in which most of the operations are repeated squarings,
+which in this ring are permutations of the coefficients.
+The constant-time gcd of \autoref{sec:gcd_inversion} applies without changes:
+\autoref{lst:binary_field_gcd_inv} works for every modulus with constant term 1,
+once the reversed modulus and the number $2n - 1$ of division steps are replaced.
+The same algorithm, with coefficients modulo 3 or modulo $q$ instead of modulo 2,
+is used for the key generation of the NTRU-based schemes~\cite{bernstein2019fast}.
+In all these cases the classical extended Euclidean algorithm must be avoided:
+its execution time depends on the degrees of the intermediate polynomials.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-\chapter{Lattices [TODO]}
+\chapter{Lattices}
 \label{sec:lattices}
 
 {\itshape
-TODO: brief summary of the chapter
+This chapter covers the operations of lattice-based schemes which are not ring arithmetic:
+the sampling of the small secret values, the compression of the coefficients
+and the encoding of the messages.
+They are simple operations, a few lines of code each,
+and they are the place where the timing vulnerabilities of the implementations of ML-KEM have been found.
 }
 
 \myminitoc
 
+Lattice-based schemes hide a secret behind a small random error.
+In the \emph{learning with errors} problem, the public key is a pair
+\[
+    (A,\; t = A s + e)
+\]
+where $A$ is a public matrix with entries in the ring of \autoref{sec:negacyclic_ring},
+and $s$, $e$ are vectors with \emph{small} coefficients.
+The secret key is $s$; the error $e$ is discarded after the key generation,
+but it is as sensitive as the key, since $s$ can be computed from it.
+The same holds for the small vectors generated during the encryption.
+The operations of this chapter act on these secret values.
 
-\section{[TODO]}
 
-TODO: 
+\section{Sampling}
+\label{sec:sampling}
+
+\subsection{Centered binomial distribution}
+\label{sec:cbd}
+
+ML-KEM samples its small coefficients from the centered binomial distribution with parameter $\eta$:
+a coefficient is the difference of two sums of $\eta$ random bits,
+\[
+    (b_1 + \cdots + b_\eta) - (b_{\eta+1} + \cdots + b_{2\eta})\,,
+\]
+which takes the values in $[-\eta, \eta]$ with a bell-shaped distribution.
+This distribution was chosen because it is easy to sample without leaks:
+it requires a fixed number of random bits, and only additions.
+
+\autoref{lst:cbd} shows the case $\eta = 2$.
+The sums of the pairs of bits are computed for a whole 32-bit word at once,
+by adding the bits in the even positions to the ones in the odd positions.
+
+\begin{lstlisting}[
+caption={Sampling from the centered binomial distribution with $\eta = 2$.},
+label={lst:cbd}
+]
+uint8_t lattice_sample_centered_binomial(polynomial_ring_element_t *a, const uint8_t random_bytes[LATTICE_CENTERED_BINOMIAL_RANDOM_BYTE_SIZE]) {
+    uint32_t t, d;
+    int16_t x, y;
+
+    for (uint16_t i = 0; i < POLYNOMIAL_RING_DEGREE / 8; ++i) {
+        // load 32 random bits
+        t = (uint32_t) random_bytes[4 * i]
+            | ((uint32_t) random_bytes[4 * i + 1] << 8u)
+            | ((uint32_t) random_bytes[4 * i + 2] << 16u)
+            | ((uint32_t) random_bytes[4 * i + 3] << 24u);
+        // add the bits in pairs: each pair of bits of d contains b_(2k) + b_(2k+1)
+        d = t & 0x55555555u;
+        d += (t >> 1u) & 0x55555555u;
+
+        for (uint8_t j = 0; j < 8; ++j) {
+            x = (int16_t) ((d >> (4u * j)) & 0x3u);
+            y = (int16_t) ((d >> (4u * j + 2u)) & 0x3u);
+            a->coefficients[8 * i + j] = (int16_t) (x - y);
+        }
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+A tempting alternative is a table of 16 entries indexed by the four random bits:
+it would be a lookup at a secret index (\autoref{sec:lookuptable}).
+
+\subsection{Discrete Gaussian distribution}
+\label{sec:gaussian_sampling}
+
+Other schemes, such as FrodoKEM and FN-DSA, need a discrete Gaussian distribution:
+the probability of the integer $k$ is proportional to $\exp(-k^2 / 2\sigma^2)$.
+The standard method for a fixed $\sigma$ is the inversion of the cumulative distribution:
+a table contains the probabilities $\Pr[|X| \leq k]$ for $k = 0, 1, 2, \ldots$,
+a uniform random number $u$ is generated, and the sample is the first $k$
+for which the entry of the table is not smaller than $u$.
+
+The textbook implementation searches the table, with a linear or a binary search,
+and stops as soon as the entry is found.
+The number of iterations of a linear search is the absolute value of the sample:
+the execution time reveals the secret.
+A binary search has a fixed number of steps, but it reads the table at secret-dependent positions.
+
+\autoref{lst:gaussian} scans the whole table and \emph{counts} the entries which are smaller than $u$,
+with the comparison of \autoref{sec:greater_than}.
+The sign is given by one more random bit, and is applied with a conditional negation.
+
+\begin{lstlisting}[
+caption={Sampling from a discrete Gaussian distribution.},
+label={lst:gaussian}
+]
+// Cumulative distribution table of the discrete Gaussian distribution of standard deviation 2.8,
+// with 15 bits of precision: the entry k is round(2^15 * Pr[|X| <= k]) - 1.
+static const uint16_t lattice_gaussian_table[LATTICE_GAUSSIAN_TABLE_SIZE] = {
+        4668, 13428, 20663, 25923, 29289, 31185, 32125, 32535, 32692, 32746, 32762, 32766, 32767
+};
+
+int16_t lattice_sample_gaussian(uint16_t random_bits) {
+    uint16_t sign = random_bits & 0x1u;
+    uint16_t uniform = random_bits >> 1u;
+    uint16_t sample = 0;
+
+    // sample = number of entries of the table which are smaller than the 15 uniform bits.
+    // The subtraction is negative, as a 16-bit integer, exactly when table[i] < uniform.
+    for (uint8_t i = 0; i < LATTICE_GAUSSIAN_TABLE_SIZE; ++i)
+        sample += (uint16_t) (lattice_gaussian_table[i] - uniform) >> 15u;
+
+    // if sign = 1 then sample = -sample
+    sample = (uint16_t) (((uint16_t) (0u - sign) ^ sample) + sign);
+    return (int16_t) sample;
+}
+\end{lstlisting}
+
+The table of the listing has been computed for this book, with a precision of 15 bits,
+to keep the example small: it is not the table of any standardised scheme,
+and such a low precision would not be enough for a real one.
+The tests of the library evaluate the function on all the $2^{16}$ inputs,
+and check that it agrees with the variable-time search,
+that the distribution is symmetric and that its variance is the expected one.
+
+When the standard deviation is not fixed, or is large, a table is not enough.
+This is the case of FN-DSA, discussed in \autoref{sec:fndsa}.
+
+\subsection{Uniform sampling by rejection}
+\label{sec:uniform_sampling}
+
+The public matrix $A$ has coefficients uniformly distributed in $[0, q)$.
+They are generated by \emph{rejection sampling}:
+12-bit integers are extracted from the output of an extendable output function,
+and the ones which are not smaller than $q$ are discarded.
+The number of iterations varies.
+This is not a problem, because the matrix $A$ is public:
+everything which can be learnt from the timing can be computed from the public key.
+This is an instance of the general principle of \autoref{sec:secret_public}:
+only the dependencies on \emph{secret} values matter.
+
+The situation is different when the values are secret.
+We have seen an example in \autoref{sec:gen_vector_with_given_weight},
+and another one is the signing algorithm of ML-DSA, discussed in \autoref{sec:mldsa}.
+
+
+\section{Compression}
+\label{sec:compression}
+
+ML-KEM reduces the size of its ciphertexts by discarding the low-order bits of the coefficients.
+A coefficient $x \in [0, q)$ is compressed to $d$ bits as
+\[
+    \mathrm{Compress}_d(x) = \left\lfloor \frac{2^d}{q} \, x \right\rceil \bmod 2^d
+\]
+and decompressed as
+\[
+    \mathrm{Decompress}_d(y) = \left\lfloor \frac{q}{2^d} \, y \right\rceil \,.
+\]
+The decompression divides by a power of two: it is a multiplication, an addition and a shift.
+The compression divides by $q$.
+
+\subsection{The division by $q$}
+\label{sec:kyberslash}
+
+The reference implementation of Kyber computed the compression as it is written in the specification:
+\begin{lstlisting}[numbers=none,frame=none]
+t = (((uint32_t) x << d) + KYBER_Q / 2) / KYBER_Q;
+\end{lstlisting}
+Here \texttt{KYBER\_Q} is a constant, and the authors expected the compiler
+to replace the division with a multiplication and a shift, as compilers usually do.
+But the C language gives no such guarantee.
+Depending on the compiler, on the optimisation options and on the target processor,
+the statement is compiled into a division instruction,
+whose execution time depends on the value of the numerator,
+which is derived from a secret:
+in the decapsulation, from the message, and through it from the secret key.
+
+This is the \emph{KyberSlash} vulnerability~\cite{bernstein2025kyberslash}.
+The division appeared in two places:
+in the decoding of the message from a polynomial (KyberSlash1),
+and in the compression of the ciphertext during the re-encryption (KyberSlash2).
+The authors demonstrated the recovery of the secret key on a Raspberry Pi 2 and on an Arm Cortex-M4,
+within minutes for the second variant and within a few hours for the first one.
+Many libraries derived from the reference implementation were affected, and have been patched.
+
+The lesson goes beyond Kyber:
+\emph{the source code contained no branch, no table lookup and no loop with a secret bound.
+The leak was in a single arithmetic operator.}
+On the machine used to prepare this book (an x86-64 processor, with Apple Clang 21),
+the function \texttt{lattice\_compress\_not\_constant\_time} below is compiled into a division instruction
+when the optimisations are disabled, and into a multiplication at the levels \texttt{-Os}, \texttt{-O2} and \texttt{-O3}:
+the same source code is vulnerable or not depending on an option of the compiler.
+
+\subsection{Compression without division}
+
+The solution is to do by hand what the compiler was expected to do.
+The rounded quotient is first rewritten as a floor,
+\[
+    \left\lfloor \frac{2^d x}{q} \right\rceil = \left\lfloor \frac{2^{d+1} x + q}{2q} \right\rfloor\,,
+\]
+and the division by the constant $2q$ is replaced by a multiplication by an approximation of $2^{34}/2q$,
+followed by a shift by 34 positions.
+The approximation has to be good enough to give the exact quotient for all the possible numerators.
+
+\begin{lstlisting}[
+caption={Compression and decompression without division.},
+label={lst:compress}
+]
+// floor(2^34 / (2 * q)) + 1
+#define LATTICE_COMPRESS_MULTIPLIER 2580335ull
+#define LATTICE_COMPRESS_SHIFT 34u
+
+// return round(2^d * x / q) mod 2^d, for x in [0, q) and 1 <= d <= 11, without any division
+uint16_t lattice_compress(uint16_t x, uint8_t d) {
+    // round(2^d * x / q) = floor((2^(d+1) * x + q) / (2 * q))
+    uint64_t numerator = ((uint64_t) x << (d + 1u)) + POLYNOMIAL_RING_MODULUS;
+
+    // the division by the constant 2q is replaced by a multiplication and a shift:
+    // the result is exact for all the numerators smaller than 2^24
+    numerator = (numerator * LATTICE_COMPRESS_MULTIPLIER) >> LATTICE_COMPRESS_SHIFT;
+    return (uint16_t) (numerator & ((1u << d) - 1u));
+}
+
+// same as lattice_compress, but using the division operator of C.
+// NOT CONSTANT TIME
+uint16_t lattice_compress_not_constant_time(uint16_t x, uint8_t d) {
+    uint32_t numerator = ((uint32_t) x << d) + POLYNOMIAL_RING_MODULUS / 2;
+
+    return (uint16_t) ((numerator / POLYNOMIAL_RING_MODULUS) & ((1u << d) - 1u));
+}
+
+// return round(q * y / 2^d), for y in [0, 2^d) and 1 <= d <= 11
+// the division by a power of two is a shift
+uint16_t lattice_decompress(uint16_t y, uint8_t d) {
+    return (uint16_t) (((uint32_t) y * POLYNOMIAL_RING_MODULUS + (1u << (d - 1u))) >> d);
+}
+\end{lstlisting}
+
+A constant of this kind must never be trusted without a proof or an exhaustive check.
+Here the set of the inputs is small:
+the tests of the library compare the two functions for all the 3329 values of $x$ and for all the values of $d$ from 1 to 11.
+The patched reference implementation of ML-KEM uses a different constant for each value of $d$,
+chosen so that the product fits in 32 bits when possible.
+
+The input of the compression has to be the canonical representative in $[0, q)$:
+the conversion of \autoref{sec:conditional_addition} comes first.
+
+
+\section{Message encoding}
+\label{sec:message_encoding}
+
+In ML-KEM, a message of 256 bits is encoded as a polynomial:
+the bit 0 becomes the coefficient 0, and the bit 1 becomes the coefficient $\lceil q/2 \rceil = 1665$,
+the farthest from 0 modulo $q$.
+After the decryption, each coefficient is affected by a small noise,
+and it is decoded as 1 if it is closer to $q/2$ than to 0.
+The decoding is the compression of \autoref{sec:compression} with $d = 1$:
+this is where KyberSlash1 was.
+
+The encoding is a selection between two constants, controlled by a secret bit.
+It is written with a mask:
+
+\begin{lstlisting}[
+caption={Encoding and decoding of a message.},
+label={lst:message_encoding}
+]
+// each bit of the message is encoded as the coefficient 0 (bit 0) or (q+1)/2 (bit 1)
+uint8_t lattice_message_to_polynomial(polynomial_ring_element_t *a, const uint8_t message[LATTICE_MESSAGE_BYTE_SIZE]) {
+    uint32_t mask;
+
+    for (uint16_t i = 0; i < LATTICE_MESSAGE_BYTE_SIZE; ++i) {
+        for (uint8_t j = 0; j < 8; ++j) {
+            // the value barrier inside utils_mask_uint32_t prevents the compiler from
+            // recognising that the mask is all zeros or all ones, and from emitting a branch
+            mask = utils_mask_uint32_t((uint32_t) (message[i] >> j) & 0x1u);
+            a->coefficients[8 * i + j] = (int16_t) (mask & ((POLYNOMIAL_RING_MODULUS + 1) / 2));
+        }
+    }
+    return SUCCESS;
+}
+
+// each coefficient, in [0, q), is decoded as the bit 1 if it is closer to (q+1)/2 than to 0
+uint8_t lattice_polynomial_to_message(uint8_t message[LATTICE_MESSAGE_BYTE_SIZE], const polynomial_ring_element_t *a) {
+    for (uint16_t i = 0; i < LATTICE_MESSAGE_BYTE_SIZE; ++i) {
+        message[i] = 0;
+        for (uint8_t j = 0; j < 8; ++j)
+            message[i] |= (uint8_t) (lattice_compress((uint16_t) a->coefficients[8 * i + j], 1) << j);
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+The reference implementation of Kyber contained the same loop, with the mask computed as
+\texttt{mask = -(int16\_t)((msg[i] >> j) \& 1)}.
+In June 2024 it was reported that several versions of Clang, for some combinations of options,
+recognised that the mask could only be all zeros or all ones,
+and compiled the loop into a conditional jump on each bit of the message.
+The resulting timing difference was enough to recover the secret key of ML-KEM-512 in a few minutes:
+this is the \emph{Clangover} attack~\cite{purnal2024clangover}, registered as CVE-2024-37880.
+
+The source code was constant time, according to all the rules of \autoref{sec:three_rules}.
+The fix consists in hiding the nature of the mask from the compiler,
+with a value barrier (\autoref{sec:compiler}) or by moving the selection to a separate function which is not inlined.
+In \autoref{lst:message_encoding} the barrier is inside \texttt{utils\_mask\_uint32\_t}.
+Even so, the only way to know what the compiler did is to look at the binary:
+see \autoref{sec:verification}.
