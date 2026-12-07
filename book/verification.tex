@@ -1,0 +1,263 @@
+\chapter{Verifying constant-time code}
+\label{sec:verification}
+
+{\itshape
+The previous chapters explain how to write code which is constant time.
+This chapter explains how to check that it is, after the compiler has transformed it
+and on the processor on which it runs.
+It describes what can be claimed at each level, the three families of tools,
+and a procedure which can be applied to a library such as the one of this book.
+}
+
+\myminitoc
+
+
+\section{What is being verified}
+\label{sec:verification_levels}
+
+``This code is constant time'' can mean three different things.
+
+\begin{description}
+	\item[At the level of the source.]
+	      The source code obeys the three rules of \autoref{sec:three_rules}.
+	      This can be established by reading the code, and it is what the first two parts of this book are about.
+	      It is necessary, and it is not sufficient:
+	      KyberSlash and Clangover were both in code which satisfied the rules, or appeared to (\autoref{sec:mlkem_vulnerabilities}).
+	\item[At the level of the binary.]
+	      The machine code produced by a given compiler, with given options, for a given processor family,
+	      obeys the three rules.
+	      This is a property of a \emph{build}, and not of the source code:
+	      it has to be established again for each compiler, version, set of options and target.
+	\item[At the level of the hardware.]
+	      The instructions of the binary take a time which does not depend on their operands
+	      on the processor where they run.
+	      This relies on the documentation of the vendor (\autoref{sec:variable_time_instructions}),
+	      and, when the documentation requires it, on a mode of the processor being enabled.
+\end{description}
+
+A realistic goal for a library is the second level, for the builds which are released,
+together with a list of the instructions which are assumed to be constant time.
+
+
+\section{Reading the assembly}
+\label{sec:reading_assembly}
+
+For a small function the binary can be inspected by hand.
+The compiler is asked to produce the assembly instead of the object file (\texttt{-S}),
+or the object file is disassembled (\texttt{objdump -d}).
+Compiler Explorer (\url{https://godbolt.org/}) shows the output of many compilers side by side.
+
+What to look for, in the functions which handle secrets:
+\begin{itemize}
+	\item conditional jumps: on x86, the instructions whose name begins with \texttt{j} other than \texttt{jmp};
+	      on Arm, \texttt{b.}\emph{cond}, \texttt{cbz}, \texttt{cbnz}, \texttt{tbz}, \texttt{tbnz}.
+	      The jumps which close the loops with a public number of iterations are expected;
+	      every other one has to be traced back to the value it tests;
+	\item division instructions: \texttt{div} and \texttt{idiv} on x86, \texttt{udiv} and \texttt{sdiv} on Arm,
+	      and the calls to the division routines of the runtime library, such as \texttt{\_\_udivsi3},
+	      on the processors which have no division instruction;
+	\item calls to functions of the standard library which the compiler may have introduced, such as \texttt{memcmp};
+	\item memory accesses whose address is computed from a secret.
+\end{itemize}
+
+As an example, the two compression functions of \autoref{lst:compress} were compiled
+for x86-64 with Apple Clang 21, at four optimisation levels.
+The division-free function never contains a division instruction.
+The function which uses the operator \texttt{/} contains one at \texttt{-O0},
+and none at \texttt{-Os}, \texttt{-O2} and \texttt{-O3}, where the compiler replaces it with a multiplication.
+With other compilers and other targets the outcome is different~\cite{bernstein2025kyberslash}:
+this is precisely why the operator cannot be trusted.
+
+Reading the assembly does not scale to a library, and it has to be repeated at each change.
+The rest of the chapter is about tools.
+A list of more than thirty of them is maintained at~\cite{cttools};
+they fall in three families.
+
+
+\section{Dynamic analysis}
+\label{sec:dynamic_analysis}
+
+A dynamic tool runs the code, and observes what happens to the secrets during the execution.
+
+The idea of \emph{ctgrind}~\cite{langley2010ctgrind} is to reuse a tool which already exists.
+Valgrind's memory checker tracks, bit by bit, which values are \emph{uninitialised},
+and it reports an error when a conditional jump or the address of a memory access depends on an uninitialised value.
+These are exactly the first two rules of \autoref{sec:three_rules}, with ``uninitialised'' in place of ``secret''.
+It is therefore enough to tell Valgrind that the secrets are uninitialised memory:
+\begin{lstlisting}[numbers=none,frame=none]
+#include <valgrind/memcheck.h>
+
+uint8_t secret_key[32];
+generate_key(secret_key);
+
+VALGRIND_MAKE_MEM_UNDEFINED(secret_key, sizeof(secret_key));    // mark as secret
+function_under_test(output, secret_key, public_input);
+VALGRIND_MAKE_MEM_DEFINED(output, sizeof(output));              // declassify
+\end{lstlisting}
+The program is then run under Valgrind, and every report of the form
+\emph{conditional jump or move depends on uninitialised value(s)}
+is a potential violation, with the stack of the calls which led to it.
+The values which become public, such as a ciphertext or the accept/reject bit of a rejection sampler,
+have to be \emph{declassified} explicitly, otherwise their legitimate use is reported.
+
+This method, with small variations, is the most widely used in practice.
+It works on the binary, so it sees what the compiler did.
+It does not see the third rule: for Valgrind, a division is an instruction like any other.
+The authors of KyberSlash~\cite{bernstein2025kyberslash} patched Valgrind to report
+the variable-time instructions executed on secret data as well.
+
+The limitation is the one of all dynamic tools:
+only the paths which are executed are checked.
+A violation in a branch which is taken for rare inputs only, such as a carry which propagates through all the words,
+is found only if the test inputs exercise it.
+
+
+\section{Statistical analysis}
+\label{sec:statistical_analysis}
+
+A statistical tool treats the code as a black box: it measures its execution time, and looks for a dependency on the inputs.
+\emph{dudect}~\cite{reparaz2017dude} is the reference example.
+\begin{enumerate}
+	\item Two classes of inputs are defined. Typically the first class contains a \emph{fixed} input,
+	      chosen to trigger a special case (for example the all-zero key),
+	      and the second class contains \emph{random} inputs.
+	\item The function is executed a large number of times, on inputs taken from the two classes in a random order,
+	      and each execution is timed with the cycle counter of the processor.
+	\item The two sets of measurements are compared with Welch's $t$-test.
+	      With means $\bar{x}_0, \bar{x}_1$, variances $s_0^2, s_1^2$ and sizes $n_0, n_1$, the statistic is
+	      \[
+	          t = \frac{\bar{x}_0 - \bar{x}_1}{\sqrt{\dfrac{s_0^2}{n_0} + \dfrac{s_1^2}{n_1}}}\,.
+	      \]
+	      A value of $|t|$ which keeps growing with the number of measurements, beyond a threshold such as 4.5,
+	      indicates that the two distributions are different: the execution time depends on the class.
+\end{enumerate}
+The largest measurements are discarded before the test, since they are dominated by the interrupts
+and by the other activities of the system.
+
+The strength of this method is that it measures the real thing:
+the actual time, on the actual processor, including the effects of the third rule,
+of the caches and of the micro-architecture, which the other methods do not see.
+It needs no model of the hardware, and no annotation of the code.
+
+Its weaknesses mirror its strength.
+A result which shows a difference is a proof of a leak;
+a result which shows none proves nothing: the leak may be smaller than the noise,
+or the fixed class may not trigger it.
+The outcome depends on the choice of the classes, which requires a guess about where the leak could be.
+And the measurements are slow and sensitive to the environment,
+which makes them difficult to run in a continuous integration pipeline.
+
+
+\section{Formal analysis}
+\label{sec:formal_analysis}
+
+A formal tool proves that \emph{no} execution violates the rules, for all the inputs.
+
+\emph{ct-verif}~\cite{almeida2016verifying} works on the intermediate representation of the LLVM compiler.
+It reduces the constant-time property to a safety property of a \emph{product program},
+which simulates two executions with the same public inputs and different secret inputs,
+and asserts that the two never diverge in their control flow and in the addresses they access.
+The assertion is then discharged by a general-purpose verifier.
+\emph{Binsec/Rel}~\cite{daniel2020binsec} applies a similar idea, with symbolic execution, directly to the binary:
+it can therefore find the violations introduced by the compiler,
+and it has been used to show that the same source is compiled into a constant-time binary or not,
+depending on the compiler and on its options.
+
+A formal proof is the strongest guarantee available, and it comes with conditions.
+A proof on the source or on the intermediate representation says nothing about the passes of the compiler which run afterwards.
+A proof on the binary covers one build.
+The tools need annotations which say what is secret, they may not support all the instructions or all the language features,
+and they do not scale to arbitrary code.
+A different route to the same goal is to write the cryptographic code in a language
+whose compiler is designed, and in some cases proved, to preserve the constant-time property,
+and which rejects the programs with secret-dependent branches at compile time.
+
+
+\section{Comparison}
+\label{sec:verification_comparison}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.2\textwidth}p{0.21\textwidth}p{0.21\textwidth}p{0.21\textwidth}}
+    \toprule
+    & Dynamic & Statistical & Formal \\
+    \midrule
+    Example & ctgrind~\cite{langley2010ctgrind} & dudect~\cite{reparaz2017dude} &
+    ct-verif~\cite{almeida2016verifying}, Binsec/Rel~\cite{daniel2020binsec} \\
+    Works on & binary & binary, on the real processor & intermediate representation or binary \\
+    Branches and memory accesses & yes, on the executed paths & indirectly & yes, on all the paths \\
+    Variable-time instructions & only with a patched tool & yes & depends on the model \\
+    Coverage & the test inputs & the two classes of inputs & all the inputs \\
+    A negative result means & no violation on the executed paths & no leak larger than the noise & proof, within the model \\
+    Effort & low & low to set up, high to interpret & high \\
+    \bottomrule
+\end{tabular}
+\caption{The three families of tools for the verification of constant-time code.}
+\label{tab:verification_comparison}
+\end{table}
+
+No tool covers everything, and the three families complement each other.
+The survey of~\cite{jancar2022they} found that the developers of cryptographic libraries
+know about timing attacks and care about them, and that most of them do not use any of these tools,
+mainly because of the effort required to set them up and to interpret their output.
+The tools based on Valgrind are the ones which are used most.
+
+
+\section{The compiler and the hardware, again}
+\label{sec:verification_compiler}
+
+The transformations of the compiler which break constant-time code (\autoref{sec:compiler})
+are the reason why the verification has to be done on the binary.
+A study of GCC and LLVM~\cite{geimer2025fun} traced the violations to a small number of optimisation passes,
+and showed that disabling these passes with the options of the compiler
+removes the violations without changing the source code, at a small cost in performance.
+This gives a second line of defence, which is cheap to adopt:
+build the cryptographic code with a fixed and documented set of options, and verify that build.
+Support inside the compiler, in the form of selection primitives with a guaranteed translation~\cite{trailofbits2025llvm},
+is a third one.
+
+At the level of the hardware, the implementation should:
+\begin{itemize}
+	\item state which instructions it assumes to be constant time
+	      (in this library: additions, subtractions, bitwise operations, shifts, and multiplications of 32-bit and 64-bit integers);
+	\item enable the data-independent timing mode of the processor, where it exists,
+	      before handling secrets~\cite{armdit,inteldoit};
+	\item avoid the instructions which the vendor does not list as data independent, in particular the divisions.
+\end{itemize}
+
+
+\section{A procedure}
+\label{sec:verification_procedure}
+
+The following procedure combines the techniques of this chapter.
+It can be applied to the library of this book, and to any library organised in the same way.
+
+\begin{enumerate}
+	\item \textbf{Classify.} For each function, write down which arguments are secret and which are public.
+	      Name the functions which are intentionally not constant time accordingly:
+	      in this library, with the suffix \texttt{\_not\_constant\_time}.
+	\item \textbf{Review the source} against the three rules of \autoref{sec:three_rules}.
+	      Search the code for the operators \texttt{/} and \texttt{\%},
+	      for the operators \texttt{\&\&}, \texttt{||} and \texttt{?:},
+	      for the array accesses, and for the loops whose bound is not a constant.
+	      For each occurrence, check that the operands are public.
+	\item \textbf{Test for correctness}, including the extreme values.
+	      The constant-time versions of the comparisons and of the reductions are easy to get wrong
+	      for the inputs which cause a carry or a borrow through all the words:
+	      the tests of this library compare each function with a simple variable-time reference,
+	      exhaustively when the set of the inputs is small (\autoref{sec:compression}, \autoref{sec:barrett_reduction})
+	      and on the boundary values otherwise.
+	\item \textbf{Run the tests under a dynamic tool} (\autoref{sec:dynamic_analysis}),
+	      with the secret inputs marked as secret, for each supported compiler and set of options.
+	\item \textbf{Inspect the assembly} of the functions which select between values or divide
+	      (\autoref{sec:reading_assembly}).
+	\item \textbf{Measure}, with a statistical tool (\autoref{sec:statistical_analysis}),
+	      the functions which are exposed to chosen inputs: decapsulation and signature.
+	\item \textbf{Repeat} at each change of the code, of the compiler or of its options.
+	      Steps 3 and 4 can be automated in a continuous integration pipeline.
+\end{enumerate}
+
+Of these steps, the library of this book currently performs the first three, and the fifth for the compression functions only.
+Its functions have not been checked with a dynamic, a statistical or a formal tool:
+as stated in \autoref{sec:summary}, the code is meant for study, and not for production.

@@ -76,6 +76,16 @@ static int x_hexdigit(int ch) {
     return -1;
 }
 
+// set the words from a hex string (most significant digit first), reading the digits from the last one.
+// The digits which are not in the string are set to zero.
+static void binary_field_words_from_hex_string(uint16_t *words, uint8_t number_of_words, const char *h, size_t length) {
+    for (uint8_t i = 0; i < number_of_words; ++i)
+        words[i] = 0;
+    for (size_t i = 0; i < length && i < 4u * number_of_words; ++i)
+        words[i / 4u] ^= (uint16_t) ((uint16_t) x_hexdigit(h[length - 1u - i]) << (4u * (i % 4u)));
+}
+
+// the input hex string must have length at most 6
 uint8_t binary_field_set_from_hex_string(binary_field_element_t *result, const char *h) {
 
     size_t l = strlen(h);
@@ -83,51 +93,22 @@ uint8_t binary_field_set_from_hex_string(binary_field_element_t *result, const c
         return 0;
     }
 
-    result->value[0] = (uint16_t) x_hexdigit((h[l-0-1]));
-    result->value[0] = result->value[0] ^ (uint16_t) ((uint16_t) x_hexdigit((h[l-1-1])) << 4u);
-    result->value[0] = result->value[0] ^ (uint16_t) ((uint16_t) x_hexdigit((h[l-2-1])) << 8u);
-    result->value[0] = result->value[0] ^ (uint16_t) ((uint16_t) x_hexdigit((h[l-3-1])) << 12u);
-
-    result->value[1] = (uint16_t) x_hexdigit((h[l-4-1]));
-    result->value[1] = result->value[1] ^ (uint16_t) ((uint16_t) x_hexdigit((h[l-5-1])) << 4u);
-    result->value[1] = result->value[1] ^ (uint16_t) ((uint16_t) x_hexdigit((h[l-6-1])) << 8u);
-//    result->value[1] = result->value[1] ^ (uint16_t) ((uint16_t) x_hexdigit((h[7])) << 12u);
-
+    binary_field_words_from_hex_string(result->value, 2, h, l);
     result->value[1] = result->value[1] & BINARY_FIELD_MASK_MOST_SIGNIFICANT_WORD;
 
     return 1;
 }
 
 
-// the input hex string must have length 12
+// the input hex string must have length at most 12
 uint8_t binary_field_double_set_from_hex_string(binary_field_double_element_t *result, const char *h) {
 
     size_t l = strlen(h);
-    if (l > BINARY_FIELD_ELEMENT_BYTE_SIZE * 2) {
+    if (l > BINARY_FIELD_ELEMENT_BYTE_SIZE * 4) {
         return 0;
     }
 
-    result->value[0] = (uint16_t) x_hexdigit((h[l-0-1]));
-    result->value[0] = result->value[0] ^ (uint16_t) ((uint16_t) x_hexdigit((h[l-1-1])) << 4u);
-    result->value[0] = result->value[0] ^ (uint16_t) ((uint16_t) x_hexdigit((h[l-2-1])) << 8u);
-    result->value[0] = result->value[0] ^ (uint16_t) ((uint16_t) x_hexdigit((h[l-3-1])) << 12u);
-
-    result->value[1] = (uint16_t) x_hexdigit((h[l-4-1]));
-    result->value[1] = result->value[1] ^ (uint16_t) ((uint16_t) x_hexdigit((h[l-5-1])) << 4u);
-    result->value[1] = result->value[1] ^ (uint16_t) ((uint16_t) x_hexdigit((h[l-6-1])) << 8u);
-    result->value[1] = result->value[1] ^ (uint16_t) ((uint16_t) x_hexdigit((h[l-7-1])) << 12u);
-
-    result->value[2] = (uint16_t) x_hexdigit((h[l-8-1]));
-    result->value[2] = result->value[1] ^ (uint16_t) ((uint16_t) x_hexdigit((h[l-9-1])) << 4u);
-    result->value[2] = result->value[1] ^ (uint16_t) ((uint16_t) x_hexdigit((h[l-10-1])) << 8u);
-    result->value[2] = result->value[1] ^ (uint16_t) ((uint16_t) x_hexdigit((h[l-11-1])) << 12u);
-
-//    result->value[3] = (uint16_t) x_hexdigit((h[4]));
-//    result->value[3] = result->value[1] ^ (uint16_t) ((uint16_t) x_hexdigit((h[5])) << 4u);
-//    result->value[3] = result->value[1] ^ (uint16_t) ((uint16_t) x_hexdigit((h[6])) << 8u);
-//    result->value[3] = result->value[1] ^ (uint16_t) ((uint16_t) x_hexdigit((h[7])) << 12u);
-
-//    result->value[1] = result->value[1] & BINARY_FIELD_MASK_MOST_SIGNIFICANT_WORD;
+    binary_field_words_from_hex_string(result->value, 4, h, l);
 
     return 1;
 }
@@ -710,9 +691,37 @@ uint8_t binary_field_mul(binary_field_element_t *c, const binary_field_element_t
     return SUCCESS;
 }
 
+// insert a zero bit between each pair of consecutive bits of a 16-bit word:
+// (b15 ... b1 b0) -> (0 b15 ... 0 b1 0 b0)
+static uint32_t binary_field_spread_bits(uint16_t word) {
+    uint32_t x = word;
+    x = (x | (x << 8u)) & 0x00FF00FFu;
+    x = (x | (x << 4u)) & 0x0F0F0F0Fu;
+    x = (x | (x << 2u)) & 0x33333333u;
+    x = (x | (x << 1u)) & 0x55555555u;
+    return x;
+}
+
+// c = a^2, as polynomials.
+// Squaring a binary polynomial is a linear operation: (sum a_i x^i)^2 = sum a_i x^(2i),
+// i.e. it is enough to insert a zero between each pair of consecutive coefficients.
+uint8_t binary_field_carryless_squaring(binary_field_double_element_t *c, const binary_field_element_t *a) {
+    uint32_t low = binary_field_spread_bits(a->value[0]);
+    uint32_t high = binary_field_spread_bits(a->value[1]);
+
+    c->value[0] = (uint16_t) low;
+    c->value[1] = (uint16_t) (low >> 16u);
+    c->value[2] = (uint16_t) high;
+    c->value[3] = (uint16_t) (high >> 16u);
+
+    return SUCCESS;
+}
+
 // c = a^2, in the field
 uint8_t binary_field_sqr(binary_field_element_t *c, const binary_field_element_t *a) {
-    binary_field_mul(c,a, a);
+    binary_field_double_element_t result;
+    binary_field_carryless_squaring(&result, a);
+    binary_field_red(c, &result);
     return SUCCESS;
 }
 
@@ -783,22 +792,28 @@ uint8_t binary_field_mul_generator(binary_field_element_t *c, const binary_field
 }
 
 //Compute c = a^d, for an integer d, using square and multiply method.
-// TODO: rework this function to constant time
+//The multiplication is always computed, and its result is kept or discarded with a mask,
+//so that the sequence of field operations does not depend on the exponent d.
 uint8_t binary_field_square_multiply(binary_field_element_t *c, const binary_field_element_t *a, uint32_t d) {
     binary_field_element_t temp1;
     binary_field_element_t temp2;
+    binary_field_element_t product;
+    uint16_t mask;
 
     //initialization
     binary_field_set_to_one(&temp1);
     binary_field_copy(&temp2, a);
 
     for (uint8_t i = 0; i <= BINARY_FIELD_DEGREE; i++) {
-        if (d & (1<<i)){
-            //multiply
-            binary_field_mul(&temp1,&temp1, &temp2);
+        //multiply (always)
+        binary_field_mul(&product, &temp1, &temp2);
+        //keep the product only if the i-th bit of d is 1
+        mask = (uint16_t) (0u - (uint16_t) ((d >> i) & 0x1u));
+        for (uint8_t j = 0; j < BINARY_FIELD_NUMBER_OF_WORDS; ++j) {
+            temp1.value[j] ^= (uint16_t) (mask & (uint16_t) (temp1.value[j] ^ product.value[j]));
         }
         //square
-        binary_field_sqr(&temp2,&temp2);
+        binary_field_sqr(&temp2, &temp2);
     }
     binary_field_copy(c, &temp1);
 
@@ -808,7 +823,7 @@ uint8_t binary_field_square_multiply(binary_field_element_t *c, const binary_fie
 // Compute c = a^-1, in the field using addition chain exponentiation
 //addition chain is [1, 2, 3, 6, 12, 24, 30, 60, 63, 126, 252, 504, 1008, 2016, 2046, 4092, 4095, 8190, 16380, 32760, 65520, 131040, 262080, 524160, 1048320, 2096640, 4193280, 8386560, 8388606]
 //chain length is 29
-// TODO: compute the number of operations: 22 squares and 6 multiplications
+// number of operations: 22 squares and 6 multiplications
 uint8_t binary_field_ac_inv(binary_field_element_t *c, const binary_field_element_t *a) {
     binary_field_element_t temp[ADDITION_CHAIN_LENGTH-2]={0}; // temp length is ADDITION_CHAIN_LENGTH-2 because there is no need to store a, and we send the result directly in c
 
@@ -845,8 +860,7 @@ uint8_t binary_field_ac_inv(binary_field_element_t *c, const binary_field_elemen
 }
 
 //inverse using square and multiply exponentiation: a^-1 = a^(2^23 - 2)
-// TODO: rework binary_field_square_multiply to constant time
-// TODO: compute the number of operations: 22 squares and 23 multiplications
+// number of operations: 24 squares and 24 multiplications (see binary_field_square_multiply)
 uint8_t binary_field_exponentiation_inv(binary_field_element_t *c, const binary_field_element_t *a) {
 
     binary_field_square_multiply(c, a, MULTIPLICATIVE_ORDER_GF_2_23-2);
@@ -854,82 +868,75 @@ uint8_t binary_field_exponentiation_inv(binary_field_element_t *c, const binary_
     return SUCCESS;
 }
 //take a binary field element a and returning its degree in deg
-// TODO: work it constant time
+//all the bits are scanned, and the degree is updated with a mask: deg(0) is defined as 0
 uint8_t binary_field_deg(uint8_t *deg, const binary_field_element_t *a) {
-    //first 16 bits
-    for (uint8_t i = 0; i <BINARY_FIELD_UNDERLYING_TYPE_BIT_SIZE ; ++i) {
-        if ((a->value[0])&(1<<i)){
-            *deg = i;
-        }
+    uint8_t result = 0;
+    uint8_t mask;
+
+    for (uint8_t i = 0; i < BINARY_FIELD_DEGREE; ++i) {
+        // all ones if the i-th coefficient of a is 1
+        mask = (uint8_t) (0u - binary_field_ith_coefficient(a, i));
+        // if the i-th coefficient is 1 then result = i
+        result = (uint8_t) ((uint8_t) (result & (uint8_t) ~mask) | (uint8_t) (i & mask));
     }
-    // Remaining bits
-    for (uint8_t i = 0; i <BINARY_FIELD_DEGREE - BINARY_FIELD_UNDERLYING_TYPE_BIT_SIZE ; ++i) {
-        if ((a->value[1])&(1<<i)){
-            *deg = i+BINARY_FIELD_UNDERLYING_TYPE_BIT_SIZE;
-        }
-    }
+    *deg = result;
 
     return SUCCESS;
 }
 
 //inverse using gcd
-// TODO: rework to constant time, read Fast constant-timegcd computation and modular inversionDaniel J. Bernstein & al
+//Constant-time extended gcd from "Fast constant-time gcd computation and modular inversion",
+//D. J. Bernstein and B.-Y. Yang, TCHES 2019(3).
+//The algorithm performs exactly 2*m-1 "division steps" on the reversed polynomials,
+//each step being a conditional swap followed by an elimination: no branch, no degree computation.
+//The inverse of zero is defined as zero.
 uint8_t binary_field_gcd_inv(binary_field_element_t *c, const binary_field_element_t *a) {
-    // TODO
-    /*INPUT: A nonzero binary polynomial a of degree at most m − 1.
-    OUTPUT: a−1 mod f .
-    1. u ← a, v ← f .
-    2. g1 ← 1, g2 ← 0.
-    3. While u 	= 1 do
-        3.1 j ← deg(u) − deg(v).
-        3.2 If j < 0 then: u ↔ v, g1 ↔ g2, j ← − j.
-        3.3 u ← u + z j v.
-        3.4 g1 ← g1 + z jg2.
-    4. Return(g1).*/
-    //f =x^23 + x^5 + 1 = 0x0000 0000 0100 0000 0000 0000 0001 0001
-    binary_field_element_t u;
-    binary_field_element_t v;
-    binary_field_element_t g1;
-    binary_field_element_t g2;
-    binary_field_element_t unity;
-    binary_field_element_t temp;
-    binary_field_element_t x_power_j;
-    uint8_t deg_u = 0;
-    uint8_t deg_v = 0;
-    uint8_t j = 0;
-    uint32_t word = 0;
+    // irreducible polynomial x^23 + x^5 + 1, with the order of the coefficients reversed
+    uint32_t f = 0x840001u;
+    uint32_t g = 0;
+    uint32_t v = 0;
+    uint32_t r = 1;
+    uint32_t swap, g0, t, result = 0;
+    int32_t delta = 1;
+    int32_t delta_mask;
 
-    //initialization
-    binary_field_set_to_one(&unity);
-    binary_field_copy(&u,a);
-    v.value[1]=0x0011;
-    v.value[0]=0x0040;
-    binary_field_set_to_one(&g1);
-    binary_field_set_to_zero(&g2);
-
-    while (binary_field_are_equal(&u, &unity)){
-        binary_field_deg(&deg_u, &u);
-        binary_field_deg(&deg_v, &v);
-        j = deg_u-deg_v;
-        if (j<0){
-            binary_field_copy(&temp, &u);
-            binary_field_copy(&u, &v);
-            binary_field_copy(&v, &temp);
-            binary_field_copy(&temp, &g1);
-            binary_field_copy(&g1, &g2);
-            binary_field_copy(&g2, &temp);
-            j = -j;
-        }
-        word=1<<j;
-        x_power_j.value[1]=(word >> 16) & BINARY_FIELD_MASK_MOST_SIGNIFICANT_WORD;
-        x_power_j.value[0]=word & ((1 << 16) - 1);
-        binary_field_mul(&temp,&x_power_j, &v);
-        binary_field_add(&u, &u, &temp);
-
-        binary_field_mul(&temp,&x_power_j, &g2);
-        binary_field_add(c, &g1, &temp);
+    // g = x^(m-1) * a(1/x): the input with the order of the coefficients reversed
+    for (uint8_t i = 0; i < BINARY_FIELD_DEGREE; ++i) {
+        g |= (uint32_t) binary_field_ith_coefficient(a, i) << (BINARY_FIELD_DEGREE - 1u - i);
     }
+
+    for (uint8_t i = 0; i < 2u * BINARY_FIELD_DEGREE - 1u; ++i) {
+        v <<= 1u;
+
+        // swap = 1...1 if delta > 0 and g(0) != 0, 0...0 otherwise
+        swap = (uint32_t) (((uint32_t) (-delta)) >> 31u) & (g & 0x1u);
+        swap = 0u - swap;
+
+        // if swap then delta = -delta
+        delta_mask = (int32_t) swap;
+        delta = (delta ^ delta_mask) - delta_mask;
+        delta = delta + 1;
+
+        // if swap then (f, g) = (g, f) and (v, r) = (r, v)
+        t = swap & (f ^ g);
+        f ^= t;
+        g ^= t;
+        t = swap & (v ^ r);
+        v ^= t;
+        r ^= t;
+
+        // g = (g - g(0) * f) / x, r = r - g(0) * v
+        g0 = 0u - (g & 0x1u);
+        g = (g ^ (g0 & f)) >> 1u;
+        r = r ^ (g0 & v);
+    }
+
+    // c = x^(m-1) * v(1/x)
+    for (uint8_t i = 0; i < BINARY_FIELD_DEGREE; ++i) {
+        result |= ((v >> (BINARY_FIELD_DEGREE - 1u - i)) & 0x1u) << i;
+    }
+    c->value[0] = (uint16_t) result;
+    c->value[1] = (uint16_t) (result >> BINARY_FIELD_UNDERLYING_TYPE_BIT_SIZE) & BINARY_FIELD_MASK_MOST_SIGNIFICANT_WORD;
 
     return SUCCESS;
 }
-

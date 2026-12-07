@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "../../main/constants.h"
 #include "test_binary_field.h"
 
@@ -345,7 +346,7 @@ int8_t test_mul_schoolbook_is_commutative() {
         binary_field_carryless_multiplication_schoolbook(&ab, &a, &b);
         binary_field_carryless_multiplication_schoolbook(&ba, &b, &a);
 
-        if (!binary_field_are_equal_double(&ab, &ba)) {
+        if (!binary_field_are_equal(&ab, &ba)) {
             printf("\na   = ");
             binary_field_print_element(&a);
             printf("\nb   = ");
@@ -373,7 +374,7 @@ int8_t test_mul_karatsuba_is_commutative() {
         binary_field_carryless_multiplication_karatsuba(&ab, &a, &b);
         binary_field_carryless_multiplication_karatsuba(&ba, &b, &a);
 
-        if (!binary_field_are_equal_double(&ab, &ba)) {
+        if (!binary_field_are_equal(&ab, &ba)) {
             printf("\na   = ");
             binary_field_print_element(&a);
             printf("\nb   = ");
@@ -474,7 +475,7 @@ int8_t test_binary_field_inv() {
     binary_field_gcd_inv(&gcd_inv, &gcd_inv);
 
 
-    if (!binary_field_are_equal_double(&ac_inv, &a) || !binary_field_are_equal_double(&inv_exponentiation, &a) || !binary_field_are_equal_double(&gcd_inv, &a)) {
+    if (!binary_field_are_equal(&ac_inv, &a) || !binary_field_are_equal(&inv_exponentiation, &a) || !binary_field_are_equal(&gcd_inv, &a)) {
         printf("\na                = ");
         binary_field_print_element(&a);
         printf("\nretrieve a [addition chain inversion] = ");
@@ -502,7 +503,7 @@ int8_t test_mul_is_commutative() {
         binary_field_mul(&ab, &a, &b);
         binary_field_mul(&ba, &b, &a);
 
-        if (!binary_field_are_equal_double(&ab, &ba)) {
+        if (!binary_field_are_equal(&ab, &ba)) {
             printf("\na   = ");
             binary_field_print_element(&a);
             printf("\nb   = ");
@@ -516,5 +517,103 @@ int8_t test_mul_is_commutative() {
         }
     }
 
+    return TEST_SUCCESS;
+}
+
+int8_t test_binary_field_sqr_equals_mul() {
+    binary_field_element_t a, square, product;
+
+    for (uint16_t i = 0; i < 1000; ++i) {
+        binary_field_random_element_not_secure(&a);
+        binary_field_sqr(&square, &a);
+        binary_field_mul(&product, &a, &a);
+        if (!binary_field_are_equal(&square, &product)) {
+            printf("\na = ");
+            binary_field_print_element(&a);
+            return TEST_FAILURE;
+        }
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_binary_field_square_multiply() {
+    binary_field_element_t a, power, expected, unity;
+
+    binary_field_set_to_one(&unity);
+    for (uint16_t i = 0; i < 100; ++i) {
+        binary_field_random_element_not_secure(&a);
+        a.value[0] |= 0x1u; // a != 0
+
+        // a^5 = a * a * a * a * a
+        binary_field_mul(&expected, &a, &a);
+        binary_field_mul(&expected, &expected, &a);
+        binary_field_mul(&expected, &expected, &a);
+        binary_field_mul(&expected, &expected, &a);
+        binary_field_square_multiply(&power, &a, 5);
+        if (!binary_field_are_equal(&power, &expected))
+            return TEST_FAILURE;
+
+        // a^(2^23 - 1) = 1
+        binary_field_square_multiply(&power, &a, MULTIPLICATIVE_ORDER_GF_2_23 - 1);
+        if (!binary_field_are_equal(&power, &unity))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_binary_field_deg() {
+    binary_field_element_t a;
+    uint8_t deg;
+
+    for (uint8_t i = 0; i < BINARY_FIELD_DEGREE; ++i) {
+        // a = x^i + (random terms of lower degree)
+        uint32_t word = ((uint32_t) rand() & ((1u << i) - 1u)) | (1u << i);
+        a.value[0] = (uint16_t) word;
+        a.value[1] = (uint16_t) (word >> 16u);
+        deg = 0xFFu;
+        binary_field_deg(&deg, &a);
+        if (deg != i) {
+            printf("\nexpected degree %d, computed degree %d\n", i, deg);
+            return TEST_FAILURE;
+        }
+    }
+    binary_field_set_to_zero(&a);
+    binary_field_deg(&deg, &a);
+    if (deg != 0)
+        return TEST_FAILURE;
+    return TEST_SUCCESS;
+}
+
+int8_t test_binary_field_gcd_inv_equals_ac_inv() {
+    binary_field_element_t a, ac_inv, gcd_inv, product, unity;
+
+    binary_field_set_to_one(&unity);
+    for (uint16_t i = 0; i < 2000; ++i) {
+        binary_field_random_element_not_secure(&a);
+        a.value[1] |= (uint16_t) (i & 0x1u); // a != 0 for odd i
+        a.value[0] |= (uint16_t) ((i + 1u) & 0x1u); // a != 0 for even i
+        binary_field_ac_inv(&ac_inv, &a);
+        binary_field_gcd_inv(&gcd_inv, &a);
+        binary_field_mul(&product, &a, &gcd_inv);
+        if (!binary_field_are_equal(&ac_inv, &gcd_inv) || !binary_field_are_equal(&product, &unity)) {
+            printf("\na                          = ");
+            binary_field_print_element(&a);
+            printf("\naddition chain inversion   = ");
+            binary_field_print_element(&ac_inv);
+            printf("\ngcd inversion              = ");
+            binary_field_print_element(&gcd_inv);
+            printf("\n");
+            return TEST_FAILURE;
+        }
+    }
+
+    // the inverse of one is one, the inverse of zero is defined as zero
+    binary_field_gcd_inv(&gcd_inv, &unity);
+    if (!binary_field_are_equal(&gcd_inv, &unity))
+        return TEST_FAILURE;
+    binary_field_set_to_zero(&a);
+    binary_field_gcd_inv(&gcd_inv, &a);
+    if (!binary_field_is_zero(&gcd_inv))
+        return TEST_FAILURE;
     return TEST_SUCCESS;
 }

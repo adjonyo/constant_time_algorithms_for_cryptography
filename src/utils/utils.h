@@ -21,4 +21,29 @@ int8_t utils_is_zero_uint16_t(uint16_t a);
 int8_t utils_is_greater_than_uint8_t(uint8_t a, uint8_t b);
 int8_t utils_is_greater_than_uint16_t(uint16_t a, uint16_t b);
 
+// masks and selection
+
+uint32_t utils_value_barrier_uint32_t(uint32_t a);
+uint32_t utils_mask_uint32_t(uint32_t bit);
+uint32_t utils_select_uint32_t(uint32_t a, uint32_t b, uint32_t bit);
+
+// comparison of 32-bit words
+
+int8_t utils_is_zero_uint32_t(uint32_t a);
+int8_t utils_are_equal_uint32_t(uint32_t a, uint32_t b);
+int8_t utils_is_less_than_uint32_t(uint32_t a, uint32_t b);
+
+// conditional copy and swap of byte arrays
+
+void utils_conditional_copy(uint8_t *destination, const uint8_t *source, uint16_t len, uint8_t bit);
+void utils_conditional_swap(uint8_t *a, uint8_t *b, uint16_t len, uint8_t bit);
+
+// lookup table
+
+uint8_t utils_lookup_uint8_t(const uint8_t *table, uint16_t table_len, uint16_t secret_index);
+
+// memory cleaning
+
+void utils_secure_zero(void *buffer, uint16_t len);
+
 #endif //CT_ALGO_UTILS_IS_GREATER_THAN_H

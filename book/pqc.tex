@@ -1,0 +1,870 @@
+\chapter{Post-quantum algorithms and constant time}
+\label{sec:pqc_overview}
+
+{\itshape
+This chapter gives the common picture of the post-quantum algorithms from the point of view of this book:
+which algorithms exist, how they differ from RSA and elliptic curves for an implementer,
+and where the transform which is shared by all the key encapsulation mechanisms requires care.
+The following chapters go through the single algorithms.
+}
+
+\myminitoc
+
+
+\section{The algorithms}
+\label{sec:pqc_algorithms}
+
+A quantum computer of sufficient size would break RSA, Diffie-Hellman and elliptic curve cryptography.
+The algorithms designed to replace them are called \emph{post-quantum}.
+In August 2024 NIST published the first three standards:
+ML-KEM~\cite{fips203}, derived from CRYSTALS-Kyber~\cite{bos2018kyber};
+ML-DSA~\cite{fips204}, derived from CRYSTALS-Dilithium~\cite{ducas2018dilithium};
+and SLH-DSA~\cite{fips205}, derived from SPHINCS+.
+A fourth one, FN-DSA, derived from Falcon, is in preparation at the time of writing,
+and in March 2025 NIST selected the code-based mechanism HQC as a second key encapsulation mechanism.
+\autoref{tab:pqc_algorithms} lists the algorithms discussed in this part of the book.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llll}
+    \toprule
+    Algorithm & Type & Family & Status \\
+    \midrule
+    ML-KEM & key encapsulation & module lattices & FIPS 203 \\
+    ML-DSA & signature & module lattices & FIPS 204 \\
+    SLH-DSA & signature & hash functions & FIPS 205 \\
+    FN-DSA & signature & NTRU lattices & in preparation \\
+    HQC & key encapsulation & quasi-cyclic codes & selected in 2025 \\
+    BIKE & key encapsulation & quasi-cyclic codes & fourth round candidate \\
+    Classic McEliece & key encapsulation & binary Goppa codes & fourth round candidate \\
+    \bottomrule
+\end{tabular}
+\caption{The post-quantum algorithms discussed in this book.}
+\label{tab:pqc_algorithms}
+\end{table}
+
+
+\section{What changes for the implementer}
+\label{sec:pqc_what_changes}
+
+The classical public-key algorithms have one dominant operation,
+a modular exponentiation or a scalar multiplication with a secret exponent,
+and thirty years of attacks have taught how to protect it (\autoref{sec:ladder}).
+The post-quantum algorithms are different in several respects.
+
+\begin{description}
+	\item[No secret exponent.]
+	      There is no long loop driven by the bits of a secret.
+	      The arithmetic is made of additions and multiplications of polynomials or matrices,
+	      which are constant time almost by construction (\autoref{sec:ntt}).
+	\item[Small moduli.]
+	      The coefficients fit in a machine word, and the modular reductions are single operations.
+	      This makes the operators \texttt{/} and \texttt{\%} of C look natural,
+	      and they are not constant time (\autoref{sec:kyberslash}).
+	\item[Sampling.]
+	      The algorithms need random objects with a prescribed distribution or structure:
+	      small coefficients, Gaussian integers, vectors of fixed weight, permutations.
+	      The natural samplers reject, search tables or loop until a condition is met
+	      (\autoref{sec:sampling}, \autoref{sec:gen_vector_with_given_weight}).
+	\item[Decoding.]
+	      The decryption of a code-based scheme is the decoding of an error-correcting code,
+	      an iterative algorithm whose natural form stops when the errors have been corrected.
+	\item[Rejection.]
+	      Some signature schemes generate candidate signatures and discard the ones which would leak the key.
+	      The number of attempts is visible to the attacker by design.
+	\item[Decryption failures and chosen ciphertexts.]
+	      The key encapsulation mechanisms are built with a transform which re-encrypts the decrypted message.
+	      Every operation of this re-encryption processes secret data, even though encryption
+	      is usually thought of as a public operation.
+\end{description}
+
+The last point is common to ML-KEM, HQC, BIKE and Classic McEliece, and it is the subject of the next section.
+
+
+\section{The Fujisaki-Okamoto transform}
+\label{sec:fo_transform}
+
+The core of a post-quantum key encapsulation mechanism is a public-key encryption scheme
+which is secure only against an attacker who observes the ciphertexts.
+An attacker who can submit ciphertexts of their choice to the owner of the secret key,
+and learn something about the result of the decryption, breaks it:
+it is typically enough to learn, for each query, a single bit, for example
+whether the decrypted message is equal to a given one.
+A device which answers this question is called a \emph{plaintext-checking oracle},
+and a few thousand queries to it recover the secret key of the lattice-based and of the code-based schemes.
+
+The Fujisaki-Okamoto transform removes this oracle.
+The encryption is made deterministic:
+all the randomness is derived from the message with a hash function.
+The decapsulation can then check that the ciphertext is honest, by building it again:
+\begin{lstlisting}[numbers=none,frame=none,escapeinside={(*}{*)}]
+Decapsulate(secret key, ciphertext c):
+    m' = Decrypt(secret key, c)
+    (K, r') = Hash(m', public key)
+    c' = Encrypt(public key, m', randomness r')     // re-encryption
+    K_reject = Hash(secret value z, c)
+    if c (*$\neq$*) c' then K = K_reject                  // implicit rejection
+    return K
+\end{lstlisting}
+A ciphertext which has been tampered with is not equal to the re-encryption of its decryption,
+and the caller receives a key which is unrelated to the message:
+the attacker learns nothing from the answer.
+
+The transform moves the problem from the protocol to the implementation.
+The attacker no longer receives the bit they need,
+and they can still obtain it if the \emph{execution time} of the decapsulation depends on $m'$.
+Every step after the decryption processes $m'$ or a value derived from it:
+\begin{enumerate}
+	\item \textbf{The decryption}, which uses the secret key.
+	\item \textbf{The re-encryption.}
+	      The message $m'$ is secret: it determines the shared key when the ciphertext is honest,
+	      and it is the answer of the oracle when it is not.
+	      All the routines of the encryption therefore handle secrets during the decapsulation:
+	      the encoding of the message (\autoref{sec:message_encoding}),
+	      the sampling of the noise or of the error vector from the randomness $r'$
+	      (\autoref{sec:cbd}, \autoref{sec:gen_vector_with_given_weight}),
+	      and the compression (\autoref{sec:compression}).
+	      The same routines, when called by the encapsulation with fresh randomness,
+	      could tolerate some leakage; in the decapsulation they cannot.
+	\item \textbf{The comparison} of $c$ and $c'$.
+	      A comparison which stops at the first difference reveals \emph{how much} of the ciphertext is correct,
+	      which is far more than one bit.
+	      The attack of Guo, Johansson and Nilsson~\cite{guo2020key} exploited exactly a call to \texttt{memcmp}
+	      at this point of an implementation of FrodoKEM.
+	\item \textbf{The selection} of the key.
+	      The result of the comparison must not be used in a branch.
+\end{enumerate}
+
+Almost all the timing attacks on post-quantum key encapsulation mechanisms published so far
+are instances of this scheme: a leak in step 2 or 3 is used as a plaintext-checking oracle.
+This includes the attacks on the comparison~\cite{guo2020key},
+on the division in the compression and in the decoding~\cite{bernstein2025kyberslash},
+on the branch introduced by the compiler in the encoding~\cite{purnal2024clangover},
+and on the rejection sampling of the error vectors~\cite{guo2022dont}.
+
+\autoref{lst:implicit_rejection} shows the last two steps,
+written with the tools of \autoref{sec:util}:
+the comparison of \autoref{sec:memcmp}, which reads both ciphertexts completely,
+and the conditional copy of \autoref{sec:cswap}.
+
+\begin{lstlisting}[
+caption={Comparison of the ciphertexts and selection of the shared secret.},
+label={lst:implicit_rejection}
+]
+// last step of the decapsulation:
+// if the received ciphertext and the re-encrypted one differ then shared_secret = rejection_secret.
+// Neither the comparison nor the selection reveal whether the two ciphertexts are equal.
+uint8_t lattice_implicit_rejection(uint8_t shared_secret[LATTICE_SHARED_SECRET_BYTE_SIZE],
+                                   const uint8_t rejection_secret[LATTICE_SHARED_SECRET_BYTE_SIZE],
+                                   const uint8_t *ciphertext, const uint8_t *reencrypted_ciphertext,
+                                   uint16_t ciphertext_byte_size) {
+    // different is 0 if the two ciphertexts are equal, nonzero otherwise
+    uint8_t different = (uint8_t) constant_time_memcmp(ciphertext, reencrypted_ciphertext, ciphertext_byte_size);
+
+    utils_conditional_copy(shared_secret, rejection_secret, LATTICE_SHARED_SECRET_BYTE_SIZE, different);
+    return SUCCESS;
+}
+\end{lstlisting}
+
+Two further points are easy to miss.
+\begin{itemize}
+	\item The rejection key is always computed, also when the ciphertext is valid:
+	      computing it only in case of a mismatch would be a branch on the result of the comparison.
+	\item The function which calls the decapsulation must not reveal the outcome either.
+	      With implicit rejection there is no error code to return:
+	      the failure shows up later, when the two parties find out that their keys differ.
+\end{itemize}
+
+
+\section{From the algorithms to the building blocks}
+\label{sec:pqc_map}
+
+\autoref{tab:pqc_map} relates the secret-dependent operations of the algorithms
+to the sections of the first part of the book where the corresponding technique is described.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.4\textwidth}p{0.24\textwidth}p{0.24\textwidth}}
+    \toprule
+    Operation & Algorithms & Technique \\
+    \midrule
+    Comparison of ciphertexts, selection of the key & all the KEMs &
+    \autoref{sec:memcmp}, \autoref{sec:cswap} \\
+    Reduction of the coefficients & ML-KEM, ML-DSA, FN-DSA &
+    \autoref{sec:coefficient_reduction} \\
+    Polynomial multiplication & ML-KEM, ML-DSA &
+    \autoref{sec:ntt} \\
+    Sampling of small coefficients & ML-KEM, ML-DSA &
+    \autoref{sec:cbd} \\
+    Gaussian sampling & FN-DSA &
+    \autoref{sec:gaussian_sampling} \\
+    Compression, rounding & ML-KEM, ML-DSA &
+    \autoref{sec:compression} \\
+    Encoding of the message & ML-KEM &
+    \autoref{sec:message_encoding} \\
+    Vectors of fixed weight & HQC, BIKE, Classic McEliece &
+    \autoref{sec:gen_vector_with_given_weight} \\
+    Multiplication by a sparse polynomial & HQC, BIKE &
+    \autoref{sec:cyclic_multiplication} \\
+    Polynomial inversion & BIKE &
+    \autoref{sec:gcd_inversion}, \autoref{sec:cyclic_inversion} \\
+    Gaussian elimination & Classic McEliece &
+    \autoref{sec:gaussian_elimination} \\
+    Arithmetic in $GF(2^m)$ & HQC, Classic McEliece &
+    \autoref{sec:binary_fiels} \\
+    Cleaning of the secrets & all &
+    \autoref{sec:secure_zero} \\
+    \bottomrule
+\end{tabular}
+\caption{Secret-dependent operations of the post-quantum algorithms, and the sections which describe them.}
+\label{tab:pqc_map}
+\end{table}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\chapter{ML-KEM}
+\label{sec:mlkem}
+
+{\itshape
+This chapter goes through ML-KEM, the key encapsulation mechanism standardised in FIPS 203,
+and marks the operations which handle secret values.
+It then reviews the two timing vulnerabilities found in its implementations, KyberSlash and Clangover,
+and closes with a checklist.
+}
+
+\myminitoc
+
+
+\section{The algorithm}
+\label{sec:mlkem_algorithm}
+
+ML-KEM~\cite{fips203} works in the ring $R_q = \mathbb{Z}_q[x]/(x^{256}+1)$ with $q = 3329$,
+the ring of \autoref{sec:negacyclic_ring}.
+Its three parameter sets differ in the dimension $k$ of the vectors of polynomials,
+in the width $\eta_1, \eta_2$ of the noise and in the number of bits $d_u, d_v$ kept by the compression.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccccrr}
+    \toprule
+    Parameter set & $k$ & $\eta_1$ & $\eta_2$ & $d_u$ & $d_v$ & public key & ciphertext \\
+    \midrule
+    ML-KEM-512  & 2 & 3 & 2 & 10 & 4 & 800 bytes & 768 bytes \\
+    ML-KEM-768  & 3 & 2 & 2 & 10 & 4 & 1184 bytes & 1088 bytes \\
+    ML-KEM-1024 & 4 & 2 & 2 & 11 & 5 & 1568 bytes & 1568 bytes \\
+    \bottomrule
+\end{tabular}
+\caption{Parameter sets of ML-KEM.}
+\label{tab:mlkem_parameters}
+\end{table}
+
+The underlying encryption scheme is the following,
+where $A$ is a $k \times k$ matrix of polynomials generated from a public seed.
+\begin{description}
+	\item[Key generation.]
+	      Sample the vectors $s, e$ with small coefficients, and compute $t = A s + e$.
+	      The public key is $(t, \text{seed of } A)$, the secret key is $s$.
+	\item[Encryption] of the message $m$ with randomness $r'$.
+	      Sample the small vectors $y, e_1$ and the small polynomial $e_2$ from $r'$, and compute
+	      \[
+	          u = A^T y + e_1\,, \qquad v = t^T y + e_2 + \mathrm{Encode}(m)\,.
+	      \]
+	      The ciphertext is $(\mathrm{Compress}_{d_u}(u), \mathrm{Compress}_{d_v}(v))$.
+	\item[Decryption.]
+	      Decompress $u$ and $v$, compute $w = v - s^T u$ and return $\mathrm{Decode}(w)$.
+\end{description}
+The decryption is correct because $w = \mathrm{Encode}(m)$ plus a noise made of products of small terms,
+which is too small to move a coefficient from the half of $\mathbb{Z}_q$ around $0$ to the half around $q/2$.
+The key encapsulation mechanism is obtained with the transform of \autoref{sec:fo_transform}.
+
+
+\section{Secret-dependent operations}
+\label{sec:mlkem_secrets}
+
+\autoref{tab:mlkem_secrets} classifies the operations of the three algorithms.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.32\textwidth}p{0.14\textwidth}p{0.42\textwidth}}
+    \toprule
+    Operation & Secret? & Comment \\
+    \midrule
+    Generation of $A$ from the seed & no &
+    rejection sampling of public values (\autoref{sec:uniform_sampling}) \\
+    Sampling of $s, e, y, e_1, e_2$ & yes &
+    centered binomial distribution (\autoref{sec:cbd}) \\
+    NTT, products, additions & yes &
+    \autoref{sec:ntt}, \autoref{sec:coefficient_reduction} \\
+    $\mathrm{Encode}(m)$ & yes &
+    \autoref{sec:message_encoding}; target of Clangover \\
+    $\mathrm{Compress}(u)$, $\mathrm{Compress}(v)$ & yes, in decapsulation &
+    \autoref{sec:compression}; target of KyberSlash2 \\
+    $\mathrm{Decode}(w)$ & yes &
+    \autoref{sec:message_encoding}; target of KyberSlash1 \\
+    Serialisation of $s$ & yes &
+    fixed sequence of shifts; needs the canonical representatives (\autoref{sec:conditional_addition}) \\
+    Comparison of $c$ and $c'$, selection of $K$ & yes &
+    \autoref{sec:fo_transform} \\
+    Hash functions & yes &
+    SHA-3 and SHAKE have no secret-dependent branch or table \\
+    Checks on the public key and on the ciphertext & no &
+    lengths and ranges of public values \\
+    \bottomrule
+\end{tabular}
+\caption{Operations of ML-KEM.}
+\label{tab:mlkem_secrets}
+\end{table}
+
+Two entries of the table deserve a comment.
+
+The compression of $u$ and $v$ is listed as secret \emph{in the decapsulation}.
+In the encapsulation, $u$ and $v$ are about to be sent on the wire, and their compressed form is public.
+But $u$ and $v$ are compressed starting from their uncompressed values, which depend on the message and on the noise;
+and in the re-encryption of the decapsulation the message is the secret $m'$ of \autoref{sec:fo_transform},
+while the ciphertext $c'$ is never published.
+An implementation has a single compression routine, used in both cases: it has to be constant time.
+
+The checks on the inputs required by the standard
+(the length of the keys and of the ciphertext, and the check that the coefficients of the public key are smaller than $q$)
+involve public values only. They can use branches, and they can return an error code.
+
+
+\section{The decapsulation, step by step}
+\label{sec:mlkem_decapsulation}
+
+The decapsulation of ML-KEM is the transform of \autoref{sec:fo_transform}, with the following details.
+\begin{enumerate}
+	\item $m' = \mathrm{Decrypt}(s, c)$.
+	\item $(K', r') = G(m' \,\|\, H(\text{public key}))$, with $G$ the hash function SHA3-512.
+	\item $\bar{K} = J(z \,\|\, c)$, where $z$ is a random value stored in the secret key, and $J$ is SHAKE256.
+	\item $c' = \mathrm{Encrypt}(\text{public key}, m', r')$.
+	\item If $c \neq c'$ then $K' = \bar{K}$.
+	\item Return $K'$.
+\end{enumerate}
+Steps 5 and 6 are \autoref{lst:implicit_rejection}.
+The rejection key $\bar{K}$ of step 3 is computed for every ciphertext.
+
+
+\section{Known vulnerabilities}
+\label{sec:mlkem_vulnerabilities}
+
+\subsection{KyberSlash}
+
+KyberSlash~\cite{bernstein2025kyberslash} is described in \autoref{sec:kyberslash}:
+a division by the constant $q$, applied to a secret numerator,
+which some compilers translate into a variable-time division instruction.
+It affected the decoding of the message (KyberSlash1, patched in the reference implementation on 1 December 2023)
+and the compression of the ciphertext (KyberSlash2),
+and it was present in a long list of libraries derived from the reference code.
+The fix is the division-free compression of \autoref{lst:compress}.
+
+The authors also show how to \emph{find} such problems:
+they patched Valgrind so that it reports the variable-time instructions executed on secret data,
+in addition to the secret-dependent branches and memory accesses (see \autoref{sec:dynamic_analysis}).
+
+\subsection{Clangover}
+
+Clangover~\cite{purnal2024clangover} is described in \autoref{sec:message_encoding}:
+the encoding of the message, written with a mask,
+was compiled by Clang 15 to 18 into a branch, for several common combinations of options on x86.
+The proof of concept recovered an ML-KEM-512 key in 5 to 10 minutes from the timing of the decapsulation.
+The fix adopted by the reference implementation moves the selection out of the loop,
+into a function defined in a separate file, so that the compiler does not see the two together;
+this is fragile when the whole program is optimised at link time,
+and other libraries use a value barrier, as \autoref{lst:message_encoding} does.
+
+\subsection{What the two have in common}
+
+Neither vulnerability is a mistake in the algorithm, and neither is visible in a review of the source code
+carried out with the three rules of \autoref{sec:three_rules} in mind:
+in both cases the code was constant time ``at the level of the source''.
+Both are in the functions of \autoref{sec:lattices}, which are a few lines long,
+and not in the complex parts of the scheme.
+Both turn a small timing difference into the plaintext-checking oracle of \autoref{sec:fo_transform}.
+And both were found years after the code had been written, reviewed and deployed.
+
+
+\section{Checklist}
+\label{sec:mlkem_checklist}
+
+\begin{itemize}
+	\item No \texttt{/} and no \texttt{\%} with a secret operand, even when the divisor is a constant
+	      (\autoref{sec:compression}).
+	\item No selection between two constants which the compiler can recognise as such
+	      (\autoref{sec:message_encoding}, \autoref{sec:compiler}).
+	\item The comparison of the ciphertexts reads all the bytes;
+	      the shared secret is selected with a mask;
+	      the rejection key is always computed (\autoref{sec:fo_transform}).
+	\item The coefficients are brought to $[0, q)$ with a mask before the compression and the serialisation
+	      (\autoref{sec:conditional_addition}).
+	\item The bounds of the lazy reductions are documented and tested (\autoref{sec:lazy_reduction}).
+	\item The secret key, the message, the randomness and all the intermediate polynomials
+	      are cleaned before the functions return (\autoref{sec:secure_zero}).
+	\item The binary, and not only the source, is checked, for each compiler and each set of options
+	      which is supported (\autoref{sec:verification}).
+\end{itemize}
+
+The library which accompanies this book implements the building blocks of this chapter,
+and not ML-KEM itself: in particular it contains no hash function.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\chapter{Post-quantum signatures}
+\label{sec:pqc_signatures}
+
+{\itshape
+This chapter covers the three post-quantum signature schemes: ML-DSA, FN-DSA and SLH-DSA.
+The first one raises a new question, since its signing algorithm has a number of iterations
+which is variable by design.
+The second one is the hardest to implement in constant time, because it uses floating-point arithmetic and Gaussian sampling.
+The third one is the easiest: it is made of hash functions only.
+}
+
+\myminitoc
+
+
+\section{ML-DSA}
+\label{sec:mldsa}
+
+\subsection{The algorithm}
+
+ML-DSA~\cite{fips204} works in the ring $\mathbb{Z}_q[x]/(x^{256}+1)$ with $q = 8380417 = 2^{23} - 2^{13} + 1$.
+The public key is, in essence, $t = A s_1 + s_2$, where $A$ is a public matrix and $s_1, s_2$ are secret vectors
+with coefficients in $[-\eta, \eta]$.
+The signature follows the paradigm known as \emph{Fiat-Shamir with aborts}:
+\begin{lstlisting}[numbers=none,frame=none,escapeinside={(*}{*)}]
+Sign(secret key, message):
+    repeat
+        y = random vector with coefficients in [-(*$\gamma_1$*), (*$\gamma_1$*)]
+        w = A y
+        c = Hash(message, HighBits(w))               // sparse polynomial, coefficients in {-1, 0, 1}
+        z = y + c s1
+        if a coefficient of z is too large then restart
+        if a coefficient of LowBits(w - c s2) is too large then restart
+        compute the hint h; if h has too many nonzero entries then restart
+    return (c, z, h)
+\end{lstlisting}
+The vector $z = y + c s_1$ is published.
+If $y$ were not there, $z$ would reveal $s_1$; with $y$, the secret is hidden,
+\emph{provided} that the distribution of $z$ does not depend on $s_1$.
+The rejections are what guarantees it:
+a candidate $z$ is accepted only if it falls in a range where all the values are equally likely,
+whatever the secret is.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccccc}
+    \toprule
+    Parameter set & $(k, \ell)$ & $\eta$ & $\gamma_1$ & $\tau$ & expected repetitions \\
+    \midrule
+    ML-DSA-44 & $(4, 4)$ & 2 & $2^{17}$ & 39 & 4.25 \\
+    ML-DSA-65 & $(6, 5)$ & 4 & $2^{19}$ & 49 & 5.1 \\
+    ML-DSA-87 & $(8, 7)$ & 2 & $2^{19}$ & 60 & 3.85 \\
+    \bottomrule
+\end{tabular}
+\caption{Parameter sets of ML-DSA. $\tau$ is the number of nonzero coefficients of the challenge $c$.}
+\label{tab:mldsa_parameters}
+\end{table}
+
+\subsection{A signing time which varies by design}
+\label{sec:mldsa_rejection}
+
+The signing algorithm repeats its loop four or five times on average,
+and the number of repetitions is visible to anyone who measures the time taken by a signature.
+ML-DSA is therefore \emph{not} constant time in the literal sense, and it does not need to be:
+what is required is that the execution time is independent of the secret key.
+
+The argument is the one given in \autoref{sec:gen_vector_with_given_rank} for the rejection sampling of secret values.
+Each iteration uses a fresh vector $y$, independent of the previous ones.
+The probability that an iteration is rejected does not depend on the secret key,
+and a rejected iteration reveals nothing about the accepted one.
+The number of iterations is thus a random variable whose distribution is the same for all the keys.
+
+This argument covers the \emph{number} of iterations.
+Inside a single iteration, the usual rules apply to everything which is not revealed by the signature:
+\begin{itemize}
+	\item the vector $y$, and the computation of $w = A y$;
+	\item the products $c s_1$ and $c s_2$, and all the arithmetic on $s_1$ and $s_2$;
+	\item the values $z$ and $w - c s_2$ of the iterations which are \emph{rejected}:
+	      they are precisely the values whose distribution depends on the secret,
+	      and which the rejection is meant to hide.
+\end{itemize}
+
+The check of the size of the coefficients is the delicate point.
+The reference implementation scans the coefficients and returns at the first one which exceeds the bound.
+Its authors argue that revealing \emph{which} coefficient caused the rejection is harmless,
+as the position is independent of the secret,
+while the \emph{sign} of the coefficient must not leak:
+the absolute value is therefore computed with a mask, before the comparison.
+An implementer who prefers not to rely on this argument scans all the coefficients
+and accumulates the result of the comparisons with a bitwise OR, as in \autoref{sec:memcmp};
+the cost is negligible.
+
+\subsection{Other secret-dependent operations}
+\label{sec:mldsa_operations}
+
+\begin{description}
+	\item[Arithmetic modulo $q$.]
+	      The coefficients have 23 bits and are stored in 32-bit integers.
+	      The reductions are the ones of \autoref{sec:coefficient_reduction},
+	      with $2^{32}$ in place of $2^{16}$ in the Montgomery reduction,
+	      and with a reduction which exploits the special form of $q$, in the spirit of \autoref{sec:special_prime},
+	      in place of the Barrett reduction.
+	      The multiplication uses a complete number theoretic transform with 8 layers (\autoref{sec:ntt}).
+	\item[Rounding.]
+	      The functions which split a coefficient into its high and low bits
+	      (\texttt{Power2Round}, \texttt{Decompose}, and through them \texttt{HighBits} and \texttt{LowBits})
+	      are, mathematically, divisions with remainder: by $2^{13}$ the first one,
+	      by $2\gamma_2$, which is not a power of two, the second one.
+	      They are applied to secret values during the signature.
+	      The lesson of KyberSlash applies literally (\autoref{sec:kyberslash}):
+	      the division by $2\gamma_2$ has to be written as a multiplication and a shift,
+	      and the reference implementation does so.
+	      The divisions are among the operations that recent implementations of ML-DSA
+	      report having protected explicitly~\cite{trailofbits2025go}.
+	\item[Sampling of the secret key.]
+	      The coefficients of $s_1, s_2$ are uniform in $[-\eta, \eta]$, and are generated by rejection sampling
+	      from the output of SHAKE.
+	      The rejections happen during the key generation, on fresh randomness:
+	      their number is independent of the accepted values, for the reason given above.
+	      The accepted values themselves are mapped to $[-\eta, \eta]$ with arithmetic operations;
+	      for $\eta = 2$ this involves a reduction modulo 5, which is again written with a multiplication and a shift.
+	\item[Sampling of the challenge.]
+	      The challenge $c$ is public once the signature is released.
+	      For the rejected iterations it is not released;
+	      the designers argue that revealing it is harmless,
+	      and the function of the reference implementation which generates it is not constant time.
+	\item[Hints.]
+	      The hint $h$ is part of the signature, and it is public for the accepted iteration.
+\end{description}
+
+\subsection{Hedged and deterministic signing}
+\label{sec:mldsa_hedged}
+
+The vector $y$ is derived from the secret key, from the message and from a random value.
+In the \emph{hedged} variant, which is the default of the standard, the random value is fresh for each signature;
+in the \emph{deterministic} variant it is a constant, and the same message always produces the same signature.
+
+From the point of view of side channels, the hedged variant is to be preferred.
+With deterministic signing, an attacker can have the same message signed many times
+and average the measurements, which removes the noise;
+they can also inject a fault in one of two identical computations and compare the results.
+With fresh randomness, each signature is a different computation.
+
+
+\section{FN-DSA}
+\label{sec:fndsa}
+
+FN-DSA is the name under which Falcon is being standardised.
+It is a \emph{hash-and-sign} scheme over NTRU lattices:
+the secret key is a short basis of a lattice, and a signature is a lattice point close to the hash of the message.
+The point is found with a randomised rounding, the \emph{fast Fourier sampling},
+whose output must follow a discrete Gaussian distribution which is independent of the secret basis.
+If the distribution deviates, the signatures leak the basis.
+
+Its signatures are the most compact among the post-quantum schemes,
+and its signing algorithm is by far the most difficult to implement in constant time.
+There are two reasons.
+
+\subsection{Floating-point arithmetic}
+
+The fast Fourier sampling works with complex numbers, represented with the 64-bit floating-point type of IEEE 754.
+The secret key and all the intermediate values of the signature are floating-point numbers.
+This is new: all the other algorithms of this book use integers only.
+
+Floating-point operations are among the variable-time instructions of \autoref{sec:variable_time_instructions}.
+Their execution time may depend on the operands, for example when an operand or the result is subnormal,
+and some processors have no floating-point unit at all:
+the operations are then provided by a software library, with no guarantee about the timing.
+Moreover, the results must be reproducible bit for bit, which forbids several optimisations of the compilers.
+
+Pornin~\cite{pornin2019new} describes an implementation of Falcon which is constant time,
+and which includes an \emph{emulation} of the floating-point operations
+written with integer operations only: additions, shifts and multiplications of integers,
+with the normalisation and the rounding implemented with masks.
+The emulation is constant time for all the values which can occur in Falcon,
+and it is the option to choose when the floating-point unit of the target is absent or not trusted.
+
+\subsection{Gaussian sampling with a variable center}
+
+At each leaf of its recursion, the sampler needs an integer with a Gaussian distribution
+whose center $\mu$ and standard deviation $\sigma$ depend on the secret key and change at each call.
+The table of \autoref{sec:gaussian_sampling} is not enough, since it is built for a fixed distribution.
+Falcon combines three ingredients:
+\begin{itemize}
+	\item a \emph{base sampler} for a fixed half-Gaussian distribution,
+	      implemented with a cumulative distribution table which is scanned completely,
+	      as in \autoref{lst:gaussian};
+	\item a \emph{rejection step}, which accepts the candidate with a probability of the form $\exp(-x)$,
+	      where $x$ depends on $\mu$ and $\sigma$, so as to correct the distribution;
+	\item the evaluation of $\exp(-x)$ with a polynomial approximation, computed with integer arithmetic.
+\end{itemize}
+The rejection step is repeated until a candidate is accepted: the number of iterations varies.
+As for ML-DSA, the question is whether it depends on the secrets, here $\mu$ and $\sigma$.
+Howe, Prest, Ricosset and Rossi~\cite{howe2020isochronous} show how to scale the acceptance probability
+so that the number of iterations is independent of $\mu$, of $\sigma$ and of the output.
+They call a sampler with this property \emph{isochronous}:
+its execution time may vary, but it is independent of the secret values.
+This is the property that this book calls constant time (\autoref{sec:secret_public}).
+
+The sampler remains the most exposed part of the scheme with respect to the attacks
+which measure the power consumption or the electromagnetic emissions,
+and its protection against them is an open research problem.
+
+\subsection{Key generation}
+
+The key generation solves an equation over a ring of polynomials with very large integer coefficients,
+and it discards the candidate keys which do not satisfy some conditions.
+It is executed once, on fresh randomness, and is less exposed than the signature,
+but its big-integer arithmetic is subject to the same rules as \autoref{sec:prime_fiels}.
+
+
+\section{SLH-DSA}
+\label{sec:slhdsa}
+
+SLH-DSA~\cite{fips205} is built from a hash function and nothing else.
+The secret key is a seed.
+The signature is made of values obtained by hashing data derived from the seed,
+organised in chains and in trees.
+
+For this book, it is the simplest of the algorithms.
+\begin{itemize}
+	\item The secret values are only ever \emph{inputs of the hash function}.
+	      The hash functions SHA-2 and SHAKE are sequences of additions, rotations by fixed amounts
+	      and bitwise operations, without secret-dependent branches or table lookups:
+	      an implementation of the hash which is constant time makes the whole scheme constant time.
+	\item The control flow depends on the message:
+	      the digest of the message selects the leaves of the trees and the lengths of the hash chains.
+	      These values are public, since they can be recomputed from the signature and the message by the verifier.
+	      The randomiser of the digest is computed from a secret value with the hash function,
+	      and it is then published as part of the signature.
+	\item There is no arithmetic, no sampling with a prescribed distribution, no rejection, no decoding.
+\end{itemize}
+The care required is of a different kind.
+Signing computes a very large number of hashes, and a single fault during this computation
+can lead to a signature which reveals enough to forge others:
+SLH-DSA is robust against timing attacks and delicate against fault attacks.
+The cleaning of the seed and of the intermediate secret values (\autoref{sec:secure_zero}) applies as usual.
+
+
+\section{Summary}
+\label{sec:signatures_summary}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.14\textwidth}p{0.36\textwidth}p{0.36\textwidth}}
+    \toprule
+    Algorithm & Variable by design & Must be independent of the secrets \\
+    \midrule
+    ML-DSA & number of iterations of the signing loop &
+    everything inside an iteration which is not part of the signature; rounding without division \\
+    FN-DSA & number of iterations of the rejection step of the sampler &
+    floating-point operations, base sampler, evaluation of $\exp(-x)$ \\
+    SLH-DSA & path in the trees and lengths of the chains, which depend on the message &
+    the hash function \\
+    \bottomrule
+\end{tabular}
+\caption{Timing behaviour of the post-quantum signature schemes.}
+\label{tab:signatures_summary}
+\end{table}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\chapter{Code-based key encapsulation}
+\label{sec:code_based}
+
+{\itshape
+This chapter covers the three code-based key encapsulation mechanisms: HQC, BIKE and Classic McEliece.
+Their secrets are sparse binary vectors and the structure of an error-correcting code,
+and their critical operations are the ones of \autoref{sec:binary_vector_spaces} and of \autoref{sec:cyclic_ring}:
+the generation of vectors of fixed weight, the multiplication by a sparse polynomial,
+Gaussian elimination and decoding.
+}
+
+\myminitoc
+
+
+\section{Common structure}
+\label{sec:code_based_common}
+
+In a code-based scheme the ciphertext is a codeword to which an error has been added, or the syndrome of an error.
+The secret key allows the owner to decode, i.e. to remove the error.
+The secret objects are:
+\begin{itemize}
+	\item \emph{sparse vectors}: the error vectors, and, in HQC and BIKE, the secret key itself.
+	      A sparse vector is determined by the positions of its nonzero coordinates:
+	      \emph{any} information on these positions is information on the secret.
+	      This is the reason why secret-dependent memory accesses, the second rule of \autoref{sec:three_rules},
+	      are the main concern of this chapter;
+	\item \emph{the structure of the code}: in Classic McEliece, the Goppa polynomial and the ordering of the field elements.
+\end{itemize}
+All three schemes use the transform of \autoref{sec:fo_transform}, or a variant of it,
+and everything said there about the re-encryption, the comparison and the selection applies.
+
+
+\section{HQC}
+\label{sec:hqc}
+
+HQC works in the ring $GF(2)[x]/(x^n - 1)$ of \autoref{sec:cyclic_ring}.
+The secret key is a pair of sparse polynomials $(x, y)$, and the public key is $(h, s = x + h \cdot y)$,
+with $h$ random and dense.
+A ciphertext is a pair
+\[
+    u = r_1 + h \cdot r_2\,, \qquad v = m G + s \cdot r_2 + e\,,
+\]
+where $r_1, r_2, e$ are sparse vectors derived from the message, and $m G$ is the encoding of the message
+with a public code, the concatenation of a Reed-Muller and a Reed-Solomon code.
+The decryption computes $v - u \cdot y$, which is equal to $m G$ plus an error made of products of sparse vectors,
+and decodes it.
+The secret-dependent operations are the following.
+
+\begin{description}
+	\item[Sampling of the sparse vectors.]
+	      The first versions of HQC used the rejection sampling of \autoref{sec:gen_vector_with_given_weight}.
+	      During the decapsulation, $r_1, r_2, e$ are derived from the decrypted message:
+	      the number of rejections, and hence the number of calls to the extendable output function,
+	      was a function of the message.
+	      The attack of~\cite{guo2022dont} uses this timing difference as the oracle of \autoref{sec:fo_transform},
+	      and recovers the secret key.
+	      The scheme now specifies the sampling without rejection of~\cite{sendrier2021secure},
+	      which is \autoref{lst:fixed_weight_support}.
+	      Note that this was a change of the \emph{specification}, and not only of the implementation:
+	      the two samplers produce different vectors from the same seed.
+	\item[Multiplication by a sparse polynomial.]
+	      The products $h \cdot y$, $u \cdot y$, $h \cdot r_2$ and $s \cdot r_2$ have a sparse secret factor.
+	      See \autoref{sec:cyclic_multiplication}.
+	\item[Decoding.]
+	      The input of the decoder is the message plus a secret-dependent error.
+	      An earlier version of HQC used BCH codes, and its decoder had an execution time which depended
+	      on the number of errors to correct: this was exploited in~\cite{paiva2019timing}.
+	      A constant-time decoder runs for the maximal number of errors on all the inputs.
+	      For the Reed-Solomon code this means a fixed number of iterations of the algorithm
+	      which computes the error locator polynomial, the evaluation of this polynomial on all the elements of the field
+	      rather than a search which stops when all the roots have been found,
+	      and field arithmetic in $GF(2^8)$ without tables of logarithms (\autoref{sec:multiplication}).
+	      For the Reed-Muller code, the decoding by a Hadamard transform is a fixed sequence of additions and subtractions,
+	      followed by the search of the maximum, which is carried out with masks over all the entries.
+\end{description}
+
+
+\section{BIKE}
+\label{sec:bike}
+
+BIKE is built on quasi-cyclic codes with a sparse parity-check matrix.
+It works in the same ring as HQC.
+The secret key is a pair of sparse polynomials $(h_0, h_1)$, and the public key is $h = h_1 \cdot h_0^{-1}$.
+The ciphertext contains the syndrome of a sparse error $(e_0, e_1)$, and the decapsulation
+recovers the error with an iterative \emph{bit-flipping} decoder.
+
+\begin{description}
+	\item[Inversion.]
+	      The key generation inverts the secret polynomial $h_0$. See \autoref{sec:cyclic_inversion}.
+	\item[Sampling of the sparse vectors.]
+	      As for HQC. The error $(e_0, e_1)$ is derived from the message, and the attack of~\cite{guo2022dont}
+	      applies: in the case of BIKE, the timing of the sampler reveals whether the decoding succeeded.
+	      BIKE adopted the sampler of~\cite{sendrier2021secure}, which was designed for it.
+	\item[Decoding.]
+	      The bit-flipping decoder repeatedly computes, for each position, the number of unsatisfied parity checks
+	      in which it is involved, and flips the positions for which this number exceeds a threshold.
+	      Its natural form stops as soon as the syndrome becomes zero,
+	      after a number of iterations which depends on the error.
+	      The constant-time form has three requirements:
+	      a \emph{fixed} number of iterations, the same for all the inputs;
+	      counters computed for all the positions with a fixed sequence of operations,
+	      which amounts to a multiplication by the sparse secret (\autoref{sec:cyclic_multiplication});
+	      and a comparison with the threshold, followed by the flip, performed with masks.
+	      The threshold itself is a function of the weight of the syndrome, which is secret:
+	      it has to be computed without division and without a table indexed by the weight.
+	\item[Decoding failures.]
+	      With a small probability the decoder does not find the error.
+	      The failure is handled by the implicit rejection of \autoref{sec:fo_transform}:
+	      it must not be visible in the execution time, and with a fixed number of iterations it is not.
+\end{description}
+
+
+\section{Classic McEliece}
+\label{sec:mceliece}
+
+Classic McEliece is the most conservative of the three: it is the scheme proposed by McEliece in 1978,
+with binary Goppa codes.
+Its public key is very large, a systematic generator matrix of hundreds of kilobytes,
+and its ciphertexts are very small.
+The constant-time implementation techniques for this scheme were introduced by the \emph{McBits} software
+~\cite{bernstein2013mcbits}, and several of them have been adopted well beyond code-based cryptography.
+
+\begin{description}
+	\item[Gaussian elimination.]
+	      The key generation builds a parity-check matrix from the secret Goppa code and reduces it to systematic form.
+	      The matrix depends on the secret key: the elimination has to be constant time.
+	      This is the algorithm of \autoref{sec:to_systematic_form}.
+	      If the matrix cannot be brought to systematic form, the key generation discards the secret and starts again
+	      with new randomness. This reveals only that an attempt failed:
+	      the argument is the one of \autoref{sec:gen_vector_with_given_rank}.
+	\item[Sorting.]
+	      The secret key includes a random permutation of the elements of the field.
+	      It is generated by sorting random numbers, with a \emph{sorting network}:
+	      a fixed sequence of compare-and-exchange operations, each of them being
+	      a comparison (\autoref{sec:comparison}) followed by a conditional swap (\autoref{sec:cswap}).
+	      The sequence does not depend on the data, unlike the one of quicksort or of merge sort.
+	      The same tool generates the error vectors of fixed weight (\autoref{sec:gen_vector_with_given_weight}).
+	      A fast and verified implementation is available~\cite{djbsort}.
+	\item[Applying a secret permutation.]
+	      Moving each element directly to its destination would use secret values as memory addresses.
+	      The permutation is instead applied with a \emph{Bene\v{s} network}:
+	      a fixed sequence of layers of conditional swaps between positions at a fixed distance,
+	      where only the conditions of the swaps, the \emph{control bits}, depend on the permutation.
+	\item[Field arithmetic.]
+	      The decoding works in $GF(2^{12})$ or $GF(2^{13})$.
+	      The multiplications are computed without tables, as in \autoref{sec:binary_fiels},
+	      and the fastest implementations are \emph{bitsliced}:
+	      many field elements are processed in parallel, one bit of each element in each machine word,
+	      with logical operations only.
+	\item[Decoding.]
+	      The error locator polynomial is computed with the Berlekamp-Massey algorithm,
+	      written with a fixed number of iterations and with masks in place of its conditional updates.
+	      Its roots are found by evaluating it on \emph{all} the elements of the field, with an additive fast Fourier transform,
+	      and not with a root-finding algorithm whose execution time depends on the roots.
+	\item[Inversion.]
+	      The field inversions are computed with a fixed chain of squarings and multiplications (\autoref{sec:addition_chain}).
+\end{description}
+
+
+\section{Summary}
+\label{sec:code_based_summary}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.28\textwidth}p{0.2\textwidth}p{0.14\textwidth}p{0.2\textwidth}}
+    \toprule
+    Operation & HQC & BIKE & Classic McEliece \\
+    \midrule
+    Vectors of fixed weight & \ding{51} & \ding{51} & \ding{51} \\
+    Sparse multiplication & \ding{51} & \ding{51} & \\
+    Polynomial inversion & & \ding{51} & \\
+    Gaussian elimination & & & \ding{51} \\
+    Sorting, secret permutations & & & \ding{51} \\
+    Decoding & Reed-Muller, Reed-Solomon & bit flipping & Berlekamp-Massey \\
+    Arithmetic in $GF(2^m)$ & $m = 8$ & & $m = 12, 13$ \\
+    \bottomrule
+\end{tabular}
+\caption{Secret-dependent operations of the code-based key encapsulation mechanisms.}
+\label{tab:code_based_summary}
+\end{table}
+
+The history of these schemes shows a pattern which is worth remembering.
+The attacks of~\cite{paiva2019timing} and of~\cite{guo2022dont} did not target the arithmetic.
+They targeted an early exit of a decoder and a rejection in a sampler:
+two places where the algorithm, as it is described on paper, performs a variable amount of work.
+When an algorithm is specified with a loop of the form \emph{repeat until},
+the first question to ask is what the number of repetitions depends on.

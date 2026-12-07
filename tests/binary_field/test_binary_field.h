@@ -25,4 +25,9 @@ int8_t test_binary_field_reduction_x_to_the_power_of_m();
 int8_t test_binary_field_inv();
 int8_t test_mul_is_commutative();
 
+int8_t test_binary_field_sqr_equals_mul();
+int8_t test_binary_field_square_multiply();
+int8_t test_binary_field_deg();
+int8_t test_binary_field_gcd_inv_equals_ac_inv();
+
 #endif //CT_ALGO_TEST_BINARY_FIELD_H
