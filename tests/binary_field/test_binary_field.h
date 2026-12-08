@@ -30,4 +30,13 @@ int8_t test_binary_field_square_multiply();
 int8_t test_binary_field_deg();
 int8_t test_binary_field_gcd_inv_equals_ac_inv();
 
+
+int8_t test_binary_field_comparisons_pair();
+int8_t test_binary_field_conditional_assignment_pair();
+int8_t test_binary_field_mul_pair();
+int8_t test_binary_field_sqr_pair();
+int8_t test_binary_field_square_multiply_pair();
+int8_t test_binary_field_deg_pair();
+int8_t test_binary_field_gcd_inv_pair();
+
 #endif //CT_ALGO_TEST_BINARY_FIELD_H

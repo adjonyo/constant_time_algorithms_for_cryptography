@@ -337,3 +337,81 @@ int8_t example_binary_field_deg() {
 
     return EXAMPLE_SUCCESS;
 }
+
+int8_t example_binary_field_carryless_squaring() {
+    binary_field_element_t a, square;
+    binary_field_double_element_t double_square;
+
+    binary_field_set_from_hex_string(&a, "00000d"); // x^3 + x^2 + 1
+    binary_field_carryless_squaring(&double_square, &a);
+    binary_field_sqr(&square, &a);
+
+    printf("\n");
+    printf("a                         = ");
+    binary_field_print_element_binary(&a);
+    printf("a^2, as a polynomial      = ");
+    binary_field_print_double_element_binary(&double_square);
+    printf("a^2, in the field         = ");
+    binary_field_print_element_binary(&square);
+
+    return EXAMPLE_SUCCESS;
+}
+
+// the three inversion methods return the same element
+int8_t example_binary_field_inv_three_methods() {
+    binary_field_element_t a, ac_inv, exponentiation_inv, gcd_inv, product;
+
+    binary_field_set_from_hex_string(&a, "183c55");
+    binary_field_ac_inv(&ac_inv, &a);
+    binary_field_exponentiation_inv(&exponentiation_inv, &a);
+    binary_field_gcd_inv(&gcd_inv, &a);
+    binary_field_mul(&product, &a, &gcd_inv);
+
+    printf("\n");
+    printf("a                                 = ");
+    binary_field_print_element(&a);
+    printf("\na^(-1) [addition chain]           = ");
+    binary_field_print_element(&ac_inv);
+    printf("\na^(-1) [square and multiply]      = ");
+    binary_field_print_element(&exponentiation_inv);
+    printf("\na^(-1) [constant-time gcd]        = ");
+    binary_field_print_element(&gcd_inv);
+    printf("\na * a^(-1)                        = ");
+    binary_field_print_element(&product);
+    printf("\n");
+
+    if (binary_field_are_equal(&ac_inv, &gcd_inv) && binary_field_are_equal(&ac_inv, &exponentiation_inv))
+        return EXAMPLE_SUCCESS;
+    else
+        return EXAMPLE_FAILURE;
+}
+
+// the same operations with the variable-time and the constant-time versions:
+// the amount of work of the first ones depends on the secret
+int8_t example_binary_field_pairs() {
+    binary_field_element_t a, c1, c2;
+    const uint32_t exponents[3] = {0x000001u, 0x0F0F0Fu, 0x7FFFFFu};
+    const char *inputs[3] = {"000002", "183c55", "7fffff"};
+
+    binary_field_set_from_hex_string(&a, "183c55");
+    printf("\nExponentiation a^d: number of field multiplications\n");
+    printf("exponent d    variable time    constant time    same result\n");
+    for (uint8_t i = 0; i < 3; ++i) {
+        binary_field_square_multiply_not_constant_time(&c1, &a, exponents[i]);
+        binary_field_square_multiply(&c2, &a, exponents[i]);
+        printf("0x%06x      %2d               24               %s\n", exponents[i],
+               binary_field_not_constant_time_operation_count(), binary_field_are_equal(&c1, &c2) ? "yes" : "NO");
+    }
+
+    printf("\nInversion: number of iterations of the Euclidean algorithm\n");
+    printf("input a       variable time    constant time    same result\n");
+    for (uint8_t i = 0; i < 3; ++i) {
+        binary_field_set_from_hex_string(&a, inputs[i]);
+        binary_field_gcd_inv_not_constant_time(&c1, &a);
+        binary_field_gcd_inv(&c2, &a);
+        printf("0x%s      %2d               45               %s\n", inputs[i],
+               binary_field_not_constant_time_operation_count(), binary_field_are_equal(&c1, &c2) ? "yes" : "NO");
+    }
+
+    return EXAMPLE_SUCCESS;
+}

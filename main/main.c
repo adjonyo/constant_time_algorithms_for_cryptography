@@ -2,11 +2,28 @@
 #include <string.h>
 #include "../tests/prime_field/test_prime_field.h"
 #include "../examples/prime_field/example_prime_field.h"
+#include "../tests/slhdsa/test_slhdsa.h"
+#include "../examples/slhdsa/example_slhdsa.h"
+#include "../tests/sha3/test_sha3.h"
+#include "../examples/sha3/example_sha3.h"
+#include "../tests/bike/test_bike.h"
+#include "../examples/bike/example_bike.h"
 #include "../tests/polynomial_ring/test_polynomial_ring.h"
 #include "../examples/polynomial_ring/example_polynomial_ring.h"
 #include "../tests/utils/test_utils.h"
+#include "../examples/utils/example_utils.h"
+#include "../tests/fndsa/test_fndsa.h"
+#include "../examples/fndsa/example_fndsa.h"
 #include "../tests/lattice/test_lattice.h"
 #include "../examples/lattice/example_lattice.h"
+#include "../tests/mlkem/test_mlkem.h"
+#include "../examples/mlkem/example_mlkem.h"
+#include "../tests/hqc/test_hqc.h"
+#include "../examples/hqc/example_hqc.h"
+#include "../tests/mldsa/test_mldsa.h"
+#include "../examples/mldsa/example_mldsa.h"
+#include "../tests/classic_mceliece/test_classic_mceliece.h"
+#include "../examples/classic_mceliece/example_classic_mceliece.h"
 #include "../tests/binary_field/test_binary_field.h"
 #include "../examples/binary_field/example_binary_field.h"
 #include "../benchmarks/binary_field/benchmark_binary_field.h"
@@ -49,21 +66,47 @@ int main(int argc, char **argv) {
                "    test-all -> To run all tests.\n"
                "    test-unit -> To run all unit tests.\n"
                "    test-unit-prime_field -> To run unit tests for the module: prime_field.\n"
+               "    test-unit-slhdsa -> To run unit tests for the module: slhdsa.\n"
+               "    test-unit-sha3 -> To run unit tests for the module: sha3.\n"
+               "    test-unit-bike -> To run unit tests for the module: bike.\n"
                "    test-unit-polynomial_ring -> To run unit tests for the module: polynomial_ring.\n"
                "    test-unit-utils -> To run unit tests for the module: utils.\n"
+               "    test-unit-fndsa -> To run unit tests for the module: fndsa.\n"
                "    test-unit-lattice -> To run unit tests for the module: lattice.\n"
+               "    test-unit-mlkem -> To run unit tests for the module: mlkem.\n"
+               "    test-unit-hqc -> To run unit tests for the module: hqc.\n"
+               "    test-unit-mldsa -> To run unit tests for the module: mldsa.\n"
+               "    test-unit-classic_mceliece -> To run unit tests for the module: classic_mceliece.\n"
                "    test-unit-binary_field -> To run unit tests for the module: binary_field.\n"
                "    test-unit-binary_vector_space -> To run unit tests for the module: binary_vector_space.\n"
                "    example-all -> To run all examples.\n"
                "    example-prime_field -> To print examples for the module: prime_field.\n"
+               "    example-slhdsa -> To print examples for the module: slhdsa.\n"
+               "    example-sha3 -> To print examples for the module: sha3.\n"
+               "    example-bike -> To print examples for the module: bike.\n"
                "    example-polynomial_ring -> To print examples for the module: polynomial_ring.\n"
+               "    example-utils -> To print examples for the module: utils.\n"
+               "    example-fndsa -> To print examples for the module: fndsa.\n"
                "    example-lattice -> To print examples for the module: lattice.\n"
+               "    example-mlkem -> To print examples for the module: mlkem.\n"
+               "    example-hqc -> To print examples for the module: hqc.\n"
+               "    example-mldsa -> To print examples for the module: mldsa.\n"
+               "    example-classic_mceliece -> To print examples for the module: classic_mceliece.\n"
                "    example-binary_field -> To print examples for the module: binary_field.\n"
                "    example-binary_vector_space -> To print examples for the module: binary_vector_space.\n"
                "    benchmark-all -> To run all benchmarks.\n"
                "    benchmark-prime_field -> To print benchmarks for the module: prime_field.\n"
+               "    benchmark-slhdsa -> To print benchmarks for the module: slhdsa.\n"
+               "    benchmark-sha3 -> To print benchmarks for the module: sha3.\n"
+               "    benchmark-bike -> To print benchmarks for the module: bike.\n"
                "    benchmark-polynomial_ring -> To print benchmarks for the module: polynomial_ring.\n"
+               "    benchmark-utils -> To print benchmarks for the module: utils.\n"
+               "    benchmark-fndsa -> To print benchmarks for the module: fndsa.\n"
                "    benchmark-lattice -> To print benchmarks for the module: lattice.\n"
+               "    benchmark-mlkem -> To print benchmarks for the module: mlkem.\n"
+               "    benchmark-hqc -> To print benchmarks for the module: hqc.\n"
+               "    benchmark-mldsa -> To print benchmarks for the module: mldsa.\n"
+               "    benchmark-classic_mceliece -> To print benchmarks for the module: classic_mceliece.\n"
                "    benchmark-binary_field -> To print benchmarks for the module: binary_field.\n"
                "    benchmark-binary_vector_space -> To print benchmarks for the module: binary_vector_space.\n"
                , argv[0]);
@@ -89,6 +132,82 @@ int main(int argc, char **argv) {
         total_failed += result;
         print_example_result(result);
 
+        printf("\nExecuting example_prime_field_pairs... ");
+        result = (int16_t) example_prime_field_pairs();
+        total_failed += result;
+        print_example_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "example-all") == 0 || strcmp(argv[1], "example-slhdsa") == 0)) {
+        printf("\nEXECUTING ALL slhdsa EXAMPLES: \n");
+
+        printf("\n===== example_slhdsa.h Examples ===== \n\n");
+
+        printf("\nExecuting example_slhdsa_parameter_sets... ");
+        result = (int16_t) example_slhdsa_parameter_sets();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_slhdsa_wots_chains... ");
+        result = (int16_t) example_slhdsa_wots_chains();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_slhdsa_sign_and_verify... ");
+        result = (int16_t) example_slhdsa_sign_and_verify();
+        total_failed += result;
+        print_example_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "example-all") == 0 || strcmp(argv[1], "example-sha3") == 0)) {
+        printf("\nEXECUTING ALL sha3 EXAMPLES: \n");
+
+        printf("\n===== example_sha3.h Examples ===== \n\n");
+
+        printf("\nExecuting example_sha3_256... ");
+        result = (int16_t) example_sha3_256();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_sha3_shake128_incremental... ");
+        result = (int16_t) example_sha3_shake128_incremental();
+        total_failed += result;
+        print_example_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "example-all") == 0 || strcmp(argv[1], "example-bike") == 0)) {
+        printf("\nEXECUTING ALL bike EXAMPLES: \n");
+
+        printf("\n===== example_bike.h Examples ===== \n\n");
+
+        printf("\nExecuting example_bike_sample_indices... ");
+        result = (int16_t) example_bike_sample_indices();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_bike_decoder... ");
+        result = (int16_t) example_bike_decoder();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_bike_key_encapsulation... ");
+        result = (int16_t) example_bike_key_encapsulation();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_bike_implicit_rejection... ");
+        result = (int16_t) example_bike_implicit_rejection();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_bike_pairs... ");
+        result = (int16_t) example_bike_pairs();
+        total_failed += result;
+        print_example_result(result);
+
     }
 
     if (argc > 1 && (strcmp(argv[1], "example-all") == 0 || strcmp(argv[1], "example-polynomial_ring") == 0)) {
@@ -106,6 +225,100 @@ int main(int argc, char **argv) {
         total_failed += result;
         print_example_result(result);
 
+        printf("\nExecuting example_polynomial_ring_ntt... ");
+        result = (int16_t) example_polynomial_ring_ntt();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_polynomial_ring_cyclic_mul... ");
+        result = (int16_t) example_polynomial_ring_cyclic_mul();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_polynomial_ring_pairs... ");
+        result = (int16_t) example_polynomial_ring_pairs();
+        total_failed += result;
+        print_example_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "example-all") == 0 || strcmp(argv[1], "example-utils") == 0)) {
+        printf("\nEXECUTING ALL utils EXAMPLES: \n");
+
+        printf("\n===== example_utils.h Examples ===== \n\n");
+
+        printf("\nExecuting example_utils_mask_and_select... ");
+        result = (int16_t) example_utils_mask_and_select();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_utils_comparisons... ");
+        result = (int16_t) example_utils_comparisons();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_utils_constant_time_memcmp... ");
+        result = (int16_t) example_utils_constant_time_memcmp();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_utils_conditional_copy_and_swap... ");
+        result = (int16_t) example_utils_conditional_copy_and_swap();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_utils_lookup... ");
+        result = (int16_t) example_utils_lookup();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_utils_secure_zero... ");
+        result = (int16_t) example_utils_secure_zero();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_utils_pairs... ");
+        result = (int16_t) example_utils_pairs();
+        total_failed += result;
+        print_example_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "example-all") == 0 || strcmp(argv[1], "example-fndsa") == 0)) {
+        printf("\nEXECUTING ALL fndsa EXAMPLES: \n");
+
+        printf("\n===== example_fndsa.h Examples ===== \n\n");
+
+        printf("\nExecuting example_fndsa_emulated_floating_point... ");
+        result = (int16_t) example_fndsa_emulated_floating_point();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_fndsa_sampler_z... ");
+        result = (int16_t) example_fndsa_sampler_z();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_fndsa_compress... ");
+        result = (int16_t) example_fndsa_compress();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_fndsa_keygen_sign_verify... ");
+        result = (int16_t) example_fndsa_keygen_sign_verify();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_fndsa_signature_norm... ");
+        result = (int16_t) example_fndsa_signature_norm();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_fndsa_pairs... ");
+        result = (int16_t) example_fndsa_pairs();
+        total_failed += result;
+        print_example_result(result);
+
     }
 
     if (argc > 1 && (strcmp(argv[1], "example-all") == 0 || strcmp(argv[1], "example-lattice") == 0)) {
@@ -120,6 +333,149 @@ int main(int argc, char **argv) {
 
         printf("\nExecuting example_lattice_sample_gaussian... ");
         result = (int16_t) example_lattice_sample_gaussian();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_lattice_sample_centered_binomial... ");
+        result = (int16_t) example_lattice_sample_centered_binomial();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_lattice_message_encoding... ");
+        result = (int16_t) example_lattice_message_encoding();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_lattice_implicit_rejection... ");
+        result = (int16_t) example_lattice_implicit_rejection();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_lattice_pairs... ");
+        result = (int16_t) example_lattice_pairs();
+        total_failed += result;
+        print_example_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "example-all") == 0 || strcmp(argv[1], "example-mlkem") == 0)) {
+        printf("\nEXECUTING ALL mlkem EXAMPLES: \n");
+
+        printf("\n===== example_mlkem.h Examples ===== \n\n");
+
+        printf("\nExecuting example_mlkem_768_key_exchange... ");
+        result = (int16_t) example_mlkem_768_key_exchange();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_mlkem_768_implicit_rejection... ");
+        result = (int16_t) example_mlkem_768_implicit_rejection();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_mlkem_768_pairs... ");
+        result = (int16_t) example_mlkem_768_pairs();
+        total_failed += result;
+        print_example_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "example-all") == 0 || strcmp(argv[1], "example-hqc") == 0)) {
+        printf("\nEXECUTING ALL hqc EXAMPLES: \n");
+
+        printf("\n===== example_hqc.h Examples ===== \n\n");
+
+        printf("\nExecuting example_hqc_sample_fixed_weight... ");
+        result = (int16_t) example_hqc_sample_fixed_weight();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_hqc_concatenated_code... ");
+        result = (int16_t) example_hqc_concatenated_code();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_hqc_kem... ");
+        result = (int16_t) example_hqc_kem();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_hqc_implicit_rejection... ");
+        result = (int16_t) example_hqc_implicit_rejection();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_hqc_pairs... ");
+        result = (int16_t) example_hqc_pairs();
+        total_failed += result;
+        print_example_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "example-all") == 0 || strcmp(argv[1], "example-mldsa") == 0)) {
+        printf("\nEXECUTING ALL mldsa EXAMPLES: \n");
+
+        printf("\n===== example_mldsa.h Examples ===== \n\n");
+
+        printf("\nExecuting example_mldsa_decompose... ");
+        result = (int16_t) example_mldsa_decompose();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_mldsa_sample_in_ball... ");
+        result = (int16_t) example_mldsa_sample_in_ball();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_mldsa_sign_and_verify... ");
+        result = (int16_t) example_mldsa_sign_and_verify();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_mldsa_parameter_sets... ");
+        result = (int16_t) example_mldsa_parameter_sets();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_mldsa_pairs... ");
+        result = (int16_t) example_mldsa_pairs();
+        total_failed += result;
+        print_example_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "example-all") == 0 || strcmp(argv[1], "example-classic_mceliece") == 0)) {
+        printf("\nEXECUTING ALL classic_mceliece EXAMPLES: \n");
+
+        printf("\n===== example_classic_mceliece.h Examples ===== \n\n");
+
+        printf("\nExecuting example_classic_mceliece_gf_arithmetic... ");
+        result = (int16_t) example_classic_mceliece_gf_arithmetic();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_classic_mceliece_sort... ");
+        result = (int16_t) example_classic_mceliece_sort();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_classic_mceliece_fixed_weight... ");
+        result = (int16_t) example_classic_mceliece_fixed_weight();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_classic_mceliece_kem... ");
+        result = (int16_t) example_classic_mceliece_kem();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_classic_mceliece_implicit_rejection... ");
+        result = (int16_t) example_classic_mceliece_implicit_rejection();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_classic_mceliece_pairs... ");
+        result = (int16_t) example_classic_mceliece_pairs();
         total_failed += result;
         print_example_result(result);
 
@@ -195,6 +551,21 @@ int main(int argc, char **argv) {
         total_failed += result;
         print_example_result(result);
 
+        printf("\nExecuting example_binary_field_carryless_squaring... ");
+        result = (int16_t) example_binary_field_carryless_squaring();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_binary_field_inv_three_methods... ");
+        result = (int16_t) example_binary_field_inv_three_methods();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_binary_field_pairs... ");
+        result = (int16_t) example_binary_field_pairs();
+        total_failed += result;
+        print_example_result(result);
+
     }
 
     if (argc > 1 && (strcmp(argv[1], "example-all") == 0 || strcmp(argv[1], "example-binary_vector_space") == 0)) {
@@ -229,6 +600,26 @@ int main(int argc, char **argv) {
 
         printf("\nExecuting example_binary_vector_space_to_systematic_form... ");
         result = (int16_t) example_binary_vector_space_to_systematic_form();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_binary_vector_space_zassenhaus... ");
+        result = (int16_t) example_binary_vector_space_zassenhaus();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_binary_vector_space_fixed_weight_vector... ");
+        result = (int16_t) example_binary_vector_space_fixed_weight_vector();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_binary_vector_space_random_matrix_of_rank... ");
+        result = (int16_t) example_binary_vector_space_random_matrix_of_rank();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_binary_vector_space_pairs... ");
+        result = (int16_t) example_binary_vector_space_pairs();
         total_failed += result;
         print_example_result(result);
 
@@ -309,6 +700,297 @@ int main(int argc, char **argv) {
         total_failed += result;
         print_test_result(result);
 
+        printf("Executing test_prime_field_comparisons_pair... ");
+        result = (int16_t) test_prime_field_comparisons_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_p256_pair... ");
+        result = (int16_t) test_prime_field_p256_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_25519_pair... ");
+        result = (int16_t) test_prime_field_25519_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_25519_pow_pair... ");
+        result = (int16_t) test_prime_field_25519_pow_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_x25519_pair... ");
+        result = (int16_t) test_prime_field_x25519_pair();
+        total_failed += result;
+        print_test_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-slhdsa") == 0)) {
+        printf("\nEXECUTING ALL slhdsa TESTS: \n");
+
+        printf("\n===== test_slhdsa.h Tests ===== \n\n");
+
+        printf("Executing test_slhdsa_parameters... ");
+        result = (int16_t) test_slhdsa_parameters();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_slhdsa_address... ");
+        result = (int16_t) test_slhdsa_address();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_slhdsa_base_2b... ");
+        result = (int16_t) test_slhdsa_base_2b();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_slhdsa_wots_message_to_digits... ");
+        result = (int16_t) test_slhdsa_wots_message_to_digits();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_slhdsa_chain... ");
+        result = (int16_t) test_slhdsa_chain();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_slhdsa_wots_round_trip... ");
+        result = (int16_t) test_slhdsa_wots_round_trip();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_slhdsa_xmss_round_trip... ");
+        result = (int16_t) test_slhdsa_xmss_round_trip();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_slhdsa_fors_round_trip... ");
+        result = (int16_t) test_slhdsa_fors_round_trip();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_slhdsa_keygen_acvp... ");
+        result = (int16_t) test_slhdsa_keygen_acvp();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_slhdsa_sign_internal_acvp... ");
+        result = (int16_t) test_slhdsa_sign_internal_acvp();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_slhdsa_sign_external_acvp... ");
+        result = (int16_t) test_slhdsa_sign_external_acvp();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_slhdsa_verify_acvp... ");
+        result = (int16_t) test_slhdsa_verify_acvp();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_slhdsa_round_trip_and_tampering... ");
+        result = (int16_t) test_slhdsa_round_trip_and_tampering();
+        total_failed += result;
+        print_test_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-sha3") == 0)) {
+        printf("\nEXECUTING ALL sha3 TESTS: \n");
+
+        printf("\n===== test_sha3.h Tests ===== \n\n");
+
+        printf("Executing test_sha3_256_empty_message... ");
+        result = (int16_t) test_sha3_256_empty_message();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sha3_256_known_answers... ");
+        result = (int16_t) test_sha3_256_known_answers();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sha3_384_known_answers... ");
+        result = (int16_t) test_sha3_384_known_answers();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sha3_512_known_answers... ");
+        result = (int16_t) test_sha3_512_known_answers();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sha3_shake128_known_answers... ");
+        result = (int16_t) test_sha3_shake128_known_answers();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sha3_shake256_known_answers... ");
+        result = (int16_t) test_sha3_shake256_known_answers();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sha3_incremental_equals_one_shot... ");
+        result = (int16_t) test_sha3_incremental_equals_one_shot();
+        total_failed += result;
+        print_test_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-bike") == 0)) {
+        printf("\nEXECUTING ALL bike TESTS: \n");
+
+        printf("\n===== test_bike.h Tests ===== \n\n");
+
+        printf("Executing test_bike_polynomial_bytes... ");
+        result = (int16_t) test_bike_polynomial_bytes();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_word_multiply... ");
+        result = (int16_t) test_bike_word_multiply();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_polynomial_multiply... ");
+        result = (int16_t) test_bike_polynomial_multiply();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_polynomial_k_square... ");
+        result = (int16_t) test_bike_polynomial_k_square();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_polynomial_invert... ");
+        result = (int16_t) test_bike_polynomial_invert();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_polynomial_weight... ");
+        result = (int16_t) test_bike_polynomial_weight();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_sample_indices_pair... ");
+        result = (int16_t) test_bike_sample_indices_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_polynomial_set_bits... ");
+        result = (int16_t) test_bike_polynomial_set_bits();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_hash_h... ");
+        result = (int16_t) test_bike_hash_h();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_decoder_threshold_equals_division... ");
+        result = (int16_t) test_bike_decoder_threshold_equals_division();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_decoder_counters_at_least... ");
+        result = (int16_t) test_bike_decoder_counters_at_least();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_decode... ");
+        result = (int16_t) test_bike_decode();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_decode_pair... ");
+        result = (int16_t) test_bike_decode_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_decode_failure... ");
+        result = (int16_t) test_bike_decode_failure();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_kat_keygen... ");
+        result = (int16_t) test_bike_kat_keygen();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_kat_encapsulate... ");
+        result = (int16_t) test_bike_kat_encapsulate();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_kat_decapsulate... ");
+        result = (int16_t) test_bike_kat_decapsulate();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_kat_secret_key_format... ");
+        result = (int16_t) test_bike_kat_secret_key_format();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_round_trip... ");
+        result = (int16_t) test_bike_round_trip();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_implicit_rejection... ");
+        result = (int16_t) test_bike_implicit_rejection();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_word_multiply_pair... ");
+        result = (int16_t) test_bike_word_multiply_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_polynomial_multiply_pair... ");
+        result = (int16_t) test_bike_polynomial_multiply_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_polynomial_invert_pair... ");
+        result = (int16_t) test_bike_polynomial_invert_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_polynomial_weight_pair... ");
+        result = (int16_t) test_bike_polynomial_weight_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_polynomial_set_bits_pair... ");
+        result = (int16_t) test_bike_polynomial_set_bits_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_hash_h_pair... ");
+        result = (int16_t) test_bike_hash_h_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_decoder_counters_at_least_pair... ");
+        result = (int16_t) test_bike_decoder_counters_at_least_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_keygen_encapsulate_pair... ");
+        result = (int16_t) test_bike_keygen_encapsulate_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_bike_decapsulate_pair... ");
+        result = (int16_t) test_bike_decapsulate_pair();
+        total_failed += result;
+        print_test_result(result);
+
     }
 
     if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-polynomial_ring") == 0)) {
@@ -358,6 +1040,26 @@ int main(int argc, char **argv) {
 
         printf("Executing test_polynomial_ring_cyclic_mul_equals_sparse... ");
         result = (int16_t) test_polynomial_ring_cyclic_mul_equals_sparse();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_polynomial_ring_reductions_pair... ");
+        result = (int16_t) test_polynomial_ring_reductions_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_polynomial_ring_are_equal_pair... ");
+        result = (int16_t) test_polynomial_ring_are_equal_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_polynomial_ring_mul_schoolbook_pair... ");
+        result = (int16_t) test_polynomial_ring_mul_schoolbook_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_polynomial_ring_cyclic_mul_pair... ");
+        result = (int16_t) test_polynomial_ring_cyclic_mul_pair();
         total_failed += result;
         print_test_result(result);
 
@@ -453,6 +1155,238 @@ int main(int argc, char **argv) {
         total_failed += result;
         print_test_result(result);
 
+        printf("Executing test_utils_memcmp_pair... ");
+        result = (int16_t) test_utils_memcmp_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_utils_mask_and_select_pair... ");
+        result = (int16_t) test_utils_mask_and_select_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_utils_comparisons_pair... ");
+        result = (int16_t) test_utils_comparisons_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_utils_conditional_copy_and_swap_pair... ");
+        result = (int16_t) test_utils_conditional_copy_and_swap_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_utils_lookup_pair... ");
+        result = (int16_t) test_utils_lookup_pair();
+        total_failed += result;
+        print_test_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-fndsa") == 0)) {
+        printf("\nEXECUTING ALL fndsa TESTS: \n");
+
+        printf("\n===== test_fndsa.h Tests ===== \n\n");
+
+        printf("Executing test_fndsa_fpr_arithmetic_equals_native... ");
+        result = (int16_t) test_fndsa_fpr_arithmetic_equals_native();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_fpr_sqrt_is_correctly_rounded... ");
+        result = (int16_t) test_fndsa_fpr_sqrt_is_correctly_rounded();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_fpr_conversions_equal_native... ");
+        result = (int16_t) test_fndsa_fpr_conversions_equal_native();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_fft_round_trip... ");
+        result = (int16_t) test_fndsa_fft_round_trip();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_fft_multiplication... ");
+        result = (int16_t) test_fndsa_fft_multiplication();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_fft_split_merge_adjoint... ");
+        result = (int16_t) test_fndsa_fft_split_merge_adjoint();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_mod_q_reduce_equals_division... ");
+        result = (int16_t) test_fndsa_mod_q_reduce_equals_division();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_mod_q_arithmetic... ");
+        result = (int16_t) test_fndsa_mod_q_arithmetic();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_ntt_multiplication... ");
+        result = (int16_t) test_fndsa_ntt_multiplication();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_public_key_encoding... ");
+        result = (int16_t) test_fndsa_public_key_encoding();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_secret_key_encoding... ");
+        result = (int16_t) test_fndsa_secret_key_encoding();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_compress_round_trip... ");
+        result = (int16_t) test_fndsa_compress_round_trip();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_decompress_rejects_invalid_encodings... ");
+        result = (int16_t) test_fndsa_decompress_rejects_invalid_encodings();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_hash_to_point_official_vector... ");
+        result = (int16_t) test_fndsa_hash_to_point_official_vector();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_verify_official_kat... ");
+        result = (int16_t) test_fndsa_verify_official_kat();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_verify_rejects_tampering... ");
+        result = (int16_t) test_fndsa_verify_rejects_tampering();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_sampler_z_official_vectors... ");
+        result = (int16_t) test_fndsa_sampler_z_official_vectors();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_sampler_base_distribution... ");
+        result = (int16_t) test_fndsa_sampler_base_distribution();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_sampler_bernoulli_exp_probability... ");
+        result = (int16_t) test_fndsa_sampler_bernoulli_exp_probability();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_sampler_z_mean_and_variance... ");
+        result = (int16_t) test_fndsa_sampler_z_mean_and_variance();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_complete_secret_key_official_vector... ");
+        result = (int16_t) test_fndsa_complete_secret_key_official_vector();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_sign_official_vector... ");
+        result = (int16_t) test_fndsa_sign_official_vector();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_sign_then_verify_with_official_key... ");
+        result = (int16_t) test_fndsa_sign_then_verify_with_official_key();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_sign_is_deterministic... ");
+        result = (int16_t) test_fndsa_sign_is_deterministic();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_sign_rejects_invalid_secret_key... ");
+        result = (int16_t) test_fndsa_sign_rejects_invalid_secret_key();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_signature_norm_statistics... ");
+        result = (int16_t) test_fndsa_signature_norm_statistics();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_solve_ntru_official_keys... ");
+        result = (int16_t) test_fndsa_solve_ntru_official_keys();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_keygen_round_trip... ");
+        result = (int16_t) test_fndsa_keygen_round_trip();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_fpr_shifts_pair... ");
+        result = (int16_t) test_fndsa_fpr_shifts_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_fpr_arithmetic_pair... ");
+        result = (int16_t) test_fndsa_fpr_arithmetic_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_fpr_conversions_pair... ");
+        result = (int16_t) test_fndsa_fpr_conversions_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_mod_q_arithmetic_pair... ");
+        result = (int16_t) test_fndsa_mod_q_arithmetic_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_secret_key_encoding_pair... ");
+        result = (int16_t) test_fndsa_secret_key_encoding_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_complete_secret_key_pair... ");
+        result = (int16_t) test_fndsa_complete_secret_key_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_sampler_base_pair... ");
+        result = (int16_t) test_fndsa_sampler_base_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_sampler_bernoulli_exp_pair... ");
+        result = (int16_t) test_fndsa_sampler_bernoulli_exp_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_sampler_z_pair... ");
+        result = (int16_t) test_fndsa_sampler_z_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_round_and_check_norm_pair... ");
+        result = (int16_t) test_fndsa_round_and_check_norm_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_sign_not_constant_time_official_vector... ");
+        result = (int16_t) test_fndsa_sign_not_constant_time_official_vector();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_fndsa_sign_pair... ");
+        result = (int16_t) test_fndsa_sign_pair();
+        total_failed += result;
+        print_test_result(result);
+
     }
 
     if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-lattice") == 0)) {
@@ -490,6 +1424,11 @@ int main(int argc, char **argv) {
         total_failed += result;
         print_test_result(result);
 
+        printf("Executing test_lattice_sample_centered_binomial_eta3... ");
+        result = (int16_t) test_lattice_sample_centered_binomial_eta3();
+        total_failed += result;
+        print_test_result(result);
+
         printf("Executing test_lattice_sample_gaussian... ");
         result = (int16_t) test_lattice_sample_gaussian();
         total_failed += result;
@@ -497,6 +1436,474 @@ int main(int argc, char **argv) {
 
         printf("Executing test_lattice_implicit_rejection... ");
         result = (int16_t) test_lattice_implicit_rejection();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_lattice_polynomial_to_message_pair... ");
+        result = (int16_t) test_lattice_polynomial_to_message_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_lattice_sample_centered_binomial_pair... ");
+        result = (int16_t) test_lattice_sample_centered_binomial_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_lattice_implicit_rejection_pair... ");
+        result = (int16_t) test_lattice_implicit_rejection_pair();
+        total_failed += result;
+        print_test_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-mlkem") == 0)) {
+        printf("\nEXECUTING ALL mlkem TESTS: \n");
+
+        printf("\n===== test_mlkem.h Tests ===== \n\n");
+
+        printf("Executing test_mlkem_sizes... ");
+        result = (int16_t) test_mlkem_sizes();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mlkem_byte_encode_then_decode... ");
+        result = (int16_t) test_mlkem_byte_encode_then_decode();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mlkem_sample_ntt_is_in_range... ");
+        result = (int16_t) test_mlkem_sample_ntt_is_in_range();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mlkem_pke_round_trip... ");
+        result = (int16_t) test_mlkem_pke_round_trip();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mlkem_keygen_known_answers... ");
+        result = (int16_t) test_mlkem_keygen_known_answers();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mlkem_768_encaps_known_answer... ");
+        result = (int16_t) test_mlkem_768_encaps_known_answer();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mlkem_768_decaps_known_answers... ");
+        result = (int16_t) test_mlkem_768_decaps_known_answers();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mlkem_768_check_encapsulation_key... ");
+        result = (int16_t) test_mlkem_768_check_encapsulation_key();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mlkem_check_decapsulation_key... ");
+        result = (int16_t) test_mlkem_check_decapsulation_key();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mlkem_round_trip... ");
+        result = (int16_t) test_mlkem_round_trip();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mlkem_implicit_rejection... ");
+        result = (int16_t) test_mlkem_implicit_rejection();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mlkem_keygen_and_encaps_pair... ");
+        result = (int16_t) test_mlkem_keygen_and_encaps_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mlkem_decaps_pair... ");
+        result = (int16_t) test_mlkem_decaps_pair();
+        total_failed += result;
+        print_test_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-hqc") == 0)) {
+        printf("\nEXECUTING ALL hqc TESTS: \n");
+
+        printf("\n===== test_hqc.h Tests ===== \n\n");
+
+        printf("Executing test_hqc_gf256_multiply_all_inputs... ");
+        result = (int16_t) test_hqc_gf256_multiply_all_inputs();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_gf256_inverse_all_inputs... ");
+        result = (int16_t) test_hqc_gf256_inverse_all_inputs();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_carryless_multiply_word... ");
+        result = (int16_t) test_hqc_carryless_multiply_word();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_vector_multiply... ");
+        result = (int16_t) test_hqc_vector_multiply();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_vector_bytes_round_trip... ");
+        result = (int16_t) test_hqc_vector_bytes_round_trip();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_reduce_modulo_n_all_inputs... ");
+        result = (int16_t) test_hqc_reduce_modulo_n_all_inputs();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_vector_from_support... ");
+        result = (int16_t) test_hqc_vector_from_support();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_sample_fixed_weight... ");
+        result = (int16_t) test_hqc_sample_fixed_weight();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_sample_official_vectors... ");
+        result = (int16_t) test_hqc_sample_official_vectors();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_reed_solomon_official_vectors... ");
+        result = (int16_t) test_hqc_reed_solomon_official_vectors();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_reed_solomon_corrects_errors... ");
+        result = (int16_t) test_hqc_reed_solomon_corrects_errors();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_reed_muller_all_messages_with_noise... ");
+        result = (int16_t) test_hqc_reed_muller_all_messages_with_noise();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_code_official_vector... ");
+        result = (int16_t) test_hqc_code_official_vector();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_code_round_trip_with_noise... ");
+        result = (int16_t) test_hqc_code_round_trip_with_noise();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_pke_official_vector... ");
+        result = (int16_t) test_hqc_pke_official_vector();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_pke_round_trip... ");
+        result = (int16_t) test_hqc_pke_round_trip();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_kem_official_intermediate_values... ");
+        result = (int16_t) test_hqc_kem_official_intermediate_values();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_kem_official_known_answer_tests... ");
+        result = (int16_t) test_hqc_kem_official_known_answer_tests();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_kem_round_trip... ");
+        result = (int16_t) test_hqc_kem_round_trip();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_kem_implicit_rejection... ");
+        result = (int16_t) test_hqc_kem_implicit_rejection();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_reed_solomon_pair... ");
+        result = (int16_t) test_hqc_reed_solomon_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_reed_muller_pair... ");
+        result = (int16_t) test_hqc_reed_muller_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_code_pair... ");
+        result = (int16_t) test_hqc_code_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_pke_pair... ");
+        result = (int16_t) test_hqc_pke_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_hqc_kem_pair... ");
+        result = (int16_t) test_hqc_kem_pair();
+        total_failed += result;
+        print_test_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-mldsa") == 0)) {
+        printf("\nEXECUTING ALL mldsa TESTS: \n");
+
+        printf("\n===== test_mldsa.h Tests ===== \n\n");
+
+        printf("Executing test_mldsa_montgomery_reduce... ");
+        result = (int16_t) test_mldsa_montgomery_reduce();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mldsa_reduce... ");
+        result = (int16_t) test_mldsa_reduce();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mldsa_ntt_multiplication... ");
+        result = (int16_t) test_mldsa_ntt_multiplication();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mldsa_power2round_equals_division... ");
+        result = (int16_t) test_mldsa_power2round_equals_division();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mldsa_decompose_equals_division... ");
+        result = (int16_t) test_mldsa_decompose_equals_division();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mldsa_hint... ");
+        result = (int16_t) test_mldsa_hint();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mldsa_make_hint_pair... ");
+        result = (int16_t) test_mldsa_make_hint_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mldsa_check_norm... ");
+        result = (int16_t) test_mldsa_check_norm();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mldsa_mod_5... ");
+        result = (int16_t) test_mldsa_mod_5();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mldsa_sample_in_ball... ");
+        result = (int16_t) test_mldsa_sample_in_ball();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mldsa_keygen_official_vectors... ");
+        result = (int16_t) test_mldsa_keygen_official_vectors();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mldsa_sign_official_vectors... ");
+        result = (int16_t) test_mldsa_sign_official_vectors();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mldsa_verify_official_vectors... ");
+        result = (int16_t) test_mldsa_verify_official_vectors();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mldsa_keygen_pair... ");
+        result = (int16_t) test_mldsa_keygen_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mldsa_sign_pair... ");
+        result = (int16_t) test_mldsa_sign_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mldsa_round_trip... ");
+        result = (int16_t) test_mldsa_round_trip();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mldsa_hedged_and_deterministic... ");
+        result = (int16_t) test_mldsa_hedged_and_deterministic();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mldsa_tampering... ");
+        result = (int16_t) test_mldsa_tampering();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_mldsa_malformed_hint... ");
+        result = (int16_t) test_mldsa_malformed_hint();
+        total_failed += result;
+        print_test_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-classic_mceliece") == 0)) {
+        printf("\nEXECUTING ALL classic_mceliece TESTS: \n");
+
+        printf("\n===== test_classic_mceliece.h Tests ===== \n\n");
+
+        printf("Executing test_classic_mceliece_gf_multiply... ");
+        result = (int16_t) test_classic_mceliece_gf_multiply();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_gf_square... ");
+        result = (int16_t) test_classic_mceliece_gf_square();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_gf_inverse... ");
+        result = (int16_t) test_classic_mceliece_gf_inverse();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_extension_multiply... ");
+        result = (int16_t) test_classic_mceliece_extension_multiply();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_sort... ");
+        result = (int16_t) test_classic_mceliece_sort();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_control_bits... ");
+        result = (int16_t) test_classic_mceliece_control_bits();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_field_ordering... ");
+        result = (int16_t) test_classic_mceliece_field_ordering();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_irreducible... ");
+        result = (int16_t) test_classic_mceliece_irreducible();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_matrix_generation_failure... ");
+        result = (int16_t) test_classic_mceliece_matrix_generation_failure();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_fixed_weight... ");
+        result = (int16_t) test_classic_mceliece_fixed_weight();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_berlekamp_massey... ");
+        result = (int16_t) test_classic_mceliece_berlekamp_massey();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_kat_keygen... ");
+        result = (int16_t) test_classic_mceliece_kat_keygen();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_kat_keygen_from_final_seed... ");
+        result = (int16_t) test_classic_mceliece_kat_keygen_from_final_seed();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_kat_encapsulate... ");
+        result = (int16_t) test_classic_mceliece_kat_encapsulate();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_kat_decapsulate... ");
+        result = (int16_t) test_classic_mceliece_kat_decapsulate();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_kat_error_vector... ");
+        result = (int16_t) test_classic_mceliece_kat_error_vector();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_round_trip... ");
+        result = (int16_t) test_classic_mceliece_round_trip();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_decode... ");
+        result = (int16_t) test_classic_mceliece_decode();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_implicit_rejection... ");
+        result = (int16_t) test_classic_mceliece_implicit_rejection();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_permutation_pairs... ");
+        result = (int16_t) test_classic_mceliece_permutation_pairs();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_field_ordering_pair... ");
+        result = (int16_t) test_classic_mceliece_field_ordering_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_irreducible_pair... ");
+        result = (int16_t) test_classic_mceliece_irreducible_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_matrix_generation_pair... ");
+        result = (int16_t) test_classic_mceliece_matrix_generation_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_encode_pair... ");
+        result = (int16_t) test_classic_mceliece_encode_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_berlekamp_massey_pair... ");
+        result = (int16_t) test_classic_mceliece_berlekamp_massey_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_decode_pair... ");
+        result = (int16_t) test_classic_mceliece_decode_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_keygen_pair... ");
+        result = (int16_t) test_classic_mceliece_keygen_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_classic_mceliece_kem_pair... ");
+        result = (int16_t) test_classic_mceliece_kem_pair();
         total_failed += result;
         print_test_result(result);
 
@@ -607,6 +2014,41 @@ int main(int argc, char **argv) {
         total_failed += result;
         print_test_result(result);
 
+        printf("Executing test_binary_field_comparisons_pair... ");
+        result = (int16_t) test_binary_field_comparisons_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_field_conditional_assignment_pair... ");
+        result = (int16_t) test_binary_field_conditional_assignment_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_field_mul_pair... ");
+        result = (int16_t) test_binary_field_mul_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_field_sqr_pair... ");
+        result = (int16_t) test_binary_field_sqr_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_field_square_multiply_pair... ");
+        result = (int16_t) test_binary_field_square_multiply_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_field_deg_pair... ");
+        result = (int16_t) test_binary_field_deg_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_field_gcd_inv_pair... ");
+        result = (int16_t) test_binary_field_gcd_inv_pair();
+        total_failed += result;
+        print_test_result(result);
+
     }
 
     if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-binary_vector_space") == 0)) {
@@ -711,6 +2153,66 @@ int main(int argc, char **argv) {
 
         printf("Executing test_binary_vector_space_hamming_weight... ");
         result = (int16_t) test_binary_vector_space_hamming_weight();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_vector_space_zassenhaus_known_values... ");
+        result = (int16_t) test_binary_vector_space_zassenhaus_known_values();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_vector_space_zassenhaus_dimension_formula... ");
+        result = (int16_t) test_binary_vector_space_zassenhaus_dimension_formula();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_vector_space_zassenhaus_special_cases... ");
+        result = (int16_t) test_binary_vector_space_zassenhaus_special_cases();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_vector_space_rank... ");
+        result = (int16_t) test_binary_vector_space_rank();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_vector_space_matrix_mul_by_identity... ");
+        result = (int16_t) test_binary_vector_space_matrix_mul_by_identity();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_vector_space_random_matrix_of_rank_not_secure... ");
+        result = (int16_t) test_binary_vector_space_random_matrix_of_rank_not_secure();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_vector_space_elimination_pair... ");
+        result = (int16_t) test_binary_vector_space_elimination_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_vector_space_systematic_form_pair... ");
+        result = (int16_t) test_binary_vector_space_systematic_form_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_vector_space_matrix_mul_pair... ");
+        result = (int16_t) test_binary_vector_space_matrix_mul_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_vector_space_zassenhaus_pair... ");
+        result = (int16_t) test_binary_vector_space_zassenhaus_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_vector_space_fixed_weight_pair... ");
+        result = (int16_t) test_binary_vector_space_fixed_weight_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_binary_vector_space_fixed_weight_by_rejection... ");
+        result = (int16_t) test_binary_vector_space_fixed_weight_by_rejection();
         total_failed += result;
         print_test_result(result);
 

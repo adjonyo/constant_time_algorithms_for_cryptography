@@ -267,3 +267,111 @@ int8_t test_utils_secure_zero() {
     }
     return TEST_SUCCESS;
 }
+
+// constant-time functions and their variable-time counterparts
+
+int8_t test_utils_memcmp_pair() {
+    uint8_t a[64], b[64];
+
+    for (uint16_t i = 0; i < 64; ++i)
+        a[i] = b[i] = (uint8_t) rand();
+    if ((constant_time_memcmp(a, b, 64) != 0) != (utils_memcmp_not_constant_time(a, b, 64) != 0))
+        return TEST_FAILURE;
+    // a difference in each position, including the first and the last one
+    for (uint16_t i = 0; i < 64; ++i) {
+        b[i] ^= 0x01u;
+        if (constant_time_memcmp(a, b, 64) == 0 || utils_memcmp_not_constant_time(a, b, 64) == 0)
+            return TEST_FAILURE;
+        // the variable-time version has read i + 1 bytes: this is the leak
+        if (utils_memcmp_not_constant_time_bytes_read() != i + 1)
+            return TEST_FAILURE;
+        b[i] ^= 0x01u;
+    }
+    if (constant_time_memcmp(a, b, 0) != 0 || utils_memcmp_not_constant_time(a, b, 0) != 0)
+        return TEST_FAILURE;
+    return TEST_SUCCESS;
+}
+
+int8_t test_utils_mask_and_select_pair() {
+    for (uint16_t i = 0; i < TEST_UTILS_NUMBER_OF_EDGE_VALUES; ++i) {
+        for (uint16_t j = 0; j < TEST_UTILS_NUMBER_OF_EDGE_VALUES; ++j) {
+            uint32_t a = test_utils_edge_values[i];
+            uint32_t b = test_utils_edge_values[j];
+            if (utils_mask_uint32_t(a) != utils_mask_uint32_t_not_constant_time(a))
+                return TEST_FAILURE;
+            if (utils_select_uint32_t(a, b, a) != utils_select_uint32_t_not_constant_time(a, b, a)
+                || utils_select_uint32_t(a, b, b) != utils_select_uint32_t_not_constant_time(a, b, b))
+                return TEST_FAILURE;
+        }
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_utils_comparisons_pair() {
+    for (uint16_t i = 0; i < TEST_UTILS_NUMBER_OF_EDGE_VALUES; ++i) {
+        for (uint16_t j = 0; j < TEST_UTILS_NUMBER_OF_EDGE_VALUES; ++j) {
+            uint32_t a = test_utils_edge_values[i];
+            uint32_t b = test_utils_edge_values[j];
+            if (utils_is_zero_uint32_t(a) != utils_is_zero_uint32_t_not_constant_time(a)
+                || utils_are_equal_uint32_t(a, b) != utils_are_equal_uint32_t_not_constant_time(a, b)
+                || utils_is_less_than_uint32_t(a, b) != utils_is_less_than_uint32_t_not_constant_time(a, b))
+                return TEST_FAILURE;
+        }
+    }
+    for (uint32_t i = 0; i < TEST_UTILS_NUMBER_OF_RANDOM_TESTS; ++i) {
+        uint32_t a = test_utils_random_uint32_t();
+        uint32_t b = test_utils_random_uint32_t();
+        if (utils_is_less_than_uint32_t(a, b) != utils_is_less_than_uint32_t_not_constant_time(a, b))
+            return TEST_FAILURE;
+    }
+    // exhaustive for the small operands
+    for (uint16_t a = 0; a < 256; ++a) {
+        for (uint16_t b = 0; b < 256; ++b) {
+            if (utils_is_greater_than_uint8_t((uint8_t) a, (uint8_t) b)
+                != utils_is_greater_than_uint8_t_not_constant_time((uint8_t) a, (uint8_t) b))
+                return TEST_FAILURE;
+        }
+    }
+    for (uint32_t a = 0; a < 65536; a += 251) {
+        if (utils_is_zero_uint16_t((uint16_t) a) != utils_is_zero_uint16_t_not_constant_time((uint16_t) a))
+            return TEST_FAILURE;
+        for (uint32_t b = 0; b < 65536; b += 257) {
+            if (utils_is_greater_than_uint16_t((uint16_t) a, (uint16_t) b)
+                != utils_is_greater_than_uint16_t_not_constant_time((uint16_t) a, (uint16_t) b))
+                return TEST_FAILURE;
+        }
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_utils_conditional_copy_and_swap_pair() {
+    uint8_t a1[16], b1[16], a2[16], b2[16];
+
+    for (uint8_t bit = 0; bit < 2; ++bit) {
+        for (uint8_t i = 0; i < 16; ++i) {
+            a1[i] = a2[i] = (uint8_t) rand();
+            b1[i] = b2[i] = (uint8_t) rand();
+        }
+        utils_conditional_swap(a1, b1, 16, bit);
+        utils_conditional_swap_not_constant_time(a2, b2, 16, bit);
+        if (memcmp(a1, a2, 16) != 0 || memcmp(b1, b2, 16) != 0)
+            return TEST_FAILURE;
+        utils_conditional_copy(a1, b1, 16, bit);
+        utils_conditional_copy_not_constant_time(a2, b2, 16, bit);
+        if (memcmp(a1, a2, 16) != 0)
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_utils_lookup_pair() {
+    uint8_t table[256];
+
+    for (uint16_t i = 0; i < 256; ++i)
+        table[i] = (uint8_t) rand();
+    for (uint16_t i = 0; i < 256; ++i) {
+        if (utils_lookup_uint8_t(table, 256, i) != utils_lookup_uint8_t_not_constant_time(table, 256, i))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}

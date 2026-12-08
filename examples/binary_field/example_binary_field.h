@@ -17,5 +17,9 @@ int8_t example_binary_field_print_primitive_element_pow();
 int8_t example_binary_field_square_multiply();
 int8_t example_binary_field_inv();
 int8_t example_binary_field_deg();
+int8_t example_binary_field_carryless_squaring();
+int8_t example_binary_field_inv_three_methods();
+
+int8_t example_binary_field_pairs();
 
 #endif //CONSTANT_TIME_ALGORITHMS_FOR_CRYPTOGRAPHY_EXAMPLE_BINARY_FIELD_H

@@ -258,6 +258,10 @@ It can be applied to the library of this book, and to any library organised in t
 	      Steps 3 and 4 can be automated in a continuous integration pipeline.
 \end{enumerate}
 
-Of these steps, the library of this book currently performs the first three, and the fifth for the compression functions only.
-Its functions have not been checked with a dynamic, a statistical or a formal tool:
-as stated in \autoref{sec:summary}, the code is meant for study, and not for production.
+Of these steps, the library of this book currently performs the first three, and the fifth for a few functions only
+(the compression functions, and the arithmetic helpers of ML-DSA).
+The post-quantum algorithms of \autoref{part:pqc} have been validated against the official test vectors,
+which establishes that they compute the right result.
+Their execution time has not been checked with a dynamic, a statistical or a formal tool:
+the constant-time claims of this book rest on the structure of the source code,
+and, as stated in \autoref{sec:summary}, the code is meant for study, and not for production.

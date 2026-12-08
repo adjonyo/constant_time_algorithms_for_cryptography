@@ -940,3 +940,225 @@ uint8_t binary_field_gcd_inv(binary_field_element_t *c, const binary_field_eleme
 
     return SUCCESS;
 }
+
+// Variable-time counterparts
+
+static uint16_t binary_field_operation_count = 0;
+
+uint16_t binary_field_not_constant_time_operation_count(void) {
+    return binary_field_operation_count;
+}
+
+// NOT CONSTANT TIME: the loop stops at the first word which is not zero.
+uint8_t binary_field_is_zero_not_constant_time(const binary_field_element_t *a) {
+    for (uint8_t i = 0; i < BINARY_FIELD_NUMBER_OF_WORDS; ++i) {
+        if (a->value[i] != 0)
+            return 0;
+    }
+    return 1;
+}
+
+// NOT CONSTANT TIME: the operator && does not evaluate its second operand when the first one is false.
+// The execution time reveals whether the low words of the two elements are equal.
+uint8_t binary_field_are_equal_not_constant_time(const binary_field_element_t *a, const binary_field_element_t *b) {
+    return (a->value[0] == b->value[0]) && (a->value[1] == b->value[1]);
+}
+
+// NOT CONSTANT TIME: branch on a bit of checking_value; the addition is executed or not.
+uint8_t binary_field_conditional_assignment_not_constant_time(binary_field_element_t *output_value,
+                                                              binary_field_element_t *checking_value,
+                                                              binary_field_element_t *adding_value,
+                                                              uint8_t bit_position) {
+    if (binary_field_ith_coefficient(checking_value, bit_position))
+        binary_field_add(output_value, output_value, adding_value);
+    return SUCCESS;
+}
+
+// c = a * b, as polynomials: shift and add
+// NOT CONSTANT TIME: branch on each bit of b; a shifted copy of a is added only for the bits equal to 1.
+// The sequence of branches reveals b, and the number of additions reveals its Hamming weight.
+uint8_t binary_field_carryless_multiplication_schoolbook_not_constant_time(binary_field_double_element_t *c,
+                                                                           const binary_field_element_t *b,
+                                                                           const binary_field_element_t *a) {
+    uint64_t x = (uint64_t) a->value[0] | ((uint64_t) a->value[1] << 16u);
+    uint32_t y = (uint32_t) b->value[0] | ((uint32_t) b->value[1] << 16u);
+    uint64_t product = 0;
+
+    for (uint8_t i = 0; i < BINARY_FIELD_DEGREE; ++i) {
+        if ((y >> i) & 0x1u)
+            product ^= x << i;
+    }
+    c->value[0] = (uint16_t) product;
+    c->value[1] = (uint16_t) (product >> 16u);
+    c->value[2] = (uint16_t) (product >> 32u);
+    c->value[3] = (uint16_t) (product >> 48u);
+    return SUCCESS;
+}
+
+// c = a mod x^23 + x^5 + 1: long division
+// NOT CONSTANT TIME: branch on each coefficient of degree 23 or more;
+// the irreducible polynomial is subtracted only where the coefficient is 1.
+uint8_t binary_field_red_not_constant_time(binary_field_element_t *c, const binary_field_double_element_t *a) {
+    const uint64_t irreducible_polynomial = 0x800021u;
+    uint64_t x = (uint64_t) a->value[0] | ((uint64_t) a->value[1] << 16u)
+                 | ((uint64_t) a->value[2] << 32u) | ((uint64_t) a->value[3] << 48u);
+
+    for (int8_t i = 63; i >= (int8_t) BINARY_FIELD_DEGREE; --i) {
+        if ((x >> i) & 0x1u)
+            x ^= irreducible_polynomial << (i - (int8_t) BINARY_FIELD_DEGREE);
+    }
+    c->value[0] = (uint16_t) x;
+    c->value[1] = (uint16_t) (x >> 16u);
+    return SUCCESS;
+}
+
+// NOT CONSTANT TIME: see the two functions it calls.
+uint8_t binary_field_mul_not_constant_time(binary_field_element_t *c, const binary_field_element_t *b, const binary_field_element_t *a) {
+    binary_field_double_element_t result;
+
+    binary_field_carryless_multiplication_schoolbook_not_constant_time(&result, b, a);
+    binary_field_red_not_constant_time(c, &result);
+    return SUCCESS;
+}
+
+// the square of a byte, as a binary polynomial: a zero is inserted between each pair of consecutive bits
+static const uint16_t binary_field_squaring_table[256] = {
+        0x0000, 0x0001, 0x0004, 0x0005, 0x0010, 0x0011, 0x0014, 0x0015,
+        0x0040, 0x0041, 0x0044, 0x0045, 0x0050, 0x0051, 0x0054, 0x0055,
+        0x0100, 0x0101, 0x0104, 0x0105, 0x0110, 0x0111, 0x0114, 0x0115,
+        0x0140, 0x0141, 0x0144, 0x0145, 0x0150, 0x0151, 0x0154, 0x0155,
+        0x0400, 0x0401, 0x0404, 0x0405, 0x0410, 0x0411, 0x0414, 0x0415,
+        0x0440, 0x0441, 0x0444, 0x0445, 0x0450, 0x0451, 0x0454, 0x0455,
+        0x0500, 0x0501, 0x0504, 0x0505, 0x0510, 0x0511, 0x0514, 0x0515,
+        0x0540, 0x0541, 0x0544, 0x0545, 0x0550, 0x0551, 0x0554, 0x0555,
+        0x1000, 0x1001, 0x1004, 0x1005, 0x1010, 0x1011, 0x1014, 0x1015,
+        0x1040, 0x1041, 0x1044, 0x1045, 0x1050, 0x1051, 0x1054, 0x1055,
+        0x1100, 0x1101, 0x1104, 0x1105, 0x1110, 0x1111, 0x1114, 0x1115,
+        0x1140, 0x1141, 0x1144, 0x1145, 0x1150, 0x1151, 0x1154, 0x1155,
+        0x1400, 0x1401, 0x1404, 0x1405, 0x1410, 0x1411, 0x1414, 0x1415,
+        0x1440, 0x1441, 0x1444, 0x1445, 0x1450, 0x1451, 0x1454, 0x1455,
+        0x1500, 0x1501, 0x1504, 0x1505, 0x1510, 0x1511, 0x1514, 0x1515,
+        0x1540, 0x1541, 0x1544, 0x1545, 0x1550, 0x1551, 0x1554, 0x1555,
+        0x4000, 0x4001, 0x4004, 0x4005, 0x4010, 0x4011, 0x4014, 0x4015,
+        0x4040, 0x4041, 0x4044, 0x4045, 0x4050, 0x4051, 0x4054, 0x4055,
+        0x4100, 0x4101, 0x4104, 0x4105, 0x4110, 0x4111, 0x4114, 0x4115,
+        0x4140, 0x4141, 0x4144, 0x4145, 0x4150, 0x4151, 0x4154, 0x4155,
+        0x4400, 0x4401, 0x4404, 0x4405, 0x4410, 0x4411, 0x4414, 0x4415,
+        0x4440, 0x4441, 0x4444, 0x4445, 0x4450, 0x4451, 0x4454, 0x4455,
+        0x4500, 0x4501, 0x4504, 0x4505, 0x4510, 0x4511, 0x4514, 0x4515,
+        0x4540, 0x4541, 0x4544, 0x4545, 0x4550, 0x4551, 0x4554, 0x4555,
+        0x5000, 0x5001, 0x5004, 0x5005, 0x5010, 0x5011, 0x5014, 0x5015,
+        0x5040, 0x5041, 0x5044, 0x5045, 0x5050, 0x5051, 0x5054, 0x5055,
+        0x5100, 0x5101, 0x5104, 0x5105, 0x5110, 0x5111, 0x5114, 0x5115,
+        0x5140, 0x5141, 0x5144, 0x5145, 0x5150, 0x5151, 0x5154, 0x5155,
+        0x5400, 0x5401, 0x5404, 0x5405, 0x5410, 0x5411, 0x5414, 0x5415,
+        0x5440, 0x5441, 0x5444, 0x5445, 0x5450, 0x5451, 0x5454, 0x5455,
+        0x5500, 0x5501, 0x5504, 0x5505, 0x5510, 0x5511, 0x5514, 0x5515,
+        0x5540, 0x5541, 0x5544, 0x5545, 0x5550, 0x5551, 0x5554, 0x5555
+};
+
+// c = a^2, as polynomials, with a table
+// NOT CONSTANT TIME: the bytes of the secret element are used as indices of a table.
+// Which entries are read can be observed through the cache.
+uint8_t binary_field_carryless_squaring_not_constant_time(binary_field_double_element_t *c, const binary_field_element_t *a) {
+    c->value[0] = binary_field_squaring_table[a->value[0] & 0xFFu];
+    c->value[1] = binary_field_squaring_table[a->value[0] >> 8u];
+    c->value[2] = binary_field_squaring_table[a->value[1] & 0xFFu];
+    c->value[3] = binary_field_squaring_table[a->value[1] >> 8u];
+    return SUCCESS;
+}
+
+// NOT CONSTANT TIME: see the two functions it calls.
+uint8_t binary_field_sqr_not_constant_time(binary_field_element_t *c, const binary_field_element_t *a) {
+    binary_field_double_element_t result;
+
+    binary_field_carryless_squaring_not_constant_time(&result, a);
+    binary_field_red_not_constant_time(c, &result);
+    return SUCCESS;
+}
+
+// c = a^d, square and multiply
+// NOT CONSTANT TIME: branch on each bit of the exponent d; the multiplication is executed only for the bits equal to 1.
+// The sequence of squarings and multiplications reveals the exponent (the attack of Kocher).
+uint8_t binary_field_square_multiply_not_constant_time(binary_field_element_t *c, const binary_field_element_t *a, uint32_t d) {
+    binary_field_element_t temp1;
+    binary_field_element_t temp2;
+
+    binary_field_operation_count = 0;
+    binary_field_set_to_one(&temp1);
+    binary_field_copy(&temp2, a);
+
+    for (uint8_t i = 0; i <= BINARY_FIELD_DEGREE; i++) {
+        if (d & (1u << i)) {
+            binary_field_mul(&temp1, &temp1, &temp2);
+            binary_field_operation_count++;
+        }
+        binary_field_sqr(&temp2, &temp2);
+    }
+    binary_field_copy(c, &temp1);
+
+    return SUCCESS;
+}
+
+// NOT CONSTANT TIME in general: see binary_field_square_multiply_not_constant_time.
+// Here the exponent 2^23 - 2 is a public constant, so that this particular use does not leak:
+// the function is the counterpart of binary_field_exponentiation_inv only for the sake of completeness.
+uint8_t binary_field_exponentiation_inv_not_constant_time(binary_field_element_t *c, const binary_field_element_t *a) {
+    binary_field_square_multiply_not_constant_time(c, a, MULTIPLICATIVE_ORDER_GF_2_23 - 2);
+    return SUCCESS;
+}
+
+// NOT CONSTANT TIME: the coefficients are scanned from the top, and the loop stops at the first one which is 1.
+// The number of iterations reveals the degree.
+uint8_t binary_field_deg_not_constant_time(uint8_t *deg, const binary_field_element_t *a) {
+    *deg = 0;
+    for (int8_t i = (int8_t) BINARY_FIELD_DEGREE - 1; i >= 0; --i) {
+        if (binary_field_ith_coefficient(a, (uint8_t) i)) {
+            *deg = (uint8_t) i;
+            break;
+        }
+    }
+    return SUCCESS;
+}
+
+// degree of a polynomial stored in a 32-bit word (0 for the zero polynomial)
+static int8_t binary_field_word_degree(uint32_t x) {
+    int8_t degree = 0;
+
+    while (x > 1) {
+        x >>= 1u;
+        degree++;
+    }
+    return degree;
+}
+
+// c = a^(-1), with the extended Euclidean algorithm for binary polynomials
+// (Hankerson, Menezes, Vanstone, Guide to elliptic curve cryptography, Algorithm 2.48). The inverse of 0 is 0.
+// NOT CONSTANT TIME: the number of iterations of the loop, the branch which swaps the polynomials,
+// the computation of the degrees and the amounts of the shifts all depend on the secret input.
+uint8_t binary_field_gcd_inv_not_constant_time(binary_field_element_t *c, const binary_field_element_t *a) {
+    uint32_t u = (uint32_t) a->value[0] | ((uint32_t) a->value[1] << 16u);
+    uint32_t v = 0x800021u; // x^23 + x^5 + 1
+    uint32_t g1 = 1, g2 = 0, tmp;
+    int8_t j;
+
+    binary_field_operation_count = 0;
+    if (u == 0) {
+        binary_field_set_to_zero(c);
+        return SUCCESS;
+    }
+    while (u != 1) {
+        binary_field_operation_count++;
+        j = (int8_t) (binary_field_word_degree(u) - binary_field_word_degree(v));
+        if (j < 0) {
+            tmp = u; u = v; v = tmp;
+            tmp = g1; g1 = g2; g2 = tmp;
+            j = (int8_t) -j;
+        }
+        u ^= v << j;
+        g1 ^= g2 << j;
+    }
+    c->value[0] = (uint16_t) g1;
+    c->value[1] = (uint16_t) (g1 >> 16u) & BINARY_FIELD_MASK_MOST_SIGNIFICANT_WORD;
+    return SUCCESS;
+}

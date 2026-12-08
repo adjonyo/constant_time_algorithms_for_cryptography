@@ -15,4 +15,10 @@ int8_t test_polynomial_ring_ntt_coefficients_are_bounded();
 int8_t test_polynomial_ring_cyclic_mul_is_commutative();
 int8_t test_polynomial_ring_cyclic_mul_equals_sparse();
 
+
+int8_t test_polynomial_ring_reductions_pair();
+int8_t test_polynomial_ring_are_equal_pair();
+int8_t test_polynomial_ring_mul_schoolbook_pair();
+int8_t test_polynomial_ring_cyclic_mul_pair();
+
 #endif //CT_ALGO_TEST_POLYNOMIAL_RING_H

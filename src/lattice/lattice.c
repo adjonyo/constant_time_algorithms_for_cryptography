@@ -104,6 +104,31 @@ uint8_t lattice_sample_centered_binomial(polynomial_ring_element_t *a, const uin
     return SUCCESS;
 }
 
+// sample the coefficients of a from the centered binomial distribution with eta = 3,
+// i.e. each coefficient is (b0 + b1 + b2) - (b3 + b4 + b5), where b0, ..., b5 are random bits
+uint8_t lattice_sample_centered_binomial_eta3(polynomial_ring_element_t *a, const uint8_t random_bytes[LATTICE_CENTERED_BINOMIAL_ETA3_RANDOM_BYTE_SIZE]) {
+    uint32_t t, d;
+    int16_t x, y;
+
+    for (uint16_t i = 0; i < POLYNOMIAL_RING_DEGREE / 4; ++i) {
+        // load 24 random bits
+        t = (uint32_t) random_bytes[3 * i]
+            | ((uint32_t) random_bytes[3 * i + 1] << 8u)
+            | ((uint32_t) random_bytes[3 * i + 2] << 16u);
+        // add the bits in groups of three: each group of 3 bits of d contains b_(3k) + b_(3k+1) + b_(3k+2)
+        d = t & 0x00249249u;
+        d += (t >> 1u) & 0x00249249u;
+        d += (t >> 2u) & 0x00249249u;
+
+        for (uint8_t j = 0; j < 4; ++j) {
+            x = (int16_t) ((d >> (6u * j)) & 0x7u);
+            y = (int16_t) ((d >> (6u * j + 3u)) & 0x7u);
+            a->coefficients[4 * i + j] = (int16_t) (x - y);
+        }
+    }
+    return SUCCESS;
+}
+
 // Cumulative distribution table of the discrete Gaussian distribution of standard deviation 2.8,
 // with 15 bits of precision: the entry k is round(2^15 * Pr[|X| <= k]) - 1.
 static const uint16_t lattice_gaussian_table[LATTICE_GAUSSIAN_TABLE_SIZE] = {
@@ -154,5 +179,66 @@ uint8_t lattice_implicit_rejection(uint8_t shared_secret[LATTICE_SHARED_SECRET_B
     uint8_t different = (uint8_t) constant_time_memcmp(ciphertext, reencrypted_ciphertext, ciphertext_byte_size);
 
     utils_conditional_copy(shared_secret, rejection_secret, LATTICE_SHARED_SECRET_BYTE_SIZE, different);
+    return SUCCESS;
+}
+
+// Variable-time counterparts
+
+// NOT CONSTANT TIME: each coefficient is decoded with a division by q (see lattice_compress_not_constant_time).
+// This is the first of the two divisions of the KyberSlash attack.
+uint8_t lattice_polynomial_to_message_not_constant_time(uint8_t message[LATTICE_MESSAGE_BYTE_SIZE], const polynomial_ring_element_t *a) {
+    for (uint16_t i = 0; i < LATTICE_MESSAGE_BYTE_SIZE; ++i) {
+        message[i] = 0;
+        for (uint8_t j = 0; j < 8; ++j)
+            message[i] |= (uint8_t) (lattice_compress_not_constant_time((uint16_t) a->coefficients[8 * i + j], 1) << j);
+    }
+    return SUCCESS;
+}
+
+// value of (b0 + b1) - (b2 + b3), indexed by the 4 bits b3 b2 b1 b0
+static const int8_t lattice_centered_binomial_table[16] = {0, 1, 1, 2, -1, 0, 0, 1, -1, 0, 0, 1, -2, -1, -1, 0};
+
+// NOT CONSTANT TIME: the 4 secret random bits of each coefficient are used as the index of a table.
+uint8_t lattice_sample_centered_binomial_not_constant_time(polynomial_ring_element_t *a, const uint8_t random_bytes[LATTICE_CENTERED_BINOMIAL_RANDOM_BYTE_SIZE]) {
+    for (uint16_t i = 0; i < POLYNOMIAL_RING_DEGREE / 2; ++i) {
+        a->coefficients[2 * i] = lattice_centered_binomial_table[random_bytes[i] & 0x0Fu];
+        a->coefficients[2 * i + 1] = lattice_centered_binomial_table[random_bytes[i] >> 4u];
+    }
+    return SUCCESS;
+}
+
+// value of (b0 + b1 + b2) - (b3 + b4 + b5), indexed by the 6 bits b5 ... b0
+static const int8_t lattice_centered_binomial_eta3_table[64] = {
+         0,  1,  1,  2,  1,  2,  2,  3, -1,  0,  0,  1,  0,  1,  1,  2,
+        -1,  0,  0,  1,  0,  1,  1,  2, -2, -1, -1,  0, -1,  0,  0,  1,
+        -1,  0,  0,  1,  0,  1,  1,  2, -2, -1, -1,  0, -1,  0,  0,  1,
+        -2, -1, -1,  0, -1,  0,  0,  1, -3, -2, -2, -1, -2, -1, -1,  0
+};
+
+// NOT CONSTANT TIME: the 6 secret random bits of each coefficient are used as the index of a table.
+uint8_t lattice_sample_centered_binomial_eta3_not_constant_time(polynomial_ring_element_t *a, const uint8_t random_bytes[LATTICE_CENTERED_BINOMIAL_ETA3_RANDOM_BYTE_SIZE]) {
+    uint32_t t;
+
+    for (uint16_t i = 0; i < POLYNOMIAL_RING_DEGREE / 4; ++i) {
+        t = (uint32_t) random_bytes[3 * i]
+            | ((uint32_t) random_bytes[3 * i + 1] << 8u)
+            | ((uint32_t) random_bytes[3 * i + 2] << 16u);
+        for (uint8_t j = 0; j < 4; ++j)
+            a->coefficients[4 * i + j] = lattice_centered_binomial_eta3_table[(t >> (6u * j)) & 0x3Fu];
+    }
+    return SUCCESS;
+}
+
+// NOT CONSTANT TIME: the comparison stops at the first byte which differs, and its result is used in a branch.
+// The execution time reveals whether the ciphertext is valid, and, if it is not, how many of its leading bytes are:
+// this is the oracle that the Fujisaki-Okamoto transform is meant to remove.
+uint8_t lattice_implicit_rejection_not_constant_time(uint8_t shared_secret[LATTICE_SHARED_SECRET_BYTE_SIZE],
+                                                     const uint8_t rejection_secret[LATTICE_SHARED_SECRET_BYTE_SIZE],
+                                                     const uint8_t *ciphertext, const uint8_t *reencrypted_ciphertext,
+                                                     uint16_t ciphertext_byte_size) {
+    if (utils_memcmp_not_constant_time(ciphertext, reencrypted_ciphertext, ciphertext_byte_size) != 0) {
+        for (uint8_t i = 0; i < LATTICE_SHARED_SECRET_BYTE_SIZE; ++i)
+            shared_secret[i] = rejection_secret[i];
+    }
     return SUCCESS;
 }

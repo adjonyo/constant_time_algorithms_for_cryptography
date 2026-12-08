@@ -2,6 +2,16 @@
 \label{sec:introduction}
 
 
+This book is a guide to good practice for the developers of cryptographic libraries,
+and in particular of libraries for post-quantum cryptography, to which all the deployed systems have to migrate.
+Its subject is one property, which the mathematical description of an algorithm does not mention and on which
+the security of its implementation depends: the execution must not reveal the secrets through its timing.
+
+The book proceeds by pairs.
+For every algorithm, it shows the implementation that a programmer would naturally write, explains what this implementation leaks,
+and then shows a constant-time implementation of the same algorithm.
+Both versions are in the library which accompanies the book, where they are tested against each other.
+
 {\itshape
 This chapter explains what a timing attack is,
 what it means for a piece of code to run in \emph{constant time},
@@ -255,15 +265,34 @@ The tools are described in more detail in \autoref{sec:verification}.
 
 This book is a collection of constant-time algorithms for the mathematical structures
 on which cryptography is built:
-integers and byte arrays, finite fields, vector spaces, polynomial rings and lattices.
-Each algorithm is presented together with the reason why its natural implementation leaks,
-and with C code which avoids the leak.
+integers and byte arrays, finite fields, vector spaces and polynomial rings,
+and of the post-quantum algorithms which are built on them.
+
+\subsection*{How to read the pairs}
+
+Each algorithm is presented in two versions, marked as follows.
+
+\notctlabel\ The natural implementation, in a listing with a red background.
+The comment which precedes the function says what leaks, and through what.
+In the library its name ends with \texttt{\_not\_constant\_time}.
+
+\ctlabel\ The implementation to use, in a listing with a green background.
+It has the same inputs and the same outputs.
+
+\naturalctlabel\ This mark is used for the algorithms whose obvious implementation is already constant time,
+and which therefore have a single version.
+
+The variable-time versions are there to be read, to be compared and to be used as references in the tests.
+They must never be used with secret data.
+\autoref{sec:catalogue} lists all the pairs, and \autoref{sec:practices} summarises the practices that they illustrate.
 
 The code of the listings is taken from the library which accompanies the book.
-The library is organised in modules
-(\texttt{utils}, \texttt{binary\_field}, \texttt{prime\_field}, \texttt{binary\_vector\_space},
-\texttt{polynomial\_ring} and \texttt{lattice}),
-and each module comes with its tests and its examples.
+The library is organised in modules, and each module comes with its tests and its examples.
+The modules of the building blocks are
+\texttt{utils}, \texttt{binary\_field}, \texttt{prime\_field}, \texttt{binary\_vector\_space}
+and \texttt{polynomial\_ring};
+the ones of the post-quantum algorithms are \texttt{sha3}, \texttt{lattice}
+and one module for each of the algorithms of \autoref{tab:pqc_algorithms}.
 The functions of the library are named \texttt{<module>\_<action>},
 they write their result through their first pointer argument,
 and, unless otherwise stated, they return \texttt{SUCCESS} $=1$ or \texttt{FAILURE} $=0$.
@@ -293,18 +322,20 @@ Gaussian elimination, the Zassenhaus algorithm,
 and the generation of vectors of given weight and of matrices of given rank.
 \autoref{sec:polynomial rings} covers the polynomial rings of lattice-based and code-based cryptography,
 with the modular reductions and the number theoretic transform.
-\autoref{sec:lattices} covers the operations which are specific to lattice-based schemes:
-sampling, compression and the encoding of the messages.
 
 \autoref{part:pqc} applies the building blocks to the post-quantum algorithms.
 \autoref{sec:pqc_overview} gives the common picture:
 which algorithms have been standardised, what is secret in each of them,
 and where the Fujisaki-Okamoto transform requires care.
+\autoref{sec:lattices} covers the operations which are specific to lattice-based schemes:
+sampling, compression and the encoding of the messages.
 \autoref{sec:mlkem} goes through ML-KEM,
 \autoref{sec:pqc_signatures} through the signature schemes ML-DSA, FN-DSA and SLH-DSA,
 and \autoref{sec:code_based} through the code-based key encapsulation mechanisms
 HQC, BIKE and Classic McEliece.
 
-\autoref{part:verification} consists of \autoref{sec:verification},
+\autoref{part:verification} contains \autoref{sec:verification},
 which explains how to check that a piece of code,
-once compiled, is still constant time.
+once compiled, is still constant time,
+and \autoref{sec:practices}, which collects the good practices of the book in a checklist.
+The appendix lists all the pairs of functions of the library.

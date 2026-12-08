@@ -9,5 +9,10 @@ int8_t example_binary_vector_space_to_reduced_row_echelon_form_uint8_t();
 
 int8_t example_binary_vector_space_to_systematic_form_uint8_t();
 int8_t example_binary_vector_space_to_systematic_form();
+int8_t example_binary_vector_space_zassenhaus();
+int8_t example_binary_vector_space_fixed_weight_vector();
+int8_t example_binary_vector_space_random_matrix_of_rank();
+
+int8_t example_binary_vector_space_pairs();
 
 #endif //CONSTANT_TIME_ALGORITHMS_FOR_CRYPTOGRAPHY_EXAMPLE_BINARY_VECTOR_SPACE_H

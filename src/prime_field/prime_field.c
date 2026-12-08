@@ -365,12 +365,22 @@ uint8_t prime_field_25519_inv(prime_field_element_t *c, const prime_field_elemen
 
 // Elliptic curve scalar multiplication
 
+// the field operations used by the Montgomery ladder: the constant-time ones, or their variable-time counterparts
+typedef struct {
+    uint8_t (*add)(prime_field_element_t *, const prime_field_element_t *, const prime_field_element_t *);
+    uint8_t (*sub)(prime_field_element_t *, const prime_field_element_t *, const prime_field_element_t *);
+    uint8_t (*mul)(prime_field_element_t *, const prime_field_element_t *, const prime_field_element_t *);
+    uint8_t (*reduce)(prime_field_element_t *, const prime_field_element_t *);
+    uint8_t (*conditional_swap)(prime_field_element_t *, prime_field_element_t *, uint32_t);
+} prime_field_ladder_operations_t;
+
 // The X25519 function of RFC 7748: Montgomery ladder on the curve y^2 = x^3 + 486662 x^2 + x.
 // The scalar is secret: the ladder executes the same field operations for each of its bits,
 // and the only dependency on the bit is the conditional swap.
-uint8_t prime_field_x25519(uint8_t output[PRIME_FIELD_ELEMENT_BYTE_SIZE],
-                           const uint8_t scalar[PRIME_FIELD_ELEMENT_BYTE_SIZE],
-                           const uint8_t u_coordinate[PRIME_FIELD_ELEMENT_BYTE_SIZE]) {
+static void prime_field_x25519_ladder(uint8_t output[PRIME_FIELD_ELEMENT_BYTE_SIZE],
+                                      const uint8_t scalar[PRIME_FIELD_ELEMENT_BYTE_SIZE],
+                                      const uint8_t u_coordinate[PRIME_FIELD_ELEMENT_BYTE_SIZE],
+                                      const prime_field_ladder_operations_t *field) {
     const prime_field_element_t a24 = {{121665, 0, 0, 0, 0, 0, 0, 0}};
     prime_field_element_t k, x1, x2 = {{1}}, z2 = {{0}}, x3, z3 = {{1}};
     prime_field_element_t a, aa, b, bb, e, c, d, da, cb, tmp;
@@ -390,38 +400,296 @@ uint8_t prime_field_x25519(uint8_t output[PRIME_FIELD_ELEMENT_BYTE_SIZE],
     for (int16_t t = 254; t >= 0; --t) {
         bit = (k.value[t / 32] >> (t % 32)) & 0x1u;
         swap ^= bit;
-        prime_field_conditional_swap(&x2, &x3, swap);
-        prime_field_conditional_swap(&z2, &z3, swap);
+        field->conditional_swap(&x2, &x3, swap);
+        field->conditional_swap(&z2, &z3, swap);
         swap = bit;
 
-        prime_field_25519_add(&a, &x2, &z2);
-        prime_field_25519_mul(&aa, &a, &a);
-        prime_field_25519_sub(&b, &x2, &z2);
-        prime_field_25519_mul(&bb, &b, &b);
-        prime_field_25519_sub(&e, &aa, &bb);
-        prime_field_25519_add(&c, &x3, &z3);
-        prime_field_25519_sub(&d, &x3, &z3);
-        prime_field_25519_mul(&da, &d, &a);
-        prime_field_25519_mul(&cb, &c, &b);
+        field->add(&a, &x2, &z2);
+        field->mul(&aa, &a, &a);
+        field->sub(&b, &x2, &z2);
+        field->mul(&bb, &b, &b);
+        field->sub(&e, &aa, &bb);
+        field->add(&c, &x3, &z3);
+        field->sub(&d, &x3, &z3);
+        field->mul(&da, &d, &a);
+        field->mul(&cb, &c, &b);
 
-        prime_field_25519_add(&tmp, &da, &cb);
-        prime_field_25519_mul(&x3, &tmp, &tmp);
-        prime_field_25519_sub(&tmp, &da, &cb);
-        prime_field_25519_mul(&tmp, &tmp, &tmp);
-        prime_field_25519_mul(&z3, &x1, &tmp);
-        prime_field_25519_mul(&x2, &aa, &bb);
-        prime_field_25519_mul(&tmp, &a24, &e);
-        prime_field_25519_add(&tmp, &aa, &tmp);
-        prime_field_25519_mul(&z2, &e, &tmp);
+        field->add(&tmp, &da, &cb);
+        field->mul(&x3, &tmp, &tmp);
+        field->sub(&tmp, &da, &cb);
+        field->mul(&tmp, &tmp, &tmp);
+        field->mul(&z3, &x1, &tmp);
+        field->mul(&x2, &aa, &bb);
+        field->mul(&tmp, &a24, &e);
+        field->add(&tmp, &aa, &tmp);
+        field->mul(&z2, &e, &tmp);
     }
-    prime_field_conditional_swap(&x2, &x3, swap);
-    prime_field_conditional_swap(&z2, &z3, swap);
+    field->conditional_swap(&x2, &x3, swap);
+    field->conditional_swap(&z2, &z3, swap);
 
-    // output = x2 / z2
-    prime_field_25519_inv(&z2, &z2);
-    prime_field_25519_mul(&x2, &x2, &z2);
-    prime_field_25519_reduce(&x2, &x2);
+    // output = x2 / z2: the exponent p - 2 of the inversion is public
+    x3 = (prime_field_element_t) {{1, 0, 0, 0, 0, 0, 0, 0}};
+    prime_field_public_exponentiation(&z2, &z2, &x3, &prime_field_25519_modulus_minus_two, field->mul);
+    field->mul(&x2, &x2, &z2);
+    field->reduce(&x2, &x2);
     prime_field_to_bytes(output, &x2);
+}
 
+uint8_t prime_field_x25519(uint8_t output[PRIME_FIELD_ELEMENT_BYTE_SIZE],
+                           const uint8_t scalar[PRIME_FIELD_ELEMENT_BYTE_SIZE],
+                           const uint8_t u_coordinate[PRIME_FIELD_ELEMENT_BYTE_SIZE]) {
+    const prime_field_ladder_operations_t field = {
+            prime_field_25519_add, prime_field_25519_sub, prime_field_25519_mul,
+            prime_field_25519_reduce, prime_field_conditional_swap
+    };
+
+    prime_field_x25519_ladder(output, scalar, u_coordinate, &field);
+    return SUCCESS;
+}
+
+// Exponentiation with a secret exponent
+
+// c = a^exponent mod 2^255 - 19, for a secret exponent of 256 bits
+// The multiplication by a is always computed, and its result is kept or discarded with a mask:
+// the sequence of field operations does not depend on the exponent.
+uint8_t prime_field_25519_pow(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *exponent) {
+    prime_field_element_t result = {{1, 0, 0, 0, 0, 0, 0, 0}}, product;
+
+    for (int16_t i = 8 * PRIME_FIELD_ELEMENT_BYTE_SIZE - 1; i >= 0; --i) {
+        prime_field_25519_mul(&result, &result, &result);
+        prime_field_25519_mul(&product, &result, a);
+        prime_field_conditional_copy(&result, &product, (exponent->value[i / 32] >> (i % 32)) & 0x1u);
+    }
+    *c = result;
+    return SUCCESS;
+}
+
+// Variable-time counterparts
+
+static uint16_t prime_field_operation_count = 0;
+
+uint16_t prime_field_not_constant_time_operation_count(void) {
+    return prime_field_operation_count;
+}
+
+// return 1 if a < b, as 256-bit integers
+// NOT CONSTANT TIME: the comparison starts from the most significant word and stops at the first difference.
+uint8_t prime_field_is_less_than_not_constant_time(const prime_field_element_t *a, const prime_field_element_t *b) {
+    for (int8_t i = PRIME_FIELD_NUMBER_OF_WORDS - 1; i >= 0; --i) {
+        if (a->value[i] < b->value[i])
+            return 1;
+        if (a->value[i] > b->value[i])
+            return 0;
+    }
+    return 0;
+}
+
+// NOT CONSTANT TIME: branch on the secret bit.
+uint8_t prime_field_conditional_copy_not_constant_time(prime_field_element_t *b, const prime_field_element_t *a, uint32_t bit) {
+    if (bit)
+        *b = *a;
+    return SUCCESS;
+}
+
+// NOT CONSTANT TIME: branch on the secret bit.
+uint8_t prime_field_conditional_swap_not_constant_time(prime_field_element_t *a, prime_field_element_t *b, uint32_t bit) {
+    prime_field_element_t tmp;
+
+    if (bit) {
+        tmp = *a;
+        *a = *b;
+        *b = tmp;
+    }
+    return SUCCESS;
+}
+
+// NOT CONSTANT TIME: the loop stops at the first word which is not zero.
+uint8_t prime_field_is_zero_not_constant_time(const prime_field_element_t *a) {
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i) {
+        if (a->value[i] != 0)
+            return 0;
+    }
+    return 1;
+}
+
+// NOT CONSTANT TIME: the loop stops at the first word which differs.
+uint8_t prime_field_are_equal_not_constant_time(const prime_field_element_t *a, const prime_field_element_t *b) {
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i) {
+        if (a->value[i] != b->value[i])
+            return 0;
+    }
+    return 1;
+}
+
+// c = a + b mod p
+// NOT CONSTANT TIME: branch on the comparison of the sum with p; the subtraction is executed or not.
+// The execution time reveals whether a + b >= p.
+uint8_t prime_field_p256_add_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b) {
+    uint32_t carry = prime_field_add_words(c, a, b);
+
+    if (carry || !prime_field_is_less_than_not_constant_time(c, &prime_field_p256_modulus))
+        prime_field_sub_words(c, c, &prime_field_p256_modulus);
+    return SUCCESS;
+}
+
+// c = a - b mod p
+// NOT CONSTANT TIME: branch on the borrow; the addition of p is executed or not.
+uint8_t prime_field_p256_sub_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b) {
+    uint32_t borrow = prime_field_sub_words(c, a, b);
+
+    if (borrow)
+        prime_field_add_words(c, c, &prime_field_p256_modulus);
+    return SUCCESS;
+}
+
+// c = a * b * 2^(-256) mod p
+// NOT CONSTANT TIME: the final subtraction of p is executed only when the result is not smaller than p.
+// This "extra reduction" depends on the operands, and it is the basis of classical timing attacks on RSA.
+uint8_t prime_field_p256_montgomery_mul_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b) {
+    uint32_t t[PRIME_FIELD_NUMBER_OF_WORDS + 2] = {0};
+    prime_field_element_t result;
+    uint64_t accumulator;
+    uint32_t carry, m;
+
+    prime_field_operation_count = 0;
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i) {
+        carry = 0;
+        for (uint8_t j = 0; j < PRIME_FIELD_NUMBER_OF_WORDS; ++j) {
+            accumulator = (uint64_t) a->value[j] * b->value[i] + t[j] + carry;
+            t[j] = (uint32_t) accumulator;
+            carry = (uint32_t) (accumulator >> 32u);
+        }
+        accumulator = (uint64_t) t[PRIME_FIELD_NUMBER_OF_WORDS] + carry;
+        t[PRIME_FIELD_NUMBER_OF_WORDS] = (uint32_t) accumulator;
+        t[PRIME_FIELD_NUMBER_OF_WORDS + 1] = (uint32_t) (accumulator >> 32u);
+
+        m = t[0] * PRIME_FIELD_P256_MINUS_INVERSE_OF_MODULUS;
+        accumulator = (uint64_t) m * prime_field_p256_modulus.value[0] + t[0];
+        carry = (uint32_t) (accumulator >> 32u);
+        for (uint8_t j = 1; j < PRIME_FIELD_NUMBER_OF_WORDS; ++j) {
+            accumulator = (uint64_t) m * prime_field_p256_modulus.value[j] + t[j] + carry;
+            t[j - 1] = (uint32_t) accumulator;
+            carry = (uint32_t) (accumulator >> 32u);
+        }
+        accumulator = (uint64_t) t[PRIME_FIELD_NUMBER_OF_WORDS] + carry;
+        t[PRIME_FIELD_NUMBER_OF_WORDS - 1] = (uint32_t) accumulator;
+        t[PRIME_FIELD_NUMBER_OF_WORDS] = t[PRIME_FIELD_NUMBER_OF_WORDS + 1] + (uint32_t) (accumulator >> 32u);
+    }
+
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i)
+        result.value[i] = t[i];
+    // final subtraction, only if needed
+    if (t[PRIME_FIELD_NUMBER_OF_WORDS] || !prime_field_is_less_than_not_constant_time(&result, &prime_field_p256_modulus)) {
+        prime_field_sub_words(&result, &result, &prime_field_p256_modulus);
+        prime_field_operation_count = 1;
+    }
+    *c = result;
+    return SUCCESS;
+}
+
+// NOT CONSTANT TIME: see prime_field_p256_montgomery_mul_not_constant_time.
+uint8_t prime_field_p256_mul_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b) {
+    prime_field_element_t tmp;
+
+    prime_field_p256_montgomery_mul_not_constant_time(&tmp, a, b);
+    prime_field_p256_montgomery_mul_not_constant_time(c, &tmp, &prime_field_p256_r_squared);
+    return SUCCESS;
+}
+
+// c = a + b mod 2^255 - 19 (weak reduction)
+// NOT CONSTANT TIME: the carry is folded "while there is one": the number of iterations depends on the operands.
+uint8_t prime_field_25519_add_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b) {
+    uint32_t carry = prime_field_add_words(c, a, b);
+
+    while (carry)
+        carry = prime_field_add_small(c, c, PRIME_FIELD_25519_TWO_TO_THE_256 * carry);
+    return SUCCESS;
+}
+
+// c = a - b mod 2^255 - 19 (weak reduction)
+// NOT CONSTANT TIME: the borrow is folded "while there is one".
+uint8_t prime_field_25519_sub_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b) {
+    uint32_t borrow = prime_field_sub_words(c, a, b);
+
+    while (borrow)
+        borrow = prime_field_sub_small(c, c, PRIME_FIELD_25519_TWO_TO_THE_256 * borrow);
+    return SUCCESS;
+}
+
+// c = a * b mod 2^255 - 19 (weak reduction)
+// NOT CONSTANT TIME: the high part is folded "while there is a carry".
+uint8_t prime_field_25519_mul_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b) {
+    uint32_t product[2 * PRIME_FIELD_NUMBER_OF_WORDS] = {0};
+    prime_field_element_t result;
+    uint64_t accumulator;
+    uint32_t carry;
+
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i) {
+        carry = 0;
+        for (uint8_t j = 0; j < PRIME_FIELD_NUMBER_OF_WORDS; ++j) {
+            accumulator = (uint64_t) a->value[j] * b->value[i] + product[i + j] + carry;
+            product[i + j] = (uint32_t) accumulator;
+            carry = (uint32_t) (accumulator >> 32u);
+        }
+        product[i + PRIME_FIELD_NUMBER_OF_WORDS] = carry;
+    }
+
+    accumulator = 0;
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i) {
+        accumulator += (uint64_t) product[i + PRIME_FIELD_NUMBER_OF_WORDS] * PRIME_FIELD_25519_TWO_TO_THE_256 + product[i];
+        result.value[i] = (uint32_t) accumulator;
+        accumulator >>= 32u;
+    }
+    carry = (uint32_t) accumulator;
+    while (carry)
+        carry = prime_field_add_small(&result, &result, PRIME_FIELD_25519_TWO_TO_THE_256 * carry);
+    *c = result;
+    return SUCCESS;
+}
+
+// c = a mod p, with c in [0, p)
+// NOT CONSTANT TIME: p is subtracted "while the value is not smaller than p":
+// the number of subtractions (0, 1 or 2), and the early exit of the comparison, depend on the value.
+uint8_t prime_field_25519_reduce_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a) {
+    prime_field_element_t result = *a;
+
+    prime_field_operation_count = 0;
+    while (!prime_field_is_less_than_not_constant_time(&result, &prime_field_25519_modulus)) {
+        prime_field_sub_words(&result, &result, &prime_field_25519_modulus);
+        prime_field_operation_count++;
+    }
+    *c = result;
+    return SUCCESS;
+}
+
+// c = a^exponent mod 2^255 - 19: square and multiply
+// NOT CONSTANT TIME: branch on each bit of the secret exponent; the multiplication is executed only for the bits equal to 1.
+uint8_t prime_field_25519_pow_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *exponent) {
+    prime_field_element_t result = {{1, 0, 0, 0, 0, 0, 0, 0}};
+
+    prime_field_operation_count = 0;
+    for (int16_t i = 8 * PRIME_FIELD_ELEMENT_BYTE_SIZE - 1; i >= 0; --i) {
+        prime_field_25519_mul(&result, &result, &result);
+        if ((exponent->value[i / 32] >> (i % 32)) & 0x1u) {
+            prime_field_25519_mul(&result, &result, a);
+            prime_field_operation_count++;
+        }
+    }
+    *c = result;
+    return SUCCESS;
+}
+
+// NOT CONSTANT TIME: the ladder itself is the same, but each of its steps leaks:
+// the swap is a branch on a bit of the secret scalar, and the field operations are the variable-time ones.
+uint8_t prime_field_x25519_not_constant_time(uint8_t output[PRIME_FIELD_ELEMENT_BYTE_SIZE],
+                                             const uint8_t scalar[PRIME_FIELD_ELEMENT_BYTE_SIZE],
+                                             const uint8_t u_coordinate[PRIME_FIELD_ELEMENT_BYTE_SIZE]) {
+    const prime_field_ladder_operations_t field = {
+            prime_field_25519_add_not_constant_time, prime_field_25519_sub_not_constant_time,
+            prime_field_25519_mul_not_constant_time, prime_field_25519_reduce_not_constant_time,
+            prime_field_conditional_swap_not_constant_time
+    };
+
+    prime_field_x25519_ladder(output, scalar, u_coordinate, &field);
     return SUCCESS;
 }

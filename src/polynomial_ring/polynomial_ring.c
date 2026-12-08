@@ -241,3 +241,97 @@ uint64_t polynomial_ring_cyclic_mul_sparse_not_constant_time(uint64_t a, const u
     }
     return result;
 }
+
+// Variable-time counterparts
+
+static uint32_t polynomial_ring_operation_count = 0;
+
+uint32_t polynomial_ring_not_constant_time_operation_count(void) {
+    return polynomial_ring_operation_count;
+}
+
+// 2^(-16) mod q
+#define POLYNOMIAL_RING_INVERSE_OF_MONTGOMERY_FACTOR 169
+
+// return a * 2^(-16) mod q, in the interval (-q, q)
+// NOT CONSTANT TIME: the operator % on a secret value. Depending on the compiler, on its options and on the
+// processor, it becomes a division instruction, whose execution time depends on the value of its operands.
+int16_t polynomial_ring_montgomery_reduce_not_constant_time(int32_t a) {
+    return (int16_t) (((int64_t) a * POLYNOMIAL_RING_INVERSE_OF_MONTGOMERY_FACTOR) % POLYNOMIAL_RING_MODULUS);
+}
+
+// return a mod q, in the interval [-(q-1)/2, (q-1)/2]
+// NOT CONSTANT TIME: the operator % on a secret value, and two branches on the remainder.
+int16_t polynomial_ring_barrett_reduce_not_constant_time(int16_t a) {
+    int16_t r = (int16_t) (a % POLYNOMIAL_RING_MODULUS);
+
+    if (r > (POLYNOMIAL_RING_MODULUS - 1) / 2)
+        r = (int16_t) (r - POLYNOMIAL_RING_MODULUS);
+    if (r < -(POLYNOMIAL_RING_MODULUS - 1) / 2)
+        r = (int16_t) (r + POLYNOMIAL_RING_MODULUS);
+    return r;
+}
+
+// return a mod q, in the interval [0, q), for a in (-q, q)
+// NOT CONSTANT TIME: branch on the sign of a secret coefficient.
+int16_t polynomial_ring_to_positive_not_constant_time(int16_t a) {
+    if (a < 0)
+        a = (int16_t) (a + POLYNOMIAL_RING_MODULUS);
+    return a;
+}
+
+// return a * b * 2^(-16) mod q
+// NOT CONSTANT TIME: see polynomial_ring_montgomery_reduce_not_constant_time.
+int16_t polynomial_ring_coefficient_mul_not_constant_time(int16_t a, int16_t b) {
+    return polynomial_ring_montgomery_reduce_not_constant_time((int32_t) a * b);
+}
+
+// NOT CONSTANT TIME: the loop stops at the first coefficient which differs.
+uint8_t polynomial_ring_are_equal_not_constant_time(const polynomial_ring_element_t *a, const polynomial_ring_element_t *b) {
+    for (uint16_t i = 0; i < POLYNOMIAL_RING_DEGREE; ++i) {
+        if (a->coefficients[i] != b->coefficients[i])
+            return 0;
+    }
+    return 1;
+}
+
+// c = a * b mod (x^n + 1), with the school book method
+// NOT CONSTANT TIME: the products by the coefficients which are zero are skipped, so that the amount of work
+// reveals how many coefficients of the secret polynomials are zero; the reductions use the operator %.
+uint8_t polynomial_ring_mul_schoolbook_not_constant_time(polynomial_ring_element_t *c, const polynomial_ring_element_t *a, const polynomial_ring_element_t *b) {
+    int32_t accumulator[2 * POLYNOMIAL_RING_DEGREE] = {0};
+    int32_t r;
+
+    polynomial_ring_operation_count = 0;
+    for (uint16_t i = 0; i < POLYNOMIAL_RING_DEGREE; ++i) {
+        if (a->coefficients[i] == 0)
+            continue;
+        for (uint16_t j = 0; j < POLYNOMIAL_RING_DEGREE; ++j) {
+            if (b->coefficients[j] == 0)
+                continue;
+            accumulator[i + j] = (accumulator[i + j] + (int32_t) a->coefficients[i] * b->coefficients[j]) % POLYNOMIAL_RING_MODULUS;
+            polynomial_ring_operation_count++;
+        }
+    }
+    // x^n = -1
+    for (uint16_t i = 0; i < POLYNOMIAL_RING_DEGREE; ++i) {
+        r = (accumulator[i] - accumulator[i + POLYNOMIAL_RING_DEGREE]) % POLYNOMIAL_RING_MODULUS;
+        if (r < 0)
+            r += POLYNOMIAL_RING_MODULUS;
+        c->coefficients[i] = (int16_t) r;
+    }
+    return SUCCESS;
+}
+
+// return a * b mod (x^61 - 1), for binary polynomials a and b of degree less than 61
+// NOT CONSTANT TIME: branch on each coefficient of b; a rotation of a is added only where the coefficient is 1.
+uint64_t polynomial_ring_cyclic_mul_not_constant_time(uint64_t a, uint64_t b) {
+    uint64_t result = 0;
+
+    for (uint8_t i = 0; i < POLYNOMIAL_RING_CYCLIC_DEGREE; ++i) {
+        if ((b >> i) & 0x1ull)
+            result ^= a;
+        a = ((a << 1u) | (a >> (POLYNOMIAL_RING_CYCLIC_DEGREE - 1u))) & POLYNOMIAL_RING_CYCLIC_MASK;
+    }
+    return result;
+}

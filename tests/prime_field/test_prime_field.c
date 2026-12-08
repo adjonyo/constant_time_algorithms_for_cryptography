@@ -374,3 +374,166 @@ int8_t test_prime_field_x25519_diffie_hellman() {
         return TEST_FAILURE;
     return TEST_SUCCESS;
 }
+
+// constant-time functions and their variable-time counterparts
+
+static const prime_field_element_t all_ones_element = {
+        {0xffffffffu, 0xffffffffu, 0xffffffffu, 0xffffffffu, 0xffffffffu, 0xffffffffu, 0xffffffffu, 0xffffffffu}
+};
+
+int8_t test_prime_field_comparisons_pair() {
+    prime_field_element_t a, b, a1, b1, a2, b2;
+
+    for (uint16_t i = 0; i < NUMBER_OF_TESTS; ++i) {
+        random_element_not_secure(&a);
+        random_element_not_secure(&b);
+        // every fourth test, the two elements differ in a single word
+        if (i % 4 == 0) {
+            b = a;
+            b.value[i % PRIME_FIELD_NUMBER_OF_WORDS] ^= 0x10u;
+        }
+        if (prime_field_are_equal(&a, &b) != prime_field_are_equal_not_constant_time(&a, &b)
+            || prime_field_are_equal(&a, &a) != prime_field_are_equal_not_constant_time(&a, &a)
+            || prime_field_is_zero(&a) != prime_field_is_zero_not_constant_time(&a))
+            return TEST_FAILURE;
+        for (uint32_t bit = 0; bit < 2; ++bit) {
+            a1 = a2 = a;
+            b1 = b2 = b;
+            prime_field_conditional_swap(&a1, &b1, bit);
+            prime_field_conditional_swap_not_constant_time(&a2, &b2, bit);
+            if (!prime_field_are_equal(&a1, &a2) || !prime_field_are_equal(&b1, &b2))
+                return TEST_FAILURE;
+            prime_field_conditional_copy(&b1, &a, bit);
+            prime_field_conditional_copy_not_constant_time(&b2, &a, bit);
+            if (!prime_field_are_equal(&b1, &b2))
+                return TEST_FAILURE;
+        }
+    }
+    if (prime_field_is_zero(&zero) != prime_field_is_zero_not_constant_time(&zero))
+        return TEST_FAILURE;
+    return TEST_SUCCESS;
+}
+
+int8_t test_prime_field_p256_pair() {
+    prime_field_element_t a, b, c1, c2, p_minus_one;
+
+    prime_field_sub_words(&p_minus_one, &p256, &one);
+    for (uint16_t i = 0; i < NUMBER_OF_TESTS + 4; ++i) {
+        random_p256_element_not_secure(&a);
+        random_p256_element_not_secure(&b);
+        // the extreme values: 0 and p - 1
+        if (i == 0) { a = zero; b = zero; }
+        if (i == 1) { a = p_minus_one; b = p_minus_one; }
+        if (i == 2) { a = zero; b = p_minus_one; }
+        if (i == 3) { a = p_minus_one; b = one; }
+
+        prime_field_p256_add(&c1, &a, &b);
+        prime_field_p256_add_not_constant_time(&c2, &a, &b);
+        if (!prime_field_are_equal(&c1, &c2))
+            return TEST_FAILURE;
+        prime_field_p256_sub(&c1, &a, &b);
+        prime_field_p256_sub_not_constant_time(&c2, &a, &b);
+        if (!prime_field_are_equal(&c1, &c2))
+            return TEST_FAILURE;
+        prime_field_p256_montgomery_mul(&c1, &a, &b);
+        prime_field_p256_montgomery_mul_not_constant_time(&c2, &a, &b);
+        if (!prime_field_are_equal(&c1, &c2))
+            return TEST_FAILURE;
+        prime_field_p256_mul(&c1, &a, &b);
+        prime_field_p256_mul_not_constant_time(&c2, &a, &b);
+        if (!prime_field_are_equal(&c1, &c2))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_prime_field_25519_pair() {
+    prime_field_element_t a, b, c1, c2;
+
+    for (uint16_t i = 0; i < NUMBER_OF_TESTS + 4; ++i) {
+        random_element_not_secure(&a);
+        random_element_not_secure(&b);
+        // the values which produce the largest carries and borrows
+        if (i == 0) { a = all_ones_element; b = all_ones_element; }
+        if (i == 1) { a = zero; b = all_ones_element; }
+        if (i == 2) { a = p25519; b = p25519; }
+        if (i == 3) { a = zero; b = one; }
+
+        // the weak representatives of the two versions are compared after the complete reduction
+        prime_field_25519_add(&c1, &a, &b);
+        prime_field_25519_add_not_constant_time(&c2, &a, &b);
+        prime_field_25519_reduce(&c1, &c1);
+        prime_field_25519_reduce_not_constant_time(&c2, &c2);
+        if (!prime_field_are_equal(&c1, &c2))
+            return TEST_FAILURE;
+        prime_field_25519_sub(&c1, &a, &b);
+        prime_field_25519_sub_not_constant_time(&c2, &a, &b);
+        prime_field_25519_reduce(&c1, &c1);
+        prime_field_25519_reduce_not_constant_time(&c2, &c2);
+        if (!prime_field_are_equal(&c1, &c2))
+            return TEST_FAILURE;
+        prime_field_25519_mul(&c1, &a, &b);
+        prime_field_25519_mul_not_constant_time(&c2, &a, &b);
+        prime_field_25519_reduce(&c1, &c1);
+        prime_field_25519_reduce_not_constant_time(&c2, &c2);
+        if (!prime_field_are_equal(&c1, &c2))
+            return TEST_FAILURE;
+        prime_field_25519_reduce(&c1, &a);
+        prime_field_25519_reduce_not_constant_time(&c2, &a);
+        if (!prime_field_are_equal(&c1, &c2))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_prime_field_25519_pow_pair() {
+    prime_field_element_t a, exponent, c1, c2, inverse;
+    // p - 2
+    const prime_field_element_t p_minus_two = {
+            {0xffffffebu, 0xffffffffu, 0xffffffffu, 0xffffffffu, 0xffffffffu, 0xffffffffu, 0xffffffffu, 0x7fffffffu}
+    };
+
+    for (uint16_t i = 0; i < 12; ++i) {
+        random_element_not_secure(&a);
+        random_element_not_secure(&exponent);
+        if (i == 0) exponent = zero;
+        if (i == 1) exponent = one;
+        if (i == 2) exponent = all_ones_element;
+        prime_field_25519_pow(&c1, &a, &exponent);
+        prime_field_25519_pow_not_constant_time(&c2, &a, &exponent);
+        prime_field_25519_reduce(&c1, &c1);
+        prime_field_25519_reduce(&c2, &c2);
+        if (!prime_field_are_equal(&c1, &c2))
+            return TEST_FAILURE;
+    }
+    // a^(p-2) is the inverse of a
+    random_element_not_secure(&a);
+    prime_field_25519_pow(&c1, &a, &p_minus_two);
+    prime_field_25519_inv(&inverse, &a);
+    prime_field_25519_reduce(&c1, &c1);
+    prime_field_25519_reduce(&inverse, &inverse);
+    if (!prime_field_are_equal(&c1, &inverse))
+        return TEST_FAILURE;
+    return TEST_SUCCESS;
+}
+
+int8_t test_prime_field_x25519_pair() {
+    uint8_t scalar[32], u[32], output1[32], output2[32];
+
+    for (uint8_t i = 0; i < 6; ++i) {
+        for (uint8_t j = 0; j < 32; ++j) {
+            scalar[j] = (uint8_t) rand();
+            u[j] = (uint8_t) rand();
+        }
+        // the base point, and the points 0 and 1, which are of small order
+        if (i < 3) {
+            memset(u, 0, 32);
+            u[0] = (uint8_t) (i == 0 ? 9 : i - 1);
+        }
+        prime_field_x25519(output1, scalar, u);
+        prime_field_x25519_not_constant_time(output2, scalar, u);
+        if (memcmp(output1, output2, 32) != 0)
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
