@@ -617,3 +617,158 @@ int8_t test_binary_field_gcd_inv_equals_ac_inv() {
         return TEST_FAILURE;
     return TEST_SUCCESS;
 }
+
+// constant-time functions and their variable-time counterparts
+
+#define NUMBER_OF_PAIR_TESTS 2000
+
+static void edge_element(binary_field_element_t *a, uint16_t i) {
+    // zero, one, x^22, all ones, then random elements
+    const uint32_t edges[4] = {0x000000u, 0x000001u, 0x400000u, 0x7FFFFFu};
+
+    if (i < 4) {
+        a->value[0] = (uint16_t) edges[i];
+        a->value[1] = (uint16_t) (edges[i] >> 16u);
+    } else {
+        binary_field_random_element_not_secure(a);
+    }
+}
+
+int8_t test_binary_field_comparisons_pair() {
+    binary_field_element_t a, b;
+
+    for (uint16_t i = 0; i < NUMBER_OF_PAIR_TESTS; ++i) {
+        edge_element(&a, i);
+        edge_element(&b, (uint16_t) (i / 4));
+        if (binary_field_is_zero(&a) != binary_field_is_zero_not_constant_time(&a)
+            || binary_field_are_equal(&a, &b) != binary_field_are_equal_not_constant_time(&a, &b)
+            || binary_field_are_equal(&a, &a) != binary_field_are_equal_not_constant_time(&a, &a))
+            return TEST_FAILURE;
+        // elements which differ in the high word only, or in the low word only
+        b = a;
+        b.value[1] ^= 0x1u;
+        if (binary_field_are_equal(&a, &b) != binary_field_are_equal_not_constant_time(&a, &b))
+            return TEST_FAILURE;
+        b = a;
+        b.value[0] ^= 0x8000u;
+        if (binary_field_are_equal(&a, &b) != binary_field_are_equal_not_constant_time(&a, &b))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_binary_field_conditional_assignment_pair() {
+    binary_field_element_t output1, output2, checking, adding;
+
+    for (uint16_t i = 0; i < 200; ++i) {
+        binary_field_random_element_not_secure(&checking);
+        binary_field_random_element_not_secure(&adding);
+        for (uint8_t bit = 0; bit < BINARY_FIELD_DEGREE; ++bit) {
+            binary_field_random_element_not_secure(&output1);
+            output2 = output1;
+            binary_field_conditional_assignment(&output1, &checking, &adding, bit);
+            binary_field_conditional_assignment_not_constant_time(&output2, &checking, &adding, bit);
+            if (!binary_field_are_equal(&output1, &output2))
+                return TEST_FAILURE;
+        }
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_binary_field_mul_pair() {
+    binary_field_element_t a, b, c1, c2;
+    binary_field_double_element_t d1, d2;
+
+    for (uint16_t i = 0; i < NUMBER_OF_PAIR_TESTS; ++i) {
+        edge_element(&a, i);
+        edge_element(&b, (uint16_t) (i / 4));
+        binary_field_carryless_multiplication_schoolbook(&d1, &a, &b);
+        binary_field_carryless_multiplication_schoolbook_not_constant_time(&d2, &a, &b);
+        if (!binary_field_are_equal_double(&d1, &d2))
+            return TEST_FAILURE;
+        binary_field_red(&c1, &d1);
+        binary_field_red_not_constant_time(&c2, &d1);
+        if (!binary_field_are_equal(&c1, &c2))
+            return TEST_FAILURE;
+        binary_field_mul(&c1, &a, &b);
+        binary_field_mul_not_constant_time(&c2, &a, &b);
+        if (!binary_field_are_equal(&c1, &c2))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_binary_field_sqr_pair() {
+    binary_field_element_t a, c1, c2;
+    binary_field_double_element_t d1, d2;
+
+    for (uint16_t i = 0; i < NUMBER_OF_PAIR_TESTS; ++i) {
+        edge_element(&a, i);
+        binary_field_carryless_squaring(&d1, &a);
+        binary_field_carryless_squaring_not_constant_time(&d2, &a);
+        if (!binary_field_are_equal_double(&d1, &d2))
+            return TEST_FAILURE;
+        binary_field_sqr(&c1, &a);
+        binary_field_sqr_not_constant_time(&c2, &a);
+        if (!binary_field_are_equal(&c1, &c2))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_binary_field_square_multiply_pair() {
+    binary_field_element_t a, c1, c2;
+    const uint32_t exponents[6] = {0, 1, 2, 0x555555u, 0x7FFFFFu, MULTIPLICATIVE_ORDER_GF_2_23 - 2};
+
+    for (uint16_t i = 0; i < 100; ++i) {
+        edge_element(&a, i);
+        for (uint8_t j = 0; j < 8; ++j) {
+            uint32_t d = j < 6 ? exponents[j] : ((uint32_t) rand() & 0xFFFFFFu);
+            binary_field_square_multiply(&c1, &a, d);
+            binary_field_square_multiply_not_constant_time(&c2, &a, d);
+            if (!binary_field_are_equal(&c1, &c2))
+                return TEST_FAILURE;
+        }
+        binary_field_exponentiation_inv(&c1, &a);
+        binary_field_exponentiation_inv_not_constant_time(&c2, &a);
+        if (!binary_field_are_equal(&c1, &c2))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_binary_field_deg_pair() {
+    binary_field_element_t a;
+    uint8_t deg1, deg2;
+
+    for (uint16_t i = 0; i < NUMBER_OF_PAIR_TESTS; ++i) {
+        edge_element(&a, i);
+        // random degree: clear a random number of high coefficients
+        if (i >= 4) {
+            uint32_t word = ((uint32_t) a.value[0] | ((uint32_t) a.value[1] << 16u)) >> (rand() % 24);
+            a.value[0] = (uint16_t) word;
+            a.value[1] = (uint16_t) (word >> 16u);
+        }
+        binary_field_deg(&deg1, &a);
+        binary_field_deg_not_constant_time(&deg2, &a);
+        if (deg1 != deg2)
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_binary_field_gcd_inv_pair() {
+    binary_field_element_t a, c1, c2;
+
+    for (uint16_t i = 0; i < NUMBER_OF_PAIR_TESTS; ++i) {
+        edge_element(&a, i);
+        binary_field_gcd_inv(&c1, &a);
+        binary_field_gcd_inv_not_constant_time(&c2, &a);
+        if (!binary_field_are_equal(&c1, &c2)) {
+            printf("\na = ");
+            binary_field_print_element(&a);
+            return TEST_FAILURE;
+        }
+    }
+    return TEST_SUCCESS;
+}

@@ -50,6 +50,7 @@
 \usepackage{booktabs}
 
 \usepackage{pifont}
+\usepackage{longtable}
 
 %https://tex.stackexchange.com/questions/12703/how-to-create-fixed-width-table-columns-with-text-raggedright-centered-raggedlef
 \usepackage{array}
@@ -91,6 +92,17 @@ language=C,           % choose the language of the code
 }
  
 \lstset{style=mystyle}
+
+% the two styles of the paired listings: variable time (what not to do) and constant time (what to do)
+\definecolor{notctbackground}{rgb}{1.0, 0.95, 0.94}
+\definecolor{notctrule}{rgb}{0.75, 0.1, 0.1}
+\definecolor{ctbackground}{rgb}{0.94, 0.98, 0.94}
+\definecolor{ctrule}{rgb}{0.1, 0.5, 0.15}
+\lstdefinestyle{notct}{style=mystyle, backgroundcolor=\color{notctbackground}, rulecolor=\color{notctrule}}
+\lstdefinestyle{ct}{style=mystyle, backgroundcolor=\color{ctbackground}, rulecolor=\color{ctrule}}
+\newcommand{\notctlabel}{\noindent\textcolor{notctrule}{\ding{55}~\textbf{Not constant time.}}}
+\newcommand{\ctlabel}{\noindent\textcolor{ctrule}{\ding{51}~\textbf{Constant time.}}}
+\newcommand{\naturalctlabel}{\noindent\textcolor{ctrule}{\ding{51}~\textbf{Naturally constant time.}}}
 
 \usepackage{fancyvrb}
 
@@ -178,12 +190,16 @@ language=C,           % choose the language of the code
 
 \include{pqc}
 
-\part{Verification}
+\part{Verification and good practices}
 \label{part:verification}
 
 \include{verification}
 
-% \include{appendix}
+\include{practices}
+
+\appendix
+\include{catalogue}
+
 
 \Urlmuskip=0mu plus 1mu\relax
 \bibliography{biblio} 

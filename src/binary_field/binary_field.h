@@ -122,4 +122,25 @@ uint8_t binary_field_deg(uint8_t *deg, const binary_field_element_t *a);
 uint8_t binary_field_gcd_inv(binary_field_element_t *c, const binary_field_element_t *a);
 
 
+// Variable-time counterparts
+// Each function below has the same inputs and outputs as the constant-time function with the same name
+// (without the suffix), and is written in the natural way. They are here to be compared, not to be used.
+
+uint8_t binary_field_is_zero_not_constant_time(const binary_field_element_t *a);
+uint8_t binary_field_are_equal_not_constant_time(const binary_field_element_t *a, const binary_field_element_t *b);
+uint8_t binary_field_conditional_assignment_not_constant_time(binary_field_element_t *output_value, binary_field_element_t *checking_value, binary_field_element_t *adding_value, uint8_t bit_position);
+uint8_t binary_field_carryless_multiplication_schoolbook_not_constant_time(binary_field_double_element_t *c, const binary_field_element_t *b, const binary_field_element_t *a);
+uint8_t binary_field_red_not_constant_time(binary_field_element_t *c, const binary_field_double_element_t *a);
+uint8_t binary_field_mul_not_constant_time(binary_field_element_t *c, const binary_field_element_t *b, const binary_field_element_t *a);
+uint8_t binary_field_carryless_squaring_not_constant_time(binary_field_double_element_t *c, const binary_field_element_t *a);
+uint8_t binary_field_sqr_not_constant_time(binary_field_element_t *c, const binary_field_element_t *a);
+uint8_t binary_field_square_multiply_not_constant_time(binary_field_element_t *c, const binary_field_element_t *a, uint32_t d);
+uint8_t binary_field_exponentiation_inv_not_constant_time(binary_field_element_t *c, const binary_field_element_t *a);
+uint8_t binary_field_deg_not_constant_time(uint8_t *deg, const binary_field_element_t *a);
+uint8_t binary_field_gcd_inv_not_constant_time(binary_field_element_t *c, const binary_field_element_t *a);
+
+// number of field multiplications executed by the last call to binary_field_square_multiply_not_constant_time,
+// and number of iterations of the last call to binary_field_gcd_inv_not_constant_time (for the examples)
+uint16_t binary_field_not_constant_time_operation_count(void);
+
 #endif //CT_ALGO_BINARY_FIELD_H

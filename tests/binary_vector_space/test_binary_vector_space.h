@@ -30,4 +30,20 @@ int8_t test_binary_vector_space_fixed_weight_vector_has_the_expected_weight();
 int8_t test_binary_vector_space_fixed_weight_support_with_collisions();
 int8_t test_binary_vector_space_hamming_weight();
 
+int8_t test_binary_vector_space_zassenhaus_known_values();
+int8_t test_binary_vector_space_zassenhaus_dimension_formula();
+int8_t test_binary_vector_space_zassenhaus_special_cases();
+
+int8_t test_binary_vector_space_rank();
+int8_t test_binary_vector_space_matrix_mul_by_identity();
+int8_t test_binary_vector_space_random_matrix_of_rank_not_secure();
+
+
+int8_t test_binary_vector_space_elimination_pair();
+int8_t test_binary_vector_space_systematic_form_pair();
+int8_t test_binary_vector_space_matrix_mul_pair();
+int8_t test_binary_vector_space_zassenhaus_pair();
+int8_t test_binary_vector_space_fixed_weight_pair();
+int8_t test_binary_vector_space_fixed_weight_by_rejection();
+
 #endif //CT_ALGO_TEST_BINARY_VECTOR_SPACE_H

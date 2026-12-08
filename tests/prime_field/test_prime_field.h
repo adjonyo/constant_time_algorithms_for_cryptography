@@ -21,4 +21,11 @@ int8_t test_prime_field_x25519_rfc7748_vector();
 int8_t test_prime_field_x25519_known_value();
 int8_t test_prime_field_x25519_diffie_hellman();
 
+
+int8_t test_prime_field_comparisons_pair();
+int8_t test_prime_field_p256_pair();
+int8_t test_prime_field_25519_pair();
+int8_t test_prime_field_25519_pow_pair();
+int8_t test_prime_field_x25519_pair();
+
 #endif //CT_ALGO_TEST_PRIME_FIELD_H

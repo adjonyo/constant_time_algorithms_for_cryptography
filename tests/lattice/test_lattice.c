@@ -198,3 +198,105 @@ int8_t test_lattice_implicit_rejection() {
     }
     return TEST_SUCCESS;
 }
+
+int8_t test_lattice_sample_centered_binomial_eta3() {
+    uint8_t random_bytes[LATTICE_CENTERED_BINOMIAL_ETA3_RANDOM_BYTE_SIZE];
+    polynomial_ring_element_t a;
+    // expected probabilities of -3, ..., 3, multiplied by 64
+    const int32_t expected[7] = {1, 6, 15, 20, 15, 6, 1};
+    int32_t count[7] = {0};
+    const int32_t number_of_polynomials = 400;
+    const int32_t number_of_samples = number_of_polynomials * (int32_t) POLYNOMIAL_RING_DEGREE;
+
+    // two coefficients with a known value: the six bits of a coefficient are b0 b1 b2 b3 b4 b5, least significant first
+    memset(random_bytes, 0, sizeof(random_bytes));
+    random_bytes[0] = 0x07; // b0 = b1 = b2 = 1, b3 = b4 = b5 = 0: coefficient 3
+    random_bytes[1] = 0x0E; // bits 9, 10, 11 = 1: second coefficient is 0 - 3 = -3
+    lattice_sample_centered_binomial_eta3(&a, random_bytes);
+    if (a.coefficients[0] != 3 || a.coefficients[1] != -3 || a.coefficients[2] != 0)
+        return TEST_FAILURE;
+
+    for (int32_t i = 0; i < number_of_polynomials; ++i) {
+        for (uint16_t j = 0; j < LATTICE_CENTERED_BINOMIAL_ETA3_RANDOM_BYTE_SIZE; ++j)
+            random_bytes[j] = (uint8_t) (rand() >> 7);
+        lattice_sample_centered_binomial_eta3(&a, random_bytes);
+        for (uint16_t j = 0; j < POLYNOMIAL_RING_DEGREE; ++j) {
+            if (a.coefficients[j] < -3 || a.coefficients[j] > 3)
+                return TEST_FAILURE;
+            count[a.coefficients[j] + 3]++;
+        }
+    }
+    for (uint8_t k = 0; k < 7; ++k) {
+        // tolerance: 1% of the number of samples
+        if (abs(64 * count[k] - expected[k] * number_of_samples) > 64 * number_of_samples / 100) {
+            printf("\nvalue %d sampled %d times out of %d\n", k - 3, count[k], number_of_samples);
+            return TEST_FAILURE;
+        }
+    }
+    return TEST_SUCCESS;
+}
+
+// constant-time functions and their variable-time counterparts
+// (the pairs for the compression, the encoding of the message and the Gaussian sampler are tested above)
+
+int8_t test_lattice_polynomial_to_message_pair() {
+    polynomial_ring_element_t a;
+    uint8_t m1[LATTICE_MESSAGE_BYTE_SIZE], m2[LATTICE_MESSAGE_BYTE_SIZE];
+
+    // all the values of a coefficient, in all the positions of a byte
+    for (uint16_t x = 0; x < Q; ++x) {
+        for (uint16_t j = 0; j < POLYNOMIAL_RING_DEGREE; ++j)
+            a.coefficients[j] = (int16_t) ((x + 13 * j) % Q);
+        lattice_polynomial_to_message(m1, &a);
+        lattice_polynomial_to_message_not_constant_time(m2, &a);
+        if (memcmp(m1, m2, LATTICE_MESSAGE_BYTE_SIZE) != 0)
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_lattice_sample_centered_binomial_pair() {
+    uint8_t random_bytes[LATTICE_CENTERED_BINOMIAL_ETA3_RANDOM_BYTE_SIZE];
+    polynomial_ring_element_t a, b;
+
+    for (uint16_t i = 0; i < 260; ++i) {
+        for (uint16_t j = 0; j < sizeof(random_bytes); ++j)
+            random_bytes[j] = (uint8_t) (rand() >> 7);
+        // all the values of a byte, in all the positions
+        if (i < 256)
+            memset(random_bytes, (int) i, sizeof(random_bytes));
+        lattice_sample_centered_binomial(&a, random_bytes);
+        lattice_sample_centered_binomial_not_constant_time(&b, random_bytes);
+        if (!polynomial_ring_are_equal(&a, &b))
+            return TEST_FAILURE;
+        lattice_sample_centered_binomial_eta3(&a, random_bytes);
+        lattice_sample_centered_binomial_eta3_not_constant_time(&b, random_bytes);
+        if (!polynomial_ring_are_equal(&a, &b))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_lattice_implicit_rejection_pair() {
+    uint8_t c1[768], c2[768], k1[32], k2[32], rejection[32];
+
+    for (uint16_t i = 0; i < 768; ++i)
+        c1[i] = c2[i] = (uint8_t) rand();
+    for (uint8_t i = 0; i < 32; ++i)
+        rejection[i] = (uint8_t) rand();
+    // equal ciphertexts, then a difference in the first, in a middle and in the last byte
+    for (uint8_t t = 0; t < 4; ++t) {
+        const uint16_t positions[4] = {0, 0, 400, 767};
+        if (t > 0)
+            c2[positions[t]] ^= 0x40u;
+        memset(k1, 0xAA, 32);
+        memset(k2, 0xAA, 32);
+        lattice_implicit_rejection(k1, rejection, c1, c2, 768);
+        lattice_implicit_rejection_not_constant_time(k2, rejection, c1, c2, 768);
+        if (memcmp(k1, k2, 32) != 0)
+            return TEST_FAILURE;
+        if (t > 0)
+            c2[positions[t]] ^= 0x40u;
+    }
+    return TEST_SUCCESS;
+}

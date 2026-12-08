@@ -45,6 +45,42 @@ and in March 2025 NIST selected the code-based mechanism HQC as a second key enc
 \end{table}
 
 
+All of them are implemented in the library, each in its own module, with tests against the official test vectors.
+\autoref{tab:pqc_modules} lists what is implemented and how it has been validated.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.15\textwidth}p{0.3\textwidth}p{0.42\textwidth}}
+    \toprule
+    Module & Implemented & Official test vectors reproduced \\
+    \midrule
+    \texttt{mlkem} & ML-KEM-512, 768, 1024 & 240 of NIST: key generation, encapsulation, decapsulation, key checks \\
+    \texttt{mldsa} & ML-DSA-44, 65, 87 & 345 of NIST: key generation, signature, verification \\
+    \texttt{slhdsa} & the six SHAKE parameter sets & 396 of NIST: key generation, signature, verification \\
+    \texttt{fndsa} & Falcon-512 (round 3) & verification of 100 signatures; one complete signature trace; the sampler \\
+    \texttt{hqc} & HQC level 1 (version 5.1) & 100 of the reference package: key generation, encapsulation, decapsulation \\
+    \texttt{bike} & BIKE level 1 & 100 of the additional implementation: key generation, encapsulation, decapsulation \\
+    \texttt{classic\_mceliece} & mceliece348864 & 10 of the submission: key generation, encapsulation, decapsulation \\
+    \bottomrule
+\end{tabular}
+\caption{The modules of the post-quantum algorithms. The counts refer to the complete runs made during the development; the tests of the library embed a subset.}
+\label{tab:pqc_modules}
+\end{table}
+
+All the modules take their randomness as arguments: the library has no cryptographically secure random generator.
+With the exception of the key generation of FN-DSA, they are written following the rules of \autoref{sec:three_rules};
+none of them has been checked with the tools of \autoref{sec:verification}.
+
+As in the first part of the book, each module also contains the variable-time counterpart of every function
+whose natural implementation leaks, up to the top-level operations: a variable-time decapsulation for each
+key encapsulation mechanism, and a variable-time signature for ML-DSA and FN-DSA.
+The two versions of each operation are tested against each other, on valid and on invalid inputs,
+and the variable-time versions reproduce the same official test vectors.
+The chapters which follow show the most instructive pairs; \autoref{sec:catalogue} lists all of them.
+SLH-DSA is the exception: nothing in it needs a counterpart.
+
+
 \section{What changes for the implementer}
 \label{sec:pqc_what_changes}
 
@@ -148,7 +184,32 @@ written with the tools of \autoref{sec:util}:
 the comparison of \autoref{sec:memcmp}, which reads both ciphertexts completely,
 and the conditional copy of \autoref{sec:cswap}.
 
+\notctlabel\ The natural implementation compares with an early exit, and selects with an \texttt{if}.
+
 \begin{lstlisting}[
+style=notct,
+caption={Comparison of the ciphertexts and selection of the shared secret (not constant time).},
+label={lst:nct:32}
+]
+// NOT CONSTANT TIME: the comparison stops at the first byte which differs, and its result is used in a branch.
+// The execution time reveals whether the ciphertext is valid, and, if it is not, how many of its leading bytes are:
+// this is the oracle that the Fujisaki-Okamoto transform is meant to remove.
+uint8_t lattice_implicit_rejection_not_constant_time(uint8_t shared_secret[LATTICE_SHARED_SECRET_BYTE_SIZE],
+                                                     const uint8_t rejection_secret[LATTICE_SHARED_SECRET_BYTE_SIZE],
+                                                     const uint8_t *ciphertext, const uint8_t *reencrypted_ciphertext,
+                                                     uint16_t ciphertext_byte_size) {
+    if (utils_memcmp_not_constant_time(ciphertext, reencrypted_ciphertext, ciphertext_byte_size) != 0) {
+        for (uint8_t i = 0; i < LATTICE_SHARED_SECRET_BYTE_SIZE; ++i)
+            shared_secret[i] = rejection_secret[i];
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
 caption={Comparison of the ciphertexts and selection of the shared secret.},
 label={lst:implicit_rejection}
 ]
@@ -181,7 +242,7 @@ Two further points are easy to miss.
 \label{sec:pqc_map}
 
 \autoref{tab:pqc_map} relates the secret-dependent operations of the algorithms
-to the sections of the first part of the book where the corresponding technique is described.
+to the sections of the book where the corresponding technique is described.
 
 \begin{table}[h]
 \centering
@@ -221,6 +282,77 @@ to the sections of the first part of the book where the corresponding technique 
 \caption{Secret-dependent operations of the post-quantum algorithms, and the sections which describe them.}
 \label{tab:pqc_map}
 \end{table}
+
+
+\section{Hash functions: SHA-3 and SHAKE}
+\label{sec:sha3}
+
+All the algorithms of this part of the book use the hash functions of the SHA-3 family:
+to expand a seed into a matrix or into a vector, to derive the randomness of the encryption from the message,
+to compute the shared secret.
+Their inputs are often secret.
+The library implements them in the module \texttt{sha3}:
+the hash functions SHA3-256, SHA3-384 and SHA3-512, and the extendable output functions SHAKE128 and SHAKE256,
+with an interface which absorbs the input and produces the output a piece at a time.
+
+All of them are built on the permutation Keccak-$f[1600]$ of \autoref{lst:keccak},
+which acts on a state of 25 words of 64 bits.
+\naturalctlabel\ The permutation is constant time by design, and it has no variable-time counterpart in the library:
+its five steps are XORs, ANDs, NOTs and rotations by amounts which are fixed by the specification,
+with no addition, no table and no decision.
+This is a difference with respect to older designs such as AES,
+whose natural implementation uses tables indexed by the state (\autoref{sec:lookuptable}).
+
+\begin{lstlisting}[
+style=ct,
+caption={The permutation Keccak-f of SHA-3.},
+label={lst:keccak}
+]
+// the permutation Keccak-f[1600]
+// Every step is made of XOR, AND, NOT and rotations by public amounts:
+// there is no branch and no table lookup which depends on the state.
+void sha3_keccak_f1600(uint64_t state[25]) {
+    uint64_t c[5], d[5], b[25];
+
+    for (uint8_t round = 0; round < SHA3_NUMBER_OF_ROUNDS; ++round) {
+        // theta: add to each lane the parities of two neighbouring columns
+        for (uint8_t x = 0; x < 5; ++x)
+            c[x] = state[x] ^ state[x + 5] ^ state[x + 10] ^ state[x + 15] ^ state[x + 20];
+        for (uint8_t x = 0; x < 5; ++x)
+            d[x] = c[(x + 4) % 5] ^ sha3_rotate_left(c[(x + 1) % 5], 1);
+        for (uint8_t i = 0; i < 25; ++i)
+            state[i] ^= d[i % 5];
+
+        // rho and pi: rotate each lane, and move it to a new position
+        for (uint8_t x = 0; x < 5; ++x) {
+            for (uint8_t y = 0; y < 5; ++y)
+                b[y + 5 * ((2 * x + 3 * y) % 5)] = sha3_rotate_left(state[x + 5 * y], sha3_rotation_offsets[x + 5 * y]);
+        }
+
+        // chi: the only nonlinear step
+        for (uint8_t y = 0; y < 5; ++y) {
+            for (uint8_t x = 0; x < 5; ++x)
+                state[x + 5 * y] = b[x + 5 * y] ^ (~b[(x + 1) % 5 + 5 * y] & b[(x + 2) % 5 + 5 * y]);
+        }
+
+        // iota
+        state[0] ^= sha3_round_constants[round];
+    }
+}
+\end{lstlisting}
+
+In the sponge construction, the input is XORed into the state in blocks, and the output is read from it in blocks.
+The position inside a block and the number of blocks depend on the \emph{length} of the data:
+a hash function reveals the length of its input, and the length must therefore be public.
+This is the case in all the algorithms which follow, where the secret inputs have a fixed size.
+The tests of the library compare the five functions with an independent implementation,
+for messages whose lengths are around the block sizes.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\input{lattices}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -409,8 +541,327 @@ And both were found years after the code had been written, reviewed and deployed
 	      which is supported (\autoref{sec:verification}).
 \end{itemize}
 
-The library which accompanies this book implements the building blocks of this chapter,
-and not ML-KEM itself: in particular it contains no hash function.
+
+\section{Implementation}
+\label{sec:mlkem_implementation}
+
+The module \texttt{mlkem} of the library implements ML-KEM for the three parameter sets,
+on top of the modules \texttt{polynomial\_ring} (\autoref{sec:polynomial rings}),
+\texttt{lattice} (\autoref{sec:lattices}) and \texttt{sha3} (\autoref{sec:sha3}).
+It provides the \emph{internal} functions of the standard, which receive all their randomness as arguments:
+\begin{lstlisting}[numbers=none]
+// ML-KEM.KeyGen_internal: d and z are 32 random bytes each
+uint8_t mlkem_keygen_internal(uint8_t *encapsulation_key, uint8_t *decapsulation_key, const mlkem_parameters_t *parameters,
+                              const uint8_t d[MLKEM_SEED_BYTE_SIZE], const uint8_t z[MLKEM_SEED_BYTE_SIZE]);
+
+// ML-KEM.Encaps_internal: message is 32 random bytes
+uint8_t mlkem_encaps_internal(uint8_t *ciphertext, uint8_t shared_secret[MLKEM_SHARED_SECRET_BYTE_SIZE],
+                              const mlkem_parameters_t *parameters, const uint8_t *encapsulation_key,
+                              const uint8_t message[MLKEM_SEED_BYTE_SIZE]);
+
+// ML-KEM.Decaps_internal
+uint8_t mlkem_decaps_internal(uint8_t shared_secret[MLKEM_SHARED_SECRET_BYTE_SIZE], const mlkem_parameters_t *parameters,
+                              const uint8_t *decapsulation_key, const uint8_t *ciphertext);
+\end{lstlisting}
+The library has no cryptographically secure random generator:
+a real application obtains \texttt{d}, \texttt{z} and \texttt{message} from one.
+
+\subsection{The public matrix}
+
+The matrix $A$ is expanded from the public seed $\rho$ by rejection sampling.
+\autoref{lst:mlkem_sample_ntt} is the only function of the module with branches on the values it handles,
+and with a loop of variable length: all these values are public (\autoref{sec:uniform_sampling}).
+
+\begin{lstlisting}[
+style=ct,
+caption={ML-KEM: sampling of an entry of the public matrix.},
+label={lst:mlkem_sample_ntt}
+]
+// sample a polynomial in the NTT domain with uniform coefficients in [0, q), from the public seed rho
+// (the algorithm SampleNTT of FIPS 203).
+// This is a rejection sampling, with a variable number of iterations and branches on the sampled values:
+// it is allowed because the seed rho is part of the public key, so that all the values handled here are public.
+uint8_t mlkem_sample_ntt(polynomial_ring_element_t *a, const uint8_t rho[MLKEM_SEED_BYTE_SIZE], uint8_t j, uint8_t i) {
+    sha3_context_t context;
+    uint8_t indices[2] = {j, i};
+    uint8_t block[3];
+    uint16_t d1, d2;
+    uint16_t count = 0;
+
+    sha3_init(&context, SHA3_SHAKE128_RATE);
+    sha3_absorb(&context, rho, MLKEM_SEED_BYTE_SIZE);
+    sha3_absorb(&context, indices, 2);
+    sha3_finalize(&context, SHA3_DOMAIN_SHAKE);
+
+    while (count < POLYNOMIAL_RING_DEGREE) {
+        sha3_squeeze(&context, block, 3);
+        d1 = (uint16_t) (block[0] | ((uint16_t) (block[1] & 0x0Fu) << 8u));
+        d2 = (uint16_t) ((block[1] >> 4u) | ((uint16_t) block[2] << 4u));
+        if (d1 < POLYNOMIAL_RING_MODULUS)
+            a->coefficients[count++] = (int16_t) d1;
+        if (d2 < POLYNOMIAL_RING_MODULUS && count < POLYNOMIAL_RING_DEGREE)
+            a->coefficients[count++] = (int16_t) d2;
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\subsection{Products of vectors and lazy reduction}
+
+All the products of the scheme are inner products of two vectors of $k$ polynomials in the NTT domain.
+\autoref{lst:mlkem_inner_product} adds the $k$ products without reducing them, and reduces once at the end:
+each coefficient of a product is bounded by $2q$, and $4 \cdot 2q$ fits in 16 bits (\autoref{sec:lazy_reduction}).
+
+\begin{lstlisting}[
+style=ct,
+caption={ML-KEM: inner product of two vectors of polynomials.},
+label={lst:mlkem_inner_product}
+]
+// c = sum of a[i] * b[i], for vectors a and b of k polynomials in the NTT domain.
+// The coefficients of a and b have to be bounded by q in absolute value;
+// the coefficients of c are multiplied by 2^(-16), and are in [-(q-1)/2, (q-1)/2].
+static void mlkem_inner_product(polynomial_ring_element_t *c, const polynomial_ring_element_t *a,
+                                const polynomial_ring_element_t *b, uint8_t k) {
+    polynomial_ring_element_t product;
+
+    polynomial_ring_mul_ntt_domain(c, &a[0], &b[0]);
+    for (uint8_t i = 1; i < k; ++i) {
+        polynomial_ring_mul_ntt_domain(&product, &a[i], &b[i]);
+        // lazy reduction: each product is bounded by 2q, and at most 4 of them are added
+        polynomial_ring_add(c, c, &product);
+    }
+    polynomial_ring_reduce(c);
+    utils_secure_zero(&product, sizeof(product));
+}
+\end{lstlisting}
+
+\subsection{Encryption}
+
+\autoref{lst:mlkem_encrypt} is the encryption.
+Each step uses a function of the previous chapters:
+the noise is sampled with the centered binomial sampler of \autoref{sec:cbd},
+the coefficients are brought to $[0, q)$ with a mask before the compression (\autoref{sec:conditional_addition}),
+the compression has no division (\autoref{sec:compression}),
+and the message is encoded behind a value barrier (\autoref{sec:message_encoding}).
+
+\notctlabel\ The variable-time encryption is the same function: the building blocks it calls are received in a table, which contains either the constant-time functions or their variable-time counterparts.
+
+\begin{lstlisting}[
+style=notct,
+caption={ML-KEM: the two tables of building blocks.},
+label={lst:nct:33}
+]
+// The secret-dependent building blocks used by the scheme: the constant-time ones, or their variable-time counterparts.
+static const mlkem_operations_t mlkem_constant_time_operations = {
+        lattice_sample_centered_binomial, lattice_sample_centered_binomial_eta3, lattice_compress,
+        lattice_message_to_polynomial, lattice_polynomial_to_message, polynomial_ring_to_positive,
+        lattice_implicit_rejection
+};
+
+static const mlkem_operations_t mlkem_variable_time_operations = {
+        lattice_sample_centered_binomial_not_constant_time, lattice_sample_centered_binomial_eta3_not_constant_time,
+        lattice_compress_not_constant_time, lattice_message_to_polynomial_not_constant_time,
+        lattice_polynomial_to_message_not_constant_time, polynomial_ring_to_positive_not_constant_time,
+        lattice_implicit_rejection_not_constant_time
+};
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
+caption={ML-KEM: encryption.},
+label={lst:mlkem_encrypt}
+]
+// K-PKE.Encrypt.
+// During the decapsulation this function is called on the decrypted message, with the randomness derived from it:
+// the message, the randomness and all the intermediate values are secret, including the values which are compressed.
+// Only the encryption key, and the matrix A which is expanded from it, are public.
+static void mlkem_pke_encrypt_with(uint8_t *ciphertext, const mlkem_parameters_t *parameters, const uint8_t *encryption_key,
+                                   const uint8_t message[MLKEM_SEED_BYTE_SIZE], const uint8_t randomness[MLKEM_SEED_BYTE_SIZE],
+                                   const mlkem_operations_t *operations) {
+    const uint8_t k = parameters->k;
+    const uint8_t *rho = encryption_key + MLKEM_POLYNOMIAL_BYTE_SIZE * k;
+    polynomial_ring_element_t t[MLKEM_MAXIMAL_RANK], y[MLKEM_MAXIMAL_RANK], column[MLKEM_MAXIMAL_RANK], u, v, noise;
+    const uint16_t u_byte_size = (uint16_t) (32u * parameters->du);
+
+    for (uint8_t i = 0; i < k; ++i) {
+        mlkem_byte_decode(&t[i], encryption_key + MLKEM_POLYNOMIAL_BYTE_SIZE * i, 12);
+        // a 12-bit value can be larger than q
+        polynomial_ring_reduce(&t[i]);
+    }
+
+    for (uint8_t i = 0; i < k; ++i) {
+        mlkem_sample_noise_with(&y[i], randomness, i, parameters->eta1, operations);
+        polynomial_ring_ntt(&y[i]);
+        polynomial_ring_reduce(&y[i]);
+    }
+
+    // u = A^T * y + e1, compressed to du bits
+    for (uint8_t i = 0; i < k; ++i) {
+        // the i-th column of A is the i-th row of its transpose
+        for (uint8_t j = 0; j < k; ++j)
+            mlkem_sample_ntt(&column[j], rho, i, j);
+        mlkem_inner_product(&u, column, y, k);
+        polynomial_ring_inverse_ntt(&u);
+
+        mlkem_sample_noise_with(&noise, randomness, (uint8_t) (k + i), parameters->eta2, operations);
+        polynomial_ring_add(&u, &u, &noise);
+        // the compression needs the representative in [0, q)
+        mlkem_to_canonical(&u, operations);
+        mlkem_compress(&u, parameters->du, operations);
+        mlkem_byte_encode(ciphertext + u_byte_size * i, &u, parameters->du);
+    }
+
+    // v = t^T * y + e2 + Encode(message), compressed to dv bits
+    mlkem_inner_product(&v, t, y, k);
+    polynomial_ring_inverse_ntt(&v);
+    mlkem_sample_noise_with(&noise, randomness, (uint8_t) (2u * k), parameters->eta2, operations);
+    polynomial_ring_add(&v, &v, &noise);
+    operations->message_to_polynomial(&noise, message);
+    polynomial_ring_add(&v, &v, &noise);
+    mlkem_to_canonical(&v, operations);
+    mlkem_compress(&v, parameters->dv, operations);
+    mlkem_byte_encode(ciphertext + u_byte_size * k, &v, parameters->dv);
+
+    utils_secure_zero(y, sizeof(y));
+    utils_secure_zero(&u, sizeof(u));
+    utils_secure_zero(&v, sizeof(v));
+    utils_secure_zero(&noise, sizeof(noise));
+}
+\end{lstlisting}
+
+\subsection{Decapsulation}
+
+\autoref{lst:mlkem_decaps} is the decapsulation of \autoref{sec:mlkem_decapsulation}.
+The function contains no branch: it performs the same operations for a valid and for an invalid ciphertext,
+and it always returns \texttt{SUCCESS}.
+
+\notctlabel\ The natural implementation decrypts and re-encrypts with the variable-time building blocks, compares with an early exit, and computes the rejection key only when the comparison fails.
+
+\begin{lstlisting}[
+style=notct,
+caption={ML-KEM: decapsulation (not constant time).},
+label={lst:nct:34}
+]
+// ML-KEM.Decaps_internal, written in the natural way.
+// NOT CONSTANT TIME, in each of its steps:
+// - the message is decoded with a division by q (KyberSlash1);
+// - the re-encryption encodes the message with a branch on its bits (the code that Clang turned into a branch
+//   in the Clangover attack), samples the noise with a table, and compresses with a division by q (KyberSlash2);
+// - the two ciphertexts are compared with an early exit, and the rejection key is computed only when they differ:
+//   the execution time tells whether the ciphertext is valid.
+// Each of these leaks gives an attacker who submits chosen ciphertexts information on the decrypted message,
+// from which the secret key can be recovered.
+uint8_t mlkem_decaps_internal_not_constant_time(uint8_t shared_secret[MLKEM_SHARED_SECRET_BYTE_SIZE],
+                                                const mlkem_parameters_t *parameters,
+                                                const uint8_t *decapsulation_key, const uint8_t *ciphertext) {
+    const uint16_t decryption_key_byte_size = (uint16_t) MLKEM_DECRYPTION_KEY_BYTE_SIZE(parameters->k);
+    const uint16_t encapsulation_key_byte_size = mlkem_encapsulation_key_byte_size(parameters);
+    const uint16_t ciphertext_byte_size = mlkem_ciphertext_byte_size(parameters);
+    const uint8_t *encapsulation_key = decapsulation_key + decryption_key_byte_size;
+    const uint8_t *h = encapsulation_key + encapsulation_key_byte_size;
+    const uint8_t *z = h + MLKEM_SEED_BYTE_SIZE;
+    uint8_t input[2 * MLKEM_SEED_BYTE_SIZE];
+    uint8_t key_and_randomness[2 * MLKEM_SEED_BYTE_SIZE];
+    uint8_t reencrypted_ciphertext[MLKEM_MAXIMAL_CIPHERTEXT_BYTE_SIZE];
+    sha3_context_t context;
+
+    mlkem_pke_decrypt_with(input, parameters, decapsulation_key, ciphertext, &mlkem_variable_time_operations);
+    for (uint8_t i = 0; i < MLKEM_SEED_BYTE_SIZE; ++i)
+        input[MLKEM_SEED_BYTE_SIZE + i] = h[i];
+    sha3_512(key_and_randomness, input, sizeof(input));
+    mlkem_pke_encrypt_with(reencrypted_ciphertext, parameters, encapsulation_key, input,
+                           key_and_randomness + MLKEM_SEED_BYTE_SIZE, &mlkem_variable_time_operations);
+
+    if (utils_memcmp_not_constant_time(ciphertext, reencrypted_ciphertext, ciphertext_byte_size) != 0) {
+        // invalid ciphertext: return the rejection key J(z || c)
+        sha3_init(&context, SHA3_SHAKE256_RATE);
+        sha3_absorb(&context, z, MLKEM_SEED_BYTE_SIZE);
+        sha3_absorb(&context, ciphertext, ciphertext_byte_size);
+        sha3_finalize(&context, SHA3_DOMAIN_SHAKE);
+        sha3_squeeze(&context, shared_secret, MLKEM_SHARED_SECRET_BYTE_SIZE);
+        return SUCCESS;
+    }
+    for (uint8_t i = 0; i < MLKEM_SHARED_SECRET_BYTE_SIZE; ++i)
+        shared_secret[i] = key_and_randomness[i];
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
+caption={ML-KEM: decapsulation.},
+label={lst:mlkem_decaps}
+]
+// ML-KEM.Decaps_internal
+// Everything computed from the decrypted message is secret, until the final selection:
+// the function executes the same operations for a valid and for an invalid ciphertext.
+uint8_t mlkem_decaps_internal(uint8_t shared_secret[MLKEM_SHARED_SECRET_BYTE_SIZE], const mlkem_parameters_t *parameters,
+                              const uint8_t *decapsulation_key, const uint8_t *ciphertext) {
+    const uint16_t decryption_key_byte_size = (uint16_t) MLKEM_DECRYPTION_KEY_BYTE_SIZE(parameters->k);
+    const uint16_t encapsulation_key_byte_size = mlkem_encapsulation_key_byte_size(parameters);
+    const uint16_t ciphertext_byte_size = mlkem_ciphertext_byte_size(parameters);
+    const uint8_t *encapsulation_key = decapsulation_key + decryption_key_byte_size;
+    const uint8_t *h = encapsulation_key + encapsulation_key_byte_size;
+    const uint8_t *z = h + MLKEM_SEED_BYTE_SIZE;
+    uint8_t input[2 * MLKEM_SEED_BYTE_SIZE];
+    uint8_t key_and_randomness[2 * MLKEM_SEED_BYTE_SIZE];
+    uint8_t rejection_secret[MLKEM_SHARED_SECRET_BYTE_SIZE];
+    uint8_t reencrypted_ciphertext[MLKEM_MAXIMAL_CIPHERTEXT_BYTE_SIZE];
+    sha3_context_t context;
+
+    // m' = Decrypt(dk, c)
+    mlkem_pke_decrypt_with(input, parameters, decapsulation_key, ciphertext, &mlkem_constant_time_operations);
+
+    // (K', r') = G(m' || h)
+    for (uint8_t i = 0; i < MLKEM_SEED_BYTE_SIZE; ++i)
+        input[MLKEM_SEED_BYTE_SIZE + i] = h[i];
+    sha3_512(key_and_randomness, input, sizeof(input));
+
+    // rejection key = J(z || c): it is computed for all the ciphertexts, also for the valid ones
+    sha3_init(&context, SHA3_SHAKE256_RATE);
+    sha3_absorb(&context, z, MLKEM_SEED_BYTE_SIZE);
+    sha3_absorb(&context, ciphertext, ciphertext_byte_size);
+    sha3_finalize(&context, SHA3_DOMAIN_SHAKE);
+    sha3_squeeze(&context, rejection_secret, MLKEM_SHARED_SECRET_BYTE_SIZE);
+
+    // c' = Encrypt(ek, m', r')
+    mlkem_pke_encrypt_with(reencrypted_ciphertext, parameters, encapsulation_key, input, key_and_randomness + MLKEM_SEED_BYTE_SIZE,
+                           &mlkem_constant_time_operations);
+
+    // if c != c' then K' = rejection key, without revealing the result of the comparison
+    for (uint8_t i = 0; i < MLKEM_SHARED_SECRET_BYTE_SIZE; ++i)
+        shared_secret[i] = key_and_randomness[i];
+    lattice_implicit_rejection(shared_secret, rejection_secret, ciphertext, reencrypted_ciphertext, ciphertext_byte_size);
+
+    utils_secure_zero(input, sizeof(input));
+    utils_secure_zero(key_and_randomness, sizeof(key_and_randomness));
+    utils_secure_zero(rejection_secret, sizeof(rejection_secret));
+    utils_secure_zero(reencrypted_ciphertext, sizeof(reencrypted_ciphertext));
+    utils_secure_zero(&context, sizeof(context));
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\subsection{Validation}
+
+The implementation has been run on all the test vectors published by NIST for ML-KEM
+in the Automated Cryptographic Validation Protocol:
+75 key generations, 75 encapsulations, 30 decapsulations, of which several of modified ciphertexts,
+and 60 checks of keys, for the three parameter sets.
+All of them give the expected result.
+The tests of the library embed a subset of these vectors:
+one key generation for each parameter set, and, for ML-KEM-768, one encapsulation,
+the decapsulation of a valid and of a modified ciphertext, and an invalid encapsulation key.
+They also check that a modified ciphertext is decapsulated to the rejection key,
+for modifications in different positions of the ciphertext.
+
+These tests establish that the implementation is \emph{correct}.
+They say nothing about its execution time, which has not been measured or analysed with a tool:
+see \autoref{sec:verification_procedure}.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -541,6 +992,7 @@ the cost is negligible.
 	      For the rejected iterations it is not released;
 	      the designers argue that revealing it is harmless,
 	      and the function of the reference implementation which generates it is not constant time.
+	      The library takes the cautious route (\autoref{sec:mldsa_implementation}).
 	\item[Hints.]
 	      The hint $h$ is part of the signature, and it is public for the accepted iteration.
 \end{description}
@@ -557,6 +1009,374 @@ With deterministic signing, an attacker can have the same message signed many ti
 and average the measurements, which removes the noise;
 they can also inject a fault in one of two identical computations and compare the results.
 With fresh randomness, each signature is a different computation.
+
+
+\subsection{Implementation}
+\label{sec:mldsa_implementation}
+
+The module \texttt{mldsa} of the library implements ML-DSA for the three parameter sets.
+It provides the internal functions of the standard, with the seed and the randomness as arguments
+(\texttt{mldsa\_keygen\_internal}, \texttt{mldsa\_sign\_internal}, \texttt{mldsa\_verify\_internal}),
+and the external functions \texttt{mldsa\_sign} and \texttt{mldsa\_verify}, which take a message and a context string.
+The pre-hash variant of the standard is not implemented.
+The arithmetic modulo $q = 8380417$ is written in the module itself, with 32-bit coefficients.
+
+\paragraph{Rounding without division.}
+\autoref{lst:mldsa_decompose} is the function \texttt{Decompose}.
+The quotient by $2\gamma_2$ is obtained with a multiplication and a shift, with a constant for each of the two values of $\gamma_2$,
+and the two corrections of the result are applied with masks.
+The only branch is on $\gamma_2$, which is a public parameter.
+The tests compare the function, for all the values of the input in $[0, q)$,
+with the algorithm of the standard written with the operators \texttt{/} and \texttt{\%}.
+
+\notctlabel\ The natural implementation is the algorithm of the standard, with the operators \texttt{/} and \texttt{\%}.
+
+\begin{lstlisting}[
+style=notct,
+caption={ML-DSA: decomposition of a coefficient in high and low bits (not constant time).},
+label={lst:nct:35}
+]
+// NOT CONSTANT TIME: Decompose as it is written in FIPS 204 (algorithm 36). The secret a is the operand
+// of % and /, which may be compiled as division instructions with an operand-dependent execution time, and
+// two branches depend on it (the centering of the remainder, and the special case a - a0 = q - 1)
+int32_t mldsa_decompose_not_constant_time(int32_t *a0, int32_t a, int32_t gamma2) {
+    // a0 = a mod+- 2 * gamma2
+    *a0 = a % (2 * gamma2);
+    if (*a0 > gamma2)
+        *a0 -= 2 * gamma2;
+    if (a - *a0 == Q - 1) {
+        *a0 -= 1;
+        return 0;
+    }
+    return (a - *a0) / (2 * gamma2);
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
+caption={ML-DSA: decomposition of a coefficient in high and low bits.},
+label={lst:mldsa_decompose}
+]
+// Decompose: write a = a1 * 2 * gamma2 + a0, with a0 in (-gamma2, gamma2], for a in [0, q), except that
+// a1 = (q - 1) / (2 * gamma2) is replaced by a1 = 0, a0 = a0 - 1: return a1 (HighBits) and set *a0 (LowBits).
+// a is secret during the signature (it is a coefficient of w or of w - c * s2), and the standard defines
+// a0 and a1 with a Euclidean division by 2 * gamma2. A division instruction is not constant time, and a
+// compiler may emit one even for a constant divisor: the quotient is computed by a multiplication and shifts.
+// As 2 * gamma2 = 2^7 * m, with m = 1488 or 4092, a1 = round(ceil(a / 2^7) / m), and the rounded division by m
+// is a multiplication by 11275 ~ 2^24 / 1488 or by 1025 ~ 2^22 / 4092. The result is exact for every a in [0, q):
+// this is checked exhaustively in the tests. gamma2 is a public parameter: branching on it leaks nothing.
+int32_t mldsa_decompose(int32_t *a0, int32_t a, int32_t gamma2) {
+    int32_t a1 = (a + 127) >> 7u;
+
+    if (gamma2 == MLDSA_GAMMA2_32) {
+        a1 = (a1 * 1025 + (1 << 21u)) >> 22u;
+        // a1 is in [0, 16], and 16 wraps to 0
+        a1 &= 15;
+    } else {
+        a1 = (a1 * 11275 + (1 << 23u)) >> 24u;
+        // a1 is in [0, 44], and 44 wraps to 0: the mask is all ones exactly when a1 > 43
+        a1 ^= ((43 - a1) >> 31u) & a1;
+    }
+    *a0 = a - a1 * 2 * gamma2;
+    // if a0 > (q-1)/2 (which only happens when a1 has wrapped to 0) then a0 = a0 - q
+    *a0 -= (((Q - 1) / 2 - *a0) >> 31u) & Q;
+    return a1;
+}
+\end{lstlisting}
+
+\paragraph{The norm check.}
+\autoref{lst:mldsa_check_norm} scans all the coefficients and accumulates the result:
+it has no early exit, and the absolute value is computed with the sign mask.
+
+\notctlabel\ The natural implementation, which is the one of the reference implementation, returns at the first coefficient which is too large.
+
+\begin{lstlisting}[
+style=notct,
+caption={ML-DSA: check of the size of the coefficients (not constant time).},
+label={lst:nct:36}
+]
+// NOT CONSTANT TIME: as in the reference implementations, the scan stops at the first coefficient which is
+// too large, and the absolute value is computed with a branch on the sign. The number of iterations reveals
+// the position of the first large coefficient of a polynomial (z, r0 or c * t0 of a rejected signing attempt),
+// and the branch reveals the sign of each coefficient which is read
+uint32_t mldsa_check_norm_not_constant_time(const mldsa_polynomial_t *a, int32_t bound) {
+    int32_t absolute_value;
+
+    for (uint16_t i = 0; i < N; ++i) {
+        absolute_value = a->coefficients[i];
+        if (absolute_value < 0)
+            absolute_value = -absolute_value;
+        if (absolute_value >= bound)
+            return 1;
+    }
+    return 0;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
+caption={ML-DSA: check of the size of the coefficients.},
+label={lst:mldsa_check_norm}
+]
+// return 1 if the absolute value of a coefficient of a is greater than or equal to bound, 0 otherwise.
+// The coefficients must be in [-(q-1)/2, (q-1)/2].
+// The coefficients are secret when the signing attempt is rejected: all of them are scanned and the
+// results are accumulated, so that neither the position nor the number of the large coefficients leaks.
+// The absolute value is computed with a mask, without any branch on the sign
+uint32_t mldsa_check_norm(const mldsa_polynomial_t *a, int32_t bound) {
+    uint32_t exceeds = 0;
+    int32_t sign, absolute_value;
+
+    for (uint16_t i = 0; i < N; ++i) {
+        // sign is all ones if the coefficient is negative, zero otherwise
+        sign = a->coefficients[i] >> 31u;
+        absolute_value = (a->coefficients[i] ^ sign) - sign;
+        // the subtraction is negative exactly when absolute_value >= bound
+        exceeds |= (uint32_t) (bound - 1 - absolute_value) >> 31u;
+    }
+    return exceeds;
+}
+\end{lstlisting}
+
+\paragraph{The signing loop.}
+\autoref{lst:mldsa_sign_loop} is the loop of the signature.
+In each attempt the four rejection conditions are all evaluated, the hint is computed even when the attempt
+is already known to be rejected, and the results are combined in the single bit \texttt{rejected}.
+This bit is the only secret-dependent value on which the function branches,
+for the reason given in \autoref{sec:mldsa_rejection}.
+The signature is encoded, with functions which are not constant time, only after the attempt has been accepted,
+when its content is public.
+
+\notctlabel\ The natural implementation moves to the next attempt as soon as one of the conditions fails, as the reference implementation does: the time taken by a rejected attempt tells which condition failed, and where.
+
+\begin{lstlisting}[
+style=notct,
+caption={ML-DSA: the rejection loop of the signature (not constant time).},
+label={lst:nct:37}
+]
+// NOT CONSTANT TIME: the same signature as mldsa_sign_mu (byte for byte), written as the reference
+// implementations do. It calls the variable-time siblings (%, /, branches on secret coefficients, secret
+// indices in SampleInBall), and an attempt is abandoned at the FIRST rejection condition which fails, inside
+// a norm check which itself stops at the first large coefficient. The execution time of a rejected attempt
+// thus reveals which condition failed and at which coefficient, i.e. information on y + c * s1 and on
+// w - c * s2 for a (y, c) which was supposed to stay hidden.
+static uint8_t mldsa_sign_mu_not_constant_time(uint8_t *signature, const uint8_t *secret_key,
+                                               const uint8_t mu[MLDSA_HASH_BYTE_SIZE],
+                                               const uint8_t random_bytes[MLDSA_RANDOM_BYTE_SIZE],
+                                               const mldsa_parameters_t *parameters) {
+    const uint8_t k = parameters->k, l = parameters->l;
+    const uint16_t w1_packed_byte_size = (uint16_t) (N / 8u * parameters->w1_bits);
+    const int32_t gamma2 = parameters->gamma2;
+    mldsa_signing_state_t state;
+    uint32_t hint_count;
+    int32_t low_bits;
+    uint8_t rejected;
+    uint8_t status = FAILURE;
+
+    mldsa_sign_setup(&state, secret_key, mu, random_bytes, parameters);
+
+    for (uint16_t attempt = 0; attempt < MLDSA_MAX_SIGNING_ITERATIONS; ++attempt) {
+        mldsa_sign_mask(&state, attempt, parameters);
+
+        for (uint8_t i = 0; i < k; ++i) {
+            for (uint16_t n = 0; n < N; ++n) {
+                state.w[i].coefficients[n] = mldsa_freeze_not_constant_time(state.w[i].coefficients[n]);
+                state.t.coefficients[n] = mldsa_decompose_not_constant_time(&low_bits, state.w[i].coefficients[n], gamma2);
+            }
+            mldsa_simple_bit_pack(state.w1_packed + i * w1_packed_byte_size, &state.t, parameters->w1_bits);
+        }
+
+        mldsa_sign_hash_commitment(&state, mu, parameters);
+        mldsa_sample_in_ball_not_constant_time(&state.c, state.challenge, parameters->challenge_byte_size,
+                                               parameters->tau);
+        mldsa_ntt(&state.c);
+
+        // z = y + c * s1: stop at the first polynomial whose norm is too large
+        rejected = 0;
+        for (uint8_t j = 0; j < l && !rejected; ++j) {
+            mldsa_multiply(&state.t, &state.c, &state.s1[j]);
+            for (uint16_t n = 0; n < N; ++n) {
+                state.z[j].coefficients[n] = mldsa_center_not_constant_time(
+                        state.y[j].coefficients[n] + state.t.coefficients[n]);
+            }
+            if (mldsa_check_norm_not_constant_time(&state.z[j], parameters->gamma1 - parameters->beta))
+                rejected = 1;
+        }
+        if (rejected)
+            continue;
+
+        hint_count = 0;
+        for (uint8_t i = 0; i < k && !rejected; ++i) {
+            // r = w - c * s2
+            mldsa_multiply(&state.t, &state.c, &state.s2[i]);
+            for (uint16_t n = 0; n < N; ++n) {
+                state.r.coefficients[n] = mldsa_freeze_not_constant_time(
+                        state.w[i].coefficients[n] - state.t.coefficients[n]);
+                mldsa_decompose_not_constant_time(&state.t.coefficients[n], state.r.coefficients[n], gamma2);
+            }
+            if (mldsa_check_norm_not_constant_time(&state.t, gamma2 - parameters->beta)) {
+                rejected = 1;
+                break;
+            }
+
+            // c * t0
+            mldsa_multiply(&state.t, &state.c, &state.t0[i]);
+            for (uint16_t n = 0; n < N; ++n)
+                state.t.coefficients[n] = mldsa_center_not_constant_time(state.t.coefficients[n]);
+            if (mldsa_check_norm_not_constant_time(&state.t, gamma2)) {
+                rejected = 1;
+                break;
+            }
+
+            for (uint16_t n = 0; n < N; ++n) {
+                state.hint[i][n] = (uint8_t) mldsa_make_hint_not_constant_time(
+                        state.r.coefficients[n],
+                        mldsa_freeze_not_constant_time(state.r.coefficients[n] + state.t.coefficients[n]), gamma2);
+                hint_count += state.hint[i][n];
+            }
+            if (hint_count > parameters->omega)
+                rejected = 1;
+        }
+        if (rejected)
+            continue;
+
+        mldsa_sign_encode(signature, &state, parameters);
+        status = SUCCESS;
+        break;
+    }
+
+    // the memory is erased as in the constant-time version: this is not what the pair illustrates
+    mldsa_secure_zero(&state, sizeof(state));
+    return status;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
+caption={ML-DSA: the rejection loop of the signature.},
+label={lst:mldsa_sign_loop}
+]
+// the signature of the message representative mu (steps 6 to 33 of ML-DSA.Sign_internal)
+static uint8_t mldsa_sign_mu(uint8_t *signature, const uint8_t *secret_key, const uint8_t mu[MLDSA_HASH_BYTE_SIZE],
+                             const uint8_t random_bytes[MLDSA_RANDOM_BYTE_SIZE],
+                             const mldsa_parameters_t *parameters) {
+    const uint8_t k = parameters->k, l = parameters->l;
+    const uint16_t w1_packed_byte_size = (uint16_t) (N / 8u * parameters->w1_bits);
+    const int32_t gamma2 = parameters->gamma2;
+    mldsa_signing_state_t state;
+    uint32_t rejected, hint_count, hint_bit;
+    int32_t low_bits;
+    uint8_t status = FAILURE;
+
+    mldsa_sign_setup(&state, secret_key, mu, random_bytes, parameters);
+
+    // Rejection sampling loop (Fiat-Shamir with aborts).
+    // The number of iterations is NOT constant, and it is allowed to leak. Each attempt uses a fresh mask y,
+    // and the rejection conditions are designed so that z = y + c * s1 and the other values of an accepted
+    // attempt are distributed independently of the secret key: for instance, when |z| < gamma1 - beta,
+    // every value of z has the same number of preimages y = z - c * s1 in the range of the mask, whatever
+    // c * s1 is (its coefficients are at most beta = tau * eta in absolute value). An attempt is thus rejected
+    // with a probability which does not depend on the key, and the number of attempts, which is all an
+    // attacker measures, is independent of the signature which is finally output.
+    // What must NOT leak is everything else about a rejected attempt: its mask, its challenge, the value
+    // of z or of the low bits, and which of the four conditions failed. Every attempt therefore executes
+    // exactly the same operations: the four conditions are always evaluated, by constant-time scans, and
+    // they are combined into the single bit 'rejected', the only secret-dependent value which is branched on.
+    for (uint16_t attempt = 0; attempt < MLDSA_MAX_SIGNING_ITERATIONS; ++attempt) {
+        mldsa_sign_mask(&state, attempt, parameters);
+
+        // w1 = HighBits(w), packed directly (w1Encode)
+        for (uint8_t i = 0; i < k; ++i) {
+            for (uint16_t n = 0; n < N; ++n) {
+                state.w[i].coefficients[n] = mldsa_freeze(state.w[i].coefficients[n]);
+                state.t.coefficients[n] = mldsa_decompose(&low_bits, state.w[i].coefficients[n], gamma2);
+            }
+            mldsa_simple_bit_pack(state.w1_packed + i * w1_packed_byte_size, &state.t, parameters->w1_bits);
+        }
+
+        // c~ = H(mu || w1Encode(w1)), c = SampleInBall(c~)
+        mldsa_sign_hash_commitment(&state, mu, parameters);
+        mldsa_sample_in_ball(&state.c, state.challenge, parameters->challenge_byte_size, parameters->tau);
+        mldsa_ntt(&state.c);
+
+        rejected = 0;
+        // z = y + c * s1, rejected if ||z|| >= gamma1 - beta
+        for (uint8_t j = 0; j < l; ++j) {
+            mldsa_multiply(&state.t, &state.c, &state.s1[j]);
+            for (uint16_t n = 0; n < N; ++n)
+                state.z[j].coefficients[n] = mldsa_center(state.y[j].coefficients[n] + state.t.coefficients[n]);
+            rejected |= mldsa_check_norm(&state.z[j], parameters->gamma1 - parameters->beta);
+        }
+        hint_count = 0;
+        for (uint8_t i = 0; i < k; ++i) {
+            // r = w - c * s2, rejected if ||LowBits(r)|| >= gamma2 - beta
+            mldsa_multiply(&state.t, &state.c, &state.s2[i]);
+            for (uint16_t n = 0; n < N; ++n) {
+                state.r.coefficients[n] = mldsa_freeze(state.w[i].coefficients[n] - state.t.coefficients[n]);
+                mldsa_decompose(&state.t.coefficients[n], state.r.coefficients[n], gamma2);
+            }
+            rejected |= mldsa_check_norm(&state.t, gamma2 - parameters->beta);
+
+            // rejected if ||c * t0|| >= gamma2
+            mldsa_multiply(&state.t, &state.c, &state.t0[i]);
+            for (uint16_t n = 0; n < N; ++n)
+                state.t.coefficients[n] = mldsa_center(state.t.coefficients[n]);
+            rejected |= mldsa_check_norm(&state.t, gamma2);
+
+            // h = MakeHint(-c * t0, w - c * s2 + c * t0): the hint is computed, and its ones are counted,
+            // even if the attempt is already known to be rejected
+            for (uint16_t n = 0; n < N; ++n) {
+                hint_bit = mldsa_make_hint(state.r.coefficients[n],
+                                           mldsa_freeze(state.r.coefficients[n] + state.t.coefficients[n]), gamma2);
+                state.hint[i][n] = (uint8_t) hint_bit;
+                hint_count += hint_bit;
+            }
+        }
+        // rejected if the hint has more than omega ones
+        rejected |= (uint32_t) utils_is_less_than_uint32_t(parameters->omega, hint_count);
+
+        // the only branch on a secret-dependent value: see the comment before the loop
+        if (rejected == 0) {
+            mldsa_sign_encode(signature, &state, parameters);
+            status = SUCCESS;
+            break;
+        }
+    }
+
+    mldsa_secure_zero(&state, sizeof(state));
+    return status;
+}
+\end{lstlisting}
+
+\paragraph{The challenge.}
+The algorithm \texttt{SampleInBall} of the standard builds the challenge with a shuffle,
+whose natural implementation writes at positions which depend on the challenge, and has a rejection loop.
+Since the challenge of a rejected attempt is not published, the library treats it as a secret:
+\texttt{mldsa\_sample\_in\_ball} reads and writes the coefficients with full scans and masks,
+and always processes the same number of bytes of the output of SHAKE256.
+The tests compare it with a direct implementation of the algorithm of the standard.
+
+\paragraph{The secret key.}
+The coefficients of $s_1$ and $s_2$ are generated by rejection sampling, as specified.
+The rejection is a branch, on fresh randomness; the accepted half bytes are mapped to $[-\eta, \eta]$
+without division (\texttt{mldsa\_mod\_5} multiplies by 205 and shifts by 10, and is tested on all its inputs).
+
+\paragraph{Validation.}
+The implementation has been run on all the test vectors published by NIST for ML-DSA which are in its scope,
+for the three parameter sets:
+75 key generations, 180 signatures (internal and external interface, deterministic and with given randomness)
+and 90 verifications, valid and invalid.
+All of them give the expected result.
+The tests of the library embed a subset of these vectors: four key generations,
+and three signatures and three verifications for ML-DSA-65.
+They also check the round trip for the three parameter sets,
+and the rejection of modified messages, contexts, signatures, public keys and of malformed hints.
 
 
 \section{FN-DSA}
@@ -623,7 +1443,272 @@ and its protection against them is an open research problem.
 The key generation solves an equation over a ring of polynomials with very large integer coefficients,
 and it discards the candidate keys which do not satisfy some conditions.
 It is executed once, on fresh randomness, and is less exposed than the signature,
-but its big-integer arithmetic is subject to the same rules as \autoref{sec:prime_fiels}.
+but its big-integer arithmetic is subject to the same rules as \autoref{sec:prime_fiels},
+and it is difficult to write in constant time.
+
+\subsection{Implementation}
+\label{sec:fndsa_implementation}
+
+The module \texttt{fndsa} of the library implements Falcon-512 ($n = 512$, $q = 12289$),
+following version 1.2 of the specification of Falcon, submitted to the third round of the NIST process:
+the standard FN-DSA is not published at the time of writing, and may differ from it.
+The module provides verification, signature and key generation.
+
+\paragraph{Emulated floating point.}
+The module contains no floating-point instruction.
+A number is the 64-bit pattern of an IEEE 754 double, and addition, multiplication, division, square root and rounding
+are computed with integer operations, in the manner of~\cite{pornin2019new}.
+The delicate points are the alignment of the mantissas and the normalisation of the results, which shift by an amount that depends on the operands.
+\autoref{lst:fndsa_shift} shows how these shifts are computed:
+the amount is decomposed in binary, and for each of its bits a shift by a constant is kept or discarded with a mask.
+Division and square root are loops of 55 iterations for all the operands.
+The emulation does not support subnormal numbers, infinities and NaN, which do not occur in Falcon.
+The tests compare each operation, bit for bit, with the floating-point unit of the processor on several hundred thousand operands.
+
+\notctlabel\ The natural implementation uses the shift operators of the language, with a variable amount.
+
+\begin{lstlisting}[
+style=notct,
+caption={FN-DSA: shifts by a secret amount in the emulated floating point (not constant time).},
+label={lst:nct:38}
+]
+// NOT CONSTANT TIME: the shift amount n (secret: it comes from the exponents of the operands) is given to the
+// shift instruction of the processor, whose duration depends on n on some processors (no barrel shifter),
+// and which compilers may replace by a loop or a call on small targets.
+uint64_t fndsa_fpr_shift_right_not_constant_time(uint64_t x, uint32_t n) {
+    return x >> n;
+}
+
+// NOT CONSTANT TIME: same leak as fndsa_fpr_shift_right_not_constant_time (instruction timing depending on n).
+uint64_t fndsa_fpr_shift_left_not_constant_time(uint64_t x, uint32_t n) {
+    return x << n;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
+caption={FN-DSA: shifts by a secret amount in the emulated floating point.},
+label={lst:fndsa_shift}
+]
+// return x >> n, for 0 <= n < 64
+// Constant time: the six fixed shifts by 1, 2, 4, ..., 32 are always computed, and each one is kept or
+// discarded with a mask built from one bit of n.
+uint64_t fndsa_fpr_shift_right(uint64_t x, uint32_t n) {
+    for (uint8_t k = 0; k < 6; ++k)
+        x ^= (x ^ (x >> (1u << k))) & fndsa_fpr_mask(n >> k);
+    return x;
+}
+
+// return x << n, for 0 <= n < 64
+uint64_t fndsa_fpr_shift_left(uint64_t x, uint32_t n) {
+    for (uint8_t k = 0; k < 6; ++k)
+        x ^= (x ^ (x << (1u << k))) & fndsa_fpr_mask(n >> k);
+    return x;
+}
+\end{lstlisting}
+
+\paragraph{The sampler.}
+\autoref{lst:fndsa_sampler} shows the two levels of the Gaussian sampler.
+The base sampler compares a 72-bit random number with all the 18 entries of its table, as in \autoref{lst:gaussian}:
+the comparison is the borrow of a subtraction on three limbs.
+The function \texttt{fndsa\_sampler\_z} contains the rejection loop.
+Its number of iterations varies, and the accept bit is used in a branch:
+the scaling factor \texttt{ccs} makes the probability of acceptance independent of the center, of the standard deviation and of the output
+~\cite{howe2020isochronous}.
+The rejection step itself always consumes 8 random bytes and performs a complete comparison,
+whereas the specification reads the bytes one at a time and stops at the first which decides.
+
+\notctlabel\ The natural implementation of the base sampler stops the scan of the table as soon as the sample is determined, and the rejection step of the specification compares the random bytes one at a time, stopping at the first which decides.
+
+\begin{lstlisting}[
+style=notct,
+caption={FN-DSA: base sampler and rejection step (not constant time).},
+label={lst:nct:39}
+]
+// BaseSampler written as a search in the table: the entries are decreasing, so the search stops at the first
+// entry which is not larger than u.
+// NOT CONSTANT TIME: the number of entries read, and the number of limbs compared for each entry, depend on the
+// sample z0 (secret): the duration of the function is essentially z0. This is the leak exploited by the timing and
+// cache attacks on Gaussian samplers (e.g. on BLISS).
+int32_t fndsa_sampler_base_not_constant_time(fndsa_sampler_t *sampler) {
+    uint8_t random_bytes[9];
+    uint32_t u0, u1, u2;
+    int32_t z0;
+
+    fndsa_sampler_get_bytes(sampler, random_bytes, sizeof(random_bytes));
+    u2 = ((uint32_t) random_bytes[0] << 16u) | ((uint32_t) random_bytes[1] << 8u) | (uint32_t) random_bytes[2];
+    u1 = ((uint32_t) random_bytes[3] << 16u) | ((uint32_t) random_bytes[4] << 8u) | (uint32_t) random_bytes[5];
+    u0 = ((uint32_t) random_bytes[6] << 16u) | ((uint32_t) random_bytes[7] << 8u) | (uint32_t) random_bytes[8];
+
+    for (z0 = 0; z0 < (int32_t) FNDSA_RCDT_SIZE; ++z0) {
+        // u >= table[z0]: comparison from the most significant limb, stopping at the first difference
+        if (u2 != fndsa_rcdt[z0][0]) {
+            if (u2 > fndsa_rcdt[z0][0])
+                break;
+        } else if (u1 != fndsa_rcdt[z0][1]) {
+            if (u1 > fndsa_rcdt[z0][1])
+                break;
+        } else if (u0 >= fndsa_rcdt[z0][2]) {
+            break;
+        }
+    }
+    return z0;
+}
+
+// BerExp exactly as in the Falcon specification (algorithm 14): the random bytes are compared with the bytes of z
+// one at a time, from the most significant one, and the loop stops at the first difference.
+// NOT CONSTANT TIME: branch on s > 63, shift of z by the secret amount s, and lazy comparison: the number of
+// iterations (and of random bytes used) is the number of leading bytes that the random value shares with z.
+// The specification accepts this last leak ("this loop does not need to be done in constant-time"): an iteration
+// beyond the first one happens with probability 1/256 and reveals one byte of z, which itself depends on x.
+// Because it uses fewer random bytes, the samples that follow in the same stream differ from those of
+// fndsa_sampler_bernoulli_exp; the result of one call on the same bytes is the same.
+uint8_t fndsa_sampler_bernoulli_exp_not_constant_time(fndsa_sampler_t *sampler, fndsa_fpr_t x, fndsa_fpr_t ccs) {
+    int64_t s = fndsa_fpr_trunc_not_constant_time(fndsa_fpr_mul_not_constant_time(x, FNDSA_INVERSE_LOG_2));
+    fndsa_fpr_t r = fndsa_fpr_sub_not_constant_time(x, fndsa_fpr_mul_not_constant_time(fndsa_fpr_of_not_constant_time(s), FNDSA_LOG_2));
+    uint64_t z;
+    uint8_t random_byte;
+    int32_t w, i = 64;
+
+    if (s > 63 || s < 0)
+        s = 63;
+    z = ((fndsa_sampler_approx_exp_not_constant_time(r, ccs) << 1u) - 1u) >> s;
+    do {
+        i -= 8;
+        fndsa_sampler_get_bytes(sampler, &random_byte, 1);
+        w = (int32_t) random_byte - (int32_t) ((z >> i) & 0xFFu);
+    } while (w == 0 && i > 0);
+    return w < 0;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
+caption={FN-DSA: base sampler and sampler with variable center.},
+label={lst:fndsa_sampler}
+]
+// BaseSampler (Falcon specification, algorithm 12):
+// z0 is the number of entries of the table that are larger than a random 72-bit integer u.
+// The sample is secret: the whole table is always scanned, and each comparison is the borrow of a subtraction.
+int32_t fndsa_sampler_base(fndsa_sampler_t *sampler) {
+    uint8_t random_bytes[9];
+    uint32_t u0, u1, u2, borrow;
+    int32_t z0 = 0;
+
+    fndsa_sampler_get_bytes(sampler, random_bytes, sizeof(random_bytes));
+    // u = u2 2^48 + u1 2^24 + u0, the first byte being the most significant one
+    u2 = ((uint32_t) random_bytes[0] << 16u) | ((uint32_t) random_bytes[1] << 8u) | (uint32_t) random_bytes[2];
+    u1 = ((uint32_t) random_bytes[3] << 16u) | ((uint32_t) random_bytes[4] << 8u) | (uint32_t) random_bytes[5];
+    u0 = ((uint32_t) random_bytes[6] << 16u) | ((uint32_t) random_bytes[7] << 8u) | (uint32_t) random_bytes[8];
+
+    for (uint8_t i = 0; i < FNDSA_RCDT_SIZE; ++i) {
+        // borrow of u - table[i], limb by limb: it is 1 if and only if u < table[i]
+        borrow = (u0 - fndsa_rcdt[i][2]) >> 31u;
+        borrow = (u1 - fndsa_rcdt[i][1] - borrow) >> 31u;
+        borrow = (u2 - fndsa_rcdt[i][0] - borrow) >> 31u;
+        z0 += (int32_t) borrow;
+    }
+    utils_secure_zero(random_bytes, sizeof(random_bytes));
+    return z0;
+}
+
+// BerExp (Falcon specification, algorithm 14): return 1 with probability ccs * exp(-x), for x >= 0 and 0 < ccs <= 1
+uint8_t fndsa_sampler_bernoulli_exp(fndsa_sampler_t *sampler, fndsa_fpr_t x, fndsa_fpr_t ccs) {
+    uint8_t random_bytes[8];
+    // x = s ln(2) + r with 0 <= r < ln(2): exp(-x) = 2^(-s) exp(-r)
+    int64_t s = fndsa_fpr_trunc(fndsa_fpr_mul(x, FNDSA_INVERSE_LOG_2));
+    fndsa_fpr_t r = fndsa_fpr_sub(x, fndsa_fpr_mul(fndsa_fpr_of(s), FNDSA_LOG_2));
+    // s is limited to 63 (the probability is then negligible)
+    uint32_t shift = utils_select_uint32_t(63u, (uint32_t) s, (uint32_t) utils_is_less_than_uint32_t(63u, (uint32_t) s));
+    // z = 2^(64-s) ccs exp(-r), minus one so that it fits in 64 bits when s = 0
+    uint64_t z = (fndsa_sampler_approx_exp(r, ccs) << 1u) - 1u;
+    uint64_t w = 0;
+
+    // the shift amount is secret: barrel shifter
+    for (uint8_t k = 0; k < 6; ++k)
+        z ^= (z ^ (z >> (1u << k))) & (0u - (uint64_t) utils_value_barrier_uint32_t((shift >> k) & 1u));
+
+    // The result is the comparison w < z for a uniform 64-bit integer w.
+    // The specification compares byte by byte, from the most significant one, and stops at the first difference
+    // to save random bytes (it notes that this loop does not need to be constant time). Here the 8 bytes are always
+    // drawn and compared, so that nothing at all depends on z; the result is the same, whatever the extra bytes are.
+    fndsa_sampler_get_bytes(sampler, random_bytes, sizeof(random_bytes));
+    for (uint8_t i = 0; i < 8; ++i)
+        w = (w << 8u) | random_bytes[i];
+    utils_secure_zero(random_bytes, sizeof(random_bytes));
+    // borrow of the subtraction w - z
+    return (uint8_t) ((w ^ ((w ^ z) | ((w - z) ^ z))) >> 63u);
+}
+
+// Sample z from the discrete Gaussian distribution of center mu and standard deviation sigma = 1 / inverse_sigma
+// (SamplerZ: Falcon specification, algorithm 15, and Howe, Prest, Ricosset, Rossi, "Isochronous Gaussian Sampling:
+// From Inception to Implementation", https://eprint.iacr.org/2019/1411).
+// mu, sigma and the result are secret.
+// The loop is a rejection loop: its number of iterations is not constant, and this is allowed. Each attempt uses
+// fresh random bits, and the scaling factor ccs = sigma_min / sigma makes the acceptance probability of an attempt
+// (almost) independent of mu, sigma and of the candidate: the number of iterations reveals nothing about them.
+// This is the "isochronous" property proved in the paper above.
+int32_t fndsa_sampler_z(fndsa_sampler_t *sampler, fndsa_fpr_t mu, fndsa_fpr_t inverse_sigma) {
+    uint8_t random_byte;
+    int64_t floor_mu = fndsa_fpr_floor(mu);
+    // center in [0, 1)
+    fndsa_fpr_t r = fndsa_fpr_sub(mu, fndsa_fpr_of(floor_mu));
+    // 1 / (2 sigma^2)
+    fndsa_fpr_t half_inverse_variance = fndsa_fpr_half(fndsa_fpr_sqr(inverse_sigma));
+    fndsa_fpr_t ccs = fndsa_fpr_mul(inverse_sigma, FNDSA_SIGMA_MIN);
+    fndsa_fpr_t x;
+    int32_t z0, b, z;
+
+    for (;;) {
+        z0 = fndsa_sampler_base(sampler);
+        fndsa_sampler_get_bytes(sampler, &random_byte, 1);
+        b = random_byte & 1;
+        // bimodal Gaussian: z = z0 + 1 if b = 1, z = -z0 if b = 0
+        z = b + ((b << 1) - 1) * z0;
+        // x = (z - r)^2 / (2 sigma^2) - z0^2 / (2 sigma_max^2), which is not negative
+        x = fndsa_fpr_mul(fndsa_fpr_sqr(fndsa_fpr_sub(fndsa_fpr_of(z), r)), half_inverse_variance);
+        x = fndsa_fpr_sub(x, fndsa_fpr_mul(fndsa_fpr_of((int64_t) z0 * z0), FNDSA_INVERSE_2_SIGMA_MAX_SQUARED));
+        // the accept bit may be revealed (see above)
+        if (fndsa_sampler_bernoulli_exp(sampler, x, ccs))
+            return (int32_t) floor_mu + z;
+    }
+}
+\end{lstlisting}
+
+\paragraph{Signature.}
+The fast Fourier transform, the LDL decomposition and the recursive sampling have loops and table indices which depend on public counters only,
+and all their values go through the emulated arithmetic.
+The tree of the LDL decomposition is recomputed during the sampling, and not stored.
+The signature is restarted when the norm of the candidate is too large:
+as for ML-DSA, each attempt uses fresh randomness, and a single accept bit is used in a branch.
+The compression of the accepted signature is variable time, as in the reference implementation: the signature is public.
+
+\paragraph{Key generation.}
+The key generation is \emph{not} constant time, and the names of its functions say so:
+\texttt{fndsa\_keygen\_not\_constant\_time} and \texttt{fndsa\_solve\_ntru\_not\_constant\_time}.
+Solving the NTRU equation $fG - gF = q$ requires arithmetic on integers of thousands of bits,
+with comparisons, bit lengths, a greatest common divisor and reductions which stop early.
+It is the one algorithm of this part of the book which the library implements without the property the book is about.
+
+\paragraph{Differences from the reference implementation.}
+The random bytes of the sampler come from SHAKE256, and not from the generator based on ChaCha20 of the reference implementation.
+The signatures are valid, and are accepted by any implementation of Falcon-512,
+but they are not the ones that the reference implementation produces from the same seed.
+For the same reason the keys generated from a seed differ from the ones of the reference.
+
+\paragraph{Validation.}
+The verification accepts the signatures of the 100 known answer tests of the submission, and rejects them when they are modified.
+The specification publishes a complete trace of one signature, with the random bytes consumed by each of the 1024 calls of the sampler:
+fed with these bytes, the implementation reproduces the official signature exactly,
+which validates the whole chain from the secret key to the compressed signature.
+The sampler reproduces the 16 test vectors of the specification,
+and the solver of the NTRU equation returns the official $F$ and $G$ for the 100 official keys.
+The tests of the library embed two known answer tests, the trace and the vectors of the sampler.
+What is not validated against official values is the key generation as a whole.
 
 
 \section{SLH-DSA}
@@ -634,7 +1719,8 @@ The secret key is a seed.
 The signature is made of values obtained by hashing data derived from the seed,
 organised in chains and in trees.
 
-For this book, it is the simplest of the algorithms.
+\naturalctlabel\ For this book, it is the simplest of the algorithms,
+and the only module of the library without a single variable-time counterpart.
 \begin{itemize}
 	\item The secret values are only ever \emph{inputs of the hash function}.
 	      The hash functions SHA-2 and SHAKE are sequences of additions, rotations by fixed amounts
@@ -652,6 +1738,66 @@ Signing computes a very large number of hashes, and a single fault during this c
 can lead to a signature which reveals enough to forge others:
 SLH-DSA is robust against timing attacks and delicate against fault attacks.
 The cleaning of the seed and of the intermediate secret values (\autoref{sec:secure_zero}) applies as usual.
+
+
+\subsection{Implementation}
+\label{sec:slhdsa_implementation}
+
+The module \texttt{slhdsa} of the library implements SLH-DSA for the six parameter sets based on SHAKE,
+with the internal functions of the standard
+(\texttt{slhdsa\_keygen\_internal}, \texttt{slhdsa\_sign\_internal}, \texttt{slhdsa\_verify\_internal})
+and the external functions with a context string.
+The parameter sets based on SHA-2 and the pre-hash variant are not implemented.
+
+\autoref{lst:slhdsa_wots} shows the one-time signature at the bottom of the construction.
+The secret value of each chain is the output of a pseudorandom function keyed with the secret seed,
+and it is hashed a number of times given by a digit of the message.
+The secret is only ever an input of the hash; the number of steps is \texttt{digits[i]},
+which is computed from a value that the verifier recomputes, and is therefore public.
+
+\begin{lstlisting}[
+style=ct,
+caption={SLH-DSA: hash chain and one-time signature.},
+label={lst:slhdsa_wots}
+]
+uint8_t slhdsa_chain(uint8_t *output, const slhdsa_parameters_t *p, const uint8_t *input, uint32_t start, uint32_t steps, const uint8_t *pk_seed, slhdsa_address_t *address) {
+    memmove(output, input, p->n);
+    for (uint32_t j = start; j < start + steps; ++j) {
+        slhdsa_address_set_hash(address, j);
+        // the input of F is completely absorbed before the output is written: in place is fine
+        slhdsa_f(output, p, pk_seed, address, output);
+    }
+    return SUCCESS;
+}
+
+uint8_t slhdsa_wots_sign(uint8_t *signature, const slhdsa_parameters_t *p, const uint8_t *message, const uint8_t *sk_seed, const uint8_t *pk_seed, slhdsa_address_t *address) {
+    const uint16_t len = (uint16_t) SLHDSA_WOTS_LEN(p);
+    uint16_t digits[SLHDSA_MAX_WOTS_LEN];
+    slhdsa_address_t sk_address = *address;
+
+    slhdsa_wots_message_to_digits(digits, p, message);
+    slhdsa_address_set_type_and_clear(&sk_address, SLHDSA_ADDRESS_WOTS_PRF);
+    slhdsa_address_set_key_pair(&sk_address, slhdsa_address_get_key_pair(address));
+    for (uint16_t i = 0; i < len; ++i) {
+        slhdsa_address_set_chain(&sk_address, i);
+        slhdsa_prf(signature + i * p->n, p, pk_seed, sk_seed, &sk_address);
+        slhdsa_address_set_chain(address, i);
+        slhdsa_chain(signature + i * p->n, p, signature + i * p->n, 0, digits[i], pk_seed, address);
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+The same holds at the other levels: the indices of the few-time signature and the path in the trees are bits of the digest of the message.
+The module contains no division in the signing path, and it erases the state of the hash function after each call,
+since a secret input can be recovered from it.
+
+The implementation has been run on all the 396 test vectors published by NIST for the SHAKE parameter sets
+(key generation, signature and verification, internal and external interface, including all the invalid signatures),
+with the expected result.
+The tests of the library embed a subset: five key generations, five signatures and two verifications,
+mostly for the parameter set SLH-DSA-SHAKE-128f, whose signatures are the fastest to compute.
+Signing is slow: about half a second for this parameter set with the unoptimised hash function of the library.
 
 
 \section{Summary}
@@ -736,7 +1882,7 @@ The secret-dependent operations are the following.
 	      was a function of the message.
 	      The attack of~\cite{guo2022dont} uses this timing difference as the oracle of \autoref{sec:fo_transform},
 	      and recovers the secret key.
-	      The scheme now specifies the sampling without rejection of~\cite{sendrier2021secure},
+	      For these vectors the scheme now specifies the sampling without rejection of~\cite{sendrier2021secure},
 	      which is \autoref{lst:fixed_weight_support}.
 	      Note that this was a change of the \emph{specification}, and not only of the implementation:
 	      the two samplers produce different vectors from the same seed.
@@ -749,12 +1895,198 @@ The secret-dependent operations are the following.
 	      on the number of errors to correct: this was exploited in~\cite{paiva2019timing}.
 	      A constant-time decoder runs for the maximal number of errors on all the inputs.
 	      For the Reed-Solomon code this means a fixed number of iterations of the algorithm
-	      which computes the error locator polynomial, the evaluation of this polynomial on all the elements of the field
+	      which computes the error locator polynomial, the evaluation of this polynomial at all the positions which are needed
 	      rather than a search which stops when all the roots have been found,
 	      and field arithmetic in $GF(2^8)$ without tables of logarithms (\autoref{sec:multiplication}).
 	      For the Reed-Muller code, the decoding by a Hadamard transform is a fixed sequence of additions and subtractions,
 	      followed by the search of the maximum, which is carried out with masks over all the entries.
 \end{description}
+
+
+\subsection{Implementation}
+\label{sec:hqc_implementation}
+
+The module \texttt{hqc} of the library implements HQC at security level 1 ($n = 17669$),
+following version 5.1 of the specification and of its reference implementation.
+Earlier versions of the scheme, including the ones of the third and fourth round of the NIST process, are not compatible with it.
+The module provides key generation from a seed, encapsulation from a given message and salt, and decapsulation.
+
+\paragraph{Fixed-weight sampling.}
+\autoref{lst:hqc_sample} is the sampler of the vectors $r_1, r_2, e$, which are derived from the message.
+It is the algorithm of \autoref{sec:gen_vector_with_given_weight}, with the bytes taken from an extendable output function:
+a fixed number of bytes, a multiplication and a shift in place of the modular reduction, a full scan for the repetitions.
+The vectors $x, y$ of the secret key are specified with a different sampler, with rejection:
+it is used on the seed of the key, which is fresh randomness, and what its execution time reveals is the number of rejections.
+
+\notctlabel\ The same algorithm, written in the natural way, stops the search of a collision at the first match.
+
+\begin{lstlisting}[
+style=notct,
+caption={HQC: sampling of a vector of given weight, without rejection (not constant time).},
+label={lst:nct:40}
+]
+// same algorithm (same output), written in the natural way.
+// It is NOT the historical sampler of HQC: until 2022 the vectors r1, r2 and e were sampled with rejections, as
+// x and y still are (hqc_sample_fixed_weight_with_rejection). The number of rejections depends on the seed theta,
+// hence on the message m, and the decapsulation samples again from the decrypted message: its duration was a
+// function of m, which led to a key recovery by timing (Guo, Hlauschek, Johansson, Lahr, Nilsson, Schroder,
+// "Don't reject this: key-recovery timing attacks due to rejection-sampling in HQC and BIKE", TCHES 2022).
+// The specification was changed to this algorithm, which has no rejection; it gives other vectors than the old
+// one, so the two cannot be compared output by output. What remains to be done wrong is the following.
+// NOT CONSTANT TIME: the search of a later position equal to support[i] stops at the first match and the
+// replacement is done in a branch, so that the duration and the branches tell whether, and where, two positions
+// collide; the positions are then written with hqc_vector_from_support_not_constant_time (addresses).
+uint8_t hqc_sample_fixed_weight_not_constant_time(hqc_vector_t *a, sha3_context_t *xof, uint16_t weight) {
+    uint32_t support[HQC_OMEGA_R];
+    uint8_t random_bytes[4 * HQC_OMEGA_R];
+    uint32_t random;
+
+    if (weight == 0 || weight > HQC_OMEGA_R)
+        return FAILURE;
+    sha3_squeeze(xof, random_bytes, 4u * weight);
+    for (uint16_t i = 0; i < weight; ++i) {
+        random = (uint32_t) random_bytes[4 * i] | ((uint32_t) random_bytes[4 * i + 1] << 8u)
+                 | ((uint32_t) random_bytes[4 * i + 2] << 16u) | ((uint32_t) random_bytes[4 * i + 3] << 24u);
+        support[i] = i + (uint32_t) (((uint64_t) random * (HQC_N - i)) >> 32u);
+    }
+    for (uint16_t i = (uint16_t) (weight - 1u); i-- > 0;) {
+        for (uint16_t j = (uint16_t) (i + 1u); j < weight; ++j) {
+            if (support[j] == support[i]) {
+                support[i] = i;
+                break;
+            }
+        }
+    }
+    hqc_vector_from_support_not_constant_time(a, support, weight);
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
+caption={HQC: sampling of a vector of given weight, without rejection.},
+label={lst:hqc_sample}
+]
+// sample a vector of the given weight (used for r1, r2 and e in the encryption, hence in the decapsulation,
+// where a variable number of iterations would be observable for chosen ciphertexts).
+// No rejection: exactly 4 * weight bytes are read. The i-th position is first drawn in [i, n), then,
+// from the last one to the first one, a position which is equal to a later one is replaced by i,
+// which cannot be in the support yet. The output is not exactly uniform (see the specification).
+uint8_t hqc_sample_fixed_weight(hqc_vector_t *a, sha3_context_t *xof, uint16_t weight) {
+    uint32_t support[HQC_OMEGA_R] = {0};
+    uint8_t random_bytes[4 * HQC_OMEGA_R];
+    uint32_t random, found;
+
+    if (weight == 0 || weight > HQC_OMEGA_R)
+        return FAILURE;
+    sha3_squeeze(xof, random_bytes, 4u * weight);
+    for (uint16_t i = 0; i < weight; ++i) {
+        random = (uint32_t) random_bytes[4 * i] | ((uint32_t) random_bytes[4 * i + 1] << 8u)
+                 | ((uint32_t) random_bytes[4 * i + 2] << 16u) | ((uint32_t) random_bytes[4 * i + 3] << 24u);
+        // i + floor(random * (n - i) / 2^32) is in [i, n): a multiplication and a shift, no modular reduction
+        support[i] = i + (uint32_t) (((uint64_t) random * (HQC_N - i)) >> 32u);
+    }
+    for (uint16_t i = (uint16_t) (weight - 1u); i-- > 0;) {
+        // full scan: the comparison with all the later positions is always done
+        found = 0;
+        for (uint16_t j = (uint16_t) (i + 1u); j < weight; ++j)
+            found |= (uint32_t) utils_are_equal_uint32_t(support[j], support[i]);
+        support[i] = utils_select_uint32_t(i, support[i], found);
+    }
+    hqc_vector_from_support(a, support, weight);
+
+    utils_secure_zero(support, sizeof(support));
+    utils_secure_zero(random_bytes, sizeof(random_bytes));
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\autoref{lst:hqc_from_support} writes the vector.
+For each word of the vector the whole support is scanned, as in \autoref{lst:support_to_vector};
+in addition, the bit to set is built without a shift by a secret amount:
+the amount is decomposed in binary, and for each of its six bits a shift by a constant is kept or discarded with a mask.
+
+\notctlabel\ The natural implementation, which is also the one of the reference implementation, uses each position as an address and as the amount of a shift.
+
+\begin{lstlisting}[
+style=notct,
+caption={HQC: from the support to the vector (not constant time).},
+label={lst:nct:41}
+]
+// set the bits of a whose positions are in support, by writing each bit where it belongs.
+// NOT CONSTANT TIME: each secret position is used as a memory address (the word position / 64 is written,
+// which is visible in the cache) and as a shift amount (position mod 64).
+uint8_t hqc_vector_from_support_not_constant_time(hqc_vector_t *a, const uint32_t *support, uint16_t weight) {
+    if (weight > HQC_OMEGA_R)
+        return FAILURE;
+    for (uint16_t i = 0; i < HQC_VECTOR_WORD_SIZE; ++i)
+        a->words[i] = 0;
+    for (uint16_t j = 0; j < weight; ++j)
+        a->words[support[j] / 64u] |= 1ull << (support[j] % 64u);
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
+caption={HQC: from the support to the vector.},
+label={lst:hqc_from_support}
+]
+// set the bits of a whose positions are in support.
+// The positions are secret: a->words[position / 64] |= 1 << (position % 64) would use them as addresses.
+// Instead every word of the vector is compared with every position.
+uint8_t hqc_vector_from_support(hqc_vector_t *a, const uint32_t *support, uint16_t weight) {
+    uint32_t word_index[HQC_OMEGA_R];
+    uint64_t bit[HQC_OMEGA_R];
+    uint64_t word;
+
+    if (weight > HQC_OMEGA_R)
+        return FAILURE;
+    for (uint16_t j = 0; j < weight; ++j) {
+        word_index[j] = support[j] >> 6u;
+        // bit[j] = 1 << (support[j] mod 64), computed without a shift by a secret amount:
+        // for each bit k of the amount, the word is shifted by the constant 2^k, and the shift is kept or not
+        bit[j] = 1;
+        for (uint8_t k = 0; k < 6; ++k)
+            bit[j] ^= (bit[j] ^ (bit[j] << (1u << k))) & hqc_mask_uint64_t((support[j] >> k) & 0x1u);
+    }
+    for (uint16_t i = 0; i < HQC_VECTOR_WORD_SIZE; ++i) {
+        word = 0;
+        for (uint16_t j = 0; j < weight; ++j)
+            word |= bit[j] & hqc_mask_uint64_t((uint32_t) utils_are_equal_uint32_t(i, word_index[j]));
+        a->words[i] = word;
+    }
+    utils_secure_zero(word_index, sizeof(word_index));
+    utils_secure_zero(bit, sizeof(bit));
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\paragraph{Multiplication.}
+The sparse factors are treated as dense polynomials (\autoref{sec:cyclic_multiplication}):
+\texttt{hqc\_vector\_multiply} is a Karatsuba multiplication on 277 words of 64 bits,
+whose recursion depends on the size only, on top of a carryless multiplication of two words written with masks.
+No position of a nonzero coefficient is ever used as an address or as the amount of a shift.
+
+\paragraph{Decoding.}
+The arithmetic of $GF(2^8)$ has no table of logarithms.
+The Reed-Solomon decoder computes the error locator with 30 iterations for all the inputs, with masked updates,
+evaluates it at all the positions of the message, and computes an error value for each position, which is applied through a mask.
+The Reed-Muller decoder is a fixed Hadamard transform followed by a search of the peak over all the 128 entries.
+
+\paragraph{Validation.}
+The implementation has been run on the 100 known answer tests of the reference package:
+for each of them the key generation from the seed reproduces the public key,
+the decapsulation of the ciphertext returns the shared secret, and the encapsulation reproduces the ciphertext.
+It also reproduces the intermediate values published with the reference implementation,
+and the 800 test vectors of the Reed-Solomon code.
+The tests of the library embed the first three known answer tests, the intermediate values and three Reed-Solomon vectors.
+The key returned by the implicit rejection is not covered by an official vector:
+the tests only check that it differs from the shared secret, and that it is deterministic.
 
 
 \section{BIKE}
@@ -790,6 +2122,277 @@ recovers the error with an iterative \emph{bit-flipping} decoder.
 	      The failure is handled by the implicit rejection of \autoref{sec:fo_transform}:
 	      it must not be visible in the execution time, and with a fixed number of iterations it is not.
 \end{description}
+
+
+\subsection{Implementation}
+\label{sec:bike_implementation}
+
+The module \texttt{bike} of the library implements BIKE at security level 1
+($r = 12323$, row weight $w = 142$, error weight $t = 134$), following version 5.1 of the specification of the fourth round.
+It provides key generation from a seed, encapsulation from a given message, and decapsulation.
+
+\paragraph{Arithmetic.}
+The multiplication is dense, as for HQC: a Karatsuba multiplication on words of 64 bits.
+The inversion of $h_0$ is the exponentiation of \autoref{sec:cyclic_inversion}:
+a fixed chain of 16 multiplications and 17 repeated squarings, where the function \texttt{bike\_polynomial\_k\_square}
+computes $a^{2^k}$ by moving the coefficient of $x^i$ to the position $i \cdot 2^k \bmod r$.
+The positions are public; the bits which are moved are secret.
+The sparse vectors are sampled without rejection, and written with a full scan, as in \autoref{lst:hqc_sample}.
+
+\paragraph{The threshold.}
+The threshold of the decoder is an affine function of the weight of the syndrome, with a lower bound:
+$\max(\lfloor 0.0069722 \cdot S + 13.530 \rfloor, 36)$.
+The weight $S$ is secret.
+\autoref{lst:bike_threshold} evaluates the function in fixed point, replaces the division by a power of ten
+with a multiplication and a shift, and computes the maximum with a selection.
+The tests compare it with the direct computation for all the possible weights.
+
+\notctlabel\ The natural implementation is the formula, with a division and a branch for the maximum.
+
+\begin{lstlisting}[
+style=notct,
+caption={BIKE: threshold of the decoder (not constant time).},
+label={lst:nct:42}
+]
+// same as bike_decoder_threshold, but using the division operator and a branch
+// NOT CONSTANT TIME: the division may be compiled as a division instruction whose execution time depends
+// on the (secret) numerator, and the maximum is a branch. This function is only used as a reference in the tests.
+uint32_t bike_decoder_threshold_not_constant_time(uint32_t syndrome_weight) {
+    uint64_t threshold = (BIKE_THRESHOLD_SLOPE * syndrome_weight + BIKE_THRESHOLD_CONSTANT) / BIKE_THRESHOLD_DENOMINATOR;
+
+    if (threshold < BIKE_DECODER_THRESHOLD_MINIMUM)
+        return BIKE_DECODER_THRESHOLD_MINIMUM;
+    return (uint32_t) threshold;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
+caption={BIKE: threshold of the decoder.},
+label={lst:bike_threshold}
+]
+// return max(floor(0.0069722 * syndrome_weight + 13.530), 36), for syndrome_weight < 2^14, without any division
+// The weight of the syndrome is secret (it depends on the error and on the secret key).
+uint32_t bike_decoder_threshold(uint32_t syndrome_weight) {
+    // fixed-point value of the affine function, smaller than 2^30
+    uint64_t threshold = BIKE_THRESHOLD_SLOPE * syndrome_weight + BIKE_THRESHOLD_CONSTANT;
+
+    // the division by the constant 10^7 is replaced by a multiplication and a shift:
+    // the result is exact for all the weights smaller than 2^14 (checked exhaustively in the tests)
+    threshold = (threshold * BIKE_THRESHOLD_MULTIPLIER) >> BIKE_THRESHOLD_SHIFT;
+
+    // masked maximum
+    return utils_select_uint32_t(BIKE_DECODER_THRESHOLD_MINIMUM, (uint32_t) threshold,
+                                 (uint32_t) utils_is_less_than_uint32_t((uint32_t) threshold,
+                                                                        BIKE_DECODER_THRESHOLD_MINIMUM));
+}
+\end{lstlisting}
+
+\paragraph{The decoder.}
+\autoref{lst:bike_decode} is the Black-Gray-Flip decoder.
+It always performs 5 iterations, with 7 computations of the counters and 7 of the syndrome, also when the syndrome is already zero.
+The only branches are on the number of the iteration and of the step, which are public.
+The counters of all the positions are computed at once, in \emph{bit-sliced} form:
+the syndrome is rotated by each of the 71 secret positions of a block of the key,
+with a rotation built from fixed shifts selected by masks,
+and the rotated copies are added in 7 planes of bits, each plane holding one bit of all the counters.
+The comparison with the secret threshold is a borrow chain on the planes, and the flips are XORs with the resulting masks.
+If the final syndrome is not zero, the error is replaced by zero with a mask,
+and the decapsulation ends with the implicit rejection.
+
+\notctlabel\ The natural implementation keeps one integer counter for each position, reads the bits of the syndrome at addresses computed from the secret key, flips the positions one at a time, and stops as soon as the syndrome is zero.
+
+\begin{lstlisting}[
+style=notct,
+caption={BIKE: the Black-Gray-Flip decoder (not constant time).},
+label={lst:nct:43}
+]
+// return the counter of the position j: one coefficient of the syndrome is read for each index
+static uint32_t bike_decoder_counter_not_constant_time(const bike_polynomial_t *syndrome,
+                                                       const uint32_t indices[BIKE_BLOCK_WEIGHT], uint32_t j) {
+    uint32_t counter = 0, position;
+
+    for (uint16_t k = 0; k < BIKE_BLOCK_WEIGHT; ++k) {
+        position = (j + indices[k]) % BIKE_BLOCK_BIT_SIZE;
+        counter += (uint32_t) ((syndrome->words[position / 64u] >> (position % 64u)) & 0x1u);
+    }
+    return counter;
+}
+
+// flip the coefficient j of one block of the error, and add the column j of this block to the syndrome
+static void bike_decoder_flip_not_constant_time(bike_polynomial_t *e, bike_polynomial_t *syndrome,
+                                                const uint32_t indices[BIKE_BLOCK_WEIGHT], uint32_t j) {
+    uint32_t position;
+
+    e->words[j / 64u] ^= 1ull << (j % 64u);
+    for (uint16_t k = 0; k < BIKE_BLOCK_WEIGHT; ++k) {
+        position = (j + indices[k]) % BIKE_BLOCK_BIT_SIZE;
+        syndrome->words[position / 64u] ^= 1ull << (position % 64u);
+    }
+}
+
+// same as bike_decode (Algorithm 1 of the specification), as it is usually written:
+// one integer counter per position, flips applied position by position, syndrome updated at each flip,
+// and exit as soon as the syndrome is zero. h0 and h1 are not used (the indices are enough).
+// NOT CONSTANT TIME: the number of iterations executed reveals how fast the error was found; each comparison of
+// a counter with the threshold is a branch, and each flip costs an update of the syndrome, so the timing reveals
+// the number and the positions of the flips, i.e. the error; the secret indices are used as memory addresses.
+uint8_t bike_decode_not_constant_time(bike_polynomial_t *e0, bike_polynomial_t *e1, const bike_polynomial_t *syndrome,
+                                      const bike_polynomial_t *h0, const bike_polynomial_t *h1,
+                                      const uint32_t h0_indices[BIKE_BLOCK_WEIGHT],
+                                      const uint32_t h1_indices[BIKE_BLOCK_WEIGHT]) {
+    bike_polynomial_t *e[2] = {e0, e1};
+    const uint32_t *indices[2] = {h0_indices, h1_indices};
+    // the counters of one pass are all computed from current_syndrome, the flips are accumulated in next_syndrome
+    bike_polynomial_t current_syndrome = *syndrome, next_syndrome, black[2], gray[2];
+    const bike_polynomial_t *positions;
+    uint32_t weight, threshold, counter;
+
+    (void) h0;
+    (void) h1;
+    memset(e0, 0, sizeof(*e0));
+    memset(e1, 0, sizeof(*e1));
+
+    for (uint8_t iteration = 0; iteration < BIKE_DECODER_ITERATIONS; ++iteration) {
+        weight = bike_polynomial_weight_not_constant_time(&current_syndrome);
+        // early exit: the error is found
+        if (weight == 0)
+            break;
+        threshold = bike_decoder_threshold_not_constant_time(weight);
+
+        memset(black, 0, sizeof(black));
+        memset(gray, 0, sizeof(gray));
+        next_syndrome = current_syndrome;
+        for (uint8_t block = 0; block < 2; ++block) {
+            for (uint32_t j = 0; j < BIKE_BLOCK_BIT_SIZE; ++j) {
+                counter = bike_decoder_counter_not_constant_time(&current_syndrome, indices[block], j);
+                if (counter >= threshold) {
+                    bike_decoder_flip_not_constant_time(e[block], &next_syndrome, indices[block], j);
+                    black[block].words[j / 64u] |= 1ull << (j % 64u);
+                } else if (counter >= threshold - BIKE_DECODER_GRAY_GAP) {
+                    gray[block].words[j / 64u] |= 1ull << (j % 64u);
+                }
+            }
+        }
+        current_syndrome = next_syndrome;
+
+        if (iteration == 0) {
+            for (uint8_t step = 0; step < 2; ++step) {
+                positions = (step == 0) ? black : gray;
+                for (uint8_t block = 0; block < 2; ++block) {
+                    for (uint32_t j = 0; j < BIKE_BLOCK_BIT_SIZE; ++j) {
+                        // the counters are computed only for the black (or gray) positions
+                        if (bike_get_bit_not_constant_time(&positions[block], j)
+                            && bike_decoder_counter_not_constant_time(&current_syndrome, indices[block], j)
+                               >= BIKE_DECODER_MASKED_THRESHOLD)
+                            bike_decoder_flip_not_constant_time(e[block], &next_syndrome, indices[block], j);
+                    }
+                }
+                current_syndrome = next_syndrome;
+            }
+        }
+    }
+
+    // failure if the final syndrome is not zero
+    if (bike_polynomial_weight_not_constant_time(&current_syndrome) != 0) {
+        memset(e0, 0, sizeof(*e0));
+        memset(e1, 0, sizeof(*e1));
+    }
+
+    utils_secure_zero(&current_syndrome, sizeof(current_syndrome));
+    utils_secure_zero(&next_syndrome, sizeof(next_syndrome));
+    utils_secure_zero(black, sizeof(black));
+    utils_secure_zero(gray, sizeof(gray));
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
+caption={BIKE: the Black-Gray-Flip decoder.},
+label={lst:bike_decode}
+]
+// Black-Gray-Flip decoder (Algorithm 1 of the specification):
+// find (e0, e1) such that e0 * h0 + e1 * h1 = syndrome. If the decoder fails, then (e0, e1) = (0, 0).
+// The number of iterations is fixed: there is no early exit when the syndrome becomes zero, and all the positions
+// are processed in the same way, the flips being masks added to the error.
+// The only branch is on the iteration number, which is public.
+uint8_t bike_decode(bike_polynomial_t *e0, bike_polynomial_t *e1, const bike_polynomial_t *syndrome,
+                    const bike_polynomial_t *h0, const bike_polynomial_t *h1,
+                    const uint32_t h0_indices[BIKE_BLOCK_WEIGHT], const uint32_t h1_indices[BIKE_BLOCK_WEIGHT]) {
+    bike_polynomial_t *e[2] = {e0, e1};
+    const uint32_t *indices[2] = {h0_indices, h1_indices};
+    bike_polynomial_t current_syndrome = *syndrome, black[2], gray[2], flags;
+    const bike_polynomial_t *positions;
+    bike_counters_t counters;
+    uint32_t threshold;
+    uint64_t accumulator = 0, mask;
+
+    memset(e0, 0, sizeof(*e0));
+    memset(e1, 0, sizeof(*e1));
+
+    for (uint8_t iteration = 0; iteration < BIKE_DECODER_ITERATIONS; ++iteration) {
+        threshold = bike_decoder_threshold(bike_polynomial_weight(&current_syndrome));
+        for (uint8_t block = 0; block < 2; ++block) {
+            bike_decoder_counters(&counters, &current_syndrome, indices[block]);
+            // black: counter >= threshold, these positions are flipped
+            bike_decoder_compare(&black[block], &counters, threshold);
+            // gray: threshold - tau <= counter < threshold
+            bike_decoder_compare(&flags, &counters, threshold - BIKE_DECODER_GRAY_GAP);
+            for (uint16_t i = 0; i < BIKE_BLOCK_WORD_SIZE; ++i) {
+                gray[block].words[i] = flags.words[i] & ~black[block].words[i];
+                e[block]->words[i] ^= black[block].words[i];
+            }
+        }
+        bike_decoder_update_syndrome(&current_syndrome, syndrome, e0, e1, h0, h1);
+
+        if (iteration == 0) {
+            // two masked iterations: flip again the black, then the gray, positions whose counter is high
+            for (uint8_t step = 0; step < 2; ++step) {
+                // the step number is public
+                positions = (step == 0) ? black : gray;
+                for (uint8_t block = 0; block < 2; ++block) {
+                    bike_decoder_counters_at_least(&flags, &current_syndrome, indices[block],
+                                                   BIKE_DECODER_MASKED_THRESHOLD);
+                    for (uint16_t i = 0; i < BIKE_BLOCK_WORD_SIZE; ++i)
+                        e[block]->words[i] ^= flags.words[i] & positions[block].words[i];
+                }
+                bike_decoder_update_syndrome(&current_syndrome, syndrome, e0, e1, h0, h1);
+            }
+        }
+    }
+
+    // failure if the final syndrome is not zero: the error is replaced by (0, 0) with a mask
+    for (uint16_t i = 0; i < BIKE_BLOCK_WORD_SIZE; ++i)
+        accumulator |= current_syndrome.words[i];
+    mask = bike_mask_uint64_t((uint32_t) utils_is_zero_uint32_t((uint32_t) (accumulator | (accumulator >> 32u))));
+    for (uint16_t i = 0; i < BIKE_BLOCK_WORD_SIZE; ++i) {
+        e0->words[i] &= mask;
+        e1->words[i] &= mask;
+    }
+
+    utils_secure_zero(&current_syndrome, sizeof(current_syndrome));
+    utils_secure_zero(black, sizeof(black));
+    utils_secure_zero(gray, sizeof(gray));
+    utils_secure_zero(&flags, sizeof(flags));
+    utils_secure_zero(&counters, sizeof(counters));
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\paragraph{Validation.}
+The known answer tests of BIKE give the seed of a random generator, and not the values drawn from it.
+These values have been recomputed with a separate implementation of that generator, which is not part of the library.
+With them, the implementation reproduces the 100 known answer tests of the additional implementation of BIKE:
+key generation, encapsulation, and decapsulation of the official ciphertext with the official secret key.
+The tests of the library embed the first two.
+No official vector covers a decoding failure or the implicit rejection:
+for these cases the tests compare the decoder with a straightforward variable-time one, written in the test file,
+on errors of weight around and above the decoding limit.
 
 
 \section{Classic McEliece}
@@ -832,11 +2435,303 @@ The constant-time implementation techniques for this scheme were introduced by t
 	\item[Decoding.]
 	      The error locator polynomial is computed with the Berlekamp-Massey algorithm,
 	      written with a fixed number of iterations and with masks in place of its conditional updates.
-	      Its roots are found by evaluating it on \emph{all} the elements of the field, with an additive fast Fourier transform,
+	      Its roots are found by evaluating it on \emph{all} the elements of the support
+	      (the fastest implementations do it with an additive fast Fourier transform),
 	      and not with a root-finding algorithm whose execution time depends on the roots.
 	\item[Inversion.]
 	      The field inversions are computed with a fixed chain of squarings and multiplications (\autoref{sec:addition_chain}).
 \end{description}
+
+
+\subsection{Implementation}
+\label{sec:mceliece_implementation}
+
+The module \texttt{classic\_mceliece} of the library implements the parameter set \texttt{mceliece348864}
+($m = 12$, $n = 3488$, $t = 64$), following the specification submitted to the fourth round:
+key generation from a seed, encapsulation from given random bytes, and decapsulation.
+The public key has 261120 bytes, the secret key 6492 and the ciphertext 96.
+The implementation is the plain one: the field elements are 16-bit integers, and nothing is bitsliced.
+
+\paragraph{Sorting.}
+\autoref{lst:mceliece_sort} is the sorting network.
+The pairs of positions which are compared depend on the length of the array only;
+the compare-exchange step computes the borrow of a subtraction, turns it into a mask and swaps with XORs.
+The function is used to generate the secret permutation, to detect repeated values,
+and, inside the computation of the control bits, to invert and compose permutations without ever using a secret value as an index.
+
+\notctlabel\ A natural sorting algorithm, here the insertion sort, moves the elements by a number of positions which depends on their order.
+
+\begin{lstlisting}[
+style=notct,
+caption={Classic McEliece: insertion sort (not constant time).},
+label={lst:nct:44}
+]
+// NOT CONSTANT TIME: insertion sort. The inner loop stops as soon as the element is at its place (branch on
+// a comparison of secret values): the number of moves is the number of inversions of the input, and the
+// memory addresses which are written follow the order of the secret values.
+uint8_t classic_mceliece_sort_not_constant_time(uint64_t *values, uint16_t len) {
+    uint64_t value;
+    uint16_t j;
+
+    for (uint16_t i = 1; i < len; ++i) {
+        value = values[i];
+        for (j = i; j > 0 && values[j - 1] > value; --j)
+            values[j] = values[j - 1];
+        values[j] = value;
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
+caption={Classic McEliece: sorting network.},
+label={lst:mceliece_sort}
+]
+// if *b < *a then exchange them: the comparison gives a mask, and the exchange is done with this mask
+static void classic_mceliece_compare_exchange(uint64_t *a, uint64_t *b) {
+    uint64_t x = *a, y = *b;
+    // the most significant bit of the expression is the borrow of the subtraction y - x
+    uint64_t mask = 0u - ((y ^ ((y ^ x) | ((y - x) ^ x))) >> 63u);
+    uint64_t difference = (x ^ y) & mask;
+
+    *a = x ^ difference;
+    *b = y ^ difference;
+}
+
+// Batcher's merge exchange sort (Knuth, The Art of Computer Programming, volume 3, algorithm 5.2.2 M).
+// The loops and the tests below only involve the indices: the positions which are compared are the same
+// for all the inputs of length len, so that the execution does not depend on the values which are sorted
+// (unlike qsort, whose comparisons and memory accesses follow the order of the secret values).
+uint8_t classic_mceliece_sort(uint64_t *values, uint16_t len) {
+    uint32_t top = 1, p, q, r, d;
+
+    if (len < 2)
+        return SUCCESS;
+    // top = largest power of two which is smaller than len
+    while (2 * top < len)
+        top *= 2;
+    for (p = top; p > 0; p >>= 1u) {
+        q = top;
+        r = 0;
+        d = p;
+        while (1) {
+            for (uint32_t i = 0; i + d < len; ++i)
+                if ((i & p) == r)
+                    classic_mceliece_compare_exchange(&values[i], &values[i + d]);
+            if (q == p)
+                break;
+            d = q - p;
+            q >>= 1u;
+            r = p;
+        }
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\paragraph{The secret permutation.}
+\autoref{lst:mceliece_benes} applies the secret permutation to an array of 4096 values:
+23 layers of 2048 conditional swaps between positions at a fixed distance.
+The control bits are read in order, and each of them becomes the mask of a swap.
+
+\notctlabel\ The natural implementation of the network swaps two values inside an \texttt{if} on the control bit.
+
+\begin{lstlisting}[
+style=notct,
+caption={Classic McEliece: application of the secret permutation with a Benes network (not constant time).},
+label={lst:nct:45}
+]
+// NOT CONSTANT TIME: two values are exchanged only if the control bit is 1 (branch on a bit of the secret key).
+uint8_t classic_mceliece_apply_control_bits_not_constant_time(uint16_t values[Q], const uint8_t control_bits[CLASSIC_MCELIECE_CONTROL_BITS_BYTE_SIZE]) {
+    uint32_t index = 0;
+    uint16_t tmp;
+
+    for (uint8_t layer = 0; layer < CLASSIC_MCELIECE_BENES_LAYERS; ++layer) {
+        const uint8_t log_distance = (uint8_t) (layer < M ? layer : 2u * M - 2u - layer);
+        const uint16_t distance = (uint16_t) (1u << log_distance);
+
+        for (uint16_t i = 0; i < Q; i = (uint16_t) (i + 2 * distance)) {
+            for (uint16_t j = i; j < i + distance; ++j) {
+                if ((control_bits[index >> 3u] >> (index & 7u)) & 0x1u) {
+                    tmp = values[j];
+                    values[j] = values[j + distance];
+                    values[j + distance] = tmp;
+                }
+                index++;
+            }
+        }
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
+caption={Classic McEliece: application of the secret permutation with a Benes network.},
+label={lst:mceliece_benes}
+]
+// Apply the Benes network to an array of 4096 values:
+// if the control bits are the ones of pi then the new values[i] is the old values[pi[i]].
+// The network is made of 2m - 1 = 23 layers of 2048 conditional exchanges, between positions at distance
+// 2^0, 2^1, ..., 2^11, ..., 2^1, 2^0. Each exchange is done with a mask made from one control bit:
+// the memory accesses are the same for all the permutations.
+uint8_t classic_mceliece_apply_control_bits(uint16_t values[Q], const uint8_t control_bits[CLASSIC_MCELIECE_CONTROL_BITS_BYTE_SIZE]) {
+    uint32_t index = 0;
+    uint16_t mask, difference;
+
+    for (uint8_t layer = 0; layer < CLASSIC_MCELIECE_BENES_LAYERS; ++layer) {
+        const uint8_t log_distance = (uint8_t) (layer < M ? layer : 2u * M - 2u - layer);
+        const uint16_t distance = (uint16_t) (1u << log_distance);
+
+        for (uint16_t i = 0; i < Q; i = (uint16_t) (i + 2 * distance)) {
+            for (uint16_t j = i; j < i + distance; ++j) {
+                mask = (uint16_t) (0u - (uint16_t) ((control_bits[index >> 3u] >> (index & 7u)) & 0x1u));
+                difference = (values[j] ^ values[j + distance]) & mask;
+                values[j] ^= difference;
+                values[j + distance] ^= difference;
+                index++;
+            }
+        }
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\paragraph{Key generation.}
+The Gaussian elimination which brings the parity-check matrix to systematic form is a fixed sequence of masked additions of rows
+of 64-bit words, and it is always run to the end: a missing pivot only sets a failure bit.
+The three parts of an attempt (the Goppa polynomial, the ordering of the field, the matrix) are all computed,
+and their outcomes are combined in a single bit, which decides whether the attempt is repeated with the next seed.
+The number of attempts is therefore visible, and nothing else:
+the rejected attempt is discarded, and the next one depends on a different part of the output of the hash function.
+
+\paragraph{Decoding.}
+\autoref{lst:mceliece_bm} is the Berlekamp-Massey algorithm.
+The textbook version updates the polynomials only when the discrepancy is not zero,
+and exchanges them only when the length of the register grows.
+Here both updates are always computed, and applied through the masks \texttt{nonzero} and \texttt{grow};
+the number of iterations is $2t$ for all the inputs.
+The roots of the error locator are then found by evaluating it at all the 3488 elements of the support.
+
+\notctlabel\ The natural implementation is the textbook algorithm, with its two branches.
+
+\begin{lstlisting}[
+style=notct,
+caption={Classic McEliece: the Berlekamp-Massey algorithm (not constant time).},
+label={lst:nct:46}
+]
+// NOT CONSTANT TIME: Berlekamp-Massey as in a textbook. Nothing is done when the discrepancy d is zero, and
+// the length changes only if 2L <= k (branches): the sequence of branches reveals the number of errors and
+// information on the syndromes. The field operations are the variable-time ones.
+uint8_t classic_mceliece_berlekamp_massey_not_constant_time(classic_mceliece_gf_t locator[T + 1], const classic_mceliece_gf_t syndromes[2 * T]) {
+    classic_mceliece_gf_t C[T + 1] = {0}, B[T + 1] = {0}, previous[T + 1];
+    classic_mceliece_gf_t b = 1, d, factor;
+    uint16_t L = 0;
+
+    C[0] = 1;
+    B[1] = 1;
+    for (uint16_t k = 0; k < 2 * T; ++k) {
+        d = 0;
+        for (uint16_t i = 0; i <= k && i <= T; ++i)
+            d ^= classic_mceliece_gf_multiply_not_constant_time(C[i], syndromes[k - i]);
+
+        if (d != 0) {
+            memcpy(previous, C, sizeof(C));
+            factor = classic_mceliece_gf_multiply_not_constant_time(d, classic_mceliece_gf_inverse_not_constant_time(b));
+            for (uint16_t i = 0; i <= T; ++i)
+                C[i] ^= classic_mceliece_gf_multiply_not_constant_time(factor, B[i]);
+            if (2 * L <= k) {
+                L = (uint16_t) (k + 1 - L);
+                memcpy(B, previous, sizeof(B));
+                b = d;
+            }
+        }
+        // B = y * B
+        for (uint16_t i = T; i > 0; --i)
+            B[i] = B[i - 1];
+        B[0] = 0;
+    }
+    for (uint16_t i = 0; i <= T; ++i)
+        locator[i] = C[T - i];
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
+caption={Classic McEliece: the Berlekamp-Massey algorithm.},
+label={lst:mceliece_bm}
+]
+// Berlekamp-Massey: C is the shortest connection polynomial of the 2t syndromes, i.e. the polynomial of
+// smallest degree L such that s[k] + C[1] s[k-1] + ... + C[L] s[k-L] = 0 for all k >= L, and C[0] = 1.
+// When the syndromes come from at most t errors, locator = y^t * C(1/y) vanishes at the support elements
+// of the errors. The textbook algorithm tests whether the discrepancy d is zero and whether the length L has
+// to grow: here there are always 2t iterations, each one over all the coefficients, and both tests are masks.
+uint8_t classic_mceliece_berlekamp_massey(classic_mceliece_gf_t locator[T + 1], const classic_mceliece_gf_t syndromes[2 * T]) {
+    // B = previous connection polynomial, multiplied by the right power of y; b = its discrepancy
+    classic_mceliece_gf_t C[T + 1] = {0}, B[T + 1] = {0}, previous[T + 1];
+    classic_mceliece_gf_t b = 1, d, factor;
+    uint16_t L = 0, nonzero, grow;
+
+    C[0] = 1;
+    B[1] = 1;
+    for (uint16_t k = 0; k < 2 * T; ++k) {
+        // discrepancy between s[k] and the value predicted by C
+        d = 0;
+        for (uint16_t i = 0; i <= k && i <= T; ++i)
+            d ^= classic_mceliece_gf_multiply(C[i], syndromes[k - i]);
+
+        // masks: is d nonzero? does the length grow (d nonzero and 2L <= k)?
+        nonzero = (uint16_t) ~classic_mceliece_gf_zero_mask(d);
+        grow = nonzero & (uint16_t) (0u - (uint16_t) (0x1u ^ (uint8_t) utils_is_less_than_uint32_t(k, 2u * L)));
+
+        // C = C + (d / b) * B; b is never zero, and nothing changes if d = 0
+        factor = classic_mceliece_gf_multiply(d, classic_mceliece_gf_inverse(b));
+        for (uint16_t i = 0; i <= T; ++i) {
+            previous[i] = C[i];
+            C[i] ^= classic_mceliece_gf_multiply(factor, B[i]) & nonzero;
+        }
+        // if the length grows then L = k + 1 - L, B = previous C, b = d
+        L = (uint16_t) ((L & ~grow) | ((k + 1u - L) & grow));
+        b = (classic_mceliece_gf_t) ((b & ~grow) | (d & grow));
+        for (uint16_t i = 0; i <= T; ++i)
+            B[i] = (classic_mceliece_gf_t) ((B[i] & ~grow) | (previous[i] & grow));
+        // B = y * B
+        for (uint16_t i = T; i > 0; --i)
+            B[i] = B[i - 1];
+        B[0] = 0;
+    }
+    for (uint16_t i = 0; i <= T; ++i)
+        locator[i] = C[T - i];
+    utils_secure_zero(C, sizeof(C));
+    utils_secure_zero(B, sizeof(B));
+    utils_secure_zero(previous, sizeof(previous));
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\paragraph{The error vector.}
+The encapsulation generates the error vector from 256 random bytes as specified: candidate positions out of range are discarded,
+and the whole attempt is rejected if fewer than $t$ positions remain or if two of them coincide.
+The function performs one attempt, and reveals only whether it was accepted: the caller repeats it with fresh bytes.
+The decapsulation does not sample anything.
+
+\paragraph{Validation.}
+As for BIKE, the known answer tests give the seed of a random generator,
+and the values drawn from it have been recomputed with a separate implementation of that generator.
+With them, the implementation reproduces the 10 known answer tests of the submission bit for bit:
+public and secret key, ciphertext and shared secret, and the decapsulation of the official ciphertext with the official secret key.
+In 8 of the 10 tests the first attempt of the key generation is rejected, so that the retry is exercised.
+The tests of the library embed the first two, with the digests of the keys.
+No official vector covers the implicit rejection, which is tested against the formula of the specification.
+The multiplication of $GF(2^{12})$ is compared with a simple reference on all the $2^{24}$ pairs of elements.
 
 
 \section{Summary}

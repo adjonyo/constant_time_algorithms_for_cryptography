@@ -1,0 +1,188 @@
+\chapter{Good practices at a glance}
+\label{sec:practices}
+
+{\itshape
+This chapter collects, in the form of a checklist, the practices illustrated in the rest of the book.
+Each item points to the section where the variable-time code and its constant-time replacement are shown side by side.
+It ends with a table of the recurring patterns, and with a method for writing a new function.
+}
+
+\myminitoc
+
+
+\section{The checklist}
+\label{sec:checklist}
+
+\subsection{Before writing code}
+
+\begin{enumerate}
+	\item \textbf{Decide what is secret.}
+	      For each function, write down which arguments are secret and which are public (\autoref{sec:secret_public}).
+	      Everything computed from a secret is secret, until it is published.
+	      In a key encapsulation mechanism, the decrypted message and everything derived from it during the re-encryption are secret
+	      (\autoref{sec:fo_transform}).
+	\item \textbf{Read the specification looking for the words \emph{if}, \emph{while}, \emph{until}, \emph{find}, \emph{sort} and \emph{reject}.}
+	      Each of them is a place where the algorithm, as written on paper, does a variable amount of work
+	      (\autoref{sec:code_based_summary}).
+	\item \textbf{Give the interfaces explicit randomness.}
+	      A function which receives its seed as an argument can be tested against known answers,
+	      and makes visible where the randomness comes from.
+\end{enumerate}
+
+\subsection{Control flow}
+
+\begin{enumerate}
+	\setcounter{enumi}{3}
+	\item \textbf{No branch on a secret.} Compute both alternatives and select with a mask (\autoref{sec:branching}).
+	      This includes the operators \texttt{\&\&}, \texttt{||} and \texttt{?:} (\autoref{sec:equality}).
+	\item \textbf{No early exit.} A comparison reads all the bytes (\autoref{sec:memcmp});
+	      a search scans the whole table (\autoref{sec:gaussian_sampling});
+	      a check of many values accumulates the result (\autoref{sec:mldsa_implementation}).
+	\item \textbf{No loop whose length depends on a secret.}
+	      Carries are folded a fixed number of times (\autoref{sec:weak_reduction});
+	      an exponentiation processes all the bits of the exponent (\autoref{sec:square_and_multiply}, \autoref{sec:ladder});
+	      a decoder or a Euclidean algorithm runs for the maximal number of iterations
+	      (\autoref{sec:gcd_inversion}, \autoref{sec:bike_implementation}, \autoref{sec:mceliece_implementation}).
+	\item \textbf{Conditional corrections: compute, then select.}
+	      The final subtraction of a modular addition or of a Montgomery multiplication is always computed,
+	      and its result is kept or not (\autoref{sec:prime_addition}, \autoref{sec:montgomery}).
+\end{enumerate}
+
+\subsection{Memory accesses}
+
+\begin{enumerate}
+	\setcounter{enumi}{7}
+	\item \textbf{No secret index.} A table is either avoided, by computing its entries (\autoref{sec:square}, \autoref{sec:cbd}),
+	      or read completely (\autoref{sec:lookuptable}).
+	\item \textbf{No write at a secret position.} All the positions are rewritten, each with its old or its new value
+	      (\autoref{sec:gen_vector_with_given_weight}, \autoref{sec:hqc_implementation}).
+	\item \textbf{Sparse secrets are treated as dense.}
+	      The positions of the nonzero coefficients of a secret polynomial are never used as addresses
+	      (\autoref{sec:cyclic_multiplication}).
+	\item \textbf{Sorting and permuting with data-independent networks}
+	      (\autoref{sec:mceliece_implementation}).
+\end{enumerate}
+
+\subsection{Arithmetic}
+
+\begin{enumerate}
+	\setcounter{enumi}{11}
+	\item \textbf{No \texttt{/} and no \texttt{\%} on a secret, even by a constant.}
+	      Replace them with a multiplication and a shift, and check the constant on all the inputs
+	      (\autoref{sec:compression}, \autoref{sec:barrett_reduction}, \autoref{sec:mldsa_implementation}, \autoref{sec:bike_implementation}).
+	\item \textbf{No shift by a secret amount on the targets where it matters.}
+	      Decompose the amount in binary and select fixed shifts (\autoref{sec:fndsa_implementation}, \autoref{sec:hqc_implementation}).
+	\item \textbf{No floating-point instruction on a secret}, unless the target documents them as constant time
+	      (\autoref{sec:fndsa}).
+	\item \textbf{Know which representative a value is.}
+	      Bring a value to its canonical form, with a mask, before comparing it, compressing it or writing it out
+	      (\autoref{sec:complete_reduction}, \autoref{sec:conditional_addition}).
+	\item \textbf{Document and test the bounds of the lazy reductions} (\autoref{sec:lazy_reduction}).
+\end{enumerate}
+
+\subsection{Randomness and rejection}
+
+\begin{enumerate}
+	\setcounter{enumi}{16}
+	\item \textbf{Rejection sampling of a secret is acceptable only on fresh randomness, and only if a single accept bit is revealed.}
+	      The rejected candidate must be independent of the accepted one
+	      (\autoref{sec:gen_vector_with_given_rank}, \autoref{sec:mldsa_rejection}).
+	\item \textbf{Never reject on randomness derived from a secret.}
+	      This is the case of everything sampled during the re-encryption of a decapsulation
+	      (\autoref{sec:gen_vector_with_given_weight}).
+	\item \textbf{Inside a rejected attempt, everything is secret}: which condition failed, where, and by how much
+	      (\autoref{sec:mldsa_implementation}).
+\end{enumerate}
+
+\subsection{The compiler, the hardware and the memory}
+
+\begin{enumerate}
+	\setcounter{enumi}{19}
+	\item \textbf{Do not let the compiler recognise a mask.} Use a value barrier, or assembly, for the selections (\autoref{sec:compiler}).
+	\item \textbf{Verify the binary, for each compiler and each set of options}, and not only the source (\autoref{sec:verification}).
+	\item \textbf{State which instructions are assumed to be constant time}, and enable the data-independent timing mode of the processor
+	      where it exists (\autoref{sec:variable_time_instructions}).
+	\item \textbf{Clean the secrets}, with a function which the compiler cannot remove (\autoref{sec:secure_zero}).
+\end{enumerate}
+
+\subsection{The library as a whole}
+
+\begin{enumerate}
+	\setcounter{enumi}{23}
+	\item \textbf{Make the unsafe functions look unsafe.}
+	      In this library every function which is not constant time carries the suffix \texttt{\_not\_constant\_time}.
+	\item \textbf{Keep the variable-time version, and test against it.}
+	      The natural implementation is the best reference for the constant-time one:
+	      the two are compared exhaustively when the set of the inputs is small, and on the extreme values otherwise
+	      (\autoref{sec:pairs_method}).
+	\item \textbf{Test the failure paths.}
+	      Invalid ciphertexts, decoding failures and rejected attempts are the cases which the attacker triggers on purpose,
+	      and the ones which the official test vectors cover least.
+\end{enumerate}
+
+
+\section{Recurring patterns}
+\label{sec:patterns}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.27\textwidth}p{0.33\textwidth}p{0.3\textwidth}}
+    \toprule
+    Variable-time pattern & Constant-time replacement & Example \\
+    \midrule
+    \texttt{if (s) x = a; else x = b;} & \texttt{x = b \^{} (mask \& (a \^{} b))} & \autoref{lst:utils_select} \\
+    \texttt{if (s) swap(a, b);} & masked swap & \autoref{lst:utils_cswap} \\
+    \texttt{if (x >= p) x -= p;} & compute \texttt{x - p}, select with the borrow & \autoref{lst:prime_field_add} \\
+    \texttt{while (carry) fold();} & fold a fixed number of times & \autoref{lst:prime_field_25519_mul} \\
+    \texttt{return} at the first difference & accumulate with OR, test once & \autoref{sec:memcmp} \\
+    \texttt{a == b}, \texttt{a < b} & sign bit of an arithmetic expression & \autoref{lst:utils_comparison} \\
+    \texttt{table[s]} & scan the table, select with a mask & \autoref{lst:utils_lookup} \\
+    \texttt{v[s / 8] |= 1 << (s \% 8)} & rebuild every byte with a scan & \autoref{lst:support_to_vector} \\
+    \texttt{x \% q}, \texttt{x / q} & multiplication and shift & \autoref{lst:barrett_reduce}, \autoref{lst:compress} \\
+    \texttt{x << s} & select fixed shifts with the bits of \texttt{s} & \autoref{lst:fndsa_shift} \\
+    \texttt{if (bit) r *= a;} & always multiply, select & \autoref{lst:binary_field_square_multiply} \\
+    stop the search at the match & count the entries which satisfy the condition & \autoref{lst:gaussian} \\
+    skip the zero coefficients & process all of them & \autoref{lst:polynomial_ring_mul_schoolbook} \\
+    reject and resample & sample without rejection & \autoref{lst:fixed_weight_support} \\
+    Euclidean algorithm & fixed number of division steps & \autoref{lst:binary_field_gcd_inv} \\
+    data-dependent sort & sorting network & \autoref{lst:mceliece_sort} \\
+    \texttt{out[i] = in[pi[i]]} & network of masked swaps & \autoref{lst:mceliece_benes} \\
+    \texttt{memset} of a dead buffer & writes through a \texttt{volatile} pointer & \autoref{lst:utils_secure_zero} \\
+    \bottomrule
+\end{tabular}
+\caption{Variable-time patterns and their constant-time replacements.}
+\label{tab:patterns}
+\end{table}
+
+
+\section{A method for writing a new function}
+\label{sec:pairs_method}
+
+The pairs of this book are also a way of working.
+\begin{enumerate}
+	\item \textbf{Write the natural version first}, as clearly as possible, and name it with the suffix
+	      \texttt{\_not\_constant\_time}. Test it against the specification and against the official test vectors.
+	      At this stage only correctness matters.
+	\item \textbf{Mark its leaks.} Go through it with the three rules of \autoref{sec:three_rules},
+	      and write, in the comment which precedes it, what leaks and through what:
+	      a branch, the length of a loop, a memory address, an instruction.
+	      The comments of the variable-time functions of this library, collected in \autoref{sec:catalogue}, are examples.
+	\item \textbf{Write the constant-time version}, replacing each leak with the corresponding pattern of \autoref{tab:patterns}.
+	      Keep the same inputs and the same outputs.
+	\item \textbf{Test the two versions against each other}: on all the inputs if they are few,
+	      otherwise on random inputs and on the values at which carries, borrows, collisions and failures occur.
+	      A difference is a bug in the constant-time version far more often than in the natural one.
+	\item \textbf{Keep both.} The natural version stays in the tests as the reference,
+	      and documents what the constant-time one is protecting against.
+	      It must not be reachable from the functions which handle secrets:
+	      in this library the only callers of a variable-time function are other variable-time functions, the tests and the examples.
+	\item \textbf{Verify the binary} of the constant-time version (\autoref{sec:verification_procedure}).
+\end{enumerate}
+
+Not every function has two versions.
+When the obvious implementation is already a fixed sequence of operations
+(an XOR, an addition with carry, a number theoretic transform, a hash function),
+there is nothing to replace: these functions are marked as \emph{naturally constant time} in the text.
+And when a function acts on public data only
+(the expansion of a public matrix, the verification of a signature), a variable-time implementation is the right one.

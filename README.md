@@ -22,6 +22,20 @@ So, for example, the `binary_field` module is implemented in
 `src/binary_field`, tested in `tests/binary_fiels`, and 
 illustrated by examples in `examples/binary_field`.
 
+The modules are:
+- building blocks: `utils`, `binary_field`, `prime_field`, `binary_vector_space`, `polynomial_ring`;
+- post-quantum algorithms: `sha3`, `lattice`, `mlkem` (ML-KEM), `mldsa` (ML-DSA), `slhdsa` (SLH-DSA),
+  `fndsa` (Falcon-512), `hqc` (HQC), `bike` (BIKE), `classic_mceliece` (Classic McEliece).
+
+Every algorithm whose natural implementation leaks through its execution time exists in two versions:
+the constant-time one, and a variable-time counterpart whose name ends with `_not_constant_time`.
+The two are tested against each other, and shown side by side in the book.
+The variable-time versions are there to be read and compared, never to be used with secrets.
+
+The post-quantum modules are checked against official test vectors, but the library is meant for study:
+it has no secure random generator (all randomness is passed as arguments),
+and its constant-time behaviour has not been verified with a tool.
+
 Other folders (such as `venv`) are not relevant to understand and contribute to the project.
 
 ### Tested platforms

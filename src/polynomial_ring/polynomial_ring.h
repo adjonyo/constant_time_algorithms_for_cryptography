@@ -83,4 +83,21 @@ uint64_t polynomial_ring_cyclic_mul(uint64_t a, uint64_t b);
 // return a * b mod (x^61 - 1), where b = sum of x^support[i] is given by the list of its nonzero terms
 uint64_t polynomial_ring_cyclic_mul_sparse_not_constant_time(uint64_t a, const uint8_t *support, uint8_t weight);
 
+// Variable-time counterparts
+// Each function below has the same inputs as the constant-time function with the same name (without the suffix),
+// and is written in the natural way. They are here to be compared, not to be used.
+// The outputs are the same, except for polynomial_ring_montgomery_reduce and polynomial_ring_coefficient_mul:
+// their counterparts return a value in the same class modulo q, which may be a different representative in (-q, q).
+
+int16_t polynomial_ring_montgomery_reduce_not_constant_time(int32_t a);
+int16_t polynomial_ring_barrett_reduce_not_constant_time(int16_t a);
+int16_t polynomial_ring_to_positive_not_constant_time(int16_t a);
+int16_t polynomial_ring_coefficient_mul_not_constant_time(int16_t a, int16_t b);
+uint8_t polynomial_ring_are_equal_not_constant_time(const polynomial_ring_element_t *a, const polynomial_ring_element_t *b);
+uint8_t polynomial_ring_mul_schoolbook_not_constant_time(polynomial_ring_element_t *c, const polynomial_ring_element_t *a, const polynomial_ring_element_t *b);
+uint64_t polynomial_ring_cyclic_mul_not_constant_time(uint64_t a, uint64_t b);
+
+// number of products of coefficients computed by the last call to polynomial_ring_mul_schoolbook_not_constant_time
+uint32_t polynomial_ring_not_constant_time_operation_count(void);
+
 #endif //CT_ALGO_POLYNOMIAL_RING_H

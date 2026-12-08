@@ -40,6 +40,10 @@ uint8_t lattice_polynomial_to_message(uint8_t message[LATTICE_MESSAGE_BYTE_SIZE]
 // i.e. each coefficient is (b0 + b1) - (b2 + b3), where b0, b1, b2, b3 are random bits
 uint8_t lattice_sample_centered_binomial(polynomial_ring_element_t *a, const uint8_t random_bytes[LATTICE_CENTERED_BINOMIAL_RANDOM_BYTE_SIZE]);
 
+// same, with eta = 3: each coefficient is (b0 + b1 + b2) - (b3 + b4 + b5), and 6 random bits are used for each of them
+#define LATTICE_CENTERED_BINOMIAL_ETA3_RANDOM_BYTE_SIZE (3u * POLYNOMIAL_RING_DEGREE / 4u)
+uint8_t lattice_sample_centered_binomial_eta3(polynomial_ring_element_t *a, const uint8_t random_bytes[LATTICE_CENTERED_BINOMIAL_ETA3_RANDOM_BYTE_SIZE]);
+
 // sample an integer from a discrete Gaussian distribution of standard deviation 2.8,
 // using 16 random bits and a full scan of the cumulative distribution table
 int16_t lattice_sample_gaussian(uint16_t random_bits);
@@ -57,5 +61,19 @@ uint8_t lattice_implicit_rejection(uint8_t shared_secret[LATTICE_SHARED_SECRET_B
                                    const uint8_t rejection_secret[LATTICE_SHARED_SECRET_BYTE_SIZE],
                                    const uint8_t *ciphertext, const uint8_t *reencrypted_ciphertext,
                                    uint16_t ciphertext_byte_size);
+
+// Variable-time counterparts
+// Each function below has the same inputs and outputs as the constant-time function with the same name
+// (without the suffix), and is written in the natural way. They are here to be compared, not to be used.
+// (lattice_compress_not_constant_time, lattice_message_to_polynomial_not_constant_time and
+// lattice_sample_gaussian_not_constant_time are declared above, next to their constant-time versions.)
+
+uint8_t lattice_polynomial_to_message_not_constant_time(uint8_t message[LATTICE_MESSAGE_BYTE_SIZE], const polynomial_ring_element_t *a);
+uint8_t lattice_sample_centered_binomial_not_constant_time(polynomial_ring_element_t *a, const uint8_t random_bytes[LATTICE_CENTERED_BINOMIAL_RANDOM_BYTE_SIZE]);
+uint8_t lattice_sample_centered_binomial_eta3_not_constant_time(polynomial_ring_element_t *a, const uint8_t random_bytes[LATTICE_CENTERED_BINOMIAL_ETA3_RANDOM_BYTE_SIZE]);
+uint8_t lattice_implicit_rejection_not_constant_time(uint8_t shared_secret[LATTICE_SHARED_SECRET_BYTE_SIZE],
+                                                     const uint8_t rejection_secret[LATTICE_SHARED_SECRET_BYTE_SIZE],
+                                                     const uint8_t *ciphertext, const uint8_t *reencrypted_ciphertext,
+                                                     uint16_t ciphertext_byte_size);
 
 #endif //CT_ALGO_LATTICE_H

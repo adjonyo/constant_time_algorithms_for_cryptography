@@ -1,0 +1,407 @@
+\chapter{Lattices}
+\label{sec:lattices}
+
+{\itshape
+This chapter covers the operations of lattice-based schemes which are not ring arithmetic:
+the sampling of the small secret values, the compression of the coefficients
+and the encoding of the messages.
+They are simple operations, a few lines of code each,
+and they are the place where the timing vulnerabilities of the implementations of ML-KEM have been found.
+}
+
+\myminitoc
+
+Lattice-based schemes hide a secret behind a small random error.
+In the \emph{learning with errors} problem, the public key is a pair
+\[
+    (A,\; t = A s + e)
+\]
+where $A$ is a public matrix with entries in the ring of \autoref{sec:negacyclic_ring},
+and $s$, $e$ are vectors with \emph{small} coefficients.
+The secret key is $s$; the error $e$ is discarded after the key generation,
+but it is as sensitive as the key, since $s$ can be computed from it.
+The same holds for the small vectors generated during the encryption.
+The operations of this chapter act on these secret values.
+
+
+\section{Sampling}
+\label{sec:sampling}
+
+\subsection{Centered binomial distribution}
+\label{sec:cbd}
+
+ML-KEM samples its small coefficients from the centered binomial distribution with parameter $\eta$:
+a coefficient is the difference of two sums of $\eta$ random bits,
+\[
+    (b_1 + \cdots + b_\eta) - (b_{\eta+1} + \cdots + b_{2\eta})\,,
+\]
+which takes the values in $[-\eta, \eta]$ with a bell-shaped distribution.
+This distribution was chosen because it is easy to sample without leaks:
+it requires a fixed number of random bits, and only additions.
+
+\autoref{lst:cbd} shows the case $\eta = 2$.
+The sums of the pairs of bits are computed for a whole 32-bit word at once,
+by adding the bits in the even positions to the ones in the odd positions.
+
+\notctlabel\ A natural implementation reads the value of each coefficient from a table of 16 entries, indexed by its four random bits (the table is not shown in the listing).
+
+\begin{lstlisting}[
+style=notct,
+caption={Sampling from the centered binomial distribution with $\eta = 2$ (not constant time).},
+label={lst:nct:28}
+]
+// NOT CONSTANT TIME: the 4 secret random bits of each coefficient are used as the index of a table.
+uint8_t lattice_sample_centered_binomial_not_constant_time(polynomial_ring_element_t *a, const uint8_t random_bytes[LATTICE_CENTERED_BINOMIAL_RANDOM_BYTE_SIZE]) {
+    for (uint16_t i = 0; i < POLYNOMIAL_RING_DEGREE / 2; ++i) {
+        a->coefficients[2 * i] = lattice_centered_binomial_table[random_bytes[i] & 0x0Fu];
+        a->coefficients[2 * i + 1] = lattice_centered_binomial_table[random_bytes[i] >> 4u];
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
+caption={Sampling from the centered binomial distribution with $\eta = 2$.},
+label={lst:cbd}
+]
+uint8_t lattice_sample_centered_binomial(polynomial_ring_element_t *a, const uint8_t random_bytes[LATTICE_CENTERED_BINOMIAL_RANDOM_BYTE_SIZE]) {
+    uint32_t t, d;
+    int16_t x, y;
+
+    for (uint16_t i = 0; i < POLYNOMIAL_RING_DEGREE / 8; ++i) {
+        // load 32 random bits
+        t = (uint32_t) random_bytes[4 * i]
+            | ((uint32_t) random_bytes[4 * i + 1] << 8u)
+            | ((uint32_t) random_bytes[4 * i + 2] << 16u)
+            | ((uint32_t) random_bytes[4 * i + 3] << 24u);
+        // add the bits in pairs: each pair of bits of d contains b_(2k) + b_(2k+1)
+        d = t & 0x55555555u;
+        d += (t >> 1u) & 0x55555555u;
+
+        for (uint8_t j = 0; j < 8; ++j) {
+            x = (int16_t) ((d >> (4u * j)) & 0x3u);
+            y = (int16_t) ((d >> (4u * j + 2u)) & 0x3u);
+            a->coefficients[8 * i + j] = (int16_t) (x - y);
+        }
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+The library also contains the function for $\eta = 3$, \texttt{lattice\_sample\_centered\_binomial\_eta3},
+needed by ML-KEM-512: it reads 24 bits at a time and adds them in groups of three.
+
+A tempting alternative is a table of 16 entries indexed by the four random bits:
+it would be a lookup at a secret index (\autoref{sec:lookuptable}).
+
+\subsection{Discrete Gaussian distribution}
+\label{sec:gaussian_sampling}
+
+Other schemes, such as FrodoKEM and FN-DSA, need a discrete Gaussian distribution:
+the probability of the integer $k$ is proportional to $\exp(-k^2 / 2\sigma^2)$.
+The standard method for a fixed $\sigma$ is the inversion of the cumulative distribution:
+a table contains the probabilities $\Pr[|X| \leq k]$ for $k = 0, 1, 2, \ldots$,
+a uniform random number $u$ is generated, and the sample is the first $k$
+for which the entry of the table is not smaller than $u$.
+
+The textbook implementation searches the table, with a linear or a binary search,
+and stops as soon as the entry is found.
+The number of iterations of a linear search is the absolute value of the sample:
+the execution time reveals the secret.
+A binary search has a fixed number of steps, but it reads the table at secret-dependent positions.
+
+\autoref{lst:gaussian} scans the whole table and \emph{counts} the entries which are smaller than $u$,
+with the comparison of \autoref{sec:greater_than}.
+The sign is given by one more random bit, and is applied with a conditional negation.
+
+\notctlabel\ The natural implementation is the linear search which stops as soon as the entry is found.
+
+\begin{lstlisting}[
+style=notct,
+caption={Sampling from a discrete Gaussian distribution (not constant time).},
+label={lst:nct:29}
+]
+// same as lattice_sample_gaussian, but the scan of the table stops as soon as possible
+// NOT CONSTANT TIME: the number of iterations is the absolute value of the (secret) output.
+int16_t lattice_sample_gaussian_not_constant_time(uint16_t random_bits) {
+    uint16_t sign = random_bits & 0x1u;
+    uint16_t uniform = random_bits >> 1u;
+    int16_t sample = 0;
+
+    while (sample < (int16_t) LATTICE_GAUSSIAN_TABLE_SIZE && lattice_gaussian_table[sample] < uniform)
+        sample++;
+    if (sign)
+        sample = (int16_t) -sample;
+    return sample;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
+caption={Sampling from a discrete Gaussian distribution.},
+label={lst:gaussian}
+]
+// Cumulative distribution table of the discrete Gaussian distribution of standard deviation 2.8,
+// with 15 bits of precision: the entry k is round(2^15 * Pr[|X| <= k]) - 1.
+static const uint16_t lattice_gaussian_table[LATTICE_GAUSSIAN_TABLE_SIZE] = {
+        4668, 13428, 20663, 25923, 29289, 31185, 32125, 32535, 32692, 32746, 32762, 32766, 32767
+};
+
+int16_t lattice_sample_gaussian(uint16_t random_bits) {
+    uint16_t sign = random_bits & 0x1u;
+    uint16_t uniform = random_bits >> 1u;
+    uint16_t sample = 0;
+
+    // sample = number of entries of the table which are smaller than the 15 uniform bits.
+    // The subtraction is negative, as a 16-bit integer, exactly when table[i] < uniform.
+    for (uint8_t i = 0; i < LATTICE_GAUSSIAN_TABLE_SIZE; ++i)
+        sample += (uint16_t) (lattice_gaussian_table[i] - uniform) >> 15u;
+
+    // if sign = 1 then sample = -sample
+    sample = (uint16_t) (((uint16_t) (0u - sign) ^ sample) + sign);
+    return (int16_t) sample;
+}
+\end{lstlisting}
+
+The table of the listing has been computed for this book, with a precision of 15 bits,
+to keep the example small: it is not the table of any standardised scheme,
+and such a low precision would not be enough for a real one.
+The tests of the library evaluate the function on all the $2^{16}$ inputs,
+and check that it agrees with the variable-time search,
+that the distribution is symmetric and that its variance is the expected one.
+
+When the standard deviation is not fixed, or is large, a table is not enough.
+This is the case of FN-DSA, discussed in \autoref{sec:fndsa}.
+
+\subsection{Uniform sampling by rejection}
+\label{sec:uniform_sampling}
+
+The public matrix $A$ has coefficients uniformly distributed in $[0, q)$.
+They are generated by \emph{rejection sampling}:
+12-bit integers are extracted from the output of an extendable output function,
+and the ones which are not smaller than $q$ are discarded.
+The number of iterations varies.
+This is not a problem, because the matrix $A$ is public:
+everything which can be learnt from the timing can be computed from the public key.
+This is an instance of the general principle of \autoref{sec:secret_public}:
+only the dependencies on \emph{secret} values matter.
+
+The situation is different when the values are secret.
+We have seen an example in \autoref{sec:gen_vector_with_given_weight},
+and another one is the signing algorithm of ML-DSA, discussed in \autoref{sec:mldsa}.
+
+
+\section{Compression}
+\label{sec:compression}
+
+ML-KEM reduces the size of its ciphertexts by discarding the low-order bits of the coefficients.
+A coefficient $x \in [0, q)$ is compressed to $d$ bits as
+\[
+    \mathrm{Compress}_d(x) = \left\lfloor \frac{2^d}{q} \, x \right\rceil \bmod 2^d
+\]
+and decompressed as
+\[
+    \mathrm{Decompress}_d(y) = \left\lfloor \frac{q}{2^d} \, y \right\rceil \,.
+\]
+The decompression divides by a power of two: it is a multiplication, an addition and a shift.
+The compression divides by $q$.
+
+\subsection{The division by $q$}
+\label{sec:kyberslash}
+
+The reference implementation of Kyber computed the compression as it is written in the specification:
+\begin{lstlisting}[numbers=none,frame=none]
+t = (((uint32_t) x << d) + KYBER_Q / 2) / KYBER_Q;
+\end{lstlisting}
+Here \texttt{KYBER\_Q} is a constant, and the authors expected the compiler
+to replace the division with a multiplication and a shift, as compilers usually do.
+But the C language gives no such guarantee.
+Depending on the compiler, on the optimisation options and on the target processor,
+the statement is compiled into a division instruction,
+whose execution time depends on the value of the numerator,
+which is derived from a secret:
+in the decapsulation, from the message, and through it from the secret key.
+
+This is the \emph{KyberSlash} vulnerability~\cite{bernstein2025kyberslash}.
+The division appeared in two places:
+in the decoding of the message from a polynomial (KyberSlash1),
+and in the compression of the ciphertext during the re-encryption (KyberSlash2).
+The authors demonstrated the recovery of the secret key on a Raspberry Pi 2 and on an Arm Cortex-M4,
+within minutes for the second variant and within a few hours for the first one.
+Many libraries derived from the reference implementation were affected, and have been patched.
+
+The lesson goes beyond Kyber:
+\emph{the source code contained no branch, no table lookup and no loop with a secret bound.
+The leak was in a single arithmetic operator.}
+On the machine used to prepare this book (an x86-64 processor, with Apple Clang 21),
+the function \texttt{lattice\_compress\_not\_constant\_time} of the next section is compiled into a division instruction
+when the optimisations are disabled, and into a multiplication at the levels \texttt{-Os}, \texttt{-O2} and \texttt{-O3}:
+the same source code is vulnerable or not depending on an option of the compiler.
+
+\subsection{Compression without division}
+
+The solution is to do by hand what the compiler was expected to do.
+The rounded quotient is first rewritten as a floor,
+\[
+    \left\lfloor \frac{2^d x}{q} \right\rceil = \left\lfloor \frac{2^{d+1} x + q}{2q} \right\rfloor\,,
+\]
+and the division by the constant $2q$ is replaced by a multiplication by an approximation of $2^{34}/2q$,
+followed by a shift by 34 positions.
+The approximation has to be good enough to give the exact quotient for all the possible numerators.
+
+\notctlabel\ The natural implementation is the formula of the specification, with the division operator.
+
+\begin{lstlisting}[
+style=notct,
+caption={Compression with a division (not constant time).},
+label={lst:nct:30}
+]
+// same as lattice_compress, but using the division operator of C.
+// NOT CONSTANT TIME: depending on the compiler, on its options and on the target processor,
+// the division by the constant q may be compiled as a division instruction,
+// whose execution time depends on the value of the (secret) numerator.
+uint16_t lattice_compress_not_constant_time(uint16_t x, uint8_t d) {
+    uint32_t numerator = ((uint32_t) x << d) + POLYNOMIAL_RING_MODULUS / 2;
+
+    return (uint16_t) ((numerator / POLYNOMIAL_RING_MODULUS) & ((1u << d) - 1u));
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
+caption={Compression and decompression without division.},
+label={lst:compress}
+]
+// floor(2^34 / (2 * q)) + 1
+#define LATTICE_COMPRESS_MULTIPLIER 2580335ull
+#define LATTICE_COMPRESS_SHIFT 34u
+
+// return round(2^d * x / q) mod 2^d, for x in [0, q) and 1 <= d <= 11, without any division
+uint16_t lattice_compress(uint16_t x, uint8_t d) {
+    // round(2^d * x / q) = floor((2^(d+1) * x + q) / (2 * q))
+    uint64_t numerator = ((uint64_t) x << (d + 1u)) + POLYNOMIAL_RING_MODULUS;
+
+    // the division by the constant 2q is replaced by a multiplication and a shift:
+    // the result is exact for all the numerators smaller than 2^24
+    numerator = (numerator * LATTICE_COMPRESS_MULTIPLIER) >> LATTICE_COMPRESS_SHIFT;
+    return (uint16_t) (numerator & ((1u << d) - 1u));
+}
+
+// return round(q * y / 2^d), for y in [0, 2^d) and 1 <= d <= 11
+// the division by a power of two is a shift
+uint16_t lattice_decompress(uint16_t y, uint8_t d) {
+    return (uint16_t) (((uint32_t) y * POLYNOMIAL_RING_MODULUS + (1u << (d - 1u))) >> d);
+}
+\end{lstlisting}
+
+A constant of this kind must never be trusted without a proof or an exhaustive check.
+Here the set of the inputs is small:
+the tests of the library compare the two functions for all the 3329 values of $x$ and for all the values of $d$ from 1 to 11.
+The patched reference implementation of ML-KEM uses a different constant for each value of $d$,
+chosen so that the product fits in 32 bits when possible.
+
+The input of the compression has to be the canonical representative in $[0, q)$:
+the conversion of \autoref{sec:conditional_addition} comes first.
+
+
+\section{Message encoding}
+\label{sec:message_encoding}
+
+In ML-KEM, a message of 256 bits is encoded as a polynomial:
+the bit 0 becomes the coefficient 0, and the bit 1 becomes the coefficient $\lceil q/2 \rceil = 1665$,
+the farthest from 0 modulo $q$.
+After the decryption, each coefficient is affected by a small noise,
+and it is decoded as 1 if it is closer to $q/2$ than to 0.
+The decoding is the compression of \autoref{sec:compression} with $d = 1$:
+this is where KyberSlash1 was.
+
+The encoding is a selection between two constants, controlled by a secret bit.
+It is written with a mask:
+
+\notctlabel\ The natural implementation of the encoding is an \texttt{if} on each bit of the message; the natural decoding calls the compression with the division.
+
+\begin{lstlisting}[
+style=notct,
+caption={Encoding and decoding of a message (not constant time).},
+label={lst:nct:31}
+]
+// same as lattice_message_to_polynomial, with a branch on the bits of the message
+// NOT CONSTANT TIME: this function is only used as a reference in the tests.
+uint8_t lattice_message_to_polynomial_not_constant_time(polynomial_ring_element_t *a, const uint8_t message[LATTICE_MESSAGE_BYTE_SIZE]) {
+    for (uint16_t i = 0; i < LATTICE_MESSAGE_BYTE_SIZE; ++i) {
+        for (uint8_t j = 0; j < 8; ++j) {
+            if ((message[i] >> j) & 0x1u)
+                a->coefficients[8 * i + j] = (POLYNOMIAL_RING_MODULUS + 1) / 2;
+            else
+                a->coefficients[8 * i + j] = 0;
+        }
+    }
+    return SUCCESS;
+}
+
+// NOT CONSTANT TIME: each coefficient is decoded with a division by q (see lattice_compress_not_constant_time).
+// This is the first of the two divisions of the KyberSlash attack.
+uint8_t lattice_polynomial_to_message_not_constant_time(uint8_t message[LATTICE_MESSAGE_BYTE_SIZE], const polynomial_ring_element_t *a) {
+    for (uint16_t i = 0; i < LATTICE_MESSAGE_BYTE_SIZE; ++i) {
+        message[i] = 0;
+        for (uint8_t j = 0; j < 8; ++j)
+            message[i] |= (uint8_t) (lattice_compress_not_constant_time((uint16_t) a->coefficients[8 * i + j], 1) << j);
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library:
+
+\begin{lstlisting}[
+style=ct,
+caption={Encoding and decoding of a message.},
+label={lst:message_encoding}
+]
+// each bit of the message is encoded as the coefficient 0 (bit 0) or (q+1)/2 (bit 1)
+uint8_t lattice_message_to_polynomial(polynomial_ring_element_t *a, const uint8_t message[LATTICE_MESSAGE_BYTE_SIZE]) {
+    uint32_t mask;
+
+    for (uint16_t i = 0; i < LATTICE_MESSAGE_BYTE_SIZE; ++i) {
+        for (uint8_t j = 0; j < 8; ++j) {
+            // the value barrier inside utils_mask_uint32_t prevents the compiler from
+            // recognising that the mask is all zeros or all ones, and from emitting a branch
+            mask = utils_mask_uint32_t((uint32_t) (message[i] >> j) & 0x1u);
+            a->coefficients[8 * i + j] = (int16_t) (mask & ((POLYNOMIAL_RING_MODULUS + 1) / 2));
+        }
+    }
+    return SUCCESS;
+}
+
+// each coefficient, in [0, q), is decoded as the bit 1 if it is closer to (q+1)/2 than to 0
+uint8_t lattice_polynomial_to_message(uint8_t message[LATTICE_MESSAGE_BYTE_SIZE], const polynomial_ring_element_t *a) {
+    for (uint16_t i = 0; i < LATTICE_MESSAGE_BYTE_SIZE; ++i) {
+        message[i] = 0;
+        for (uint8_t j = 0; j < 8; ++j)
+            message[i] |= (uint8_t) (lattice_compress((uint16_t) a->coefficients[8 * i + j], 1) << j);
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+The reference implementation of Kyber contained the same loop, with the mask computed as
+\texttt{mask = -(int16\_t)((msg[i] >> j) \& 1)}.
+In June 2024 it was reported that several versions of Clang, for some combinations of options,
+recognised that the mask could only be all zeros or all ones,
+and compiled the loop into a conditional jump on each bit of the message.
+The resulting timing difference was enough to recover the secret key of ML-KEM-512 in a few minutes:
+this is the \emph{Clangover} attack~\cite{purnal2024clangover}, registered as CVE-2024-37880.
+
+The source code was constant time, according to all the rules of \autoref{sec:three_rules}.
+The fix consists in hiding the nature of the mask from the compiler,
+with a value barrier (\autoref{sec:compiler}) or by moving the selection to a separate function which is not inlined.
+In \autoref{lst:message_encoding} the barrier is inside \texttt{utils\_mask\_uint32\_t}.
+Even so, the only way to know what the compiler did is to look at the binary:
+see \autoref{sec:verification}.

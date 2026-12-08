@@ -92,4 +92,35 @@ uint8_t prime_field_x25519(uint8_t output[PRIME_FIELD_ELEMENT_BYTE_SIZE],
                            const uint8_t scalar[PRIME_FIELD_ELEMENT_BYTE_SIZE],
                            const uint8_t u_coordinate[PRIME_FIELD_ELEMENT_BYTE_SIZE]);
 
+// Exponentiation with a secret exponent
+
+// c = a^exponent mod 2^255 - 19, for a secret exponent of 256 bits
+uint8_t prime_field_25519_pow(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *exponent);
+
+// Variable-time counterparts
+// Each function below has the same inputs and outputs as the constant-time function with the same name
+// (without the suffix), and is written in the natural way. They are here to be compared, not to be used.
+
+uint8_t prime_field_is_less_than_not_constant_time(const prime_field_element_t *a, const prime_field_element_t *b);
+uint8_t prime_field_conditional_copy_not_constant_time(prime_field_element_t *b, const prime_field_element_t *a, uint32_t bit);
+uint8_t prime_field_conditional_swap_not_constant_time(prime_field_element_t *a, prime_field_element_t *b, uint32_t bit);
+uint8_t prime_field_is_zero_not_constant_time(const prime_field_element_t *a);
+uint8_t prime_field_are_equal_not_constant_time(const prime_field_element_t *a, const prime_field_element_t *b);
+uint8_t prime_field_p256_add_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b);
+uint8_t prime_field_p256_sub_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b);
+uint8_t prime_field_p256_montgomery_mul_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b);
+uint8_t prime_field_p256_mul_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b);
+uint8_t prime_field_25519_add_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b);
+uint8_t prime_field_25519_sub_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b);
+uint8_t prime_field_25519_mul_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b);
+uint8_t prime_field_25519_reduce_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a);
+uint8_t prime_field_25519_pow_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *exponent);
+uint8_t prime_field_x25519_not_constant_time(uint8_t output[PRIME_FIELD_ELEMENT_BYTE_SIZE],
+                                             const uint8_t scalar[PRIME_FIELD_ELEMENT_BYTE_SIZE],
+                                             const uint8_t u_coordinate[PRIME_FIELD_ELEMENT_BYTE_SIZE]);
+
+// number of data-dependent operations of the last call to one of the variable-time functions (for the examples):
+// final subtractions of the Montgomery multiplication, subtractions of the reduction, multiplications of the exponentiation
+uint16_t prime_field_not_constant_time_operation_count(void);
+
 #endif //CT_ALGO_PRIME_FIELD_H

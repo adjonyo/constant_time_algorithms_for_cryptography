@@ -42,4 +42,12 @@ int8_t test_utils_lookup_uint8_t();
 
 int8_t test_utils_secure_zero();
 
+// constant-time functions and their variable-time counterparts
+
+int8_t test_utils_memcmp_pair();
+int8_t test_utils_mask_and_select_pair();
+int8_t test_utils_comparisons_pair();
+int8_t test_utils_conditional_copy_and_swap_pair();
+int8_t test_utils_lookup_pair();
+
 #endif //CT_ALGO_TEST_UTILS_IS_GREATER_THAN_H

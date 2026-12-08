@@ -168,3 +168,85 @@ int8_t test_polynomial_ring_cyclic_mul_equals_sparse() {
     }
     return TEST_SUCCESS;
 }
+
+// constant-time functions and their variable-time counterparts
+
+int8_t test_polynomial_ring_reductions_pair() {
+    // Barrett reduction and conversion to [0, q): identical outputs, on all the inputs
+    for (int32_t a = INT16_MIN; a <= INT16_MAX; ++a) {
+        if (polynomial_ring_barrett_reduce((int16_t) a) != polynomial_ring_barrett_reduce_not_constant_time((int16_t) a)) {
+            printf("\nBarrett reduction of %d\n", a);
+            return TEST_FAILURE;
+        }
+    }
+    for (int16_t a = -Q + 1; a < Q; ++a) {
+        if (polynomial_ring_to_positive(a) != polynomial_ring_to_positive_not_constant_time(a))
+            return TEST_FAILURE;
+    }
+    // Montgomery reduction: the two outputs are in (-q, q) and in the same class modulo q
+    for (int32_t a = -Q * 32768 + 1; a < Q * 32768; a += 97) {
+        int16_t r1 = polynomial_ring_montgomery_reduce(a);
+        int16_t r2 = polynomial_ring_montgomery_reduce_not_constant_time(a);
+        if (r2 <= -Q || r2 >= Q || mod_q(r1) != mod_q(r2))
+            return TEST_FAILURE;
+    }
+    for (int16_t a = -Q + 1; a < Q; a += 7) {
+        for (int16_t b = -Q + 1; b < Q; b += 11) {
+            if (mod_q(polynomial_ring_coefficient_mul(a, b)) != mod_q(polynomial_ring_coefficient_mul_not_constant_time(a, b)))
+                return TEST_FAILURE;
+        }
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_polynomial_ring_are_equal_pair() {
+    polynomial_ring_element_t a, b;
+
+    random_element_not_secure(&a);
+    b = a;
+    if (polynomial_ring_are_equal(&a, &b) != polynomial_ring_are_equal_not_constant_time(&a, &b))
+        return TEST_FAILURE;
+    // a difference in each position
+    for (uint16_t i = 0; i < POLYNOMIAL_RING_DEGREE; ++i) {
+        b.coefficients[i] ^= 1;
+        if (polynomial_ring_are_equal(&a, &b) != 0 || polynomial_ring_are_equal_not_constant_time(&a, &b) != 0)
+            return TEST_FAILURE;
+        b.coefficients[i] ^= 1;
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_polynomial_ring_mul_schoolbook_pair() {
+    polynomial_ring_element_t a, b, c1, c2;
+
+    for (uint16_t i = 0; i < NUMBER_OF_TESTS; ++i) {
+        random_element_not_secure(&a);
+        random_element_not_secure(&b);
+        // sparse polynomials with small coefficients, as the secrets of lattice-based schemes, and the zero polynomial
+        if (i % 3 == 1) {
+            for (uint16_t j = 0; j < POLYNOMIAL_RING_DEGREE; ++j)
+                a.coefficients[j] = (int16_t) (rand() % 5 - 2);
+        }
+        if (i == 2) {
+            for (uint16_t j = 0; j < POLYNOMIAL_RING_DEGREE; ++j)
+                a.coefficients[j] = 0;
+        }
+        polynomial_ring_mul_schoolbook(&c1, &a, &b);
+        polynomial_ring_mul_schoolbook_not_constant_time(&c2, &a, &b);
+        if (!polynomial_ring_are_equal(&c1, &c2))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+int8_t test_polynomial_ring_cyclic_mul_pair() {
+    for (uint16_t i = 0; i < 1000; ++i) {
+        uint64_t a = random_cyclic_element_not_secure();
+        uint64_t b = random_cyclic_element_not_secure();
+        if (i == 0) b = 0;
+        if (i == 1) b = POLYNOMIAL_RING_CYCLIC_MASK;
+        if (polynomial_ring_cyclic_mul(a, b) != polynomial_ring_cyclic_mul_not_constant_time(a, b))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
