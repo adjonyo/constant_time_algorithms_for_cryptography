@@ -583,33 +583,62 @@ static void mldsa_sample_mask(mldsa_polynomial_t *a, const uint8_t seed[MLDSA_HA
     mldsa_secure_zero(buffer, sizeof(buffer));
 }
 
+// 0xFFFFFFFFFFFFFFFF if bit != 0, 0 otherwise
+static uint64_t mldsa_mask_uint64_t(uint32_t bit) {
+    uint64_t mask = utils_mask_uint32_t(bit);
+
+    return (mask << 32u) | mask;
+}
+
+// the 256-bit word, in four 64-bit limbs, whose only non-zero bit is the bit 'position' (zero if
+// position >= 256). The position is secret: 1 << position would be a shift by a secret amount, and
+// one_hot[position / 64] a secret index. The bit is moved by six conditional shifts by public amounts
+// (1, 2, 4, 8, 16, 32), selected by the bits of the position, and the limb is selected by masks
+static void mldsa_one_hot(uint64_t one_hot[4], uint32_t position) {
+    uint64_t bit = 1;
+
+    for (uint8_t b = 0; b < 6; ++b)
+        bit ^= mldsa_mask_uint64_t((position >> b) & 1u) & (bit ^ (bit << (1u << b)));
+    for (uint32_t w = 0; w < 4; ++w)
+        one_hot[w] = bit & mldsa_mask_uint64_t((uint32_t) utils_are_equal_uint32_t(w, position >> 6u));
+}
+
 // one step of SampleInBall: if j <= i < 256 then c[i] = c[j], c[j] = 1 or -1 according to the next sign bit,
 // and the sign bit is consumed. Return 1 if j was accepted, 0 otherwise.
-// i and j are secret: the two assignments are done by scanning the whole polynomial with masks
-static uint32_t mldsa_sample_in_ball_step(mldsa_polynomial_t *c, uint32_t i, uint32_t j, uint64_t *signs) {
+// The polynomial c, whose coefficients are in {-1, 0, 1}, is stored as two words of 256 bits:
+// the non-zero coefficients, and the negative ones. i and j are secret: the bits i and j are read and
+// written through one-hot masks applied to the whole words, never through an index
+static uint32_t mldsa_sample_in_ball_step(uint64_t non_zero[4], uint64_t negative[4], uint32_t i, uint32_t j,
+                                          uint64_t *signs) {
     uint32_t accept = (1u ^ (uint32_t) utils_is_less_than_uint32_t(i, j)) & (uint32_t) utils_is_less_than_uint32_t(i, N);
-    uint32_t accept_mask = utils_mask_uint32_t(accept);
-    uint64_t accept_mask_64 = ((uint64_t) accept_mask << 32u) | accept_mask;
-    // 1, or -1 if the sign bit is set
-    uint32_t value = 1u - 2u * (uint32_t) (*signs & 1u);
-    uint32_t c_j = 0, mask_i, mask_j, coefficient;
+    uint64_t accept_mask = mldsa_mask_uint64_t(accept);
+    uint64_t sign_mask = mldsa_mask_uint64_t((uint32_t) (*signs & 1u));
+    uint64_t hot_i[4], hot_j[4];
+    uint64_t non_zero_j = 0, negative_j = 0;
 
-    // c_j = c[j]
-    for (uint32_t k = 0; k < N; ++k)
-        c_j |= (uint32_t) c->coefficients[k] & (0u - (uint32_t) utils_are_equal_uint32_t(k, j));
+    mldsa_one_hot(hot_i, i);
+    mldsa_one_hot(hot_j, j);
+    // c_j = c[j], as two masks
+    for (uint8_t w = 0; w < 4; ++w) {
+        non_zero_j |= non_zero[w] & hot_j[w];
+        negative_j |= negative[w] & hot_j[w];
+    }
+    non_zero_j = 0u - ((non_zero_j | (0u - non_zero_j)) >> 63u);
+    negative_j = 0u - ((negative_j | (0u - negative_j)) >> 63u);
 
-    for (uint32_t k = 0; k < N; ++k) {
-        mask_i = accept_mask & (0u - (uint32_t) utils_are_equal_uint32_t(k, i));
-        mask_j = accept_mask & (0u - (uint32_t) utils_are_equal_uint32_t(k, j));
-        coefficient = (uint32_t) c->coefficients[k];
-        // if k = i then c[k] = c[j]
-        coefficient ^= mask_i & (coefficient ^ c_j);
-        // if k = j then c[k] = value (done after the previous assignment, as in the standard, in case i = j)
-        coefficient ^= mask_j & (coefficient ^ value);
-        c->coefficients[k] = (int32_t) coefficient;
+    for (uint8_t w = 0; w < 4; ++w) {
+        // nothing is modified if j is rejected
+        hot_i[w] &= accept_mask;
+        hot_j[w] &= accept_mask;
+        // c[i] = c[j]
+        non_zero[w] = (non_zero[w] & ~hot_i[w]) | (hot_i[w] & non_zero_j);
+        negative[w] = (negative[w] & ~hot_i[w]) | (hot_i[w] & negative_j);
+        // c[j] = 1 or -1 (done after the previous assignment, as in the standard, in case i = j)
+        non_zero[w] |= hot_j[w];
+        negative[w] = (negative[w] & ~hot_j[w]) | (hot_j[w] & sign_mask);
     }
     // if accepted, move to the next sign bit: no shift by a secret amount
-    *signs ^= accept_mask_64 & (*signs ^ (*signs >> 1u));
+    *signs ^= accept_mask & (*signs ^ (*signs >> 1u));
     return accept;
 }
 
@@ -622,18 +651,23 @@ static uint32_t mldsa_sample_in_ball_step(mldsa_polynomial_t *c, uint32_t i, uin
 // for i = 256 - tau, ..., 255, draw a byte j until j <= i, then c[i] = c[j] and c[j] = +-1. It has
 // two secret-dependent features: the memory accesses at the indices j, and the number of bytes drawn.
 // Here:
-// - c[i] and c[j] are accessed by scanning the whole polynomial (mldsa_sample_in_ball_step);
+// - c[i] and c[j] are accessed through masks covering the whole polynomial (mldsa_sample_in_ball_step);
 // - a fixed number of bytes (two blocks of SHAKE256) is always processed. Each byte is used by the current
 //   index i if it is accepted, and i advances by a masked increment; once i has reached 256 the remaining
-//   bytes have no effect. A byte is accepted with a probability of at least 197/256: the probability that
-//   264 bytes do not provide the tau <= 60 accepted bytes is smaller than 2^-250, so that the fallback
-//   loop, which follows the standard, is never executed in practice.
-// The output is exactly the one of the standard.
+//   bytes have no effect.
+// A byte is accepted with a probability of at least 197/256: the probability that 264 bytes do not provide
+// the tau <= 60 accepted bytes is smaller than 2^-250. In that case the function returns FAILURE, and
+// SUCCESS otherwise: this status is computed without branch, and the caller decides what to do with it
+// (the signature treats it as a rejected attempt, the verification refuses the signature). There is
+// no secret-dependent branch at all in the function. When it returns SUCCESS, the output is exactly the
+// one of the standard.
 uint8_t mldsa_sample_in_ball(mldsa_polynomial_t *c, const uint8_t *seed, uint8_t seed_byte_size, uint8_t tau) {
     sha3_context_t context;
     uint8_t buffer[MLDSA_SAMPLE_IN_BALL_BYTE_SIZE];
+    uint64_t non_zero[4] = {0}, negative[4] = {0};
     uint64_t signs = 0;
     uint32_t i = N - tau;
+    int32_t is_non_zero, is_negative;
 
     sha3_init(&context, SHA3_SHAKE256_RATE);
     sha3_absorb(&context, seed, seed_byte_size);
@@ -643,30 +677,31 @@ uint8_t mldsa_sample_in_ball(mldsa_polynomial_t *c, const uint8_t *seed, uint8_t
     for (uint8_t n = 0; n < 8; ++n)
         signs |= (uint64_t) buffer[n] << (8u * n);
 
-    for (uint16_t n = 0; n < N; ++n)
-        c->coefficients[n] = 0;
-
     sha3_squeeze(&context, buffer, MLDSA_SAMPLE_IN_BALL_BYTE_SIZE);
     for (uint16_t n = 0; n < MLDSA_SAMPLE_IN_BALL_BYTE_SIZE; ++n)
-        i += mldsa_sample_in_ball_step(c, i, buffer[n], &signs);
+        i += mldsa_sample_in_ball_step(non_zero, negative, i, buffer[n], &signs);
 
-    // this loop is entered with a probability smaller than 2^-250
-    while (i < N) {
-        sha3_squeeze(&context, buffer, 1);
-        i += mldsa_sample_in_ball_step(c, i, buffer[0], &signs);
+    // from the two words of 256 bits to the coefficients: the positions are public here
+    for (uint16_t n = 0; n < N; ++n) {
+        is_non_zero = (int32_t) ((non_zero[n / 64u] >> (n % 64u)) & 1u);
+        is_negative = (int32_t) ((negative[n / 64u] >> (n % 64u)) & 1u);
+        c->coefficients[n] = is_non_zero - 2 * is_negative;
     }
 
     mldsa_secure_zero(&context, sizeof(context));
     mldsa_secure_zero(buffer, sizeof(buffer));
+    mldsa_secure_zero(non_zero, sizeof(non_zero));
+    mldsa_secure_zero(negative, sizeof(negative));
     mldsa_secure_zero(&signs, sizeof(signs));
-    return SUCCESS;
+    // SUCCESS if the tau positions have been drawn
+    return (uint8_t) utils_are_equal_uint32_t(i, N);
 }
 
 // NOT CONSTANT TIME: SampleInBall as it is written in FIPS 204 (algorithm 29) and in the reference
 // implementations. The index j, derived from the commitment hash, is used as a memory address (c[j] is read
 // and written): the cache reveals the positions of the non-zero coefficients of c. And the number of bytes
 // drawn from SHAKE256 (the loop "until j <= i") varies with the seed. Both leak information on the challenge
-// of a rejected signing attempt. Same output as mldsa_sample_in_ball
+// of a rejected signing attempt. Same output as mldsa_sample_in_ball (whenever the latter returns SUCCESS)
 uint8_t mldsa_sample_in_ball_not_constant_time(mldsa_polynomial_t *c, const uint8_t *seed, uint8_t seed_byte_size,
                                                uint8_t tau) {
     sha3_context_t context;
@@ -991,10 +1026,11 @@ static uint8_t mldsa_sign_mu(uint8_t *signature, const uint8_t *secret_key, cons
 
         // c~ = H(mu || w1Encode(w1)), c = SampleInBall(c~)
         mldsa_sign_hash_commitment(&state, mu, parameters);
-        mldsa_sample_in_ball(&state.c, state.challenge, parameters->challenge_byte_size, parameters->tau);
+        // in the (practically impossible) case where the sampling of c fails, the attempt is rejected
+        rejected = 1u ^ (uint32_t) mldsa_sample_in_ball(&state.c, state.challenge, parameters->challenge_byte_size,
+                                                        parameters->tau);
         mldsa_ntt(&state.c);
 
-        rejected = 0;
         // z = y + c * s1, rejected if ||z|| >= gamma1 - beta
         for (uint8_t j = 0; j < l; ++j) {
             mldsa_multiply(&state.t, &state.c, &state.s1[j]);
@@ -1247,7 +1283,8 @@ static uint8_t mldsa_verify_mu(const uint8_t *signature, const uint8_t *public_k
     }
 
     mldsa_expand_a(a, public_key, parameters);
-    mldsa_sample_in_ball(&c, challenge, parameters->challenge_byte_size, parameters->tau);
+    if (mldsa_sample_in_ball(&c, challenge, parameters->challenge_byte_size, parameters->tau) != SUCCESS)
+        return FAILURE;
     mldsa_ntt(&c);
 
     // w' = A * z - c * t1 * 2^d, and w1' = UseHint(h, w')

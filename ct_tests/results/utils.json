@@ -1,0 +1,1539 @@
+{
+ "module": "utils",
+ "gate_verdict": "PASS",
+ "gate_verdicts": {
+  "timecop": "PASS",
+  "binsec": "PASS"
+ },
+ "gate_reasons": [],
+ "targets": {
+  "constant_time_memcmp": {
+   "claim": {
+    "module": "utils",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "constant_time_memcmp(a, b, len);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.402)",
+      "[checkct:info] 1 visited path covering 32 instructions",
+      "[checkct:info] 36 / 36 control flow checks pass",
+      "[checkct:info] 72 / 72 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "utils_memcmp_not_constant_time": {
+   "claim": {
+    "module": "utils",
+    "expect": "leak",
+    "note": "",
+    "reason": "early exit at the first difference",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "utils_memcmp_not_constant_time(a, b, len);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at utils_memcmp_not_constant_time (utils.c:169)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "utils_memcmp_not_constant_time",
+       "file": "repo/src/utils/utils.c",
+       "line": 169,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fafd05 has control flow leak (0.361s)",
+      "[checkct:result] Program status is : insecure (0.534)",
+      "[checkct:info] 33 visited paths covering 35 instructions",
+      "[checkct:info] 100 / 101 control flow checks pass",
+      "[checkct:info] 202 / 202 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "utils_memcmp_not_constant_time",
+       "file": "/repo/src/utils/utils.c",
+       "line": 169,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fafd05 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "utils_value_barrier_uint32_t": {
+   "claim": {
+    "module": "utils",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "utils_value_barrier_uint32_t(a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.346)",
+      "[checkct:info] 1 visited path covering 16 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 9 / 9 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "utils_mask_uint32_t": {
+   "claim": {
+    "module": "utils",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "utils_mask_uint32_t(a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.352)",
+      "[checkct:info] 1 visited path covering 28 instructions",
+      "[checkct:info] 5 / 5 control flow checks pass",
+      "[checkct:info] 12 / 12 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "utils_mask_uint32_t_not_constant_time": {
+   "claim": {
+    "module": "utils",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "conditional expression on the secret",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "utils_mask_uint32_t_not_constant_time(a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.343)",
+      "[checkct:info] 1 visited path covering 16 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 8 / 8 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "insecure",
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at utils_mask_uint32_t_not_constant_time (utils.c:182)"
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fb0491 has control flow leak (0.329s)",
+      "[checkct:result] Program status is : insecure (0.339)",
+      "[checkct:info] 2 visited paths covering 22 instructions",
+      "[checkct:info] 5 / 6 control flow checks pass",
+      "[checkct:info] 18 / 18 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "utils_select_uint32_t": {
+   "claim": {
+    "module": "utils",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b",
+     "bit"
+    ],
+    "call": "utils_select_uint32_t(a, b, bit);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.391)",
+      "[checkct:info] 1 visited path covering 48 instructions",
+      "[checkct:info] 7 / 7 control flow checks pass",
+      "[checkct:info] 21 / 21 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "utils_select_uint32_t_not_constant_time": {
+   "claim": {
+    "module": "utils",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "branch on the secret bit",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b",
+     "bit"
+    ],
+    "call": "utils_select_uint32_t_not_constant_time(a, b, bit);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.364)",
+      "[checkct:info] 1 visited path covering 19 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 10 / 10 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "insecure",
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at utils_select_uint32_t_not_constant_time (utils.c:187)"
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fb04b6 has control flow leak (0.330s)",
+      "[checkct:result] Program status is : insecure (0.341)",
+      "[checkct:info] 2 visited paths covering 27 instructions",
+      "[checkct:info] 5 / 6 control flow checks pass",
+      "[checkct:info] 24 / 24 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "utils_is_zero_uint16_t": {
+   "claim": {
+    "module": "utils",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "utils_is_zero_uint16_t(a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.335)",
+      "[checkct:info] 1 visited path covering 25 instructions",
+      "[checkct:info] 19 / 19 control flow checks pass",
+      "[checkct:info] 8 / 8 memory access checks pass",
+      "[checkct:info] 32 / 32 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "utils_is_zero_uint16_t_not_constant_time": {
+   "claim": {
+    "module": "utils",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "comparison operator of the language: not guaranteed to be compiled without a branch",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "utils_is_zero_uint16_t_not_constant_time(a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.349)",
+      "[checkct:info] 1 visited path covering 16 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 8 / 8 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "secure",
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ]
+    },
+    "binsec": {
+     "status": "secure",
+     "capture": [
+      "[checkct:result] Program status is : secure (0.369)",
+      "[checkct:info] 1 visited path covering 21 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 12 / 12 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "utils_is_zero_uint32_t": {
+   "claim": {
+    "module": "utils",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "utils_is_zero_uint32_t(a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.375)",
+      "[checkct:info] 1 visited path covering 19 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 8 / 8 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "utils_is_zero_uint32_t_not_constant_time": {
+   "claim": {
+    "module": "utils",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "comparison operator of the language: not guaranteed to be compiled without a branch",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "utils_is_zero_uint32_t_not_constant_time(a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.357)",
+      "[checkct:info] 1 visited path covering 16 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 8 / 8 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "secure",
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ]
+    },
+    "binsec": {
+     "status": "secure",
+     "capture": [
+      "[checkct:result] Program status is : secure (0.339)",
+      "[checkct:info] 1 visited path covering 19 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 12 / 12 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "utils_are_equal_uint32_t": {
+   "claim": {
+    "module": "utils",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "utils_are_equal_uint32_t(a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.374)",
+      "[checkct:info] 1 visited path covering 25 instructions",
+      "[checkct:info] 4 / 4 control flow checks pass",
+      "[checkct:info] 10 / 10 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "utils_are_equal_uint32_t_not_constant_time": {
+   "claim": {
+    "module": "utils",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "comparison operator of the language: not guaranteed to be compiled without a branch",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "utils_are_equal_uint32_t_not_constant_time(a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.384)",
+      "[checkct:info] 1 visited path covering 17 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 9 / 9 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "secure",
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ]
+    },
+    "binsec": {
+     "status": "secure",
+     "capture": [
+      "[checkct:result] Program status is : secure (0.420)",
+      "[checkct:info] 1 visited path covering 23 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 15 / 15 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "utils_is_less_than_uint32_t": {
+   "claim": {
+    "module": "utils",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "utils_is_less_than_uint32_t(a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.505)",
+      "[checkct:info] 1 visited path covering 22 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 9 / 9 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "utils_is_less_than_uint32_t_not_constant_time": {
+   "claim": {
+    "module": "utils",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "comparison operator of the language: not guaranteed to be compiled without a branch",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "utils_is_less_than_uint32_t_not_constant_time(a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.439)",
+      "[checkct:info] 1 visited path covering 17 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 9 / 9 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "secure",
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ]
+    },
+    "binsec": {
+     "status": "secure",
+     "capture": [
+      "[checkct:result] Program status is : secure (0.384)",
+      "[checkct:info] 1 visited path covering 23 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 15 / 15 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "utils_is_greater_than_uint8_t": {
+   "claim": {
+    "module": "utils",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "utils_is_greater_than_uint8_t(a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.323)",
+      "[checkct:info] 1 visited path covering 21 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 9 / 9 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "utils_is_greater_than_uint8_t_not_constant_time": {
+   "claim": {
+    "module": "utils",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "comparison operator of the language: not guaranteed to be compiled without a branch",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "utils_is_greater_than_uint8_t_not_constant_time(a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.325)",
+      "[checkct:info] 1 visited path covering 17 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 9 / 9 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "secure",
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ]
+    },
+    "binsec": {
+     "status": "secure",
+     "capture": [
+      "[checkct:result] Program status is : secure (0.379)",
+      "[checkct:info] 1 visited path covering 27 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 15 / 15 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "utils_is_greater_than_uint16_t": {
+   "claim": {
+    "module": "utils",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "utils_is_greater_than_uint16_t(a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.328)",
+      "[checkct:info] 1 visited path covering 21 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 9 / 9 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "utils_is_greater_than_uint16_t_not_constant_time": {
+   "claim": {
+    "module": "utils",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "comparison operator of the language: not guaranteed to be compiled without a branch",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "utils_is_greater_than_uint16_t_not_constant_time(a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.308)",
+      "[checkct:info] 1 visited path covering 17 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 9 / 9 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "secure",
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ]
+    },
+    "binsec": {
+     "status": "secure",
+     "capture": [
+      "[checkct:result] Program status is : secure (0.337)",
+      "[checkct:info] 1 visited path covering 27 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 15 / 15 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "utils_constant_time_conditional_assignment": {
+   "claim": {
+    "module": "utils",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b",
+     "c"
+    ],
+    "call": "utils_constant_time_conditional_assignment(a, b, c, j);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.350)",
+      "[checkct:info] 1 visited path covering 23 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 11 / 11 memory access checks pass",
+      "[checkct:info] 2 / 2 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "utils_conditional_assignment": {
+   "claim": {
+    "module": "utils",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "branch on a bit of the secret",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b",
+     "c"
+    ],
+    "call": "utils_conditional_assignment(a, b, c, j);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.355)",
+      "[checkct:info] 1 visited path covering 23 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 11 / 11 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "insecure",
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at utils_conditional_assignment (utils.c:23)"
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fb0060 has control flow leak (0.492s)",
+      "[checkct:result] Program status is : insecure (0.504)",
+      "[checkct:info] 2 visited paths covering 42 instructions",
+      "[checkct:info] 5 / 6 control flow checks pass",
+      "[checkct:info] 30 / 30 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "utils_conditional_copy": {
+   "claim": {
+    "module": "utils",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b",
+     "bit"
+    ],
+    "call": "utils_conditional_copy(a, b, len, bit);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.375)",
+      "[checkct:info] 1 visited path covering 60 instructions",
+      "[checkct:info] 40 / 40 control flow checks pass",
+      "[checkct:info] 118 / 118 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "utils_conditional_copy_not_constant_time": {
+   "claim": {
+    "module": "utils",
+    "expect": "leak",
+    "note": "",
+    "reason": "branch on the secret bit",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b",
+     "bit"
+    ],
+    "call": "utils_conditional_copy_not_constant_time(a, b, len, bit);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at utils_conditional_copy_not_constant_time (utils.c:221)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "utils_conditional_copy_not_constant_time",
+       "file": "repo/src/utils/utils.c",
+       "line": 221,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fafdc6 has control flow leak (0.390s)",
+      "[checkct:result] Program status is : insecure (0.402)",
+      "[checkct:info] 2 visited paths covering 29 instructions",
+      "[checkct:info] 38 / 39 control flow checks pass",
+      "[checkct:info] 76 / 76 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "utils_conditional_copy_not_constant_time",
+       "file": "/repo/src/utils/utils.c",
+       "line": 221,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fafdc6 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "utils_conditional_swap": {
+   "claim": {
+    "module": "utils",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b",
+     "bit"
+    ],
+    "call": "utils_conditional_swap(a, b, len, bit);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.417)",
+      "[checkct:info] 1 visited path covering 64 instructions",
+      "[checkct:info] 40 / 40 control flow checks pass",
+      "[checkct:info] 182 / 182 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "utils_conditional_swap_not_constant_time": {
+   "claim": {
+    "module": "utils",
+    "expect": "leak",
+    "note": "",
+    "reason": "branch on the secret bit",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b",
+     "bit"
+    ],
+    "call": "utils_conditional_swap_not_constant_time(a, b, len, bit);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at utils_conditional_swap_not_constant_time (utils.c:231)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "utils_conditional_swap_not_constant_time",
+       "file": "repo/src/utils/utils.c",
+       "line": 231,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fafdf6 has control flow leak (0.311s)",
+      "[checkct:result] Program status is : insecure (0.324)",
+      "[checkct:info] 2 visited paths covering 31 instructions",
+      "[checkct:info] 38 / 39 control flow checks pass",
+      "[checkct:info] 140 / 140 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "utils_conditional_swap_not_constant_time",
+       "file": "/repo/src/utils/utils.c",
+       "line": 231,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fafdf6 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "utils_lookup_uint8_t": {
+   "claim": {
+    "module": "utils",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "idx"
+    ],
+    "call": "utils_lookup_uint8_t(table, table_len, idx);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.430)",
+      "[checkct:info] 1 visited path covering 65 instructions",
+      "[checkct:info] 1028 / 1028 control flow checks pass",
+      "[checkct:info] 1299 / 1299 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "utils_lookup_uint8_t_not_constant_time": {
+   "claim": {
+    "module": "utils",
+    "expect": "leak",
+    "note": "",
+    "reason": "secret index used as an address",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "idx"
+    ],
+    "call": "utils_lookup_uint8_t_not_constant_time(table, table_len, idx);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at utils_lookup_uint8_t_not_constant_time (utils.c:244)"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "utils_lookup_uint8_t_not_constant_time",
+       "file": "repo/src/utils/utils.c",
+       "line": 244,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fafe37 has memory access leak (0.323s)",
+      "[checkct:result] Program status is : insecure (0.334)",
+      "[checkct:info] 1 visited path covering 18 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 9 / 10 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "utils_lookup_uint8_t_not_constant_time",
+       "file": "/repo/src/utils/utils.c",
+       "line": 244,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fafe37 has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "utils_secure_zero": {
+   "claim": {
+    "module": "utils",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "utils_secure_zero(a, len);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.326)",
+      "[checkct:info] 1 visited path covering 32 instructions",
+      "[checkct:info] 21 / 21 control flow checks pass",
+      "[checkct:info] 40 / 40 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "utils_zero_not_secure": {
+   "claim": {
+    "module": "utils",
+    "expect": "ct",
+    "note": "The weakness of this function is not its execution time: the compiler may remove it. Both tools are expected to report it as secure.",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "utils_zero_not_secure(a, len);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.390)",
+      "[checkct:info] 1 visited path covering 98 instructions",
+      "[checkct:info] 7 / 7 control flow checks pass",
+      "[checkct:info] 17 / 17 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  }
+ }
+}

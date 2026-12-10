@@ -251,6 +251,24 @@ Tools:
 	          \url{https://github.com/agl/ctgrind}.
 	          The first tool, and still a popular one:
 	          it uses Valgrind to detect the branches and the memory accesses which depend on secret data.
+	\item \textit{Timecop}
+	          \cite{timecop}
+	          \url{https://www.post-apocalyptic-crypto.org/timecop/}.
+	          The approach of ctgrind, packaged for the SUPERCOP benchmarking suite.
+	\item \textit{Binsec}
+	          \cite{daniel2020binsec,daniel2023binsec}
+	          \url{https://github.com/binsec/binsec}.
+	          A symbolic execution of the binary, which proves that no instruction leaks, or gives a counterexample.
+	\item \textit{RTLF}
+	          \cite{dunsche2024rtlf}
+	          \url{https://github.com/tls-attacker/RTLF}.
+	          A statistical test on timing measurements, with a bound on the rate of false alarms.
+	\item \textit{Systematic Timing Leakage Analysis of NIST PQDSS Candidates: Tooling and Lessons Learned}
+	          \cite{adjonyo2025systematic}
+	          \url{https://arxiv.org/abs/2509.04010}.
+	          A toolchain~\cite{cttoolchain} which automates Timecop, Binsec, dudect and RTLF,
+	          and its application to the post-quantum signature schemes submitted to NIST.
+	          This toolchain is used in \autoref{sec:toolchain} to test every implementation of this book.
 	\item \textit{Constant-timeness verification tools}
 	          \cite{cttools}
 	          \url{https://crocs-muni.github.io/ct-tools}.
@@ -337,5 +355,7 @@ HQC, BIKE and Classic McEliece.
 \autoref{part:verification} contains \autoref{sec:verification},
 which explains how to check that a piece of code,
 once compiled, is still constant time,
+and which reports the results of Timecop and Binsec on every implementation of the library,
 and \autoref{sec:practices}, which collects the good practices of the book in a checklist.
-The appendix lists all the pairs of functions of the library.
+The first appendix lists all the pairs of functions of the library;
+the second one (\autoref{sec:evidence}) gives the output of the two tools for each of them.

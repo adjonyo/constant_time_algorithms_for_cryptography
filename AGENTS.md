@@ -35,6 +35,7 @@ The book is a good-practice guide: each algorithm is shown as a variable-time ve
 - Every pair has a test (`test_<module>_..._pair`) comparing the two, exhaustively when the domain is small, and on valid and invalid inputs for decapsulation/signing.
 - Functions whose obvious implementation is already constant time (XOR, NTT, hashing, all of `slhdsa`) or that act on public data have no sibling.
 - Variable-time functions may only be called by other variable-time functions, tests and examples.
+- Every implementation, constant time or not, is a target of the Timecop/Binsec tests in `ct_tests/` (see `ct_tests/README.md`): after adding or changing a function, add or update its target in `ct_tests/targets/<module>.py`, run `./ct_tests/run.sh <module>` (needs Docker, the image `ct-fuzzing-toolchain:dev` and a checkout of the toolchain in `../adjonyok-project`), then `python3 ct_tests/make_evidence.py`.
 - After adding or changing a pair, run `python3 book/make_catalogue.py` (regenerates the appendix `book/catalogue.tex` from the `NOT CONSTANT TIME` comments) and update the paired listings in the book (`style=notct` then `style=ct`).
 
 ## Architecture
@@ -48,7 +49,7 @@ Building-block modules under `src/`: `utils`, `binary_field` (GF(2^23) arithmeti
 - `create_main.py` picks up `.DS_Store` files via `file(GLOB)`, creating phantom menu entries. Not harmful but noisy.
 - Some `test_*` functions return `int` instead of `int8_t` — inconsistency in `tests/utils/test_utils.h`.
 - Functions that are intentionally variable-time carry the suffix `_not_constant_time`; `binary_field_set_to_primitive_element` is still marked TODO.
-- The row-reduction routines index the matrix with the current pivot row, which depends on the matrix content (documented in the book, remark in the Gaussian elimination section).
+- The row-reduction routines share one constant-time core (`binary_vector_space_eliminate`) which reads and writes the pivot row with full scans; do not reintroduce a direct `matrix[row]` access (Timecop and Binsec report it).
 - The scheme modules take all randomness as explicit arguments (seeds, messages, random bytes); the library has no secure random generator.
 - Official test vectors are embedded in the test files (ML-KEM's are in `tests/mlkem/mlkem_vectors.inc`, a `.inc` so that `create_main.py` does not scan it).
 - Benchmarks use `clock()` — only meaningful for CPU time, not wall time.

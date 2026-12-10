@@ -494,10 +494,10 @@ uint8_t fndsa_round_and_check_norm(int16_t s2[FNDSA_DEGREE], const uint16_t c[FN
         s2[i] = (int16_t) s2_coefficient;
         norm += (uint64_t) (s1_coefficient * s1_coefficient) + (uint64_t) (s2_coefficient * s2_coefficient);
     }
-    // only the accept bit of the attempt is revealed
-    if (out_of_range == 0 && norm <= FNDSA_NORM_BOUND)
-        return SUCCESS;
-    return FAILURE;
+    // norm < 2^41: FNDSA_NORM_BOUND - norm is negative (bit 63 set) if and only if the norm is too large.
+    // The result is computed without branch; only this accept bit of the attempt is revealed, by the caller.
+    out_of_range |= ((uint64_t) FNDSA_NORM_BOUND - norm) >> 63u;
+    return (uint8_t) (1u ^ (uint32_t) ((out_of_range | (0u - out_of_range)) >> 63u));
 }
 
 // NOT CONSTANT TIME: return at the first coefficient which is out of range and as soon as the partial squared norm

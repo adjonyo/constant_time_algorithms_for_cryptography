@@ -156,3 +156,6 @@ TSWLatexianTemp*
 *.lpz
 *.xwm
 .pdf
+
+# Python caches
+__pycache__/

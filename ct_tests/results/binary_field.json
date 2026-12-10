@@ -1,0 +1,1747 @@
+{
+ "module": "binary_field",
+ "gate_verdict": "PASS",
+ "gate_verdicts": {
+  "timecop": "PASS",
+  "binsec": "PASS"
+ },
+ "gate_reasons": [],
+ "targets": {
+  "binary_field_is_zero": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_is_zero(a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.192)",
+      "[checkct:info] 1 visited path covering 32 instructions",
+      "[checkct:info] 20 / 20 control flow checks pass",
+      "[checkct:info] 12 / 12 memory access checks pass",
+      "[checkct:info] 32 / 32 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_is_zero_not_constant_time": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "leak",
+    "note": "",
+    "reason": "early exit at the first nonzero word",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_is_zero_not_constant_time(a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_field_is_zero_not_constant_time (binary_field.c:955)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_is_zero_not_constant_time",
+       "file": "repo/src/binary_field/binary_field.c",
+       "line": 955,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f91b58 has control flow leak (0.161s)",
+      "[checkct:result] Program status is : insecure (0.166)",
+      "[checkct:info] 2 visited paths covering 25 instructions",
+      "[checkct:info] 6 / 7 control flow checks pass",
+      "[checkct:info] 15 / 15 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_is_zero_not_constant_time",
+       "file": "/repo/src/binary_field/binary_field.c",
+       "line": 955,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f91b58 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_field_are_equal": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_binary_field_are_equal(a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.185)",
+      "[checkct:info] 1 visited path covering 38 instructions",
+      "[checkct:info] 20 / 20 control flow checks pass",
+      "[checkct:info] 16 / 16 memory access checks pass",
+      "[checkct:info] 32 / 32 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_are_equal_not_constant_time": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "leak",
+    "note": "",
+    "reason": "the operator && does not evaluate its second operand",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_binary_field_are_equal_not_constant_time(a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_field_are_equal_not_constant_time (binary_field.c:964)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_are_equal_not_constant_time",
+       "file": "repo/src/binary_field/binary_field.c",
+       "line": 964,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f91b7c has control flow leak (0.184s)",
+      "[checkct:result] Program status is : insecure (0.192)",
+      "[checkct:info] 2 visited paths covering 29 instructions",
+      "[checkct:info] 6 / 7 control flow checks pass",
+      "[checkct:info] 19 / 19 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_are_equal_not_constant_time",
+       "file": "/repo/src/binary_field/binary_field.c",
+       "line": 964,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f91b7c has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_field_set_mask": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "bit"
+    ],
+    "call": "ctw_binary_field_set_mask(c, bit);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.159)",
+      "[checkct:info] 1 visited path covering 26 instructions",
+      "[checkct:info] 4 / 4 control flow checks pass",
+      "[checkct:info] 10 / 10 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_compute_mask": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_compute_mask(c, a, bit_position);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.211)",
+      "[checkct:info] 1 visited path covering 35 instructions",
+      "[checkct:info] 4 / 4 control flow checks pass",
+      "[checkct:info] 14 / 14 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_compute_mask_inverse": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_compute_mask_inverse(c, a, bit_position);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.195)",
+      "[checkct:info] 1 visited path covering 35 instructions",
+      "[checkct:info] 4 / 4 control flow checks pass",
+      "[checkct:info] 14 / 14 memory access checks pass",
+      "[checkct:info] 2 / 2 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_ith_coefficient": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_ith_coefficient(a, bit_position);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.173)",
+      "[checkct:info] 1 visited path covering 28 instructions",
+      "[checkct:info] 4 / 4 control flow checks pass",
+      "[checkct:info] 12 / 12 memory access checks pass",
+      "[checkct:info] 2 / 2 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_conditional_assignment": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "c",
+     "a",
+     "b"
+    ],
+    "call": "ctw_binary_field_conditional_assignment(c, a, b, bit_position);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.212)",
+      "[checkct:info] 1 visited path covering 93 instructions",
+      "[checkct:info] 11 / 11 control flow checks pass",
+      "[checkct:info] 45 / 45 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_conditional_assignment_not_constant_time": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "leak",
+    "note": "",
+    "reason": "branch on a bit of the secret",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "c",
+     "a",
+     "b"
+    ],
+    "call": "ctw_binary_field_conditional_assignment_not_constant_time(c, a, b, bit_position);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_field_conditional_assignment_not_constant_time (binary_field.c:972)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_conditional_assignment_not_constant_time",
+       "file": "repo/src/binary_field/binary_field.c",
+       "line": 972,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f91bad has control flow leak (0.201s)",
+      "[checkct:result] Program status is : insecure (0.222)",
+      "[checkct:info] 2 visited paths covering 68 instructions",
+      "[checkct:info] 10 / 11 control flow checks pass",
+      "[checkct:info] 34 / 34 memory access checks pass",
+      "[checkct:info] 2 / 2 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_conditional_assignment_not_constant_time",
+       "file": "/repo/src/binary_field/binary_field.c",
+       "line": 972,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f91bad has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_field_and": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_binary_field_and(c, a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.157)",
+      "[checkct:info] 1 visited path covering 27 instructions",
+      "[checkct:info] 4 / 4 control flow checks pass",
+      "[checkct:info] 15 / 15 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_add": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_binary_field_add(c, a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.197)",
+      "[checkct:info] 1 visited path covering 27 instructions",
+      "[checkct:info] 4 / 4 control flow checks pass",
+      "[checkct:info] 15 / 15 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_carryless_multiplication_schoolbook": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_binary_field_carryless_multiplication_schoolbook(c, a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.295)",
+      "[checkct:info] 1 visited path covering 128 instructions",
+      "[checkct:info] 65 / 65 control flow checks pass",
+      "[checkct:info] 196 / 196 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_carryless_multiplication_schoolbook_not_constant_time": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "branch on each bit of an operand: the optimising compiler replaces it with a conditional move",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_binary_field_carryless_multiplication_schoolbook_not_constant_time(c, a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.170)",
+      "[checkct:info] 1 visited path covering 37 instructions",
+      "[checkct:info] 27 / 27 control flow checks pass",
+      "[checkct:info] 15 / 15 memory access checks pass",
+      "[checkct:info] 46 / 46 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "insecure",
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_field_carryless_multiplication_schoolbook_not_constant_time (binary_field.c:988)"
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f89149 has control flow leak (0.141s)",
+      "[checkct:result] Program status is : insecure (300.118)",
+      "[checkct:info] 315408 visited paths covering 112 instructions",
+      "[checkct:info] 1577059 / 1577060 control flow checks pass",
+      "[checkct:info] 10093238 / 10093238 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ]
+    }
+   }
+  },
+  "binary_field_carryless_multiplication_karatsuba": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_binary_field_carryless_multiplication_karatsuba(c, a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.271)",
+      "[checkct:info] 1 visited path covering 142 instructions",
+      "[checkct:info] 48 / 48 control flow checks pass",
+      "[checkct:info] 153 / 153 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_red": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_red(c, a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.208)",
+      "[checkct:info] 1 visited path covering 50 instructions",
+      "[checkct:info] 4 / 4 control flow checks pass",
+      "[checkct:info] 16 / 16 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_red_not_constant_time": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "leak",
+    "note": "",
+    "reason": "branch on each coefficient of degree 23 or more",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_red_not_constant_time(c, a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_field_red_not_constant_time (binary_field.c:1007)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_red_not_constant_time",
+       "file": "repo/src/binary_field/binary_field.c",
+       "line": 1007,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 12 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f91c3c has control flow leak (0.171s)",
+      "[checkct:result] Program status is : insecure (300.190)",
+      "[checkct:info] 212536 visited paths covering 37 instructions",
+      "[checkct:info] 850195 / 850196 control flow checks pass",
+      "[checkct:info] 850153 / 850153 memory access checks pass",
+      "[checkct:info] 425134 / 425134 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_red_not_constant_time",
+       "file": "/repo/src/binary_field/binary_field.c",
+       "line": 1007,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f91c3c has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_field_mul": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_binary_field_mul(c, a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.328)",
+      "[checkct:info] 1 visited path covering 199 instructions",
+      "[checkct:info] 53 / 53 control flow checks pass",
+      "[checkct:info] 172 / 172 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_mul_not_constant_time": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "leak",
+    "note": "",
+    "reason": "variable-time multiplication and reduction",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_binary_field_mul_not_constant_time(c, a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_field_red_not_constant_time (binary_field.c:1007)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_red_not_constant_time",
+       "file": "repo/src/binary_field/binary_field.c",
+       "line": 1007,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 18 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f91c3c has control flow leak (0.215s)",
+      "[checkct:result] Program status is : insecure (300.185)",
+      "[checkct:info] 36868 visited paths covering 81 instructions",
+      "[checkct:info] 221291 / 221292 control flow checks pass",
+      "[checkct:info] 331834 / 331834 memory access checks pass",
+      "[checkct:info] 73856 / 73856 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_red_not_constant_time",
+       "file": "/repo/src/binary_field/binary_field.c",
+       "line": 1007,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f91c3c has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_field_mul_generator": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_mul_generator(c, a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.306)",
+      "[checkct:info] 1 visited path covering 215 instructions",
+      "[checkct:info] 56 / 56 control flow checks pass",
+      "[checkct:info] 178 / 178 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_carryless_squaring": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_carryless_squaring(c, a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.203)",
+      "[checkct:info] 1 visited path covering 66 instructions",
+      "[checkct:info] 4 / 4 control flow checks pass",
+      "[checkct:info] 13 / 13 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_carryless_squaring_not_constant_time": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "leak",
+    "note": "",
+    "reason": "table indexed by the bytes of the secret",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_carryless_squaring_not_constant_time(c, a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 3 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at binary_field_carryless_squaring_not_constant_time (binary_field.c:1064)"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "binary_field_carryless_squaring_not_constant_time",
+       "file": "repo/src/binary_field/binary_field.c",
+       "line": 1064,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f91cde has memory access leak (0.184s)",
+      "[checkct:result] Instruction 0x7ffff7f91ce9 has memory access leak (0.187s)",
+      "[checkct:result] Instruction 0x7ffff7f91ced has memory access leak (0.188s)",
+      "[checkct:result] Program status is : insecure (0.197)",
+      "[checkct:info] 1 visited path covering 41 instructions",
+      "[checkct:info] 4 / 4 control flow checks pass",
+      "[checkct:info] 16 / 19 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "binary_field_carryless_squaring_not_constant_time",
+       "file": "/repo/src/binary_field/binary_field.c",
+       "line": 1064,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f91cde has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_field_sqr": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_sqr(c, a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.225)",
+      "[checkct:info] 1 visited path covering 123 instructions",
+      "[checkct:info] 9 / 9 control flow checks pass",
+      "[checkct:info] 32 / 32 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_sqr_not_constant_time": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "leak",
+    "note": "Timecop reports the secret-indexed lookup only: Valgrind considers a value read from initialised memory as defined, even when the address was secret, so that the taint is lost after the lookup and the branches of the reduction which follows are not reported. Binsec reports both.",
+    "reason": "table indexed by the bytes of the secret, variable-time reduction",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_sqr_not_constant_time(c, a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 3 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at binary_field_carryless_squaring_not_constant_time (binary_field.c:1064)"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "binary_field_carryless_squaring_not_constant_time",
+       "file": "repo/src/binary_field/binary_field.c",
+       "line": 1064,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 5 pending paths (-sse-timeout)",
+      "Exploration incomplete: 1 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f91cde has memory access leak (0.198s)",
+      "[checkct:result] Instruction 0x7ffff7f91ce9 has memory access leak (0.199s)",
+      "[checkct:result] Instruction 0x7ffff7f91c3c has control flow leak (2.132s)",
+      "[checkct:result] Program status is : insecure (300.188)",
+      "[checkct:info] 415 visited paths covering 85 instructions",
+      "[checkct:info] 3373 / 3374 control flow checks pass",
+      "[checkct:info] 3758 / 3761 memory access checks pass",
+      "[checkct:info] 2550 / 2550 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "binary_field_carryless_squaring_not_constant_time",
+       "file": "/repo/src/binary_field/binary_field.c",
+       "line": 1064,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f91cde has memory access leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_red_not_constant_time",
+       "file": "/repo/src/binary_field/binary_field.c",
+       "line": 1007,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f91c3c has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_field_square_multiply": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "d"
+    ],
+    "call": "ctw_binary_field_square_multiply(c, a, d);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.431)",
+      "[checkct:info] 1 visited path covering 351 instructions",
+      "[checkct:info] 1427 / 1427 control flow checks pass",
+      "[checkct:info] 4625 / 4625 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_square_multiply_not_constant_time": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "leak",
+    "note": "",
+    "reason": "branch on each bit of the secret exponent",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "d"
+    ],
+    "call": "ctw_binary_field_square_multiply_not_constant_time(c, a, d);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_field_square_multiply_not_constant_time (binary_field.c:1092)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_square_multiply_not_constant_time",
+       "file": "repo/src/binary_field/binary_field.c",
+       "line": 1092,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 15 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f91ded has control flow leak (0.171s)",
+      "[checkct:result] Program status is : insecure (300.158)",
+      "[checkct:info] 96864 visited paths covering 347 instructions",
+      "[checkct:info] 6974999 / 6975000 control flow checks pass",
+      "[checkct:info] 22378147 / 22378147 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_square_multiply_not_constant_time",
+       "file": "/repo/src/binary_field/binary_field.c",
+       "line": 1092,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f91ded has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_field_ac_inv": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_ac_inv(c, a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.309)",
+      "[checkct:info] 1 visited path covering 418 instructions",
+      "[checkct:info] 479 / 479 control flow checks pass",
+      "[checkct:info] 1566 / 1566 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_exponentiation_inv": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_exponentiation_inv(c, a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.359)",
+      "[checkct:info] 1 visited path covering 359 instructions",
+      "[checkct:info] 1429 / 1429 control flow checks pass",
+      "[checkct:info] 4627 / 4627 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_exponentiation_inv_not_constant_time": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "The exponent 2^23 - 2 of this exponentiation is a public constant: the branches on its bits do not depend on a secret, and both tools are expected to report the function as secure.",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_exponentiation_inv_not_constant_time(c, a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.328)",
+      "[checkct:info] 1 visited path covering 355 instructions",
+      "[checkct:info] 1351 / 1351 control flow checks pass",
+      "[checkct:info] 4274 / 4274 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_gcd_inv": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_gcd_inv(c, a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.273)",
+      "[checkct:info] 1 visited path covering 111 instructions",
+      "[checkct:info] 141 / 141 control flow checks pass",
+      "[checkct:info] 113 / 113 memory access checks pass",
+      "[checkct:info] 46 / 46 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_gcd_inv_not_constant_time": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "leak",
+    "note": "",
+    "reason": "extended Euclidean algorithm: loop count, branches and shift amounts depend on the input",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_gcd_inv_not_constant_time(c, a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 9 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_field_gcd_inv_not_constant_time (binary_field.c:1146)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_field_gcd_inv_not_constant_time (binary_field.c:1150)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_field_word_degree (binary_field.c:1128)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_gcd_inv_not_constant_time",
+       "file": "repo/src/binary_field/binary_field.c",
+       "line": 1146,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_gcd_inv_not_constant_time",
+       "file": "repo/src/binary_field/binary_field.c",
+       "line": 1150,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_word_degree",
+       "file": "repo/src/binary_field/binary_field.c",
+       "line": 1128,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 5 pending paths (-sse-timeout)",
+      "Exploration incomplete: 2 paths have reached the maximal depth and have been cut (-sse-depth)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f91ed5 has control flow leak (0.192s)",
+      "[checkct:result] Instruction 0x7ffff7f91ee6 has control flow leak (0.196s)",
+      "[checkct:result] Instruction 0x7ffff7f91f1a has control flow leak (0.200s)",
+      "[checkct:result] Instruction 0x7ffff7f91f59 has control flow leak (0.212s)",
+      "              - 2 paths have reached the maximal depth and have been cut (-sse-depth)",
+      "[checkct:result] Program status is : insecure (300.157)",
+      "[checkct:info] 2 visited paths covering 108 instructions",
+      "[checkct:info] 334968 / 334972 control flow checks pass",
+      "[checkct:info] 24 / 24 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:",
+      "                  - 2 paths have reached the maximal depth and have been cut (-sse-depth)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_gcd_inv_not_constant_time",
+       "file": "/repo/src/binary_field/binary_field.c",
+       "line": 1146,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f91ed5 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_gcd_inv_not_constant_time",
+       "file": "/repo/src/binary_field/binary_field.c",
+       "line": 1150,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f91ee6 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_word_degree",
+       "file": "/repo/src/binary_field/binary_field.c",
+       "line": 1128,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f91f1a has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_field_deg": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_deg(a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.151)",
+      "[checkct:info] 1 visited path covering 72 instructions",
+      "[checkct:info] 75 / 75 control flow checks pass",
+      "[checkct:info] 118 / 118 memory access checks pass",
+      "[checkct:info] 46 / 46 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_field_deg_not_constant_time": {
+   "claim": {
+    "module": "binary_field",
+    "expect": "leak",
+    "note": "",
+    "reason": "the scan stops at the first nonzero coefficient",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_binary_field_deg_not_constant_time(a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_field_deg_not_constant_time (binary_field.c:1116)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_deg_not_constant_time",
+       "file": "repo/src/binary_field/binary_field.c",
+       "line": 1116,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f91ea1 has control flow leak (0.253s)",
+      "[checkct:result] Program status is : insecure (0.326)",
+      "[checkct:info] 24 visited paths covering 63 instructions",
+      "[checkct:info] 167 / 168 control flow checks pass",
+      "[checkct:info] 369 / 369 memory access checks pass",
+      "[checkct:info] 46 / 46 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_field_deg_not_constant_time",
+       "file": "/repo/src/binary_field/binary_field.c",
+       "line": 1116,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f91ea1 has control flow leak"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

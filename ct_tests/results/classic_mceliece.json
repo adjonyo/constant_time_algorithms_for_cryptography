@@ -1,0 +1,2272 @@
+{
+ "module": "classic_mceliece",
+ "gate_verdict": "PASS",
+ "gate_verdicts": {
+  "timecop": "PASS",
+  "binsec": "PASS"
+ },
+ "gate_reasons": [],
+ "targets": {
+  "classic_mceliece_gf_multiply": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "classic_mceliece_gf_multiply(a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.284)",
+      "[checkct:info] 1 visited path covering 46 instructions",
+      "[checkct:info] 15 / 15 control flow checks pass",
+      "[checkct:info] 9 / 9 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "classic_mceliece_gf_multiply_not_constant_time": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "branch on each bit of b, and on the bit of the product which is reduced: the compiler turns these short branches into conditional moves or masks",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "classic_mceliece_gf_multiply_not_constant_time(a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.244)",
+      "[checkct:info] 1 visited path covering 32 instructions",
+      "[checkct:info] 15 / 15 control flow checks pass",
+      "[checkct:info] 9 / 9 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "insecure",
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_gf_multiply_not_constant_time (classic_mceliece.c:914)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_gf_multiply_not_constant_time (classic_mceliece.c:912)"
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f0ebd0 has control flow leak (0.120s)",
+      "[checkct:result] Instruction 0x7ffff7f0ebb5 has control flow leak (0.121s)",
+      "[checkct:result] Program status is : insecure (300.117)",
+      "[checkct:info] 125020 visited paths covering 49 instructions",
+      "[checkct:info] 479253 / 479255 control flow checks pass",
+      "[checkct:info] 2563005 / 2563005 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ]
+    }
+   }
+  },
+  "classic_mceliece_gf_square": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "classic_mceliece_gf_square(a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.192)",
+      "[checkct:info] 1 visited path covering 44 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 8 / 8 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "classic_mceliece_gf_inverse": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "classic_mceliece_gf_inverse(a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.359)",
+      "[checkct:info] 1 visited path covering 129 instructions",
+      "[checkct:info] 98 / 98 control flow checks pass",
+      "[checkct:info] 62 / 62 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "classic_mceliece_gf_inverse_not_constant_time": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "leak",
+    "note": "",
+    "reason": "extended Euclidean algorithm: the loops and branches depend on the degrees of the remainders",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "classic_mceliece_gf_inverse_not_constant_time(a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 7 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_gf_inverse_not_constant_time (classic_mceliece.c:939)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_gf_inverse_not_constant_time (classic_mceliece.c:941)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_degree_not_constant_time (classic_mceliece.c:924)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_gf_inverse_not_constant_time (classic_mceliece.c:943)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 939,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 941,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_degree_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 924,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 943,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 13 pending paths (-sse-timeout)",
+      "Exploration incomplete: 1 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f158b7 has control flow leak (0.276s)",
+      "[checkct:result] Instruction 0x7ffff7f158d7 has control flow leak (0.279s)",
+      "[checkct:result] Instruction 0x7ffff7f15926 has control flow leak (0.286s)",
+      "[checkct:result] Instruction 0x7ffff7f15956 has control flow leak (0.293s)",
+      "... 5 leaking instruction(s) reported in total",
+      "[checkct:result] Program status is : insecure (300.211)",
+      "[checkct:info] 335 visited paths covering 76 instructions",
+      "[checkct:info] 1538 / 1543 control flow checks pass",
+      "[checkct:info] 1010 / 1010 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "/repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 939,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f158b7 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "/repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 941,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f158d7 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "/repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 943,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f15926 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "classic_mceliece_extension_multiply": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "classic_mceliece_extension_multiply(out, a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.399)",
+      "[checkct:info] 1 visited path covering 158 instructions",
+      "[checkct:info] 62616 / 62616 control flow checks pass",
+      "[checkct:info] 29665 / 29665 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "classic_mceliece_polynomial_evaluate": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "f",
+     "a"
+    ],
+    "call": "classic_mceliece_polynomial_evaluate(f, a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.221)",
+      "[checkct:info] 1 visited path covering 69 instructions",
+      "[checkct:info] 963 / 963 control flow checks pass",
+      "[checkct:info] 271 / 271 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "classic_mceliece_sort": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "values"
+    ],
+    "call": "classic_mceliece_sort(values, len);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.275)",
+      "[checkct:info] 1 visited path covering 89 instructions",
+      "[checkct:info] 2219 / 2219 control flow checks pass",
+      "[checkct:info] 2190 / 2190 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "classic_mceliece_sort_not_constant_time": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "leak",
+    "note": "",
+    "reason": "insertion sort: the inner loop stops according to a comparison of secret values",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "values"
+    ],
+    "call": "classic_mceliece_sort_not_constant_time(values, len);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_sort_not_constant_time (classic_mceliece.c:974)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_sort_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 974,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 63 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f15ae6 has control flow leak (0.196s)",
+      "[checkct:result] Program status is : insecure (300.223)",
+      "[checkct:info] 727 visited paths covering 40 instructions",
+      "[checkct:info] 2983 / 2984 control flow checks pass",
+      "[checkct:info] 4577 / 4577 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_sort_not_constant_time",
+       "file": "/repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 974,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f15ae6 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "classic_mceliece_control_bits": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "The secret permutation is built in the wrapper from secret random bytes with classic_mceliece_field_ordering. Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "rnd"
+    ],
+    "call": "ctw_classic_mceliece_control_bits(cbits, rnd);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (3.045)",
+     "[checkct:info] 0 visited path covering 296 instructions",
+     "[checkct:info] 123517 / 123517 control flow checks pass",
+     "[checkct:info] 142132 / 142132 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "classic_mceliece_control_bits_not_constant_time": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "leak",
+    "note": "Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth)",
+    "reason": "the values of the secret permutation are used as array indices",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "rnd"
+    ],
+    "call": "ctw_classic_mceliece_control_bits_not_constant_time(cbits, rnd);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 9 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at classic_mceliece_compose_inverse (classic_mceliece.c:220)"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "classic_mceliece_compose_inverse",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 220,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (3.675)",
+     "[checkct:info] 0 visited path covering 296 instructions",
+     "[checkct:info] 123517 / 123517 control flow checks pass",
+     "[checkct:info] 142132 / 142132 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "classic_mceliece_apply_control_bits": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "values",
+     "cbits"
+    ],
+    "call": "classic_mceliece_apply_control_bits(values, cbits);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (6.555)",
+      "[checkct:info] 1 visited path covering 77 instructions",
+      "[checkct:info] 55319 / 55319 control flow checks pass",
+      "[checkct:info] 282643 / 282643 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "classic_mceliece_apply_control_bits_not_constant_time": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "leak",
+    "note": "",
+    "reason": "branch on each control bit",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "values",
+     "cbits"
+    ],
+    "call": "classic_mceliece_apply_control_bits_not_constant_time(values, cbits);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_apply_control_bits_not_constant_time (classic_mceliece.c:999)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_apply_control_bits_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 999,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 7189 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f15b73 has control flow leak (0.247s)",
+      "[checkct:result] Program status is : insecure (300.281)",
+      "[checkct:info] 0 visited path covering 66 instructions",
+      "[checkct:info] 10906 / 10907 control flow checks pass",
+      "[checkct:info] 35950 / 35950 memory access checks pass",
+      "[checkct:info] 14378 / 14378 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_apply_control_bits_not_constant_time",
+       "file": "/repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 999,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f15b73 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "classic_mceliece_support": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "cbits"
+    ],
+    "call": "classic_mceliece_support(alpha, cbits);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.578)",
+     "[checkct:info] 0 visited path covering 114 instructions",
+     "[checkct:info] 78284 / 78284 control flow checks pass",
+     "[checkct:info] 129708 / 129708 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "classic_mceliece_support_not_constant_time": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "leak",
+    "note": "",
+    "reason": "branch on each control bit",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "cbits"
+    ],
+    "call": "classic_mceliece_support_not_constant_time(alpha, cbits);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_apply_control_bits_not_constant_time (classic_mceliece.c:999)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_apply_control_bits_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 999,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 8264 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f15b73 has control flow leak (0.940s)",
+      "[checkct:result] Program status is : insecure (300.169)",
+      "[checkct:info] 0 visited path covering 107 instructions",
+      "[checkct:info] 65361 / 65362 control flow checks pass",
+      "[checkct:info] 45431 / 45431 memory access checks pass",
+      "[checkct:info] 16528 / 16528 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_apply_control_bits_not_constant_time",
+       "file": "/repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 999,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f15b73 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "classic_mceliece_irreducible": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "rnd"
+    ],
+    "call": "classic_mceliece_irreducible(g, rnd);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (1.398)",
+     "[checkct:info] 0 visited path covering 232 instructions",
+     "[checkct:info] 92170 / 92170 control flow checks pass",
+     "[checkct:info] 43543 / 43543 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "classic_mceliece_irreducible_not_constant_time": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "leak",
+    "note": "Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth)",
+    "reason": "pivot search, early exit and skipped rows in the Gaussian elimination",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "rnd"
+    ],
+    "call": "classic_mceliece_irreducible_not_constant_time(g, rnd);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 9 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_irreducible_not_constant_time (classic_mceliece.c:1044)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_gf_inverse_not_constant_time (classic_mceliece.c:939)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_gf_inverse_not_constant_time (classic_mceliece.c:941)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_degree_not_constant_time (classic_mceliece.c:924)",
+      "  ... and 2 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_irreducible_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1044,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 939,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 941,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_degree_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 924,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 943,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_irreducible_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1057,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (1.382)",
+     "[checkct:info] 0 visited path covering 263 instructions",
+     "[checkct:info] 92170 / 92170 control flow checks pass",
+     "[checkct:info] 43543 / 43543 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "classic_mceliece_field_ordering": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "rnd"
+    ],
+    "call": "classic_mceliece_field_ordering(pi, rnd);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (3.685)",
+     "[checkct:info] 0 visited path covering 279 instructions",
+     "[checkct:info] 123520 / 123520 control flow checks pass",
+     "[checkct:info] 142122 / 142122 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "classic_mceliece_field_ordering_not_constant_time": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "leak",
+    "note": "",
+    "reason": "insertion sort and early exit on equal values",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "rnd"
+    ],
+    "call": "classic_mceliece_field_ordering_not_constant_time(pi, rnd);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_sort_not_constant_time (classic_mceliece.c:974)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_field_ordering_not_constant_time (classic_mceliece.c:1084)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_sort_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 974,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_field_ordering_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1084,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 563 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f15ae6 has control flow leak (1.926s)",
+      "[checkct:result] Program status is : insecure (300.402)",
+      "[checkct:info] 0 visited path covering 225 instructions",
+      "[checkct:info] 829 / 830 control flow checks pass",
+      "[checkct:info] 19642 / 19642 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_sort_not_constant_time",
+       "file": "/repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 974,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f15ae6 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "classic_mceliece_matrix_generation": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "g and pi are built in the wrapper from secret random bytes with the constant-time Irreducible and FieldOrdering. Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "rndg",
+     "rndpi"
+    ],
+    "call": "ctw_classic_mceliece_matrix_generation(rndg, rndpi);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (1.736)",
+     "[checkct:info] 0 visited path covering 248 instructions",
+     "[checkct:info] 92169 / 92169 control flow checks pass",
+     "[checkct:info] 43554 / 43554 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "classic_mceliece_matrix_generation_not_constant_time": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "leak",
+    "note": "Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth)",
+    "reason": "rows added only when a bit of the secret matrix is 1, pivot search, early exit",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "rndg",
+     "rndpi"
+    ],
+    "call": "ctw_classic_mceliece_matrix_generation_not_constant_time(rndg, rndpi);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 3 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_matrix_generation_not_constant_time (classic_mceliece.c:1109)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_matrix_generation_not_constant_time (classic_mceliece.c:1111)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_matrix_generation_not_constant_time (classic_mceliece.c:1117)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_matrix_generation_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1109,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_matrix_generation_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1111,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_matrix_generation_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1117,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (1.807)",
+     "[checkct:info] 0 visited path covering 248 instructions",
+     "[checkct:info] 92169 / 92169 control flow checks pass",
+     "[checkct:info] 43554 / 43554 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "classic_mceliece_fixed_weight": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "The returned accept/reject bit is public (rejection sampling on fresh randomness). Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "rnd"
+    ],
+    "call": "classic_mceliece_fixed_weight(e, rnd);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.395)",
+     "[checkct:info] 0 visited path covering 168 instructions",
+     "[checkct:info] 166541 / 166541 control flow checks pass",
+     "[checkct:info] 278855 / 278855 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "classic_mceliece_fixed_weight_not_constant_time": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "leak",
+    "note": "The random bytes are fixed bytes which are accepted, xored with a secret mask equal to zero. Binsec reports the branches; its exploration stops at the timeout before a path reaches the writes at secret positions",
+    "reason": "branches on the sampled integers, early exits, and bits of e written at secret positions",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "rnd"
+    ],
+    "call": "ctw_classic_mceliece_fixed_weight_not_constant_time(e, rnd);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 3 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_fixed_weight_not_constant_time (classic_mceliece.c:1135)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_fixed_weight_not_constant_time (classic_mceliece.c:1142)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at classic_mceliece_fixed_weight_not_constant_time (classic_mceliece.c:1145)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_fixed_weight_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1135,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_fixed_weight_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1142,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "classic_mceliece_fixed_weight_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1145,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 65 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f1698e has control flow leak (0.345s)",
+      "[checkct:result] Instruction 0x7ffff7f169e4 has control flow leak (1.414s)",
+      "[checkct:result] Instruction 0x7ffff7f16a38 has memory access leak (231.310s)",
+      "[checkct:result] Program status is : insecure (300.256)",
+      "[checkct:info] 3138 visited paths covering 152 instructions",
+      "[checkct:info] 19132 / 19134 control flow checks pass",
+      "[checkct:info] 28747 / 28748 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_fixed_weight_not_constant_time",
+       "file": "/repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1135,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f1698e has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_fixed_weight_not_constant_time",
+       "file": "/repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1142,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f169e4 has control flow leak"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "classic_mceliece_fixed_weight_not_constant_time",
+       "file": "/repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1145,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f16a38 has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "classic_mceliece_encode": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "The public matrix T is filled with a few pseudo-random bytes in the wrapper",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "e"
+    ],
+    "call": "ctw_classic_mceliece_encode(syndrome, e);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.409)",
+      "[checkct:info] 1 visited path covering 87 instructions",
+      "[checkct:info] 70333 / 70333 control flow checks pass",
+      "[checkct:info] 136421 / 136421 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "classic_mceliece_encode_not_constant_time": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "leak",
+    "note": "",
+    "reason": "branch on each bit of e",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "e"
+    ],
+    "call": "ctw_classic_mceliece_encode_not_constant_time(syndrome, e);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_encode_not_constant_time (classic_mceliece.c:1159)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_encode_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1159,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 852 pending paths (-sse-timeout)",
+      "Exploration incomplete: 19409 paths have reached the maximal depth and have been cut (-sse-depth)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f16aa9 has control flow leak (0.250s)",
+      "              - 19409 paths have reached the maximal depth and have been cut (-sse-depth)",
+      "[checkct:result] Program status is : insecure (300.129)",
+      "[checkct:info] 0 visited path covering 90 instructions",
+      "[checkct:info] 4691580 / 4691581 control flow checks pass",
+      "[checkct:info] 13991867 / 13991867 memory access checks pass",
+      "[checkct:info] 40520 / 40520 division checks pass",
+      "[checkct:warning] Exploration is incomplete:",
+      "                  - 19409 paths have reached the maximal depth and have been cut (-sse-depth)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_encode_not_constant_time",
+       "file": "/repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1159,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f16aa9 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "classic_mceliece_berlekamp_massey": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "syndromes"
+    ],
+    "call": "classic_mceliece_berlekamp_massey(locator, syndromes);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (1.760)",
+     "[checkct:info] 0 visited path covering 675 instructions",
+     "[checkct:info] 90329 / 90329 control flow checks pass",
+     "[checkct:info] 55806 / 55806 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "classic_mceliece_berlekamp_massey_not_constant_time": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "leak",
+    "note": "",
+    "reason": "branches on the discrepancy and on the length",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "syndromes"
+    ],
+    "call": "classic_mceliece_berlekamp_massey_not_constant_time(locator, syndromes);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 8 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_berlekamp_massey_not_constant_time (classic_mceliece.c:1188)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_gf_inverse_not_constant_time (classic_mceliece.c:939)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_gf_inverse_not_constant_time (classic_mceliece.c:941)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_degree_not_constant_time (classic_mceliece.c:924)",
+      "  ... and 1 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_berlekamp_massey_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1188,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 939,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 941,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_degree_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 924,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 943,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 127 pending paths (-sse-timeout)",
+      "Exploration incomplete: 322 paths have reached the maximal depth and have been cut (-sse-depth)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f16c46 has control flow leak (0.162s)",
+      "[checkct:result] Instruction 0x7ffff7f158d7 has control flow leak (3.510s)",
+      "[checkct:result] Instruction 0x7ffff7f15956 has control flow leak (3.714s)",
+      "[checkct:result] Instruction 0x7ffff7f15926 has control flow leak (3.947s)",
+      "... 5 leaking instruction(s) reported in total",
+      "              - 322 paths have reached the maximal depth and have been cut (-sse-depth)",
+      "[checkct:result] Program status is : insecure (300.126)",
+      "[checkct:info] 0 visited path covering 623 instructions",
+      "[checkct:info] 193448 / 193453 control flow checks pass",
+      "[checkct:info] 76740 / 76740 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:",
+      "                  - 322 paths have reached the maximal depth and have been cut (-sse-depth)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_berlekamp_massey_not_constant_time",
+       "file": "/repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1188,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f16c46 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "/repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 941,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f158d7 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "/repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 943,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f15926 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "classic_mceliece_decode": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "The secret key is a valid key, generated in the wrapper from a fixed seed, xored with a secret mask equal to zero: all its bytes are secret. The ciphertext is public and valid. Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "skmask"
+    ],
+    "call": "ctw_classic_mceliece_decode(e, skmask);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.128)",
+     "[checkct:info] 0 visited path covering 431 instructions",
+     "[checkct:info] 61638 / 61638 control flow checks pass",
+     "[checkct:info] 195909 / 195909 memory access checks pass",
+     "[checkct:info] 28750 / 28750 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "classic_mceliece_decode_not_constant_time": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "leak",
+    "note": "The secret key is a valid key, generated in the wrapper from a fixed seed, xored with a secret mask equal to zero: all its bytes are secret. The ciphertext is public and valid. Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth)",
+    "reason": "variable-time parts, root search stopped after t roots, early exits",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "skmask"
+    ],
+    "call": "ctw_classic_mceliece_decode_not_constant_time(e, skmask);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 25 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_apply_control_bits_not_constant_time (classic_mceliece.c:999)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_gf_inverse_not_constant_time (classic_mceliece.c:939)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_gf_inverse_not_constant_time (classic_mceliece.c:941)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_degree_not_constant_time (classic_mceliece.c:924)",
+      "  ... and 4 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_apply_control_bits_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 999,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 939,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 941,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_degree_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 924,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 943,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_berlekamp_massey_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1188,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_decode_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1256,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_decode_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1264,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.088)",
+     "[checkct:info] 0 visited path covering 431 instructions",
+     "[checkct:info] 61638 / 61638 control flow checks pass",
+     "[checkct:info] 195909 / 195909 memory access checks pass",
+     "[checkct:info] 28750 / 28750 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "classic_mceliece_keygen": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "One accept/retry bit per attempt is public (see the suppression). Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "seed"
+    ],
+    "call": "ctw_classic_mceliece_keygen(sk, seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_keygen_internal (classic_mceliece.c:803)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_keygen_internal",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 803,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (11.377)",
+     "[checkct:info] 0 visited path covering 386 instructions",
+     "[checkct:info] 61641 / 61641 control flow checks pass",
+     "[checkct:info] 195898 / 195898 memory access checks pass",
+     "[checkct:info] 28750 / 28750 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "classic_mceliece_keygen_not_constant_time": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "leak",
+    "note": "The secret-indexed accesses of the variable-time control bits are not reported here: the permutation comes out of the insertion sort as public indices moved by secret-dependent branches, which a tool that follows the data flow only (Valgrind) does not see as secret. They are reported on the target classic_mceliece_control_bits_not_constant_time. Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth)",
+    "reason": "variable-time parts and early exits",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "seed"
+    ],
+    "call": "ctw_classic_mceliece_keygen_not_constant_time(sk, seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 14 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_irreducible_not_constant_time (classic_mceliece.c:1044)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_gf_inverse_not_constant_time (classic_mceliece.c:939)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_gf_inverse_not_constant_time (classic_mceliece.c:941)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_degree_not_constant_time (classic_mceliece.c:924)",
+      "  ... and 7 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_irreducible_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1044,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 939,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 941,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_degree_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 924,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 943,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_irreducible_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1057,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_sort_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 974,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_field_ordering_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1084,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_matrix_generation_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1109,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_matrix_generation_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1117,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_matrix_generation_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1111,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (10.567)",
+     "[checkct:info] 0 visited path covering 386 instructions",
+     "[checkct:info] 61641 / 61641 control flow checks pass",
+     "[checkct:info] 195898 / 195898 memory access checks pass",
+     "[checkct:info] 28750 / 28750 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "classic_mceliece_encapsulate": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "The public matrix T is filled with a few pseudo-random bytes in the wrapper. The returned accept/reject bit is public. Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "rnd"
+    ],
+    "call": "ctw_classic_mceliece_encapsulate(ct, ss, rnd);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.675)",
+     "[checkct:info] 0 visited path covering 207 instructions",
+     "[checkct:info] 165229 / 165229 control flow checks pass",
+     "[checkct:info] 274008 / 274008 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "classic_mceliece_encapsulate_not_constant_time": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "leak",
+    "note": "",
+    "reason": "variable-time FixedWeight and Encode",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "rnd"
+    ],
+    "call": "ctw_classic_mceliece_encapsulate_not_constant_time(ct, ss, rnd);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_fixed_weight_not_constant_time (classic_mceliece.c:1135)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_fixed_weight_not_constant_time (classic_mceliece.c:1142)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_fixed_weight_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1135,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_fixed_weight_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1142,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 65 pending paths (-sse-timeout)",
+      "Exploration incomplete: 1 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f1698e has control flow leak (0.260s)",
+      "[checkct:result] Instruction 0x7ffff7f169e4 has control flow leak (0.632s)",
+      "[checkct:result] Program status is : insecure (300.132)",
+      "[checkct:info] 3039 visited paths covering 139 instructions",
+      "[checkct:info] 25788 / 25790 control flow checks pass",
+      "[checkct:info] 44101 / 44101 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_fixed_weight_not_constant_time",
+       "file": "/repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1135,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f1698e has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_fixed_weight_not_constant_time",
+       "file": "/repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1142,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f169e4 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "classic_mceliece_decapsulate": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "ct",
+    "note": "The secret key is a valid key, generated in the wrapper from a fixed seed, xored with a secret mask equal to zero: all its bytes are secret. The ciphertext is public and valid, then modified in one bit (implicit rejection). Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "skmask"
+    ],
+    "call": "ctw_classic_mceliece_decapsulate(ss, skmask);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.083)",
+     "[checkct:info] 0 visited path covering 433 instructions",
+     "[checkct:info] 61638 / 61638 control flow checks pass",
+     "[checkct:info] 195908 / 195908 memory access checks pass",
+     "[checkct:info] 28750 / 28750 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "classic_mceliece_decapsulate_not_constant_time": {
+   "claim": {
+    "module": "classic_mceliece",
+    "expect": "leak",
+    "note": "The secret key is a valid key, generated in the wrapper from a fixed seed, xored with a secret mask equal to zero: all its bytes are secret. The ciphertext is public and valid, then modified in one bit. Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth)",
+    "reason": "variable-time decoder, and if/else on the result of the decoding",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "skmask"
+    ],
+    "call": "ctw_classic_mceliece_decapsulate_not_constant_time(ss, skmask);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 27 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_apply_control_bits_not_constant_time (classic_mceliece.c:999)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_gf_inverse_not_constant_time (classic_mceliece.c:939)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_gf_inverse_not_constant_time (classic_mceliece.c:941)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at classic_mceliece_degree_not_constant_time (classic_mceliece.c:924)",
+      "  ... and 4 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_apply_control_bits_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 999,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 939,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 941,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_degree_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 924,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_gf_inverse_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 943,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_berlekamp_massey_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1188,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_decode_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1256,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "classic_mceliece_decode_not_constant_time",
+       "file": "repo/src/classic_mceliece/classic_mceliece.c",
+       "line": 1264,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.303)",
+     "[checkct:info] 0 visited path covering 433 instructions",
+     "[checkct:info] 61638 / 61638 control flow checks pass",
+     "[checkct:info] 195908 / 195908 memory access checks pass",
+     "[checkct:info] 28750 / 28750 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  }
+ }
+}

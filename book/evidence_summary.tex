@@ -1,0 +1,44 @@
+\newcommand{\ctTargets}{430}
+\newcommand{\ctClaimedCT}{261}
+\newcommand{\ctLeak}{137}
+\newcommand{\ctNoLeak}{32}
+\newcommand{\ctUnconfirmed}{0}
+\newcommand{\ctBinsecUnknown}{80}
+\newcommand{\ctSuppressions}{21}
+\newcommand{\ctBothTools}{345}
+\newcommand{\ctTimecopOnly}{85}
+\newcommand{\ctLeakBoth}{106}
+\newcommand{\ctSuppressedTargets}{17}
+\newcommand{\ctNoLeakAtOzero}{14}
+\newcommand{\ctNoLeakNever}{18}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrrrl}
+\toprule
+Module & Targets & CT & Leak & No leak in & Not & Binsec & Gate \\
+ & & & & this build & confirmed & unknown & \\
+\midrule
+\texttt{utils} & 29 & 16 & 4 & 9 & 0 & 0 & PASS \\
+\texttt{binary\_\allowbreak field} & 33 & 22 & 10 & 1 & 0 & 0 & PASS \\
+\texttt{prime\_\allowbreak field} & 37 & 22 & 15 & 0 & 0 & 1 & PASS \\
+\texttt{binary\_\allowbreak vector\_\allowbreak space} & 25 & 12 & 13 & 0 & 0 & 0 & PASS \\
+\texttt{polynomial\_\allowbreak ring} & 23 & 15 & 3 & 5 & 0 & 1 & PASS \\
+\texttt{sha3} & 6 & 6 & 0 & 0 & 0 & 0 & PASS \\
+\texttt{lattice} & 15 & 8 & 4 & 3 & 0 & 0 & PASS \\
+\texttt{mlkem} & 14 & 10 & 4 & 0 & 0 & 8 & PASS \\
+\texttt{mldsa} & 29 & 17 & 8 & 4 & 0 & 6 & PASS \\
+\texttt{slhdsa} & 19 & 19 & 0 & 0 & 0 & 9 & PASS \\
+\texttt{fndsa} & 86 & 51 & 28 & 7 & 0 & 6 & PASS \\
+\texttt{hqc} & 47 & 25 & 21 & 1 & 0 & 17 & PASS \\
+\texttt{bike} & 32 & 19 & 12 & 1 & 0 & 15 & PASS \\
+\texttt{classic\_\allowbreak mceliece} & 35 & 19 & 15 & 1 & 0 & 17 & PASS \\
+\midrule
+Total & 430 & 261 & 137 & 32 & 0 & 80 & \\
+\bottomrule
+\end{tabular}
+\caption{Results of the constant-time tests. CT: implementations claimed constant time. Leak: variable-time counterparts in which the tools must find a leak. No leak in this build: variable-time counterparts which the compiler translates without a leak. Not confirmed: number of tool verdicts which contradict the claim. Binsec unknown: targets on which the exploration of Binsec does not complete, and which are gated with Timecop only.}
+\label{tab:evidence_summary}
+\end{table}
+

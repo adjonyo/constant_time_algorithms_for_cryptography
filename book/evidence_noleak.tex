@@ -1,0 +1,42 @@
+{\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.56\textwidth}ll}
+\toprule
+Variable-time function, secure at \texttt{-O2} & Timecop at \texttt{-O0} & Binsec at \texttt{-O0} \\
+\midrule
+\endhead
+\texttt{utils\_\allowbreak mask\_\allowbreak uint32\_\allowbreak t\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & insecure & insecure \\
+\texttt{utils\_\allowbreak select\_\allowbreak uint32\_\allowbreak t\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & insecure & insecure \\
+\texttt{utils\_\allowbreak is\_\allowbreak zero\_\allowbreak uint16\_\allowbreak t\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & secure & secure \\
+\texttt{utils\_\allowbreak is\_\allowbreak zero\_\allowbreak uint32\_\allowbreak t\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & secure & secure \\
+\texttt{utils\_\allowbreak are\_\allowbreak equal\_\allowbreak uint32\_\allowbreak t\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & secure & secure \\
+\texttt{utils\_\allowbreak is\_\allowbreak less\_\allowbreak than\_\allowbreak uint32\_\allowbreak t\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & secure & secure \\
+\texttt{utils\_\allowbreak is\_\allowbreak greater\_\allowbreak than\_\allowbreak uint8\_\allowbreak t\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & secure & secure \\
+\texttt{utils\_\allowbreak is\_\allowbreak greater\_\allowbreak than\_\allowbreak uint16\_\allowbreak t\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & secure & secure \\
+\texttt{utils\_\allowbreak conditional\_\allowbreak assignment} & insecure & insecure \\
+\texttt{binary\_\allowbreak field\_\allowbreak carryless\_\allowbreak multiplication\_\allowbreak schoolbook\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & insecure & insecure \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak montgomery\_\allowbreak reduce\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & secure & secure \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak to\_\allowbreak positive\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & insecure & insecure \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak coefficient\_\allowbreak mul\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & secure & secure \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak cyclic\_\allowbreak mul\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & insecure & insecure \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak cyclic\_\allowbreak mul\_\allowbreak sparse\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & secure & secure \\
+\texttt{lattice\_\allowbreak compress\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & secure & secure \\
+\texttt{lattice\_\allowbreak message\_\allowbreak to\_\allowbreak polynomial\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & insecure & insecure \\
+\texttt{lattice\_\allowbreak polynomial\_\allowbreak to\_\allowbreak message\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & secure & secure \\
+\texttt{mldsa\_\allowbreak freeze\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & insecure & insecure \\
+\texttt{mldsa\_\allowbreak center\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & insecure & insecure \\
+\texttt{mldsa\_\allowbreak mod\_\allowbreak 5\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & secure & secure \\
+\texttt{mldsa\_\allowbreak coefficient\_\allowbreak from\_\allowbreak half\_\allowbreak byte\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & secure & secure \\
+\texttt{fndsa\_\allowbreak fpr\_\allowbreak shift\_\allowbreak right\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & secure & secure \\
+\texttt{fndsa\_\allowbreak fpr\_\allowbreak shift\_\allowbreak left\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & secure & secure \\
+\texttt{fndsa\_\allowbreak mod\_\allowbreak q\_\allowbreak reduce\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & secure & secure \\
+\texttt{fndsa\_\allowbreak mod\_\allowbreak q\_\allowbreak add\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & insecure & insecure \\
+\texttt{fndsa\_\allowbreak mod\_\allowbreak q\_\allowbreak sub\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & insecure & insecure \\
+\texttt{fndsa\_\allowbreak mod\_\allowbreak q\_\allowbreak mul\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & secure & secure \\
+\texttt{fndsa\_\allowbreak mod\_\allowbreak q\_\allowbreak center\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & insecure & insecure \\
+\texttt{hqc\_\allowbreak reduce\_\allowbreak modulo\_\allowbreak n\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & secure & secure \\
+\texttt{bike\_\allowbreak decoder\_\allowbreak threshold\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & insecure & insecure \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak gf\_\allowbreak multiply\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & insecure & insecure \\
+\bottomrule
+\end{longtable}
+}
+

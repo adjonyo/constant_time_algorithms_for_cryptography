@@ -1,0 +1,820 @@
+{
+ "module": "lattice",
+ "gate_verdict": "PASS",
+ "gate_verdicts": {
+  "timecop": "PASS",
+  "binsec": "PASS"
+ },
+ "gate_reasons": [],
+ "targets": {
+  "lattice_compress": {
+   "claim": {
+    "module": "lattice",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "x"
+    ],
+    "call": "ctw_lattice_compress(x, d);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.413)",
+      "[checkct:info] 1 visited path covering 59 instructions",
+      "[checkct:info] 8 / 8 control flow checks pass",
+      "[checkct:info] 18 / 18 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "lattice_compress_not_constant_time": {
+   "claim": {
+    "module": "lattice",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "division of a secret numerator by the constant q (KyberSlash)",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "x"
+    ],
+    "call": "ctw_lattice_compress_not_constant_time(x, d);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.374)",
+      "[checkct:info] 1 visited path covering 62 instructions",
+      "[checkct:info] 8 / 8 control flow checks pass",
+      "[checkct:info] 18 / 18 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "secure",
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ]
+    },
+    "binsec": {
+     "status": "secure",
+     "capture": [
+      "[checkct:result] Program status is : secure (0.350)",
+      "[checkct:info] 1 visited path covering 121 instructions",
+      "[checkct:info] 10 / 10 control flow checks pass",
+      "[checkct:info] 57 / 57 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "lattice_decompress": {
+   "claim": {
+    "module": "lattice",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "y"
+    ],
+    "call": "lattice_decompress(y, d);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.347)",
+      "[checkct:info] 1 visited path covering 24 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 9 / 9 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "lattice_message_to_polynomial": {
+   "claim": {
+    "module": "lattice",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "message"
+    ],
+    "call": "ctw_lattice_message_to_polynomial(a, message);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.400)",
+      "[checkct:info] 1 visited path covering 69 instructions",
+      "[checkct:info] 1316 / 1316 control flow checks pass",
+      "[checkct:info] 2320 / 2320 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "lattice_message_to_polynomial_not_constant_time": {
+   "claim": {
+    "module": "lattice",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "branch on each bit of the message",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "message"
+    ],
+    "call": "ctw_lattice_message_to_polynomial_not_constant_time(a, message);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.477)",
+      "[checkct:info] 1 visited path covering 38 instructions",
+      "[checkct:info] 292 / 292 control flow checks pass",
+      "[checkct:info] 520 / 520 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "insecure",
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at lattice_message_to_polynomial_not_constant_time (lattice.c:61)"
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa263e has control flow leak (0.299s)",
+      "[checkct:result] Program status is : insecure (300.275)",
+      "[checkct:info] 112992 visited paths covering 73 instructions",
+      "[checkct:info] 679146 / 679147 control flow checks pass",
+      "[checkct:info] 3281837 / 3281837 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ]
+    }
+   }
+  },
+  "lattice_polynomial_to_message": {
+   "claim": {
+    "module": "lattice",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_lattice_polynomial_to_message(message, a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.841)",
+      "[checkct:info] 1 visited path covering 121 instructions",
+      "[checkct:info] 2086 / 2086 control flow checks pass",
+      "[checkct:info] 3643 / 3643 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "lattice_polynomial_to_message_not_constant_time": {
+   "claim": {
+    "module": "lattice",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "division of a secret numerator by the constant q (KyberSlash1)",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_lattice_polynomial_to_message_not_constant_time(message, a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.716)",
+      "[checkct:info] 1 visited path covering 124 instructions",
+      "[checkct:info] 2086 / 2086 control flow checks pass",
+      "[checkct:info] 3643 / 3643 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "secure",
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ]
+    },
+    "binsec": {
+     "status": "secure",
+     "capture": [
+      "[checkct:result] Program status is : secure (0.527)",
+      "[checkct:info] 1 visited path covering 183 instructions",
+      "[checkct:info] 2121 / 2121 control flow checks pass",
+      "[checkct:info] 14881 / 14881 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "lattice_sample_centered_binomial": {
+   "claim": {
+    "module": "lattice",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "random_bytes"
+    ],
+    "call": "ctw_lattice_sample_centered_binomial(a, random_bytes);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.635)",
+      "[checkct:info] 1 visited path covering 62 instructions",
+      "[checkct:info] 292 / 292 control flow checks pass",
+      "[checkct:info] 392 / 392 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "lattice_sample_centered_binomial_not_constant_time": {
+   "claim": {
+    "module": "lattice",
+    "expect": "leak",
+    "note": "",
+    "reason": "table indexed by the secret random bits",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "random_bytes"
+    ],
+    "call": "ctw_lattice_sample_centered_binomial_not_constant_time(a, random_bytes);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at lattice_sample_centered_binomial_not_constant_time (lattice.c:204)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at lattice_sample_centered_binomial_not_constant_time (lattice.c:205)"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "lattice_sample_centered_binomial_not_constant_time",
+       "file": "repo/src/lattice/lattice.c",
+       "line": 204,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "lattice_sample_centered_binomial_not_constant_time",
+       "file": "repo/src/lattice/lattice.c",
+       "line": 205,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa3a67 has memory access leak (0.283s)",
+      "[checkct:result] Program status is : insecure (0.323)",
+      "[checkct:info] 1 visited path covering 35 instructions",
+      "[checkct:info] 132 / 132 control flow checks pass",
+      "[checkct:info] 520 / 522 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "lattice_sample_centered_binomial_not_constant_time",
+       "file": "/repo/src/lattice/lattice.c",
+       "line": 204,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa3a67 has memory access leak"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "lattice_sample_centered_binomial_not_constant_time",
+       "file": "/repo/src/lattice/lattice.c",
+       "line": 205,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa3a7a has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "lattice_sample_centered_binomial_eta3": {
+   "claim": {
+    "module": "lattice",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "random_bytes"
+    ],
+    "call": "ctw_lattice_sample_centered_binomial_eta3(a, random_bytes);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.352)",
+      "[checkct:info] 1 visited path covering 62 instructions",
+      "[checkct:info] 324 / 324 control flow checks pass",
+      "[checkct:info] 456 / 456 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "lattice_sample_centered_binomial_eta3_not_constant_time": {
+   "claim": {
+    "module": "lattice",
+    "expect": "leak",
+    "note": "",
+    "reason": "table indexed by the secret random bits",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "random_bytes"
+    ],
+    "call": "ctw_lattice_sample_centered_binomial_eta3_not_constant_time(a, random_bytes);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at lattice_sample_centered_binomial_eta3_not_constant_time (lattice.c:227)"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "lattice_sample_centered_binomial_eta3_not_constant_time",
+       "file": "repo/src/lattice/lattice.c",
+       "line": 227,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa3ae0 has memory access leak (0.454s)",
+      "[checkct:result] Program status is : insecure (0.522)",
+      "[checkct:info] 1 visited path covering 48 instructions",
+      "[checkct:info] 324 / 324 control flow checks pass",
+      "[checkct:info] 456 / 457 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "lattice_sample_centered_binomial_eta3_not_constant_time",
+       "file": "/repo/src/lattice/lattice.c",
+       "line": 227,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa3ae0 has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "lattice_sample_gaussian": {
+   "claim": {
+    "module": "lattice",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "random_bits"
+    ],
+    "call": "lattice_sample_gaussian(random_bits);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.301)",
+      "[checkct:info] 1 visited path covering 32 instructions",
+      "[checkct:info] 16 / 16 control flow checks pass",
+      "[checkct:info] 21 / 21 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "lattice_sample_gaussian_not_constant_time": {
+   "claim": {
+    "module": "lattice",
+    "expect": "leak",
+    "note": "",
+    "reason": "the search of the table stops as soon as the entry is found",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "random_bits"
+    ],
+    "call": "lattice_sample_gaussian_not_constant_time(random_bits);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at lattice_sample_gaussian_not_constant_time (lattice.c:162)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "lattice_sample_gaussian_not_constant_time",
+       "file": "repo/src/lattice/lattice.c",
+       "line": 162,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa396c has control flow leak (0.249s)",
+      "[checkct:result] Program status is : insecure (0.317)",
+      "[checkct:info] 13 visited paths covering 30 instructions",
+      "[checkct:info] 39 / 40 control flow checks pass",
+      "[checkct:info] 57 / 57 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "lattice_sample_gaussian_not_constant_time",
+       "file": "/repo/src/lattice/lattice.c",
+       "line": 162,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa396c has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "lattice_implicit_rejection": {
+   "claim": {
+    "module": "lattice",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "shared_secret",
+     "rejection_secret",
+     "reencrypted"
+    ],
+    "call": "lattice_implicit_rejection(shared_secret, rejection_secret, ciphertext, reencrypted, ciphertext_byte_size);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.392)",
+      "[checkct:info] 1 visited path covering 103 instructions",
+      "[checkct:info] 813 / 813 control flow checks pass",
+      "[checkct:info] 1663 / 1663 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "lattice_implicit_rejection_not_constant_time": {
+   "claim": {
+    "module": "lattice",
+    "expect": "leak",
+    "note": "",
+    "reason": "early-exit comparison, and branch on its result",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "shared_secret",
+     "rejection_secret",
+     "reencrypted"
+    ],
+    "call": "lattice_implicit_rejection_not_constant_time(shared_secret, rejection_secret, ciphertext, reencrypted, ciphertext_byte_size);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at utils_memcmp_not_constant_time (utils.c:169)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "utils_memcmp_not_constant_time",
+       "file": "repo/src/utils/utils.c",
+       "line": 169,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fade05 has control flow leak (0.280s)",
+      "[checkct:result] Program status is : insecure (32.023)",
+      "[checkct:info] 769 visited paths covering 63 instructions",
+      "[checkct:info] 28423 / 28424 control flow checks pass",
+      "[checkct:info] 56081 / 56081 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "utils_memcmp_not_constant_time",
+       "file": "/repo/src/utils/utils.c",
+       "line": 169,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fade05 has control flow leak"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -26,18 +26,21 @@ static uint64_t hqc_mask_uint64_t(uint32_t bit) {
 
 // product in GF(2^8) = GF(2)[x] / (x^8 + x^4 + x^3 + x + 1).
 // The usual implementations with tables of logarithms read the tables at secret addresses;
-// here the product is a carryless multiplication followed by a reduction, both written with masks.
+// here the product is a carryless multiplication written with masks, followed by a reduction by shifts.
 uint8_t hqc_gf256_multiply(uint8_t a, uint8_t b) {
-    uint32_t product = 0;
+    uint32_t product = 0, high;
 
     // carryless multiplication: add (a * x^i) if the bit i of b is set
     for (uint8_t i = 0; i < 8; ++i)
         product ^= ((uint32_t) a << i) & utils_mask_uint32_t((uint32_t) (b >> i) & 0x1u);
 
-    // reduction: the product has degree at most 14.
-    // cancel the coefficients of x^14, ..., x^8 by adding a multiple of the polynomial of the field
-    for (uint8_t i = 14; i >= 8; --i)
-        product ^= (HQC_GF256_POLYNOMIAL << (i - 8u)) & utils_mask_uint32_t((product >> i) & 0x1u);
+    // reduction: the product has degree at most 14. Since x^8 = x^4 + x^3 + x + 1, the part of degree >= 8,
+    // high * x^8, is replaced by high * (x^4 + x^3 + x + 1): only shifts and additions, the same for all the values.
+    // After the first step the degree is at most 10, after the second one it is at most 7
+    for (uint8_t i = 0; i < 2; ++i) {
+        high = product >> 8u;
+        product = (product & 0xFFu) ^ high ^ (high << 1u) ^ (high << 3u) ^ (high << 4u);
+    }
 
     return (uint8_t) product;
 }
@@ -403,12 +406,15 @@ uint8_t hqc_vector_from_support_not_constant_time(hqc_vector_t *a, const uint32_
 // not a leak on the result: a rejected candidate is thrown away and replaced by fresh, independent, bytes,
 // so that the number of rejections is independent of the positions that are finally accepted.
 // On the other hand, the test itself is done without any branch or early exit on the value of the candidate:
-// the candidate is always reduced, always compared with all the accepted positions and always written.
+// the candidate is always reduced, always compared with all the entries of the support and always written.
+// The only thing that depends on secret data is the condition of the loop, i.e. the accept bit of each candidate:
+// the number i of accepted positions is not used as a loop bound nor as an address (the comparisons and the
+// write scan the whole array), so that a tool which tracks the secrets reports this branch and nothing else.
 uint8_t hqc_sample_fixed_weight_with_rejection(hqc_vector_t *a, sha3_context_t *xof, uint16_t weight) {
     uint32_t support[HQC_OMEGA_R] = {0};
     uint8_t random_bytes[3];
     uint32_t candidate, accept, found;
-    uint16_t i = 0;
+    uint32_t i = 0;
 
     if (weight == 0 || weight > HQC_OMEGA_R)
         return FAILURE;
@@ -417,13 +423,15 @@ uint8_t hqc_sample_fixed_weight_with_rejection(hqc_vector_t *a, sha3_context_t *
         candidate = (uint32_t) random_bytes[0] | ((uint32_t) random_bytes[1] << 8u) | ((uint32_t) random_bytes[2] << 16u);
         accept = (uint32_t) utils_is_less_than_uint32_t(candidate, HQC_REJECTION_THRESHOLD);
         candidate = hqc_reduce_modulo_n(candidate);
+        // is the candidate one of the i positions already accepted? The entries j >= i are not valid yet
         found = 0;
-        for (uint16_t j = 0; j < i; ++j)
-            found |= (uint32_t) utils_are_equal_uint32_t(support[j], candidate);
+        for (uint32_t j = 0; j < weight; ++j)
+            found |= (uint32_t) utils_are_equal_uint32_t(support[j], candidate) & (uint32_t) utils_is_less_than_uint32_t(j, i);
         accept &= found ^ 0x1u;
-        // a rejected candidate is overwritten by the next one
-        support[i] = candidate;
-        i = (uint16_t) (i + accept);
+        // support[i] = candidate; a rejected candidate is overwritten by the next one
+        for (uint32_t j = 0; j < weight; ++j)
+            support[j] = utils_select_uint32_t(candidate, support[j], (uint32_t) utils_are_equal_uint32_t(j, i));
+        i += accept;
     }
     hqc_vector_from_support(a, support, weight);
 
@@ -592,9 +600,9 @@ uint8_t hqc_reed_solomon_encode_not_constant_time(uint8_t codeword[HQC_N1], cons
 
 // value at the point x of the polynomial whose coefficients are given from the degree 0, by the rule of Horner
 static uint8_t hqc_gf256_evaluate(const uint8_t *coefficients, uint16_t size, uint8_t x) {
-    uint8_t value = 0;
+    uint8_t value = coefficients[size - 1];
 
-    for (uint16_t i = size; i-- > 0;)
+    for (uint16_t i = (uint16_t) (size - 1u); i-- > 0;)
         value = hqc_gf256_multiply(value, x) ^ coefficients[i];
     return value;
 }
@@ -756,10 +764,11 @@ uint8_t hqc_reed_solomon_decode(uint8_t message[HQC_K], const uint8_t received[H
     uint8_t sigma[HQC_DELTA + 1];
     // z(x) = 1 + (sigma_1 + S_1) x + (sigma_2 + sigma_1 S_1 + S_2) x^2 + ...
     uint8_t z[HQC_DELTA + 1];
-    // terms of odd degree of sigma: x * sigma'(x), in characteristic 2
-    uint8_t sigma_odd[HQC_DELTA + 1] = {0};
+    // sigma(x) = sigma_even(x^2) + x * sigma_odd(x^2): the two halves are evaluated at x^2, which costs half
+    // as many multiplications as two evaluations at x. The second term is x * sigma'(x), in characteristic 2
+    uint8_t sigma_even[(HQC_DELTA + 1) / 2], sigma_odd[(HQC_DELTA + 1) / 2];
     uint8_t alpha_inverse = hqc_gf256_inverse(HQC_GF256_ALPHA);
-    uint8_t point = 1, is_error, numerator, denominator, value;
+    uint8_t point = 1, square, is_error, numerator, denominator, value;
 
     hqc_reed_solomon_syndromes(syndromes, received);
     hqc_reed_solomon_error_locator(sigma, syndromes);
@@ -770,19 +779,24 @@ uint8_t hqc_reed_solomon_decode(uint8_t message[HQC_K], const uint8_t received[H
         for (uint16_t j = 0; j < i; ++j)
             z[i + 1] ^= hqc_gf256_multiply(sigma[j + 1], syndromes[i - 1 - j]);
     }
-    for (uint16_t i = 1; i <= HQC_DELTA; i += 2)
-        sigma_odd[i] = sigma[i];
+    for (uint16_t i = 0; i < (HQC_DELTA + 1) / 2; ++i) {
+        sigma_even[i] = sigma[2 * i];
+        sigma_odd[i] = sigma[2 * i + 1];
+    }
 
     // the point of the position j of the codeword is alpha^(-j) (public)
     for (uint16_t i = 0; i < HQC_REED_SOLOMON_REDUNDANCY; ++i)
         point = hqc_gf256_multiply(point, alpha_inverse);
     for (uint16_t i = 0; i < HQC_K; ++i) {
+        square = hqc_gf256_multiply(point, point);
+        // denominator = alpha^(-j) * sigma'(alpha^(-j))
+        denominator = hqc_gf256_multiply(point, hqc_gf256_evaluate(sigma_odd, (HQC_DELTA + 1) / 2, square));
         // there is an error at this position if sigma(alpha^(-j)) = 0
-        is_error = (uint8_t) utils_is_zero_uint32_t(hqc_gf256_evaluate(sigma, HQC_DELTA + 1, point));
+        is_error = (uint8_t) utils_is_zero_uint32_t(
+                (uint32_t) (hqc_gf256_evaluate(sigma_even, (HQC_DELTA + 1) / 2, square) ^ denominator));
         // its value is z(alpha^(-j)) / (alpha^(-j) * sigma'(alpha^(-j))).
         // if the denominator is zero, its "inverse" is zero and nothing is corrected
         numerator = hqc_gf256_evaluate(z, HQC_DELTA + 1, point);
-        denominator = hqc_gf256_evaluate(sigma_odd, HQC_DELTA + 1, point);
         value = hqc_gf256_multiply(numerator, hqc_gf256_inverse(denominator));
         message[i] = received[HQC_REED_SOLOMON_REDUNDANCY + i] ^ (uint8_t) (value & utils_mask_uint32_t(is_error));
         point = hqc_gf256_multiply(point, alpha_inverse);
@@ -791,6 +805,7 @@ uint8_t hqc_reed_solomon_decode(uint8_t message[HQC_K], const uint8_t received[H
     utils_secure_zero(syndromes, sizeof(syndromes));
     utils_secure_zero(sigma, sizeof(sigma));
     utils_secure_zero(z, sizeof(z));
+    utils_secure_zero(sigma_even, sizeof(sigma_even));
     utils_secure_zero(sigma_odd, sizeof(sigma_odd));
     return SUCCESS;
 }
@@ -968,7 +983,7 @@ static void hqc_reed_muller_transform(int16_t transform[128], const hqc_vector_t
 // current maximum by selection, without any comparison in a branch.
 uint8_t hqc_reed_muller_decode(uint8_t message[HQC_N1], const hqc_vector_t *received) {
     int16_t transform[128];
-    uint32_t value, sign_mask, absolute, peak_absolute, peak_value, peak_position, is_greater;
+    uint32_t value, sign_mask, absolute, peak_absolute, peak_value, peak_position, update_mask;
 
     for (uint16_t i = 0; i < HQC_N1; ++i) {
         hqc_reed_muller_transform(transform, received, i);
@@ -982,10 +997,11 @@ uint8_t hqc_reed_muller_decode(uint8_t message[HQC_N1], const hqc_vector_t *rece
             value = (uint32_t) (int32_t) transform[j];
             sign_mask = 0u - (value >> 31u);
             absolute = (value ^ sign_mask) - sign_mask;
-            is_greater = (uint32_t) utils_is_less_than_uint32_t(peak_absolute, absolute);
-            peak_value = utils_select_uint32_t(value, peak_value, is_greater);
-            peak_position = utils_select_uint32_t(j, peak_position, is_greater);
-            peak_absolute = utils_select_uint32_t(absolute, peak_absolute, is_greater);
+            // the three variables of the current maximum are replaced, or not, through the same mask
+            update_mask = utils_mask_uint32_t((uint32_t) utils_is_less_than_uint32_t(peak_absolute, absolute));
+            peak_value ^= update_mask & (peak_value ^ value);
+            peak_position ^= update_mask & (peak_position ^ j);
+            peak_absolute ^= update_mask & (peak_absolute ^ absolute);
         }
         // the most significant bit of the byte is set if the peak is positive: -peak is then negative
         message[i] = (uint8_t) (peak_position | (((0u - peak_value) >> 31u) << 7u));

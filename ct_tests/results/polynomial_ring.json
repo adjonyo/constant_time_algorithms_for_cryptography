@@ -1,0 +1,1193 @@
+{
+ "module": "polynomial_ring",
+ "gate_verdict": "PASS",
+ "gate_verdicts": {
+  "timecop": "PASS",
+  "binsec": "PASS"
+ },
+ "gate_reasons": [],
+ "targets": {
+  "polynomial_ring_montgomery_reduce": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "x"
+    ],
+    "call": "polynomial_ring_montgomery_reduce(x);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.181)",
+      "[checkct:info] 1 visited path covering 19 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 8 / 8 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "polynomial_ring_montgomery_reduce_not_constant_time": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "the operator % on a secret value",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "x"
+    ],
+    "call": "polynomial_ring_montgomery_reduce_not_constant_time(x);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.170)",
+      "[checkct:info] 1 visited path covering 28 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 8 / 8 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "secure",
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ]
+    },
+    "binsec": {
+     "status": "secure",
+     "capture": [
+      "[checkct:result] Program status is : secure (0.138)",
+      "[checkct:info] 1 visited path covering 37 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 12 / 12 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "polynomial_ring_barrett_reduce": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "y"
+    ],
+    "call": "polynomial_ring_barrett_reduce(y);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.181)",
+      "[checkct:info] 1 visited path covering 21 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 8 / 8 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "polynomial_ring_barrett_reduce_not_constant_time": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "leak",
+    "note": "In this build the operator % is compiled as a multiplication: the tools report the two branches on the remainder only.",
+    "reason": "the operator % on a secret value, and branches on the remainder",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "y"
+    ],
+    "call": "polynomial_ring_barrett_reduce_not_constant_time(y);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at polynomial_ring_barrett_reduce_not_constant_time (polynomial_ring.c:268)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "polynomial_ring_barrett_reduce_not_constant_time",
+       "file": "repo/src/polynomial_ring/polynomial_ring.c",
+       "line": 268,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa92a5 has control flow leak (0.186s)",
+      "[checkct:result] Program status is : insecure (0.208)",
+      "[checkct:info] 2 visited paths covering 30 instructions",
+      "[checkct:info] 5 / 6 control flow checks pass",
+      "[checkct:info] 11 / 11 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "polynomial_ring_barrett_reduce_not_constant_time",
+       "file": "/repo/src/polynomial_ring/polynomial_ring.c",
+       "line": 268,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa92a5 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "polynomial_ring_to_positive": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "y"
+    ],
+    "call": "polynomial_ring_to_positive(y);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.163)",
+      "[checkct:info] 1 visited path covering 18 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 8 / 8 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "polynomial_ring_to_positive_not_constant_time": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "branch on the sign of the secret coefficient",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "y"
+    ],
+    "call": "polynomial_ring_to_positive_not_constant_time(y);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.155)",
+      "[checkct:info] 1 visited path covering 17 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 8 / 8 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "insecure",
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at polynomial_ring_to_positive_not_constant_time (polynomial_ring.c:278)"
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa945f has control flow leak (0.133s)",
+      "[checkct:result] Program status is : insecure (0.140)",
+      "[checkct:info] 2 visited paths covering 25 instructions",
+      "[checkct:info] 5 / 6 control flow checks pass",
+      "[checkct:info] 22 / 22 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "polynomial_ring_coefficient_mul": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "y",
+     "z"
+    ],
+    "call": "polynomial_ring_coefficient_mul(y, z);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.190)",
+      "[checkct:info] 1 visited path covering 27 instructions",
+      "[checkct:info] 4 / 4 control flow checks pass",
+      "[checkct:info] 10 / 10 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "polynomial_ring_coefficient_mul_not_constant_time": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "the operator % on a secret value",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "y",
+     "z"
+    ],
+    "call": "polynomial_ring_coefficient_mul_not_constant_time(y, z);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.170)",
+      "[checkct:info] 1 visited path covering 36 instructions",
+      "[checkct:info] 4 / 4 control flow checks pass",
+      "[checkct:info] 10 / 10 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "secure",
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ]
+    },
+    "binsec": {
+     "status": "secure",
+     "capture": [
+      "[checkct:result] Program status is : secure (0.163)",
+      "[checkct:info] 1 visited path covering 58 instructions",
+      "[checkct:info] 5 / 5 control flow checks pass",
+      "[checkct:info] 22 / 22 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "polynomial_ring_add": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_polynomial_ring_add(c, a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.223)",
+      "[checkct:info] 1 visited path covering 77 instructions",
+      "[checkct:info] 1576 / 1576 control flow checks pass",
+      "[checkct:info] 2844 / 2844 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "polynomial_ring_sub": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_polynomial_ring_sub(c, a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.214)",
+      "[checkct:info] 1 visited path covering 77 instructions",
+      "[checkct:info] 1576 / 1576 control flow checks pass",
+      "[checkct:info] 2844 / 2844 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "polynomial_ring_reduce": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_polynomial_ring_reduce(a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.196)",
+      "[checkct:info] 1 visited path covering 45 instructions",
+      "[checkct:info] 772 / 772 control flow checks pass",
+      "[checkct:info] 1292 / 1292 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "polynomial_ring_to_canonical": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_polynomial_ring_to_canonical(a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.222)",
+      "[checkct:info] 1 visited path covering 55 instructions",
+      "[checkct:info] 1284 / 1284 control flow checks pass",
+      "[checkct:info] 2060 / 2060 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "polynomial_ring_ntt": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_polynomial_ring_ntt(a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.346)",
+      "[checkct:info] 1 visited path covering 130 instructions",
+      "[checkct:info] 4492 / 4492 control flow checks pass",
+      "[checkct:info] 9797 / 9797 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "polynomial_ring_inverse_ntt": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a"
+    ],
+    "call": "ctw_polynomial_ring_inverse_ntt(a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.450)",
+      "[checkct:info] 1 visited path covering 149 instructions",
+      "[checkct:info] 7435 / 7435 control flow checks pass",
+      "[checkct:info] 15298 / 15298 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "polynomial_ring_mul_ntt_domain": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_polynomial_ring_mul_ntt_domain(c, a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.326)",
+      "[checkct:info] 1 visited path covering 161 instructions",
+      "[checkct:info] 3656 / 3656 control flow checks pass",
+      "[checkct:info] 8168 / 8168 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "polynomial_ring_mul": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_polynomial_ring_mul(c, a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.962)",
+      "[checkct:info] 1 visited path covering 384 instructions",
+      "[checkct:info] 20714 / 20714 control flow checks pass",
+      "[checkct:info] 44076 / 44076 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "polynomial_ring_are_equal": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_polynomial_ring_are_equal(a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.178)",
+      "[checkct:info] 1 visited path covering 44 instructions",
+      "[checkct:info] 36 / 36 control flow checks pass",
+      "[checkct:info] 136 / 136 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "polynomial_ring_are_equal_not_constant_time": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "leak",
+    "note": "",
+    "reason": "early exit at the first difference",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_polynomial_ring_are_equal_not_constant_time(a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at polynomial_ring_are_equal_not_constant_time (polynomial_ring.c:292)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "polynomial_ring_are_equal_not_constant_time",
+       "file": "repo/src/polynomial_ring/polynomial_ring.c",
+       "line": 292,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa9324 has control flow leak (0.175s)",
+      "[checkct:result] Program status is : insecure (3.720)",
+      "[checkct:info] 257 visited paths covering 30 instructions",
+      "[checkct:info] 772 / 773 control flow checks pass",
+      "[checkct:info] 1288 / 1288 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "polynomial_ring_are_equal_not_constant_time",
+       "file": "/repo/src/polynomial_ring/polynomial_ring.c",
+       "line": 292,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa9324 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "polynomial_ring_mul_schoolbook": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "ct",
+    "note": "Binsec: the exploration is cut at the maximal depth of the toolchain (1000000 instructions) before the end (unknown).",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_polynomial_ring_mul_schoolbook(c, a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.480)",
+     "[checkct:info] 0 visited path covering 127 instructions",
+     "[checkct:info] 160944 / 160944 control flow checks pass",
+     "[checkct:info] 268063 / 268063 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "polynomial_ring_mul_schoolbook_not_constant_time": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "leak",
+    "note": "",
+    "reason": "the products by the zero coefficients are skipped; reductions with the operator %",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_polynomial_ring_mul_schoolbook_not_constant_time(c, a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at polynomial_ring_mul_schoolbook_not_constant_time (polynomial_ring.c:307)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at polynomial_ring_mul_schoolbook_not_constant_time (polynomial_ring.c:310)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "polynomial_ring_mul_schoolbook_not_constant_time",
+       "file": "repo/src/polynomial_ring/polynomial_ring.c",
+       "line": 307,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "polynomial_ring_mul_schoolbook_not_constant_time",
+       "file": "repo/src/polynomial_ring/polynomial_ring.c",
+       "line": 310,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 329 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa939a has control flow leak (0.281s)",
+      "[checkct:result] Instruction 0x7ffff7fa93a8 has control flow leak (0.330s)",
+      "[checkct:result] Program status is : insecure (300.335)",
+      "[checkct:info] 0 visited path covering 235 instructions",
+      "[checkct:info] 20303 / 20305 control flow checks pass",
+      "[checkct:info] 58216 / 58216 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "polynomial_ring_mul_schoolbook_not_constant_time",
+       "file": "/repo/src/polynomial_ring/polynomial_ring.c",
+       "line": 307,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa939a has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "polynomial_ring_mul_schoolbook_not_constant_time",
+       "file": "/repo/src/polynomial_ring/polynomial_ring.c",
+       "line": 310,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa93a8 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "polynomial_ring_cyclic_mul": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "p",
+     "q"
+    ],
+    "call": "ctw_polynomial_ring_cyclic_mul(p, q);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.133)",
+      "[checkct:info] 1 visited path covering 41 instructions",
+      "[checkct:info] 65 / 65 control flow checks pass",
+      "[checkct:info] 10 / 10 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "polynomial_ring_cyclic_mul_not_constant_time": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "branch on each coefficient of an operand",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "p",
+     "q"
+    ],
+    "call": "ctw_polynomial_ring_cyclic_mul_not_constant_time(p, q);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.177)",
+      "[checkct:info] 1 visited path covering 41 instructions",
+      "[checkct:info] 65 / 65 control flow checks pass",
+      "[checkct:info] 10 / 10 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "insecure",
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at polynomial_ring_cyclic_mul_not_constant_time (polynomial_ring.c:332)"
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa976f has control flow leak (0.140s)",
+      "[checkct:result] Program status is : insecure (300.128)",
+      "[checkct:info] 269120 visited paths covering 63 instructions",
+      "[checkct:info] 1345652 / 1345653 control flow checks pass",
+      "[checkct:info] 6997678 / 6997678 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ]
+    }
+   }
+  },
+  "polynomial_ring_cyclic_mul_sparse_not_constant_time": {
+   "claim": {
+    "module": "polynomial_ring",
+    "expect": "no-leak-in-this-build",
+    "note": "A rotation by a secret amount is a single instruction on this processor: neither tool is expected to report it. The leak exists on processors without a barrel shifter, and for polynomials of several words, where the positions become memory offsets.",
+    "reason": "the secret positions are used as amounts of a rotation",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "p",
+     "positions"
+    ],
+    "call": "ctw_polynomial_ring_cyclic_mul_sparse_not_constant_time(p, positions);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.154)",
+      "[checkct:info] 1 visited path covering 57 instructions",
+      "[checkct:info] 12 / 12 control flow checks pass",
+      "[checkct:info] 26 / 26 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "secure",
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ]
+    },
+    "binsec": {
+     "status": "secure",
+     "capture": [
+      "[checkct:result] Program status is : secure (0.181)",
+      "[checkct:info] 1 visited path covering 85 instructions",
+      "[checkct:info] 17 / 17 control flow checks pass",
+      "[checkct:info] 144 / 144 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  }
+ }
+}

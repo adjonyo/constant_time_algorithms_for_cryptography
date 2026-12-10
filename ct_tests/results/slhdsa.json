@@ -1,0 +1,867 @@
+{
+ "module": "slhdsa",
+ "gate_verdict": "PASS",
+ "gate_verdicts": {
+  "timecop": "PASS",
+  "binsec": "PASS"
+ },
+ "gate_reasons": [],
+ "targets": {
+  "slhdsa_prf": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sk_seed"
+    ],
+    "call": "ctw_slhdsa_prf(out, sk_seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.442)",
+      "[checkct:info] 1 visited path covering 474 instructions",
+      "[checkct:info] 2642 / 2642 control flow checks pass",
+      "[checkct:info] 8359 / 8359 memory access checks pass",
+      "[checkct:info] 1200 / 1200 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "slhdsa_f": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "secret_in"
+    ],
+    "call": "ctw_slhdsa_f(out, secret_in);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.446)",
+      "[checkct:info] 1 visited path covering 471 instructions",
+      "[checkct:info] 2640 / 2640 control flow checks pass",
+      "[checkct:info] 8353 / 8353 memory access checks pass",
+      "[checkct:info] 1200 / 1200 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "slhdsa_h": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "left",
+     "right"
+    ],
+    "call": "ctw_slhdsa_h(out, left, right);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.454)",
+      "[checkct:info] 1 visited path covering 479 instructions",
+      "[checkct:info] 2674 / 2674 control flow checks pass",
+      "[checkct:info] 8463 / 8463 memory access checks pass",
+      "[checkct:info] 1200 / 1200 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "slhdsa_t": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "secret_in"
+    ],
+    "call": "ctw_slhdsa_t(out, secret_in);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (2.660)",
+      "[checkct:info] 1 visited path covering 481 instructions",
+      "[checkct:info] 12958 / 12958 control flow checks pass",
+      "[checkct:info] 41663 / 41663 memory access checks pass",
+      "[checkct:info] 6000 / 6000 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "slhdsa_base_2b": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "b = 6 and 33 outputs: the FORS indices of SLH-DSA-SHAKE-128f.",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "secret_in"
+    ],
+    "call": "slhdsa_base_2b(digits, secret_in, b, digits_len);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.489)",
+      "[checkct:info] 1 visited path covering 58 instructions",
+      "[checkct:info] 95 / 95 control flow checks pass",
+      "[checkct:info] 69 / 69 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "slhdsa_base_2b_reference": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "Reference of the tests: its divisions are on the public bit counter, not on the input.",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "secret_in"
+    ],
+    "call": "slhdsa_base_2b_reference(digits, secret_in, b, digits_len);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.503)",
+      "[checkct:info] 1 visited path covering 62 instructions",
+      "[checkct:info] 236 / 236 control flow checks pass",
+      "[checkct:info] 440 / 440 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "slhdsa_wots_message_to_digits": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "secret_in"
+    ],
+    "call": "ctw_slhdsa_wots_message_to_digits(digits, secret_in);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.586)",
+      "[checkct:info] 1 visited path covering 116 instructions",
+      "[checkct:info] 132 / 132 control flow checks pass",
+      "[checkct:info] 115 / 115 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "slhdsa_chain": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "Secret start value, public start position 0 and public number of steps 15.",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "secret_in"
+    ],
+    "call": "ctw_slhdsa_chain(out, secret_in);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (5.735)",
+      "[checkct:info] 1 visited path covering 878 instructions",
+      "[checkct:info] 39456 / 39456 control flow checks pass",
+      "[checkct:info] 124670 / 124670 memory access checks pass",
+      "[checkct:info] 18000 / 18000 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "slhdsa_wots_pk_gen": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "Binsec: exploration did not complete (the path is cut at the limit of 1000000 instructions of the toolchain, after about 7 s, with all the checks passed so far: status unknown). Its building blocks slhdsa_prf, slhdsa_f, slhdsa_t and slhdsa_chain are verified by Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sk_seed"
+    ],
+    "call": "ctw_slhdsa_wots_pk_gen(out, sk_seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (11.727)",
+     "[checkct:info] 0 visited path covering 1005 instructions",
+     "[checkct:info] 62930 / 62930 control flow checks pass",
+     "[checkct:info] 199010 / 199010 memory access checks pass",
+     "[checkct:info] 28760 / 28760 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "slhdsa_wots_sign": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "Public message whose digits take all the values from 0 to 15: the chain lengths are public. Binsec: exploration did not complete (the path is cut at the limit of 1000000 instructions of the toolchain, after about 7 s, with all the checks passed so far: status unknown). Its building blocks slhdsa_prf, slhdsa_f, slhdsa_t and slhdsa_chain are verified by Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sk_seed"
+    ],
+    "call": "ctw_slhdsa_wots_sign(sig, sk_seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (11.364)",
+     "[checkct:info] 0 visited path covering 1114 instructions",
+     "[checkct:info] 63027 / 63027 control flow checks pass",
+     "[checkct:info] 199085 / 199085 memory access checks pass",
+     "[checkct:info] 28742 / 28742 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "slhdsa_xmss_node": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "Root of a whole XMSS tree of SLH-DSA-SHAKE-128f (8 WOTS+ keys). Binsec: exploration did not complete (the path is cut at the limit of 1000000 instructions of the toolchain, after about 7 s, with all the checks passed so far: status unknown). Its building blocks slhdsa_prf, slhdsa_f, slhdsa_t and slhdsa_chain are verified by Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sk_seed"
+    ],
+    "call": "ctw_slhdsa_xmss_node(out, sk_seed, height);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (11.646)",
+     "[checkct:info] 0 visited path covering 1056 instructions",
+     "[checkct:info] 62933 / 62933 control flow checks pass",
+     "[checkct:info] 199056 / 199056 memory access checks pass",
+     "[checkct:info] 28750 / 28750 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "slhdsa_xmss_sign": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "Public message and public leaf index. Binsec: exploration did not complete (the path is cut at the limit of 1000000 instructions of the toolchain, after about 7 s, with all the checks passed so far: status unknown). Its building blocks slhdsa_prf, slhdsa_f, slhdsa_t and slhdsa_chain are verified by Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sk_seed"
+    ],
+    "call": "ctw_slhdsa_xmss_sign(sig, sk_seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (11.414)",
+     "[checkct:info] 0 visited path covering 1095 instructions",
+     "[checkct:info] 62933 / 62933 control flow checks pass",
+     "[checkct:info] 199035 / 199035 memory access checks pass",
+     "[checkct:info] 28752 / 28752 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "slhdsa_fors_sk_gen": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sk_seed"
+    ],
+    "call": "ctw_slhdsa_fors_sk_gen(out, sk_seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.880)",
+      "[checkct:info] 1 visited path covering 520 instructions",
+      "[checkct:info] 2647 / 2647 control flow checks pass",
+      "[checkct:info] 8396 / 8396 memory access checks pass",
+      "[checkct:info] 1200 / 1200 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "slhdsa_fors_node": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "Node of height 2 (4 secret values, 11 hash calls), so that Binsec can conclude; the whole trees (height 6) are computed in the target slhdsa_fors_sign.",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sk_seed"
+    ],
+    "call": "ctw_slhdsa_fors_node(out, sk_seed, height);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (3.949)",
+      "[checkct:info] 1 visited path covering 748 instructions",
+      "[checkct:info] 29166 / 29166 control flow checks pass",
+      "[checkct:info] 92251 / 92251 memory access checks pass",
+      "[checkct:info] 13200 / 13200 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "slhdsa_fors_sign": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "Public message digest: the indices which select the revealed secret values are public. Binsec: exploration did not complete (the path is cut at the limit of 1000000 instructions of the toolchain, after about 7 s, with all the checks passed so far: status unknown). Its building blocks slhdsa_fors_sk_gen and slhdsa_fors_node are verified by Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sk_seed"
+    ],
+    "call": "ctw_slhdsa_fors_sign(sig, sk_seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (11.121)",
+     "[checkct:info] 0 visited path covering 862 instructions",
+     "[checkct:info] 63233 / 63233 control flow checks pass",
+     "[checkct:info] 199894 / 199894 memory access checks pass",
+     "[checkct:info] 28650 / 28650 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "slhdsa_keygen_internal": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "Binsec: exploration did not complete (the path is cut at the limit of 1000000 instructions of the toolchain, after about 7 s, with all the checks passed so far: status unknown). Its building blocks slhdsa_prf, slhdsa_f, slhdsa_t and slhdsa_chain are verified by Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sk_seed",
+     "sk_prf"
+    ],
+    "call": "ctw_slhdsa_keygen_internal(pk, sk, sk_seed, sk_prf);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (11.582)",
+     "[checkct:info] 0 visited path covering 1053 instructions",
+     "[checkct:info] 62928 / 62928 control flow checks pass",
+     "[checkct:info] 199051 / 199051 memory access checks pass",
+     "[checkct:info] 28750 / 28750 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "slhdsa_ht_sign": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "Public message and indices. Timecop reports the chain lengths of the layers 1 to 21, which are digits of the roots of the XMSS trees: accepted declassification (see the suppressions). Binsec: exploration did not complete (the path is cut at the limit of 1000000 instructions of the toolchain, after about 7 s, with all the checks passed so far: status unknown). ",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sk_seed"
+    ],
+    "call": "ctw_slhdsa_ht_sign(sig, sk_seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 4 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at slhdsa_chain (slhdsa.c:225)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "slhdsa_chain",
+       "file": "repo/src/slhdsa/slhdsa.c",
+       "line": 225,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (11.760)",
+     "[checkct:info] 0 visited path covering 1411 instructions",
+     "[checkct:info] 62933 / 62933 control flow checks pass",
+     "[checkct:info] 199044 / 199044 memory access checks pass",
+     "[checkct:info] 28750 / 28750 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "slhdsa_sign_internal": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "Deterministic variant; the secret key is built from SK.seed and SK.prf by the key generation. Timecop reports the branches on the values which the signature publishes (chain lengths, sides of the authentication paths): accepted declassification (see the suppressions). Binsec: exploration did not complete (the path is cut at the limit of 1000000 instructions of the toolchain, after about 7 s, with all the checks passed so far: status unknown). ",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sk_seed",
+     "sk_prf"
+    ],
+    "call": "ctw_slhdsa_sign_internal(sig, sk_seed, sk_prf);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 6 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at slhdsa_root_from_authentication_path (slhdsa.c:342)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at slhdsa_chain (slhdsa.c:225)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "slhdsa_root_from_authentication_path",
+       "file": "repo/src/slhdsa/slhdsa.c",
+       "line": 342,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "slhdsa_chain",
+       "file": "repo/src/slhdsa/slhdsa.c",
+       "line": 225,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (11.753)",
+     "[checkct:info] 0 visited path covering 1064 instructions",
+     "[checkct:info] 62927 / 62927 control flow checks pass",
+     "[checkct:info] 199054 / 199054 memory access checks pass",
+     "[checkct:info] 28750 / 28750 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "slhdsa_sign": {
+   "claim": {
+    "module": "slhdsa",
+    "expect": "ct",
+    "note": "Hedged variant with a context. Timecop reports the branches on the values which the signature publishes (chain lengths, sides of the authentication paths): accepted declassification (see the suppressions). Binsec: exploration did not complete (the path is cut at the limit of 1000000 instructions of the toolchain, after about 7 s, with all the checks passed so far: status unknown). ",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sk_seed",
+     "sk_prf"
+    ],
+    "call": "ctw_slhdsa_sign(sig, sk_seed, sk_prf);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 6 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at slhdsa_root_from_authentication_path (slhdsa.c:342)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at slhdsa_chain (slhdsa.c:225)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "slhdsa_root_from_authentication_path",
+       "file": "repo/src/slhdsa/slhdsa.c",
+       "line": 342,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "slhdsa_chain",
+       "file": "repo/src/slhdsa/slhdsa.c",
+       "line": 225,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (7.492)",
+     "[checkct:info] 0 visited path covering 1064 instructions",
+     "[checkct:info] 62927 / 62927 control flow checks pass",
+     "[checkct:info] 199054 / 199054 memory access checks pass",
+     "[checkct:info] 28750 / 28750 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  }
+ }
+}

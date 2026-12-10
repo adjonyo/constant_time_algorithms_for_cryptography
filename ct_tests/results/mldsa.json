@@ -1,0 +1,1874 @@
+{
+ "module": "mldsa",
+ "gate_verdict": "PASS",
+ "gate_verdicts": {
+  "timecop": "PASS",
+  "binsec": "PASS"
+ },
+ "gate_reasons": [],
+ "targets": {
+  "mldsa_montgomery_reduce": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "va"
+    ],
+    "call": "mldsa_montgomery_reduce(va);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.449)",
+      "[checkct:info] 1 visited path covering 24 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 8 / 8 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "mldsa_reduce": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "va"
+    ],
+    "call": "mldsa_reduce(va);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.761)",
+      "[checkct:info] 1 visited path covering 18 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 8 / 8 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "mldsa_freeze": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "va"
+    ],
+    "call": "mldsa_freeze(va);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.781)",
+      "[checkct:info] 1 visited path covering 29 instructions",
+      "[checkct:info] 5 / 5 control flow checks pass",
+      "[checkct:info] 11 / 11 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "mldsa_freeze_not_constant_time": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "operator % by a constant and comparison of the language: not guaranteed to be compiled without a division or a branch",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "va"
+    ],
+    "call": "mldsa_freeze_not_constant_time(va);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.447)",
+      "[checkct:info] 1 visited path covering 25 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 8 / 8 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "insecure",
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_freeze_not_constant_time (mldsa.c:112)"
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa0e8d has control flow leak (0.212s)",
+      "[checkct:result] Program status is : insecure (0.240)",
+      "[checkct:info] 2 visited paths covering 32 instructions",
+      "[checkct:info] 5 / 6 control flow checks pass",
+      "[checkct:info] 24 / 24 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "mldsa_center": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "va"
+    ],
+    "call": "mldsa_center(va);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.858)",
+      "[checkct:info] 1 visited path covering 41 instructions",
+      "[checkct:info] 7 / 7 control flow checks pass",
+      "[checkct:info] 14 / 14 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "mldsa_center_not_constant_time": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "operator % by a constant and comparison of the language: not guaranteed to be compiled without a division or a branch",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "va"
+    ],
+    "call": "mldsa_center_not_constant_time(va);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.791)",
+      "[checkct:info] 1 visited path covering 35 instructions",
+      "[checkct:info] 5 / 5 control flow checks pass",
+      "[checkct:info] 11 / 11 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "insecure",
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_freeze_not_constant_time (mldsa.c:112)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_center_not_constant_time (mldsa.c:130)"
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa0e8d has control flow leak (0.239s)",
+      "[checkct:result] Instruction 0x7ffff7fa0ef2 has control flow leak (0.269s)",
+      "[checkct:result] Program status is : insecure (0.348)",
+      "[checkct:info] 4 visited paths covering 49 instructions",
+      "[checkct:info] 12 / 14 control flow checks pass",
+      "[checkct:info] 57 / 57 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "mldsa_ntt": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "pa"
+    ],
+    "call": "ctw_mldsa_ntt(pa);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.124)",
+      "[checkct:info] 1 visited path covering 97 instructions",
+      "[checkct:info] 3339 / 3339 control flow checks pass",
+      "[checkct:info] 9553 / 9553 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "mldsa_inverse_ntt": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "pa"
+    ],
+    "call": "ctw_mldsa_inverse_ntt(pa);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.131)",
+      "[checkct:info] 1 visited path covering 112 instructions",
+      "[checkct:info] 4107 / 4107 control flow checks pass",
+      "[checkct:info] 11831 / 11831 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "mldsa_pointwise_multiply": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "pa",
+     "pb"
+    ],
+    "call": "ctw_mldsa_pointwise_multiply(pc, pa, pb);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.709)",
+      "[checkct:info] 1 visited path covering 58 instructions",
+      "[checkct:info] 772 / 772 control flow checks pass",
+      "[checkct:info] 1552 / 1552 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "mldsa_power2round": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "va"
+    ],
+    "call": "mldsa_power2round(low, va);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.590)",
+      "[checkct:info] 1 visited path covering 22 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 9 / 9 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "mldsa_power2round_not_constant_time": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "leak",
+    "note": "",
+    "reason": "branch on the secret remainder",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "va"
+    ],
+    "call": "mldsa_power2round_not_constant_time(low, va);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_power2round_not_constant_time (mldsa.c:241)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_power2round_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 241,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa3cbd has control flow leak (0.582s)",
+      "[checkct:result] Program status is : insecure (0.605)",
+      "[checkct:info] 2 visited paths covering 31 instructions",
+      "[checkct:info] 5 / 6 control flow checks pass",
+      "[checkct:info] 13 / 13 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_power2round_not_constant_time",
+       "file": "/repo/src/mldsa/mldsa.c",
+       "line": 241,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa3cbd has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "mldsa_decompose": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "ct",
+    "note": "Both values of gamma2 are exercised by the wrapper.",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "va"
+    ],
+    "call": "ctw_mldsa_decompose(low, va);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.942)",
+      "[checkct:info] 1 visited path covering 63 instructions",
+      "[checkct:info] 9 / 9 control flow checks pass",
+      "[checkct:info] 22 / 22 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "mldsa_decompose_not_constant_time": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "leak",
+    "note": "",
+    "reason": "division instruction on the secret coefficient, branches on the remainder",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "va"
+    ],
+    "call": "ctw_mldsa_decompose_not_constant_time(low, va);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 8 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised",
+      "    at mldsa_decompose_not_constant_time (mldsa.c:275)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_decompose_not_constant_time (mldsa.c:278)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_decompose_not_constant_time (mldsa.c:280)",
+      "  UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised",
+      "    at mldsa_decompose_not_constant_time (mldsa.c:277)"
+     ],
+     "findings": [
+      {
+       "leak_class": "variable-latency",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 275,
+       "status": "expected",
+       "message": "UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 278,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 280,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "variable-latency",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 277,
+       "status": "expected",
+       "message": "UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa451d has dividend leak (0.459s)",
+      "[checkct:result] Instruction 0x7ffff7fa4525 has control flow leak (0.467s)",
+      "[checkct:result] Instruction 0x7ffff7fa4535 has control flow leak (0.511s)",
+      "[checkct:result] Instruction 0x7ffff7fa453b has dividend leak (0.525s)",
+      "[checkct:result] Program status is : insecure (1.188)",
+      "[checkct:info] 10 visited paths covering 56 instructions",
+      "[checkct:info] 40 / 42 control flow checks pass",
+      "[checkct:info] 106 / 106 memory access checks pass",
+      "[checkct:info] 0 / 2 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "variable-latency",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "/repo/src/mldsa/mldsa.c",
+       "line": 277,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa451d has dividend leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "/repo/src/mldsa/mldsa.c",
+       "line": 278,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa4525 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "/repo/src/mldsa/mldsa.c",
+       "line": 280,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa4535 has control flow leak"
+      },
+      {
+       "leak_class": "variable-latency",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "/repo/src/mldsa/mldsa.c",
+       "line": 284,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa453b has dividend leak"
+      }
+     ]
+    }
+   }
+  },
+  "mldsa_make_hint": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "va",
+     "vb"
+    ],
+    "call": "ctw_mldsa_make_hint(va, vb);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.923)",
+      "[checkct:info] 1 visited path covering 111 instructions",
+      "[checkct:info] 27 / 27 control flow checks pass",
+      "[checkct:info] 65 / 65 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "mldsa_make_hint_not_constant_time": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "leak",
+    "note": "",
+    "reason": "division instruction on the secret coefficients (mldsa_decompose_not_constant_time)",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "va",
+     "vb"
+    ],
+    "call": "ctw_mldsa_make_hint_not_constant_time(va, vb);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 16 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised",
+      "    at mldsa_decompose_not_constant_time (mldsa.c:275)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_decompose_not_constant_time (mldsa.c:278)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_decompose_not_constant_time (mldsa.c:280)",
+      "  UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised",
+      "    at mldsa_decompose_not_constant_time (mldsa.c:277)"
+     ],
+     "findings": [
+      {
+       "leak_class": "variable-latency",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 275,
+       "status": "expected",
+       "message": "UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 278,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 280,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "variable-latency",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 277,
+       "status": "expected",
+       "message": "UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa451d has dividend leak (0.771s)",
+      "[checkct:result] Instruction 0x7ffff7fa4525 has control flow leak (0.822s)",
+      "[checkct:result] Instruction 0x7ffff7fa4535 has control flow leak (0.875s)",
+      "[checkct:result] Instruction 0x7ffff7fa453b has dividend leak (0.983s)",
+      "[checkct:result] Program status is : insecure (13.518)",
+      "[checkct:info] 100 visited paths covering 88 instructions",
+      "[checkct:info] 671 / 673 control flow checks pass",
+      "[checkct:info] 1866 / 1866 memory access checks pass",
+      "[checkct:info] 0 / 2 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "variable-latency",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "/repo/src/mldsa/mldsa.c",
+       "line": 277,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa451d has dividend leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "/repo/src/mldsa/mldsa.c",
+       "line": 278,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa4525 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "/repo/src/mldsa/mldsa.c",
+       "line": 280,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa4535 has control flow leak"
+      },
+      {
+       "leak_class": "variable-latency",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "/repo/src/mldsa/mldsa.c",
+       "line": 284,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa453b has dividend leak"
+      }
+     ]
+    }
+   }
+  },
+  "mldsa_check_norm": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "pa"
+    ],
+    "call": "ctw_mldsa_check_norm(pa, bound);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.498)",
+      "[checkct:info] 1 visited path covering 45 instructions",
+      "[checkct:info] 68 / 68 control flow checks pass",
+      "[checkct:info] 137 / 137 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "mldsa_check_norm_not_constant_time": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "leak",
+    "note": "",
+    "reason": "early exit at the first large coefficient",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "pa"
+    ],
+    "call": "ctw_mldsa_check_norm_not_constant_time(pa, bound);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_check_norm_not_constant_time (mldsa.c:354)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_check_norm_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 354,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa4754 has control flow leak (0.663s)",
+      "[checkct:result] Program status is : insecure (160.350)",
+      "[checkct:info] 257 visited paths covering 33 instructions",
+      "[checkct:info] 772 / 773 control flow checks pass",
+      "[checkct:info] 1033 / 1033 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_check_norm_not_constant_time",
+       "file": "/repo/src/mldsa/mldsa.c",
+       "line": 354,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa4754 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "mldsa_mod_5": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "vb"
+    ],
+    "call": "mldsa_mod_5(vb);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.386)",
+      "[checkct:info] 1 visited path covering 19 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 8 / 8 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "mldsa_mod_5_not_constant_time": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "no-leak-in-this-build",
+    "note": "gcc replaces the division by the constant 5 by a multiplication even without optimisation: the leak does not appear at -O0 either.",
+    "reason": "operator % by a constant and comparison of the language: not guaranteed to be compiled without a division or a branch",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "vb"
+    ],
+    "call": "mldsa_mod_5_not_constant_time(vb);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.443)",
+      "[checkct:info] 1 visited path covering 21 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 8 / 8 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "secure",
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ]
+    },
+    "binsec": {
+     "status": "secure",
+     "capture": [
+      "[checkct:result] Program status is : secure (0.366)",
+      "[checkct:info] 1 visited path covering 30 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 12 / 12 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "mldsa_coefficient_from_half_byte": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "vb"
+    ],
+    "call": "ctw_mldsa_coefficient_from_half_byte(vb);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.667)",
+      "[checkct:info] 1 visited path covering 52 instructions",
+      "[checkct:info] 11 / 11 control flow checks pass",
+      "[checkct:info] 21 / 21 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "mldsa_coefficient_from_half_byte_not_constant_time": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "no-leak-in-this-build",
+    "note": "gcc replaces the division by the constant 5 by a multiplication even without optimisation: the leak does not appear at -O0 either.",
+    "reason": "operator % by a constant and comparison of the language: not guaranteed to be compiled without a division or a branch",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "vb"
+    ],
+    "call": "ctw_mldsa_coefficient_from_half_byte_not_constant_time(vb);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.503)",
+      "[checkct:info] 1 visited path covering 44 instructions",
+      "[checkct:info] 9 / 9 control flow checks pass",
+      "[checkct:info] 18 / 18 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "secure",
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ]
+    },
+    "binsec": {
+     "status": "secure",
+     "capture": [
+      "[checkct:result] Program status is : secure (0.328)",
+      "[checkct:info] 1 visited path covering 60 instructions",
+      "[checkct:info] 9 / 9 control flow checks pass",
+      "[checkct:info] 33 / 33 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "mldsa_sample_in_ball": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "chash"
+    ],
+    "call": "ctw_mldsa_sample_in_ball(pc, chash);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (4.390)",
+      "[checkct:info] 1 visited path covering 662 instructions",
+      "[checkct:info] 43080 / 43080 control flow checks pass",
+      "[checkct:info] 98926 / 98926 memory access checks pass",
+      "[checkct:info] 2400 / 2400 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "mldsa_sample_in_ball_not_constant_time": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "leak",
+    "note": "Binsec reports the secret-dependent loop (control flow); the query about the secret-indexed accesses, which goes through SHAKE256, is not solved within the solver timeout, so the memory-access leak is only seen by Timecop.",
+    "reason": "secret index used as an address, number of bytes drawn",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "chash"
+    ],
+    "call": "ctw_mldsa_sample_in_ball_not_constant_time(pc, chash);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 3 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_sample_in_ball_not_constant_time (mldsa.c:721)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at mldsa_sample_in_ball_not_constant_time (mldsa.c:723)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at mldsa_sample_in_ball_not_constant_time (mldsa.c:724)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_sample_in_ball_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 721,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "mldsa_sample_in_ball_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 723,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "mldsa_sample_in_ball_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 724,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: 1 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa5883 has control flow leak (1.204s)",
+      "[checkct:result] Program status is : insecure (32.568)",
+      "[checkct:info] 0 visited path covering 396 instructions",
+      "[checkct:info] 2590 / 2591 control flow checks pass",
+      "[checkct:info] 8058 / 8058 memory access checks pass",
+      "[checkct:info] 1200 / 1200 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_sample_in_ball_not_constant_time",
+       "file": "/repo/src/mldsa/mldsa.c",
+       "line": 721,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa5883 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "mldsa_keygen_internal": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "ct",
+    "note": "Binsec: not run. The key generation contains two declassified rejection samplings on the output of SHAKE256 (ExpandA and ExpandS): the exploration did not complete within 300 s (no status reported).",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "seed"
+    ],
+    "call": "ctw_mldsa_keygen_internal(pk, sk, seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 7 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_sample_uniform_not_constant_time (mldsa.c:483)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_sample_bounded (mldsa.c:556)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_sample_bounded (mldsa.c:559)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_sample_uniform_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 483,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_sample_bounded",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 556,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_sample_bounded",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 559,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "mldsa_keygen_internal_not_constant_time": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "leak",
+    "note": "In this build the operators % of the variable-time mapping of s1, s2 and of the reduction of t are compiled without division: the report which distinguishes this target from mldsa_keygen_internal is the branch of mldsa_power2round_not_constant_time. Binsec: not run. The key generation contains two declassified rejection samplings on the output of SHAKE256 (ExpandA and ExpandS): the exploration did not complete within 300 s (no status reported).",
+    "reason": "branch on the secret coefficients of t in mldsa_power2round_not_constant_time",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "seed"
+    ],
+    "call": "ctw_mldsa_keygen_internal_not_constant_time(pk, sk, seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 8 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_sample_uniform_not_constant_time (mldsa.c:483)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_sample_bounded (mldsa.c:556)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_sample_bounded (mldsa.c:559)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_power2round_not_constant_time (mldsa.c:241)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_sample_uniform_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 483,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_sample_bounded",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 556,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_sample_bounded",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 559,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_power2round_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 241,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "mldsa_sign_internal": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "ct",
+    "note": "Binsec: exploration did not complete (unknown): the path is cut at the maximal depth of the toolchain (-sse-depth 1000000 instructions) after about 6 s, for ML-DSA-65 and also for ML-DSA-44 with a concrete message and rnd and only the key secret; no leak was reported on the explored part.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sk_mask",
+     "rnd"
+    ],
+    "call": "ctw_mldsa_sign_internal(sig, sk_mask, msg, rnd);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_sign_mu (mldsa.c:1070)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_hint_pack_not_constant_time (mldsa.c:424)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_sign_mu",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 1070,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_hint_pack_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 424,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (5.820)",
+     "[checkct:info] 0 visited path covering 802 instructions",
+     "[checkct:info] 96248 / 96248 control flow checks pass",
+     "[checkct:info] 258824 / 258824 memory access checks pass",
+     "[checkct:info] 11050 / 11050 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "mldsa_sign_internal_not_constant_time": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "leak",
+    "note": "Binsec: exploration did not complete (unknown): the path is cut at the maximal depth of the toolchain (-sse-depth 1000000 instructions) after about 6 s, for ML-DSA-65 and also for ML-DSA-44 with a concrete message and rnd and only the key secret; no leak was reported on the explored part.",
+    "reason": "early exit at the first failed rejection condition, variable-time siblings (division, branches on coefficients, secret indices in SampleInBall)",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sk_mask",
+     "rnd"
+    ],
+    "call": "ctw_mldsa_sign_internal_not_constant_time(sig, sk_mask, msg, rnd);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 25 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised",
+      "    at mldsa_decompose_not_constant_time (mldsa.c:275)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_decompose_not_constant_time (mldsa.c:278)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_decompose_not_constant_time (mldsa.c:280)",
+      "  UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised",
+      "    at mldsa_decompose_not_constant_time (mldsa.c:277)",
+      "  ... and 7 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "variable-latency",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 275,
+       "status": "expected",
+       "message": "UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 278,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 280,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "variable-latency",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 277,
+       "status": "expected",
+       "message": "UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_sample_in_ball_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 721,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "mldsa_sample_in_ball_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 723,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "mldsa_sample_in_ball_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 724,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_check_norm_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 354,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_sign_mu_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 1133,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_sign_mu_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 1164,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_hint_pack_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 424,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (4.681)",
+     "[checkct:info] 0 visited path covering 803 instructions",
+     "[checkct:info] 96248 / 96248 control flow checks pass",
+     "[checkct:info] 258824 / 258824 memory access checks pass",
+     "[checkct:info] 11050 / 11050 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "mldsa_sign": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "ct",
+    "note": "Binsec: exploration did not complete (unknown): the path is cut at the maximal depth of the toolchain (-sse-depth 1000000 instructions) after about 6 s, for ML-DSA-65 and also for ML-DSA-44 with a concrete message and rnd and only the key secret; no leak was reported on the explored part.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sk_mask",
+     "rnd"
+    ],
+    "call": "ctw_mldsa_sign(sig, sk_mask, msg, ctx, rnd);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_sign_mu (mldsa.c:1070)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_hint_pack_not_constant_time (mldsa.c:424)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_sign_mu",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 1070,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_hint_pack_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 424,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (8.182)",
+     "[checkct:info] 0 visited path covering 1187 instructions",
+     "[checkct:info] 96261 / 96261 control flow checks pass",
+     "[checkct:info] 258850 / 258850 memory access checks pass",
+     "[checkct:info] 11050 / 11050 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "mldsa_sign_not_constant_time": {
+   "claim": {
+    "module": "mldsa",
+    "expect": "leak",
+    "note": "Binsec: exploration did not complete (unknown): the path is cut at the maximal depth of the toolchain (-sse-depth 1000000 instructions) after about 6 s, for ML-DSA-65 and also for ML-DSA-44 with a concrete message and rnd and only the key secret; no leak was reported on the explored part.",
+    "reason": "early exit at the first failed rejection condition, variable-time siblings (division, branches on coefficients, secret indices in SampleInBall)",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sk_mask",
+     "rnd"
+    ],
+    "call": "ctw_mldsa_sign_not_constant_time(sig, sk_mask, msg, ctx, rnd);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 25 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised",
+      "    at mldsa_decompose_not_constant_time (mldsa.c:275)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_decompose_not_constant_time (mldsa.c:278)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at mldsa_decompose_not_constant_time (mldsa.c:280)",
+      "  UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised",
+      "    at mldsa_decompose_not_constant_time (mldsa.c:277)",
+      "  ... and 7 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "variable-latency",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 275,
+       "status": "expected",
+       "message": "UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 278,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 280,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "variable-latency",
+       "function": "mldsa_decompose_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 277,
+       "status": "expected",
+       "message": "UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_sample_in_ball_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 721,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "mldsa_sample_in_ball_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 723,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "mldsa_sample_in_ball_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 724,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_check_norm_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 354,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_sign_mu_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 1133,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_sign_mu_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 1164,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "mldsa_hint_pack_not_constant_time",
+       "file": "repo/src/mldsa/mldsa.c",
+       "line": 424,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (16.526)",
+     "[checkct:info] 0 visited path covering 1188 instructions",
+     "[checkct:info] 96261 / 96261 control flow checks pass",
+     "[checkct:info] 258849 / 258849 memory access checks pass",
+     "[checkct:info] 11050 / 11050 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  }
+ }
+}
