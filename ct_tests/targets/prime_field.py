@@ -46,6 +46,12 @@ TARGETS = (
     + [t('prime_field_25519_inv', 'ct', 'c, a', [C, A], ['a'],
          note='The exponent p - 2 is public: the branches on its bits are not secret-dependent.')]
     + pair('prime_field_25519_pow', 'c, a, b', [C, A, B], ['a', 'b'], 'branch on each bit of the secret exponent')
+    # division steps (Bernstein-Yang): gcd and modular inversion, the modulus is public
+    + pair('prime_field_gcd', 'c, a, b', [C, A, B], ['a', 'b'], 'the division steps stop when g = 0, and each step branches on delta and on the parity of g')
+    + pair('prime_field_divsteps_inv', 'c, a', [C, A], ['a'], 'the division steps stop when g = 0, and each step branches on delta and on the parity of g')
+    + pair('prime_field_jump_divsteps_inv', 'c, a', [C, A], ['a'], 'the division steps stop when g = 0, and each step branches on delta and on the parity of g')
+    + pair('prime_field_p256_divsteps_inv', 'c, a', [C, A], ['a'], 'the division steps stop when g = 0, and each step branches on delta and on the parity of g')
+    + pair('prime_field_25519_divsteps_inv', 'c, a', [C, A], ['a'], 'the division steps stop when g = 0, and each step branches on delta and on the parity of g')
     # scalar multiplication: the scalar is secret, the point is public
     + [target('prime_field_x25519', 'ct', 'prime_field_x25519(output, scalar, point);',
               ['uint8_t output[32] = {0}', 'uint8_t scalar[32] = {0}', 'uint8_t point[32] = {9}'], ['scalar'],

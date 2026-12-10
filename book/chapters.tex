@@ -2689,10 +2689,302 @@ uint8_t prime_field_25519_pow(prime_field_element_t *c, const prime_field_elemen
 \end{lstlisting}
 
 Optimised implementations replace the generic loop with an addition chain (\autoref{sec:addition_chain}),
-or with the constant-time gcd of \autoref{sec:gcd_inversion}, which has a version for integers~\cite{bernstein2019fast}.
+or with the constant-time gcd of \autoref{sec:gcd_inversion}, which has a version for integers~\cite{bernstein2019fast},
+described in \autoref{sec:prime_field_divsteps}.
 The classical extended Euclidean algorithm and its binary variant are not constant time,
 and they must not be used to invert a secret value:
 this includes the inversion of the nonce in the ECDSA signature.
+
+\subsection{Inversion with a constant-time gcd}
+\label{sec:prime_field_divsteps}
+
+The division steps of \autoref{sec:gcd_inversion} have a version for integers, which is the main subject of
+the paper of Bernstein and Yang~\cite{bernstein2019fast}.
+It replaces Fermat's exponentiation, and the paper reports that it is faster, even for a prime chosen to make the exponentiation fast:
+an inversion modulo $2^{255} - 19$ takes 10\,050 cycles on an Intel Haswell processor,
+where the best exponentiation known at the time took 11\,854.
+It also applies to any odd modulus, prime or not, where Fermat's method does not.
+
+\paragraph{The division step.}
+For an odd integer $f$, an integer $g$ and an integer $\delta$,
+\[
+\mathrm{divstep}(\delta, f, g) =
+\begin{cases}
+	(1 - \delta,\; g,\; (g - f)/2) & \text{if } \delta > 0 \text{ and } g \text{ is odd,} \\
+	(1 + \delta,\; f,\; (g + (g \bmod 2) f)/2) & \text{otherwise.}
+\end{cases}
+\]
+The polynomial $x$ of \autoref{sec:gcd_inversion} is replaced by the integer $2$:
+where the polynomial version cancels the constant coefficient of $g$ and divides by $x$,
+this one cancels the lowest bit of $g$ and divides by $2$.
+The classical binary gcd algorithm does the same, and decides what to do by comparing $f$ and $g$:
+the comparison looks at the most significant bits, and the number of iterations depends on the inputs.
+The division step looks only at the lowest bit of $g$ and at the sign of $\delta$, a small counter
+which stands for the difference of the sizes.
+In both cases of the definition $f$ remains odd and $\gcd(f, g)$ does not change.
+
+\paragraph{A fixed number of steps.}
+Starting from $\delta = 1$, after enough steps $g = 0$, and then $f = \pm\gcd(f, g)$.
+The paper proves how many steps are enough, as a function of the size of the inputs only
+(Theorem~11.2): for $f$ and $g$ smaller than $2^d$ in absolute value, with $d \geq 46$,
+\[
+m = \left\lfloor \frac{49 d + 57}{17} \right\rfloor
+\]
+steps, about $2.88$ per bit. For $d = 256$ this is $741$ steps, and $738$ for $d = 255$
+(the paper executes $744 = 12 \cdot 62$ of them for $2^{255} - 19$).
+Once $g = 0$, further steps change nothing but $\delta$.
+The constant-time algorithm is therefore: execute exactly $m$ steps, each with the same operations.
+Since $g$ becomes $(g - f)/2$, the values can be negative:
+the library stores $f$ and $g$ as signed integers in two's complement, on ten words.
+
+\paragraph{From the gcd to the inverse.}
+To invert $a$ modulo an odd $M$, the steps start from $(f, g) = (M, a)$, and two more values $d, e$,
+integers modulo $M$ which start at $(0, 1)$, follow the same transformations:
+\[
+d \cdot a \equiv f \pmod M, \qquad e \cdot a \equiv g \pmod M .
+\]
+A swap $(f, g) \leftarrow (g, -f)$ becomes $(d, e) \leftarrow (e, -d)$,
+and $g \leftarrow (g + f)/2$ becomes $e \leftarrow (e + d)/2$, where the division by 2 is taken modulo $M$:
+an odd value is first made even by adding $M$.
+At the end $g = 0$ and $f = \pm 1$, hence $d \cdot a \equiv \pm 1$: the inverse is $d$ or $-d$.
+For $a = 0$ the result is $0$, without a special case.
+
+\paragraph{The natural implementation.}
+\autoref{lst:prime_field_divsteps_inv_not_constant_time} is the algorithm as it reads:
+it stops as soon as $g = 0$, and each step tests $\delta$ and the parity of $g$.
+The number of steps and the sequence of the branches both depend on $a$:
+for 20\,000 random inputs modulo the prime of P-256 the loop took between 501 and 559 steps, 530 on average,
+well below the bound of 741, which covers the worst case.
+
+\begin{lstlisting}[
+style=notct,
+caption={Modular inversion with division steps (not constant time).},
+label={lst:prime_field_divsteps_inv_not_constant_time}
+]
+// NOT CONSTANT TIME: the division steps are executed until g = 0, and each step branches on delta and on the parity of g. The number of steps and the sequence of the branches depend on the secret a.
+uint8_t prime_field_divsteps_inv_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a,
+                                                   const prime_field_element_t *m) {
+    prime_field_wide_t f, g, t;
+    prime_field_element_t d = {{0}}, e = {{1, 0, 0, 0, 0, 0, 0, 0}}, swapped;
+    int32_t delta = 1;
+
+    prime_field_wide_from_element(&f, m);
+    prime_field_wide_from_element(&g, a);
+    prime_field_operation_count = 0;
+    while (prime_field_wide_is_non_zero_not_constant_time(&g)) {
+        if (delta > 0 && (g.value[0] & 0x1u)) {
+            delta = -delta;
+            t = f;
+            f = g;
+            g = t;
+            prime_field_wide_conditional_negate(&g, 0xFFFFFFFFu);
+            swapped = d;
+            d = e;
+            prime_field_neg_mod(&e, &swapped, m);
+        }
+        if (g.value[0] & 0x1u) {
+            prime_field_wide_add_masked(&g, &g, &f, 0xFFFFFFFFu);
+            prime_field_add_masked_half_mod(&e, &e, &d, 0xFFFFFFFFu, m);
+        } else {
+            prime_field_add_masked_half_mod(&e, &e, &d, 0, m);
+        }
+        prime_field_wide_shift_right(&g, 1);
+        delta += 1;
+        ++prime_field_operation_count;
+    }
+    if (f.value[PRIME_FIELD_WIDE_NUMBER_OF_WORDS - 1] >> 31u)
+        prime_field_neg_mod(&d, &d, m);
+    *c = d;
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\paragraph{The constant-time implementation.}
+In \autoref{lst:prime_field_divsteps_inv} the loop has a fixed length,
+and the two cases of the division step are merged:
+a conditional swap followed by a conditional negation, then an addition of $f$ masked by the lowest bit of $g$, then a shift.
+The sign test $\delta > 0$ is the sign bit of $-\delta$.
+All the masks go through the value barrier of \autoref{lst:utils_value_barrier}:
+without it, a compiler is free to turn them back into branches.
+
+\begin{lstlisting}[
+style=ct,
+caption={Modular inversion with division steps.},
+label={lst:prime_field_divsteps_inv}
+]
+// c = a^(-1) mod m, for an odd m and a in [0, m) coprime to m. The inverse of 0 is 0.
+// Next to (f, g), which start at (m, a), the steps maintain d and e in [0, m) such that
+//     d * a = f mod m    and    e * a = g mod m.
+// At the end g = 0 and f = 1 or -1: the inverse is d or -d.
+// The value a is secret, the modulus is public.
+uint8_t prime_field_divsteps_inv(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *m) {
+    prime_field_wide_t f, g;
+    prime_field_element_t d = {{0}}, e = {{1, 0, 0, 0, 0, 0, 0, 0}}, negated;
+    uint32_t swap, g_is_odd;
+    int32_t delta = 1;
+
+    prime_field_wide_from_element(&f, m);
+    prime_field_wide_from_element(&g, a);
+    for (uint16_t i = 0; i < PRIME_FIELD_DIVSTEPS; ++i) {
+        g_is_odd = prime_field_mask(g.value[0] & 0x1u);
+        swap = prime_field_mask(prime_field_is_positive(delta)) & g_is_odd;
+        // if delta > 0 and g is odd: (delta, f, g) = (-delta, g, -f) and (d, e) = (e, -d)
+        delta = (int32_t) (((uint32_t) delta ^ swap) - swap);
+        prime_field_wide_conditional_swap(&f, &g, swap);
+        prime_field_wide_conditional_negate(&g, swap);
+        prime_field_conditional_swap(&d, &e, swap & 0x1u);
+        prime_field_neg_mod(&negated, &e, m);
+        prime_field_conditional_copy(&e, &negated, swap & 0x1u);
+        // (delta, g) = (1 + delta, (g + (g mod 2) f) / 2) and e = (e + (g mod 2) d) / 2
+        prime_field_wide_add_masked(&g, &g, &f, g_is_odd);
+        prime_field_wide_shift_right(&g, 1);
+        prime_field_add_masked_half_mod(&e, &e, &d, g_is_odd, m);
+        delta += 1;
+    }
+    // the inverse is d if f = 1, and -d if f = -1
+    prime_field_neg_mod(&negated, &d, m);
+    prime_field_conditional_copy(&d, &negated, f.value[PRIME_FIELD_WIDE_NUMBER_OF_WORDS - 1] >> 31u);
+    *c = d;
+    return SUCCESS;
+}
+\end{lstlisting}
+
+The gcd alone is the same loop without $d$ and $e$ (\texttt{prime\_field\_gcd}): it returns $|f|$.
+
+\paragraph{Many steps at once.}
+The loop above updates four 256-bit values 741 times, and it is slower than the exponentiation.
+The speed of the method comes from an observation on the division step:
+it reads only the lowest bit of $g$.
+The next $n$ steps therefore depend only on $\delta$ and on the $n$ lowest bits of $f$ and $g$,
+and they can be computed on a single machine word.
+Each step is a linear map of $(f, g)$, so $n$ steps are one $2 \times 2$ matrix with small integer entries:
+\[
+2^n \begin{pmatrix} f' \\ g' \end{pmatrix} = \begin{pmatrix} u & v \\ q & r \end{pmatrix} \begin{pmatrix} f \\ g \end{pmatrix},
+\qquad |u| + |v| \leq 2^n, \quad |q| + |r| \leq 2^n .
+\]
+\autoref{lst:prime_field_divsteps_batch} computes this matrix for $n = 30$, with the same masks as before, on words of 32 bits.
+Instead of halving $g$ at each step, which would produce fractions in its row of the matrix,
+the row of $f$ is doubled: after 30 steps both rows carry the factor $2^{30}$.
+
+\begin{lstlisting}[
+style=ct,
+caption={Thirty division steps on the low words.},
+label={lst:prime_field_divsteps_batch}
+]
+// 30 division steps computed on the low words of f and g only (Section 10 of the paper).
+// A division step depends on the lowest bit of g, and 30 steps on the 30 lowest bits of f and g.
+// The steps are recorded in a matrix (u, v, q, r), such that for the complete f and g
+//     2^30 * f_new = u * f + v * g    and    2^30 * g_new = q * f + r * g,
+// with |u| + |v| <= 2^30 and |q| + |r| <= 2^30. Return the new value of delta.
+static int32_t prime_field_divsteps_batch(int32_t matrix[4], int32_t delta, uint32_t f, uint32_t g) {
+    uint32_t u = 1, v = 0, q = 0, r = 1, swap, g_is_odd, t;
+
+    for (uint8_t i = 0; i < PRIME_FIELD_DIVSTEPS_BATCH_SIZE; ++i) {
+        g_is_odd = prime_field_mask(g & 0x1u);
+        swap = prime_field_mask(prime_field_is_positive(delta)) & g_is_odd;
+        // if delta > 0 and g is odd: (delta, f, g) = (-delta, g, -f), and the same on the rows of the matrix
+        delta = (int32_t) (((uint32_t) delta ^ swap) - swap);
+        t = swap & (f ^ g); f ^= t; g ^= t; g = (g ^ swap) - swap;
+        t = swap & (u ^ q); u ^= t; q ^= t; q = (q ^ swap) - swap;
+        t = swap & (v ^ r); v ^= t; r ^= t; r = (r ^ swap) - swap;
+        // g = (g + (g mod 2) f) / 2: instead of halving the row of g, the row of f is doubled
+        g += f & g_is_odd;
+        q += u & g_is_odd;
+        r += v & g_is_odd;
+        g >>= 1u;
+        u <<= 1u;
+        v <<= 1u;
+        delta += 1;
+    }
+    matrix[0] = (int32_t) u;
+    matrix[1] = (int32_t) v;
+    matrix[2] = (int32_t) q;
+    matrix[3] = (int32_t) r;
+    return delta;
+}
+\end{lstlisting}
+
+The large values are then updated once for each batch (\autoref{lst:prime_field_jump_divsteps_inv}):
+four multiplications of a 256-bit integer by a word for $(f, g)$, where the division by $2^{30}$ is exact,
+and four for $(d, e)$, where it is made exact as in a Montgomery reduction (\autoref{sec:montgomery}),
+by adding the multiple of $M$ which cancels the 30 low bits.
+Twenty-five batches cover 750 steps, in place of 741 updates of the large values.
+The paper uses batches of 62 steps on 64-bit words, and for large inputs a recursive version (\texttt{jumpdivsteps})
+which multiplies the matrices with a fast multiplication.
+
+\begin{lstlisting}[
+style=ct,
+caption={Modular inversion with batched division steps.},
+label={lst:prime_field_jump_divsteps_inv}
+]
+// c = a^(-1) mod m, as prime_field_divsteps_inv, with the division steps executed in batches of 30:
+// the steps of a batch are computed on single words, and the 256-bit values are updated once per batch.
+// This is what makes the method fast (the paper uses batches of 62 steps on 64-bit words)
+uint8_t prime_field_jump_divsteps_inv(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *m) {
+    prime_field_wide_t f, g, new_f, modulus;
+    prime_field_element_t d = {{0}}, e = {{1, 0, 0, 0, 0, 0, 0, 0}}, new_d, negated;
+    int32_t matrix[4], delta = 1;
+    uint32_t m_inverse = m->value[0];
+
+    // inverse of the (public) modulus modulo 2^32, by Newton iteration: each step doubles the number of correct bits
+    for (uint8_t i = 0; i < 5; ++i)
+        m_inverse *= 2u - m->value[0] * m_inverse;
+
+    prime_field_wide_from_element(&modulus, m);
+    f = modulus;
+    prime_field_wide_from_element(&g, a);
+    for (uint8_t i = 0; i < PRIME_FIELD_DIVSTEPS_BATCHES; ++i) {
+        delta = prime_field_divsteps_batch(matrix, delta, f.value[0], g.value[0]);
+        prime_field_wide_combine(&new_f, &f, matrix[0], &g, matrix[1]);
+        prime_field_wide_combine(&g, &f, matrix[2], &g, matrix[3]);
+        f = new_f;
+        prime_field_combine_mod(&new_d, &d, matrix[0], &e, matrix[1], &modulus, m_inverse);
+        prime_field_combine_mod(&e, &d, matrix[2], &e, matrix[3], &modulus, m_inverse);
+        d = new_d;
+    }
+    prime_field_neg_mod(&negated, &d, m);
+    prime_field_conditional_copy(&d, &negated, f.value[PRIME_FIELD_WIDE_NUMBER_OF_WORDS - 1] >> 31u);
+    *c = d;
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\paragraph{Cost.}
+The following times were measured with the benchmarks of the library on one machine
+(Intel Core i9-9980HK, Apple Clang 21, \texttt{-O3}, wall-clock time, 5th percentile of 301 samples).
+They compare the implementations of this library with each other, and not with the figures of the paper:
+the exponentiation used here is the generic square-and-multiply on 32-bit words of \autoref{lst:prime_field_25519_pow},
+and not an optimised addition chain.
+\begin{center}
+\begin{tabular}{lrr}
+    \toprule
+    Inversion & P-256 & $2^{255} - 19$ \\
+    \midrule
+    Exponentiation (Fermat) & 37.7 $\mu$s & 35.1 $\mu$s \\
+    Division steps, one at a time (\autoref{lst:prime_field_divsteps_inv}) & 49.2 $\mu$s & \\
+    Division steps, batches of 30 (\autoref{lst:prime_field_jump_divsteps_inv}) & 8.6 $\mu$s & 8.7 $\mu$s \\
+    Division steps, variable time (\autoref{lst:prime_field_divsteps_inv_not_constant_time}), random input & 20.3 $\mu$s & 20.2 $\mu$s \\
+    \bottomrule
+\end{tabular}
+\end{center}
+Executed one at a time, the division steps are slower than the exponentiation; in batches they are more than four times faster.
+The constant-time batched version is also faster than the variable-time loop, which executes fewer steps
+but updates the large values at each of them:
+here the constant-time code is not the slow one.
+Each constant-time function takes the same time on the two sets of inputs of the benchmarks;
+the variable-time one takes 15~ns when $a = 0$.
+
+
+\paragraph{What is secret.}
+The value $a$ is secret, the modulus is public: the inverse of the modulus modulo $2^{32}$,
+needed for the exact divisions, is computed from public data.
+The bound of 741 steps holds for inputs below $2^{256}$; an implementation for another size has to use the bound for that size,
+and it must not replace it by a test on $g$.
+The tests of the library compare the three functions with the exponentiation, for the two primes,
+check $a \cdot a^{-1} = 1$ for all the invertible $a$ modulo small odd moduli, prime or not,
+and compare the gcd with Euclid's algorithm.
+Timecop reports no secret-dependent branch or address, and Binsec proves it for all the values of $a$
+(\autoref{sec:evidence}).
 
 
 \section{Elliptic curves: the Montgomery ladder}

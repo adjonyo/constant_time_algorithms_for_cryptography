@@ -739,6 +739,26 @@ int main(int argc, char **argv) {
         total_failed += result;
         print_test_result(result);
 
+        printf("Executing test_prime_field_gcd... ");
+        result = (int16_t) test_prime_field_gcd();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_divsteps_inv... ");
+        result = (int16_t) test_prime_field_divsteps_inv();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_divsteps_inv_small_modulus... ");
+        result = (int16_t) test_prime_field_divsteps_inv_small_modulus();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_divsteps_pair... ");
+        result = (int16_t) test_prime_field_divsteps_pair();
+        total_failed += result;
+        print_test_result(result);
+
     }
 
     if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-slhdsa") == 0)) {
