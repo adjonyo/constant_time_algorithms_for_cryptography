@@ -3247,12 +3247,14 @@ by computing the index as \texttt{row - is\_zero(row \^{} r)}.
 
 Second, \texttt{row} is the number of pivots found so far, which depends on the content of the matrix.
 The access \texttt{M[row]} is therefore a memory access at a secret-dependent position.
-The pseudocode above, and the implementation of the library, accept this:
+The pseudocode above keeps this access, for readability:
 the sequence of the instructions which are executed does not depend on the matrix,
 but an attacker who can observe the memory accesses learns, column after column, how the rank grows.
-When this information has to be protected as well,
-the pivot row has to be read and written with the full scan of \autoref{sec:lookuptable},
-at the price of a factor \texttt{r} in the cost.
+The implementation of the library does not:
+it reads and writes the pivot row with the full scan of \autoref{sec:lookuptable},
+at the price of a factor \texttt{r} in the cost of these accesses.
+An earlier version of the library used the direct access, and both Timecop and Binsec reported it
+as a memory access at a secret address (\autoref{sec:toolchain_results}).
 \end{remark}
 
 \subsubsection{To reduced row echelon form}
@@ -3773,7 +3775,7 @@ int16_t binary_vector_space_zassenhaus(uint16_t *sum_basis, uint16_t *intersecti
 
 The tests of the library run the function on the example above, and on random pairs of subspaces,
 for which they check the formula of the dimensions and the membership of each vector of the two bases.
-The remark on the pivot row made for \autoref{alg:gauss_to_ref} applies here as well.
+The pivot row is accessed with full scans, as explained in the remark which follows \autoref{alg:gauss_to_ref}.
 
 
 \section{Generation of vectors of given Hamming weight}

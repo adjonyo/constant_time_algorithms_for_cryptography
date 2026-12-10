@@ -1,0 +1,269 @@
+{
+ "module": "sha3",
+ "gate_verdict": "PASS",
+ "gate_verdicts": {
+  "timecop": "PASS",
+  "binsec": "PASS"
+ },
+ "gate_reasons": [],
+ "targets": {
+  "sha3_keccak_f1600": {
+   "claim": {
+    "module": "sha3",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "state"
+    ],
+    "call": "sha3_keccak_f1600(state);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.560)",
+      "[checkct:info] 1 visited path covering 180 instructions",
+      "[checkct:info] 2308 / 2308 control flow checks pass",
+      "[checkct:info] 7513 / 7513 memory access checks pass",
+      "[checkct:info] 1200 / 1200 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sha3_256": {
+   "claim": {
+    "module": "sha3",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "message"
+    ],
+    "call": "sha3_256(digest, message, msg_size);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.708)",
+      "[checkct:info] 1 visited path covering 358 instructions",
+      "[checkct:info] 2550 / 2550 control flow checks pass",
+      "[checkct:info] 8159 / 8159 memory access checks pass",
+      "[checkct:info] 1200 / 1200 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sha3_384": {
+   "claim": {
+    "module": "sha3",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "message"
+    ],
+    "call": "sha3_384(digest, message, msg_size);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.709)",
+      "[checkct:info] 1 visited path covering 358 instructions",
+      "[checkct:info] 2582 / 2582 control flow checks pass",
+      "[checkct:info] 8239 / 8239 memory access checks pass",
+      "[checkct:info] 1200 / 1200 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sha3_512": {
+   "claim": {
+    "module": "sha3",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "message"
+    ],
+    "call": "sha3_512(digest, message, msg_size);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.731)",
+      "[checkct:info] 1 visited path covering 358 instructions",
+      "[checkct:info] 2614 / 2614 control flow checks pass",
+      "[checkct:info] 8319 / 8319 memory access checks pass",
+      "[checkct:info] 1200 / 1200 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sha3_shake128": {
+   "claim": {
+    "module": "sha3",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "message"
+    ],
+    "call": "sha3_shake128(digest, dgst_size, message, msg_size);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.780)",
+      "[checkct:info] 1 visited path covering 362 instructions",
+      "[checkct:info] 2614 / 2614 control flow checks pass",
+      "[checkct:info] 8322 / 8322 memory access checks pass",
+      "[checkct:info] 1200 / 1200 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sha3_shake256": {
+   "claim": {
+    "module": "sha3",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "message"
+    ],
+    "call": "sha3_shake256(digest, dgst_size, message, msg_size);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.715)",
+      "[checkct:info] 1 visited path covering 362 instructions",
+      "[checkct:info] 2614 / 2614 control flow checks pass",
+      "[checkct:info] 8322 / 8322 memory access checks pass",
+      "[checkct:info] 1200 / 1200 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  }
+ }
+}

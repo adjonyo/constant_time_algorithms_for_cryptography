@@ -1,0 +1,3094 @@
+{
+ "module": "hqc",
+ "gate_verdict": "PASS",
+ "gate_verdicts": {
+  "timecop": "PASS",
+  "binsec": "PASS"
+ },
+ "gate_reasons": [],
+ "targets": {
+  "hqc_gf256_multiply": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_a",
+     "hq_b"
+    ],
+    "call": "hqc_gf256_multiply(hq_a, hq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.340)",
+      "[checkct:info] 1 visited path covering 81 instructions",
+      "[checkct:info] 43 / 43 control flow checks pass",
+      "[checkct:info] 75 / 75 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "hqc_gf256_multiply_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "",
+    "reason": "tables of logarithms read at secret addresses; branch on a zero operand",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_a",
+     "hq_b"
+    ],
+    "call": "hqc_gf256_multiply_not_constant_time(hq_a, hq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 4 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_gf256_multiply_not_constant_time (hqc.c:109)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at hqc_gf256_multiply_not_constant_time (hqc.c:111)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 109,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 111,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f9f3a7 has control flow leak (0.285s)",
+      "[checkct:result] Instruction 0x7ffff7f9f3ac has control flow leak (0.297s)",
+      "[checkct:result] Instruction 0x7ffff7f9f3bd has memory access leak (0.298s)",
+      "[checkct:result] Instruction 0x7ffff7f9f3c1 has memory access leak (0.301s)",
+      "... 5 leaking instruction(s) reported in total",
+      "[checkct:result] Program status is : insecure (0.323)",
+      "[checkct:info] 3 visited paths covering 30 instructions",
+      "[checkct:info] 7 / 9 control flow checks pass",
+      "[checkct:info] 15 / 18 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 109,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9f3a7 has control flow leak"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 111,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9f3bd has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "hqc_gf256_inverse": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_a"
+    ],
+    "call": "hqc_gf256_inverse(hq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.371)",
+      "[checkct:info] 1 visited path covering 124 instructions",
+      "[checkct:info] 464 / 464 control flow checks pass",
+      "[checkct:info] 769 / 769 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "hqc_gf256_inverse_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "",
+    "reason": "tables of logarithms read at secret addresses; branch on zero",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_a"
+    ],
+    "call": "hqc_gf256_inverse_not_constant_time(hq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_gf256_inverse_not_constant_time (hqc.c:136)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at hqc_gf256_inverse_not_constant_time (hqc.c:138)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_gf256_inverse_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 136,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_inverse_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 138,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f9f479 has control flow leak (0.283s)",
+      "[checkct:result] Instruction 0x7ffff7f9f486 has memory access leak (0.297s)",
+      "[checkct:result] Instruction 0x7ffff7f9f49a has memory access leak (0.301s)",
+      "[checkct:result] Program status is : insecure (0.321)",
+      "[checkct:info] 2 visited paths covering 25 instructions",
+      "[checkct:info] 5 / 6 control flow checks pass",
+      "[checkct:info] 11 / 13 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_gf256_inverse_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 136,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9f479 has control flow leak"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_inverse_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 138,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9f486 has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "hqc_carryless_multiply_word": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_a",
+     "hq_b"
+    ],
+    "call": "hqc_carryless_multiply_word(hq_result, hq_a, hq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.340)",
+      "[checkct:info] 1 visited path covering 89 instructions",
+      "[checkct:info] 322 / 322 control flow checks pass",
+      "[checkct:info] 473 / 473 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "hqc_carryless_multiply_word_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "",
+    "reason": "one branch per bit of the first operand",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_a",
+     "hq_b"
+    ],
+    "call": "hqc_carryless_multiply_word_not_constant_time(hq_result, hq_a, hq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_carryless_multiply_word_not_constant_time (hqc.c:169)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_carryless_multiply_word_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 169,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 58 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f9f852 has control flow leak (0.301s)",
+      "[checkct:result] Program status is : insecure (300.277)",
+      "[checkct:info] 166664 visited paths covering 42 instructions",
+      "[checkct:info] 833434 / 833435 control flow checks pass",
+      "[checkct:info] 833326 / 833326 memory access checks pass",
+      "[checkct:info] 333444 / 333444 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_carryless_multiply_word_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 169,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9f852 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "hqc_vector_add": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_a",
+     "hq_b"
+    ],
+    "call": "ctw_hqc_vector_add(hq_c, hq_a, hq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.317)",
+      "[checkct:info] 1 visited path covering 29 instructions",
+      "[checkct:info] 281 / 281 control flow checks pass",
+      "[checkct:info] 839 / 839 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "hqc_vector_multiply": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "Binsec: the path was cut at the maximal depth of the configuration, 1 000 000 instructions (unknown). The multiplication of two words, hqc_carryless_multiply_word, on which it is built, is verified by Binsec; the rest is a recursion on the public size.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "hq_a"
+    ],
+    "call": "ctw_hqc_vector_multiply(hq_c, hq_a, hq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (9.372)",
+     "[checkct:info] 0 visited path covering 335 instructions",
+     "[checkct:info] 121870 / 121870 control flow checks pass",
+     "[checkct:info] 182245 / 182245 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "hqc_vector_multiply_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "",
+    "reason": "branch on each coefficient of the secret operand: the additions, whose addresses and shift amounts are the position of the coefficient, are done or not (the tools see the branch; the addresses are functions of the loop counter)",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_a"
+    ],
+    "call": "ctw_hqc_vector_multiply_not_constant_time(hq_c, hq_a, hq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_vector_multiply_not_constant_time (hqc.c:293)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_vector_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 293,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 257 pending paths (-sse-timeout)",
+      "Exploration incomplete: 6045 paths have reached the maximal depth and have been cut (-sse-depth)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f9fa00 has control flow leak (0.349s)",
+      "              - 6045 paths have reached the maximal depth and have been cut (-sse-depth)",
+      "[checkct:result] Program status is : insecure (300.290)",
+      "[checkct:info] 0 visited path covering 107 instructions",
+      "[checkct:info] 1005623 / 1005624 control flow checks pass",
+      "[checkct:info] 2495610 / 2495610 memory access checks pass",
+      "[checkct:info] 12716 / 12716 division checks pass",
+      "[checkct:warning] Exploration is incomplete:",
+      "                  - 6045 paths have reached the maximal depth and have been cut (-sse-depth)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_vector_multiply_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 293,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9fa00 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "hqc_vector_from_bytes": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_bytes"
+    ],
+    "call": "ctw_hqc_vector_from_bytes(hq_a, hq_bytes);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.434)",
+      "[checkct:info] 1 visited path covering 66 instructions",
+      "[checkct:info] 2493 / 2493 control flow checks pass",
+      "[checkct:info] 6915 / 6915 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "hqc_vector_to_bytes": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_a"
+    ],
+    "call": "ctw_hqc_vector_to_bytes(hq_bytes, hq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.386)",
+      "[checkct:info] 1 visited path covering 42 instructions",
+      "[checkct:info] 2215 / 2215 control flow checks pass",
+      "[checkct:info] 4426 / 4426 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "hqc_reduce_modulo_n": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_x"
+    ],
+    "call": "hqc_reduce_modulo_n(hq_x);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.248)",
+      "[checkct:info] 1 visited path covering 61 instructions",
+      "[checkct:info] 9 / 9 control flow checks pass",
+      "[checkct:info] 20 / 20 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "hqc_reduce_modulo_n_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "operator % on the secret: the divisor is a constant, and the compiler replaces the division by a multiplication and shifts; nothing in the language guarantees it",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_x"
+    ],
+    "call": "hqc_reduce_modulo_n_not_constant_time(hq_x);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.207)",
+      "[checkct:info] 1 visited path covering 20 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 8 / 8 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "secure",
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ]
+    },
+    "binsec": {
+     "status": "secure",
+     "capture": [
+      "[checkct:result] Program status is : secure (0.150)",
+      "[checkct:info] 1 visited path covering 25 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 12 / 12 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "hqc_vector_from_support": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_positions"
+    ],
+    "call": "ctw_hqc_vector_from_support(hq_a, hq_positions);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (4.042)",
+      "[checkct:info] 1 visited path covering 220 instructions",
+      "[checkct:info] 171599 / 171599 control flow checks pass",
+      "[checkct:info] 302512 / 302512 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "hqc_vector_from_support_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "",
+    "reason": "secret positions used as addresses",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_positions"
+    ],
+    "call": "ctw_hqc_vector_from_support_not_constant_time(hq_a, hq_positions);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at hqc_vector_from_support_not_constant_time (hqc.c:398)"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_vector_from_support_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 398,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f9fcb1 has memory access leak (0.247s)",
+      "[checkct:result] Program status is : insecure (0.311)",
+      "[checkct:info] 1 visited path covering 72 instructions",
+      "[checkct:info] 437 / 437 control flow checks pass",
+      "[checkct:info] 520 / 521 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_vector_from_support_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 398,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9fcb1 has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "hqc_sample_fixed_weight_with_rejection": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "Timecop reports one branch, the condition of the rejection loop (suppression S-hqc-1). Binsec: the exploration did not complete within its timeout of 300 s (empty log, no status): each iteration forks on a condition on the output of SHAKE256 with a symbolic seed, and the number of iterations is unbounded.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "hq_seed"
+    ],
+    "call": "ctw_hqc_sample_fixed_weight_with_rejection(hq_a, hq_seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_with_rejection (hqc.c:421)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_with_rejection",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 421,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "hqc_sample_fixed_weight_with_rejection_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "Timecop reports one branch, the condition of the rejection loop (suppression S-hqc-1). Binsec: the exploration did not complete within its timeout of 300 s (empty log, no status): each iteration forks on a condition on the output of SHAKE256 with a symbolic seed, and the number of iterations is unbounded.",
+    "reason": "early exit of the search of a duplicate; positions used as addresses",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "hq_seed"
+    ],
+    "call": "ctw_hqc_sample_fixed_weight_with_rejection_not_constant_time(hq_a, hq_seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 3 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0 (hqc.c:462)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0 (hqc.c:467)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at hqc_vector_from_support_not_constant_time (hqc.c:398)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 462,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 467,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_vector_from_support_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 398,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "hqc_sample_fixed_weight": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "Sampler run with the weight 40 (a public parameter), so that the path fits in the maximal depth of Binsec; the weights 76 of the scheme are exercised, with Timecop, by the targets of the encryption.",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_seed"
+    ],
+    "call": "ctw_hqc_sample_fixed_weight(hq_a, hq_seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (3.215)",
+      "[checkct:info] 1 visited path covering 677 instructions",
+      "[checkct:info] 99492 / 99492 control flow checks pass",
+      "[checkct:info] 182837 / 182837 memory access checks pass",
+      "[checkct:info] 2400 / 2400 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "hqc_sample_fixed_weight_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "Binsec: the exploration did not complete within its timeout of 300 s (empty log, no status): the branches and the addresses depend on the output of SHAKE256 on a symbolic seed.",
+    "reason": "early exit of the search of a collision; positions used as addresses",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "hq_seed"
+    ],
+    "call": "ctw_hqc_sample_fixed_weight_not_constant_time(hq_a, hq_seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_not_constant_time (hqc.c:540)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at hqc_vector_from_support_not_constant_time (hqc.c:398)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 540,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_vector_from_support_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 398,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "hqc_reed_solomon_encode": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_message"
+    ],
+    "call": "hqc_reed_solomon_encode(hq_codeword, hq_message);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.726)",
+      "[checkct:info] 1 visited path covering 145 instructions",
+      "[checkct:info] 20659 / 20659 control flow checks pass",
+      "[checkct:info] 34718 / 34718 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "hqc_reed_solomon_encode_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "",
+    "reason": "tables of logarithms read at secret addresses; branch on a zero feedback",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_message"
+    ],
+    "call": "hqc_reed_solomon_encode_not_constant_time(hq_codeword, hq_message);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 3 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_reed_solomon_encode_not_constant_time (hqc.c:591)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_gf256_multiply_not_constant_time (hqc.c:109)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at hqc_gf256_multiply_not_constant_time (hqc.c:111)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_solomon_encode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 591,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 109,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 111,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 16 pending paths (-sse-timeout)",
+      "Exploration incomplete: 3 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa08a1 has control flow leak (0.537s)",
+      "[checkct:result] Instruction 0x7ffff7f9f3bd has memory access leak (0.553s)",
+      "[checkct:result] Program status is : insecure (300.231)",
+      "[checkct:info] 0 visited path covering 444 instructions",
+      "[checkct:info] 2666 / 2667 control flow checks pass",
+      "[checkct:info] 3943 / 3945 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_solomon_encode_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 591,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa08a1 has control flow leak"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 111,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9f3bd has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "hqc_reed_solomon_syndromes": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_received"
+    ],
+    "call": "hqc_reed_solomon_syndromes(hq_syndromes, hq_received);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.353)",
+      "[checkct:info] 1 visited path covering 125 instructions",
+      "[checkct:info] 59343 / 59343 control flow checks pass",
+      "[checkct:info] 96649 / 96649 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "hqc_reed_solomon_syndromes_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "",
+    "reason": "tables of logarithms read at secret addresses",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_received"
+    ],
+    "call": "hqc_reed_solomon_syndromes_not_constant_time(hq_syndromes, hq_received);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_gf256_multiply_not_constant_time (hqc.c:109)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at hqc_gf256_multiply_not_constant_time (hqc.c:111)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 109,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 111,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 42 pending paths (-sse-timeout)",
+      "Exploration incomplete: 39 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f9f3a7 has control flow leak (0.258s)",
+      "[checkct:result] Instruction 0x7ffff7f9f3bd has memory access leak (0.261s)",
+      "[checkct:result] Instruction 0x7ffff7f9f3d0 has memory access leak (0.262s)",
+      "[checkct:result] Program status is : insecure (300.249)",
+      "[checkct:info] 0 visited path covering 70 instructions",
+      "[checkct:info] 645 / 646 control flow checks pass",
+      "[checkct:info] 830 / 832 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 109,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9f3a7 has control flow leak"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 111,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9f3bd has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "hqc_reed_solomon_error_locator": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_syndromes"
+    ],
+    "call": "hqc_reed_solomon_error_locator(hq_sigma, hq_syndromes);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.567)",
+      "[checkct:info] 1 visited path covering 338 instructions",
+      "[checkct:info] 44923 / 44923 control flow checks pass",
+      "[checkct:info] 76314 / 76314 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "hqc_reed_solomon_error_locator_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "",
+    "reason": "branches on the discrepancies; tables of logarithms read at secret addresses",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_syndromes"
+    ],
+    "call": "hqc_reed_solomon_error_locator_not_constant_time(hq_sigma, hq_syndromes);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 7 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_reed_solomon_error_locator_not_constant_time (hqc.c:727)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_gf256_multiply_not_constant_time (hqc.c:109)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at hqc_gf256_multiply_not_constant_time (hqc.c:111)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_gf256_inverse_not_constant_time (hqc.c:136)",
+      "  ... and 1 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_solomon_error_locator_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 727,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 109,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 111,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_gf256_inverse_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 136,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_inverse_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 138,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 28 pending paths (-sse-timeout)",
+      "Exploration incomplete: 47 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa0d84 has control flow leak (0.227s)",
+      "[checkct:result] Instruction 0x7ffff7f9f3bd has memory access leak (0.690s)",
+      "[checkct:result] Instruction 0x7ffff7f9f3d0 has memory access leak (0.714s)",
+      "[checkct:result] Instruction 0x7ffff7f9f486 has memory access leak (20.559s)",
+      "... 6 leaking instruction(s) reported in total",
+      "[checkct:result] Program status is : insecure (300.198)",
+      "[checkct:info] 7 visited paths covering 524 instructions",
+      "[checkct:info] 3567 / 3598 control flow checks pass",
+      "[checkct:info] 4888 / 4893 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_solomon_error_locator_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 727,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa0d84 has control flow leak"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 111,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9f3bd has memory access leak"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_inverse_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 138,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9f486 has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "hqc_reed_solomon_decode": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_received"
+    ],
+    "call": "hqc_reed_solomon_decode(hq_message, hq_received);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (4.157)",
+      "[checkct:info] 1 visited path covering 587 instructions",
+      "[checkct:info] 140784 / 140784 control flow checks pass",
+      "[checkct:info] 233236 / 233236 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "hqc_reed_solomon_decode_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "",
+    "reason": "early exits and branches on the errors; tables of logarithms read at secret addresses",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_received"
+    ],
+    "call": "hqc_reed_solomon_decode_not_constant_time(hq_message, hq_received);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 12 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_gf256_multiply_not_constant_time (hqc.c:109)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at hqc_gf256_multiply_not_constant_time (hqc.c:111)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_reed_solomon_decode_not_constant_time (hqc.c:837)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_reed_solomon_error_locator_not_constant_time (hqc.c:727)",
+      "  ... and 2 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 109,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 111,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_solomon_decode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 837,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_solomon_error_locator_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 727,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_gf256_inverse_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 136,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_inverse_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 138,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 42 pending paths (-sse-timeout)",
+      "Exploration incomplete: 34 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f9f3a7 has control flow leak (0.356s)",
+      "[checkct:result] Instruction 0x7ffff7f9f3bd has memory access leak (0.368s)",
+      "[checkct:result] Instruction 0x7ffff7f9f3d0 has memory access leak (0.371s)",
+      "[checkct:result] Program status is : insecure (300.345)",
+      "[checkct:info] 0 visited path covering 118 instructions",
+      "[checkct:info] 674 / 675 control flow checks pass",
+      "[checkct:info] 895 / 897 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 109,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9f3a7 has control flow leak"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 111,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9f3bd has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "hqc_reed_muller_encode": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_message"
+    ],
+    "call": "ctw_hqc_reed_muller_encode(hq_codeword, hq_message);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.367)",
+      "[checkct:info] 1 visited path covering 124 instructions",
+      "[checkct:info] 1660 / 1660 control flow checks pass",
+      "[checkct:info] 3239 / 3239 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "hqc_reed_muller_encode_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "",
+    "reason": "one branch per bit of the message",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_message"
+    ],
+    "call": "ctw_hqc_reed_muller_encode_not_constant_time(hq_codeword, hq_message);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_reed_muller_encode_not_constant_time (hqc.c:923)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_reed_muller_encode_not_constant_time (hqc.c:932)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_muller_encode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 923,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_muller_encode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 932,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 269 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa16a3 has control flow leak (0.326s)",
+      "[checkct:result] Instruction 0x7ffff7fa16c4 has control flow leak (0.335s)",
+      "[checkct:result] Program status is : insecure (300.275)",
+      "[checkct:info] 88610 visited paths covering 68 instructions",
+      "[checkct:info] 624890 / 624892 control flow checks pass",
+      "[checkct:info] 940082 / 940082 memory access checks pass",
+      "[checkct:info] 87652 / 87652 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_muller_encode_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 923,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa16a3 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_muller_encode_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 932,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa16c4 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "hqc_reed_muller_decode": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_received"
+    ],
+    "call": "ctw_hqc_reed_muller_decode(hq_message, hq_received);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (38.202)",
+      "[checkct:info] 1 visited path covering 230 instructions",
+      "[checkct:info] 88365 / 88365 control flow checks pass",
+      "[checkct:info] 244733 / 244733 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "hqc_reed_muller_decode_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "",
+    "reason": "search of the maximum with branches",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_received"
+    ],
+    "call": "ctw_hqc_reed_muller_decode_not_constant_time(hq_message, hq_received);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_reed_muller_decode_not_constant_time (hqc.c:1033)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_muller_decode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 1033,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: 3 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa18c2 has control flow leak (5.567s)",
+      "[checkct:result] Program status is : insecure (25.341)",
+      "[checkct:info] 0 visited path covering 172 instructions",
+      "[checkct:info] 1027 / 1028 control flow checks pass",
+      "[checkct:info] 3788 / 3788 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_muller_decode_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 1033,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa18c2 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "hqc_code_encode": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_message"
+    ],
+    "call": "ctw_hqc_code_encode(hq_codeword, hq_message);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.904)",
+      "[checkct:info] 1 visited path covering 289 instructions",
+      "[checkct:info] 22348 / 22348 control flow checks pass",
+      "[checkct:info] 38013 / 38013 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "hqc_code_encode_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "",
+    "reason": "variable-time encoders",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_message"
+    ],
+    "call": "ctw_hqc_code_encode_not_constant_time(hq_codeword, hq_message);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 5 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_reed_solomon_encode_not_constant_time (hqc.c:591)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_gf256_multiply_not_constant_time (hqc.c:109)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at hqc_gf256_multiply_not_constant_time (hqc.c:111)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_reed_muller_encode_not_constant_time (hqc.c:923)",
+      "  ... and 1 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_solomon_encode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 591,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 109,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 111,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_muller_encode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 923,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_muller_encode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 932,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 16 pending paths (-sse-timeout)",
+      "Exploration incomplete: 3 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa08a1 has control flow leak (0.574s)",
+      "[checkct:result] Instruction 0x7ffff7f9f3bd has memory access leak (0.592s)",
+      "[checkct:result] Instruction 0x7ffff7f9f3d0 has memory access leak (0.593s)",
+      "[checkct:result] Program status is : insecure (300.220)",
+      "[checkct:info] 0 visited path covering 461 instructions",
+      "[checkct:info] 2693 / 2694 control flow checks pass",
+      "[checkct:info] 3985 / 3987 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_solomon_encode_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 591,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa08a1 has control flow leak"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 111,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9f3bd has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "hqc_code_decode": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "Binsec: the path was cut at the maximal depth of the configuration, 1 000 000 instructions (unknown). Its two stages, hqc_reed_muller_decode (730 168 instructions) and hqc_reed_solomon_decode (950 697 instructions), are verified by Binsec separately.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "hq_received"
+    ],
+    "call": "ctw_hqc_code_decode(hq_message, hq_received);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (67.063)",
+     "[checkct:info] 0 visited path covering 410 instructions",
+     "[checkct:info] 128634 / 128634 control flow checks pass",
+     "[checkct:info] 310341 / 310341 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "hqc_code_decode_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "Binsec reports the branches of the first stage (search of the maximum in hqc_reed_muller_decode_not_constant_time) and its exploration stops (timeout) before a path reaches the tables of the Reed-Solomon decoder: the memory-access leak is seen by Timecop, and by Binsec on hqc_reed_solomon_decode_not_constant_time alone.",
+    "reason": "variable-time decoders",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "hq_received"
+    ],
+    "call": "ctw_hqc_code_decode_not_constant_time(hq_message, hq_received);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 15 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_reed_muller_decode_not_constant_time (hqc.c:1033)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_gf256_multiply_not_constant_time (hqc.c:109)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at hqc_gf256_multiply_not_constant_time (hqc.c:111)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_reed_solomon_decode_not_constant_time (hqc.c:837)",
+      "  ... and 3 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_muller_decode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 1033,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 109,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 111,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_solomon_decode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 837,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_solomon_error_locator_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 727,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_gf256_inverse_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 136,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_inverse_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 138,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: 5 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa18c2 has control flow leak (7.549s)",
+      "[checkct:result] Program status is : insecure (35.316)",
+      "[checkct:info] 0 visited path covering 185 instructions",
+      "[checkct:info] 1030 / 1032 control flow checks pass",
+      "[checkct:info] 3796 / 3796 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_muller_decode_not_constant_time",
+       "file": "/repo/src/hqc/hqc.c",
+       "line": 1033,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa18c2 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "hqc_pke_keygen": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "Timecop reports only the condition of the rejection loop of the sampler of x and y (suppression S-hqc-1). Timecop only. Binsec did not complete (no status after the 300 s of its exploration timeout): a single multiplication in GF(2)[x]/(x^n - 1) is already longer than its maximal path depth of 1 000 000 instructions, and the samplers branch on, or index memory with, the output of SHAKE256 on a symbolic seed.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "hq_seed"
+    ],
+    "call": "hqc_pke_keygen(hq_public_key, hq_secret_key, hq_seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_with_rejection (hqc.c:421)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_with_rejection",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 421,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "hqc_pke_keygen_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "Timecop only. Binsec did not complete (no status after the 300 s of its exploration timeout): a single multiplication in GF(2)[x]/(x^n - 1) is already longer than its maximal path depth of 1 000 000 instructions, and the samplers branch on, or index memory with, the output of SHAKE256 on a symbolic seed.",
+    "reason": "variable-time sampler and multiplication",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "hq_seed"
+    ],
+    "call": "hqc_pke_keygen_not_constant_time(hq_public_key, hq_secret_key, hq_seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 7 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0 (hqc.c:462)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0 (hqc.c:467)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at hqc_vector_from_support_not_constant_time (hqc.c:398)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_vector_multiply_not_constant_time (hqc.c:293)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 462,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 467,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_vector_from_support_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 398,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_vector_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 293,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "hqc_pke_encrypt": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "Timecop only. Binsec: the path was cut at the maximal depth of the configuration, 1 000 000 instructions (unknown). A single multiplication in GF(2)[x]/(x^n - 1) is already longer than that.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "hq_message",
+     "hq_theta"
+    ],
+    "call": "ctw_hqc_pke_encrypt(hq_u, hq_v, hq_message, hq_theta);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (4.594)",
+     "[checkct:info] 0 visited path covering 727 instructions",
+     "[checkct:info] 75042 / 75042 control flow checks pass",
+     "[checkct:info] 208669 / 208669 memory access checks pass",
+     "[checkct:info] 24000 / 24000 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "hqc_pke_encrypt_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "Timecop only. Binsec did not complete (no status after the 300 s of its exploration timeout): a single multiplication in GF(2)[x]/(x^n - 1) is already longer than its maximal path depth of 1 000 000 instructions, and the samplers branch on, or index memory with, the output of SHAKE256 on a symbolic seed.",
+    "reason": "variable-time sampler, multiplication and encoder",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "hq_message",
+     "hq_theta"
+    ],
+    "call": "ctw_hqc_pke_encrypt_not_constant_time(hq_u, hq_v, hq_message, hq_theta);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 13 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_not_constant_time (hqc.c:540)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at hqc_vector_from_support_not_constant_time (hqc.c:398)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_vector_multiply_not_constant_time (hqc.c:293)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_reed_solomon_encode_not_constant_time (hqc.c:591)",
+      "  ... and 4 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 540,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_vector_from_support_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 398,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_vector_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 293,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_solomon_encode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 591,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 109,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 111,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_muller_encode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 923,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_muller_encode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 932,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "hqc_pke_decrypt": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "Timecop reports only the condition of the rejection loop of the sampler of x and y (suppression S-hqc-1). Timecop only. Binsec did not complete (no status after the 300 s of its exploration timeout): a single multiplication in GF(2)[x]/(x^n - 1) is already longer than its maximal path depth of 1 000 000 instructions, and the samplers branch on, or index memory with, the output of SHAKE256 on a symbolic seed.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "hq_secret_key"
+    ],
+    "call": "ctw_hqc_pke_decrypt(hq_message, hq_secret_key);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_with_rejection (hqc.c:421)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_with_rejection",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 421,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "hqc_pke_decrypt_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "Timecop only. Binsec did not complete (no status after the 300 s of its exploration timeout): a single multiplication in GF(2)[x]/(x^n - 1) is already longer than its maximal path depth of 1 000 000 instructions, and the samplers branch on, or index memory with, the output of SHAKE256 on a symbolic seed.",
+    "reason": "variable-time sampler, multiplication and decoders",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "hq_secret_key"
+    ],
+    "call": "ctw_hqc_pke_decrypt_not_constant_time(hq_message, hq_secret_key);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 4 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0 (hqc.c:462)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0 (hqc.c:467)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at hqc_vector_from_support_not_constant_time (hqc.c:398)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_vector_multiply_not_constant_time (hqc.c:293)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 462,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 467,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_vector_from_support_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 398,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_vector_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 293,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "hqc_kem_keygen": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "Timecop reports only the condition of the rejection loop of the sampler of x and y (suppression S-hqc-1). Timecop only. Binsec did not complete (no status after the 300 s of its exploration timeout): a single multiplication in GF(2)[x]/(x^n - 1) is already longer than its maximal path depth of 1 000 000 instructions, and the samplers branch on, or index memory with, the output of SHAKE256 on a symbolic seed.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "hq_seed"
+    ],
+    "call": "hqc_kem_keygen(hq_public_key, hq_secret_key, hq_seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_with_rejection (hqc.c:421)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_with_rejection",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 421,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "hqc_kem_keygen_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "Timecop only. Binsec did not complete (no status after the 300 s of its exploration timeout): a single multiplication in GF(2)[x]/(x^n - 1) is already longer than its maximal path depth of 1 000 000 instructions, and the samplers branch on, or index memory with, the output of SHAKE256 on a symbolic seed.",
+    "reason": "variable-time sampler and multiplication",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "hq_seed"
+    ],
+    "call": "hqc_kem_keygen_not_constant_time(hq_public_key, hq_secret_key, hq_seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 7 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0 (hqc.c:462)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0 (hqc.c:467)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at hqc_vector_from_support_not_constant_time (hqc.c:398)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_vector_multiply_not_constant_time (hqc.c:293)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 462,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 467,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_vector_from_support_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 398,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_vector_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 293,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "hqc_kem_encapsulate": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "Timecop only. Binsec: the path was cut at the maximal depth of the configuration, 1 000 000 instructions (unknown). A single multiplication in GF(2)[x]/(x^n - 1) is already longer than that.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "hq_message",
+     "hq_salt"
+    ],
+    "call": "ctw_hqc_kem_encapsulate(hq_shared_secret, hq_ciphertext, hq_message, hq_salt);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (5.536)",
+     "[checkct:info] 0 visited path covering 514 instructions",
+     "[checkct:info] 61671 / 61671 control flow checks pass",
+     "[checkct:info] 197999 / 197999 memory access checks pass",
+     "[checkct:info] 28650 / 28650 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "hqc_kem_encapsulate_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "Timecop only. Binsec: the path was cut at the maximal depth of the configuration, 1 000 000 instructions (unknown). A single multiplication in GF(2)[x]/(x^n - 1) is already longer than that.",
+    "reason": "variable-time sampler, multiplication and encoder",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "hq_message",
+     "hq_salt"
+    ],
+    "call": "ctw_hqc_kem_encapsulate_not_constant_time(hq_shared_secret, hq_ciphertext, hq_message, hq_salt);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 13 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_not_constant_time (hqc.c:540)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at hqc_vector_from_support_not_constant_time (hqc.c:398)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_vector_multiply_not_constant_time (hqc.c:293)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_reed_solomon_encode_not_constant_time (hqc.c:591)",
+      "  ... and 4 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 540,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_vector_from_support_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 398,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_vector_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 293,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_solomon_encode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 591,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 109,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 111,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_muller_encode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 923,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_muller_encode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 932,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (5.630)",
+     "[checkct:info] 0 visited path covering 514 instructions",
+     "[checkct:info] 61671 / 61671 control flow checks pass",
+     "[checkct:info] 197999 / 197999 memory access checks pass",
+     "[checkct:info] 28650 / 28650 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "hqc_kem_decapsulate": {
+   "claim": {
+    "module": "hqc",
+    "expect": "ct",
+    "note": "Timecop reports only the condition of the rejection loop of the sampler of x and y (suppression S-hqc-1). Timecop only. Binsec did not complete (no status after the 300 s of its exploration timeout): a single multiplication in GF(2)[x]/(x^n - 1) is already longer than its maximal path depth of 1 000 000 instructions, and the samplers branch on, or index memory with, the output of SHAKE256 on a symbolic seed.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "hq_seed"
+    ],
+    "call": "ctw_hqc_kem_decapsulate(hq_shared_secret, hq_rejected, hq_seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 5 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_with_rejection (hqc.c:421)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_with_rejection",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 421,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "hqc_kem_decapsulate_not_constant_time": {
+   "claim": {
+    "module": "hqc",
+    "expect": "leak",
+    "note": "Timecop only. Binsec did not complete (no status after the 300 s of its exploration timeout): a single multiplication in GF(2)[x]/(x^n - 1) is already longer than its maximal path depth of 1 000 000 instructions, and the samplers branch on, or index memory with, the output of SHAKE256 on a symbolic seed.",
+    "reason": "variable-time first part, then memcmp and branch on its result",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "hq_seed"
+    ],
+    "call": "ctw_hqc_kem_decapsulate_not_constant_time(hq_shared_secret, hq_rejected, hq_seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 34 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_with_rejection (hqc.c:421)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0 (hqc.c:462)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0 (hqc.c:467)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at hqc_vector_from_support_not_constant_time (hqc.c:398)",
+      "  ... and 11 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_with_rejection",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 421,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 462,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_with_rejection_not_constant_time.part.0",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 467,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_vector_from_support_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 398,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_vector_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 293,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_muller_decode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 1033,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 109,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "hqc_gf256_multiply_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 111,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_solomon_decode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 837,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_sample_fixed_weight_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 540,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_solomon_encode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 591,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_muller_encode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 923,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_reed_muller_encode_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 932,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "hqc_kem_decapsulate_not_constant_time",
+       "file": "repo/src/hqc/hqc.c",
+       "line": 1538,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  }
+ }
+}

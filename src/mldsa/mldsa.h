@@ -164,7 +164,8 @@ int32_t mldsa_coefficient_from_half_byte(uint32_t b, uint8_t eta);
 int32_t mldsa_coefficient_from_half_byte_not_constant_time(uint32_t b, uint8_t eta);
 
 // sample the challenge polynomial c, with tau coefficients in {-1, 1} and the others equal to 0,
-// from the commitment hash c~ (the seed)
+// from the commitment hash c~ (the seed). Exactly MLDSA_SAMPLE_IN_BALL_BYTE_SIZE bytes of SHAKE256 are
+// processed: return FAILURE if they are not enough (probability smaller than 2^-250), SUCCESS otherwise
 uint8_t mldsa_sample_in_ball(mldsa_polynomial_t *c, const uint8_t *seed, uint8_t seed_byte_size, uint8_t tau);
 // variable-time sibling of mldsa_sample_in_ball (same output): NOT CONSTANT TIME, see the comment in mldsa.c
 uint8_t mldsa_sample_in_ball_not_constant_time(mldsa_polynomial_t *c, const uint8_t *seed, uint8_t seed_byte_size,

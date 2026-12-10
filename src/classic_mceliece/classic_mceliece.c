@@ -839,23 +839,30 @@ static void classic_mceliece_hash(uint8_t shared_secret[CLASSIC_MCELIECE_SHARED_
 
 // Encap, one attempt: e = FixedWeight(), ciphertext = Encode(e, T), shared secret = SHAKE256(1 | e | ciphertext).
 // return FAILURE if the random bytes are rejected by FixedWeight: the caller has to try again with new random
-// bytes. The branch on this bit is allowed, see classic_mceliece_fixed_weight.
+// bytes (it may branch on this bit, see classic_mceliece_fixed_weight).
+// There is no branch here, even on this bit: when the random bytes are rejected, e is zero, the same
+// operations are done, and the ciphertext and the shared secret are set to zero with a mask.
 uint8_t classic_mceliece_encapsulate(uint8_t ciphertext[CLASSIC_MCELIECE_CIPHERTEXT_BYTE_SIZE],
                                      uint8_t shared_secret[CLASSIC_MCELIECE_SHARED_SECRET_BYTE_SIZE],
                                      const uint8_t public_key[CLASSIC_MCELIECE_PUBLIC_KEY_BYTE_SIZE],
                                      const uint8_t random_bytes[CLASSIC_MCELIECE_FIXED_WEIGHT_RANDOM_BYTE_SIZE]) {
     uint8_t hash_input[HASH_INPUT_BYTE_SIZE];
     uint8_t *e = hash_input + 1;
+    uint8_t accepted, mask;
 
-    if (classic_mceliece_fixed_weight(e, random_bytes) == FAILURE)
-        return FAILURE;
+    accepted = classic_mceliece_fixed_weight(e, random_bytes);
+    mask = (uint8_t) utils_mask_uint32_t(accepted);
     classic_mceliece_encode(ciphertext, e, public_key);
     hash_input[0] = 1;
     memcpy(e + CLASSIC_MCELIECE_ERROR_BYTE_SIZE, ciphertext, CLASSIC_MCELIECE_CIPHERTEXT_BYTE_SIZE);
     sha3_shake256(shared_secret, CLASSIC_MCELIECE_SHARED_SECRET_BYTE_SIZE, hash_input, HASH_INPUT_BYTE_SIZE);
+    for (uint16_t i = 0; i < CLASSIC_MCELIECE_CIPHERTEXT_BYTE_SIZE; ++i)
+        ciphertext[i] &= mask;
+    for (uint16_t i = 0; i < CLASSIC_MCELIECE_SHARED_SECRET_BYTE_SIZE; ++i)
+        shared_secret[i] &= mask;
 
     utils_secure_zero(hash_input, sizeof(hash_input));
-    return SUCCESS;
+    return accepted;
 }
 
 // Decap: e = Decode(ciphertext); shared secret = SHAKE256(1 | e | ciphertext) if the decoding succeeds,

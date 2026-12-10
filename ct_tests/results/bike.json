@@ -1,0 +1,1822 @@
+{
+ "module": "bike",
+ "gate_verdict": "PASS",
+ "gate_verdicts": {
+  "timecop": "PASS",
+  "binsec": "PASS"
+ },
+ "gate_reasons": [],
+ "targets": {
+  "bike_polynomial_from_bytes": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "pbytes"
+    ],
+    "call": "ctw_bike_polynomial_from_bytes(pa, pbytes);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.450)",
+      "[checkct:info] 1 visited path covering 47 instructions",
+      "[checkct:info] 1738 / 1738 control flow checks pass",
+      "[checkct:info] 4827 / 4827 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "bike_polynomial_to_bytes": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "pa"
+    ],
+    "call": "ctw_bike_polynomial_to_bytes(pbytes, pa);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.714)",
+      "[checkct:info] 1 visited path covering 36 instructions",
+      "[checkct:info] 1545 / 1545 control flow checks pass",
+      "[checkct:info] 3092 / 3092 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "bike_polynomial_add": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "pa",
+     "pb"
+    ],
+    "call": "ctw_bike_polynomial_add(pc, pa, pb);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.223)",
+      "[checkct:info] 1 visited path covering 32 instructions",
+      "[checkct:info] 197 / 197 control flow checks pass",
+      "[checkct:info] 591 / 591 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "bike_word_multiply": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "wa",
+     "wb"
+    ],
+    "call": "bike_word_multiply(wproduct, wa, wb);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.872)",
+      "[checkct:info] 1 visited path covering 56 instructions",
+      "[checkct:info] 67 / 67 control flow checks pass",
+      "[checkct:info] 18 / 18 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "bike_word_multiply_not_constant_time": {
+   "claim": {
+    "module": "bike",
+    "expect": "leak",
+    "note": "",
+    "reason": "branch on each bit of b",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "wa",
+     "wb"
+    ],
+    "call": "bike_word_multiply_not_constant_time(wproduct, wa, wb);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_word_multiply_not_constant_time (bike.c:75)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "bike_word_multiply_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 75,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "unknown",
+     "gate": "PASS",
+     "notes": [
+      "No 'Program status' line: BINSEC did not finish (log starts with: [checkct:result] Instruction 0x7ffff7f8c212 has control flow leak (1.116s))"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f8c212 has control flow leak (1.116s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "bike_word_multiply_not_constant_time",
+       "file": "/repo/src/bike/bike.c",
+       "line": 75,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f8c212 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "bike_polynomial_multiply": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "Binsec: exploration did not complete within 300 s (unknown)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "pa",
+     "pb"
+    ],
+    "call": "ctw_bike_polynomial_multiply(pc, pa, pb);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "bike_polynomial_multiply_not_constant_time": {
+   "claim": {
+    "module": "bike",
+    "expect": "leak",
+    "note": "",
+    "reason": "one addition of a shifted copy of b for each nonzero coefficient of a",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "pa",
+     "pb"
+    ],
+    "call": "ctw_bike_polynomial_multiply_not_constant_time(pc, pa, pb);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_polynomial_multiply_not_constant_time (bike.c:168)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "bike_polynomial_multiply_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 168,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "unknown",
+     "gate": "PASS",
+     "notes": [
+      "No 'Program status' line: BINSEC did not finish (log starts with: [checkct:result] Instruction 0x7ffff7f8c3c5 has control flow leak (0.246s) | [sse:warning] Cut path 371 (max depth) @ 0x7ffff7f8c3ed | [sse:warning] Cut path 372 (max depth) @ 0x7ffff7f8c3f3)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f8c3c5 has control flow leak (0.246s)",
+      "              - 313 paths have reached the maximal depth and have been cut (-sse-depth)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "bike_polynomial_multiply_not_constant_time",
+       "file": "/repo/src/bike/bike.c",
+       "line": 168,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f8c3c5 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "bike_polynomial_k_square": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "The positions i * 2^k mod r read and written are public (k = 5 here); only the bits moved are secret.",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "pa"
+    ],
+    "call": "ctw_bike_polynomial_k_square(pc, pa, ksq);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (8.390)",
+      "[checkct:info] 1 visited path covering 116 instructions",
+      "[checkct:info] 13498 / 13498 control flow checks pass",
+      "[checkct:info] 39111 / 39111 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "bike_polynomial_invert": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "Binsec: exploration did not complete within 300 s (unknown)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "pa"
+    ],
+    "call": "ctw_bike_polynomial_invert(pc, pa);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "bike_polynomial_invert_not_constant_time": {
+   "claim": {
+    "module": "bike",
+    "expect": "leak",
+    "note": "",
+    "reason": "extended Euclidean algorithm: iterations, swaps and shifts driven by the degrees of the remainders",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "pa"
+    ],
+    "call": "ctw_bike_polynomial_invert_not_constant_time(pc, pa);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 5 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_degree_not_constant_time (bike.c:246)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_degree_not_constant_time (bike.c:248)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "bike_degree_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 246,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_degree_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 248,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "unknown",
+     "gate": "PASS",
+     "notes": [
+      "No 'Program status' line: BINSEC did not finish (log starts with: [checkct:result] Instruction 0x7ffff7f8c7d0 has control flow leak (1.533s) | [checkct:result] Instruction 0x7ffff7f8c800 has control flow leak (1.587s) | [checkct:result] Instruction 0x7ffff7f8c983 has control flow leak (1.918s))"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f8c7d0 has control flow leak (1.533s)",
+      "[checkct:result] Instruction 0x7ffff7f8c800 has control flow leak (1.587s)",
+      "[checkct:result] Instruction 0x7ffff7f8c983 has control flow leak (1.918s)",
+      "[checkct:result] Instruction 0x7ffff7f8c9a0 has control flow leak (2.103s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "bike_degree_not_constant_time",
+       "file": "/repo/src/bike/bike.c",
+       "line": 246,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f8c7d0 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_degree_not_constant_time",
+       "file": "/repo/src/bike/bike.c",
+       "line": 248,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f8c800 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "bike_polynomial_weight": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "pa"
+    ],
+    "call": "ctw_bike_polynomial_weight(pa);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.212)",
+      "[checkct:info] 1 visited path covering 57 instructions",
+      "[checkct:info] 197 / 197 control flow checks pass",
+      "[checkct:info] 203 / 203 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "bike_polynomial_weight_not_constant_time": {
+   "claim": {
+    "module": "bike",
+    "expect": "leak",
+    "note": "",
+    "reason": "one loop iteration per nonzero coefficient",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "pa"
+    ],
+    "call": "ctw_bike_polynomial_weight_not_constant_time(pa);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_polynomial_weight_not_constant_time (bike.c:329)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "bike_polynomial_weight_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 329,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "unknown",
+     "gate": "PASS",
+     "notes": [
+      "No 'Program status' line: BINSEC did not finish (log starts with: [checkct:result] Instruction 0x7ffff7f8cb46 has control flow leak (0.202s) | [checkct:result] Instruction 0x7ffff7f8cb5a has control flow leak (0.211s))"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f8cb46 has control flow leak (0.202s)",
+      "[checkct:result] Instruction 0x7ffff7f8cb5a has control flow leak (0.211s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "bike_polynomial_weight_not_constant_time",
+       "file": "/repo/src/bike/bike.c",
+       "line": 329,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f8cb46 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "bike_sample_indices": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sseed"
+    ],
+    "call": "ctw_bike_sample_indices(sidx, sseed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.286)",
+      "[checkct:info] 1 visited path covering 509 instructions",
+      "[checkct:info] 18320 / 18320 control flow checks pass",
+      "[checkct:info] 39080 / 39080 memory access checks pass",
+      "[checkct:info] 3600 / 3600 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "bike_sample_indices_not_constant_time": {
+   "claim": {
+    "module": "bike",
+    "expect": "leak",
+    "note": "Binsec: exploration incomplete (unknown): one control-flow check, on a branch which depends on the SHAKE256 output of the symbolic seed, could not be decided by the solver",
+    "reason": "early exit of the search of duplicates",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sseed"
+    ],
+    "call": "ctw_bike_sample_indices_not_constant_time(sidx, sseed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_sample_indices_not_constant_time (bike.c:383)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "bike_sample_indices_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 383,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "bike_polynomial_set_bits": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "Run with 16 secret positions (the number of positions is public): with the 134 positions of an error the path exceeds the maximal depth explored by Binsec in the toolchain (10^6 instructions).",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sidx"
+    ],
+    "call": "ctw_bike_polynomial_set_bits(pa, sidx);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.921)",
+      "[checkct:info] 1 visited path covering 246 instructions",
+      "[checkct:info] 26315 / 26315 control flow checks pass",
+      "[checkct:info] 47015 / 47015 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "bike_polynomial_set_bits_not_constant_time": {
+   "claim": {
+    "module": "bike",
+    "expect": "leak",
+    "note": "",
+    "reason": "secret positions used as addresses",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sidx"
+    ],
+    "call": "ctw_bike_polynomial_set_bits_not_constant_time(pa, sidx);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_polynomial_set_bits_not_constant_time (bike.c:450)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at bike_polynomial_set_bits_not_constant_time (bike.c:452)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "bike_polynomial_set_bits_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 450,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "bike_polynomial_set_bits_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 452,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f8ce93 has memory access leak (0.213s)",
+      "[checkct:result] Program status is : insecure (4.600)",
+      "[checkct:info] 1 visited path covering 80 instructions",
+      "[checkct:info] 670 / 670 control flow checks pass",
+      "[checkct:info] 477 / 478 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "bike_polynomial_set_bits_not_constant_time",
+       "file": "/repo/src/bike/bike.c",
+       "line": 452,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f8ce93 has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "bike_hash_h": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "Binsec: the single path to explore is longer than the maximal depth set by the toolchain (-sse-depth 1000000 instructions); the exploration was cut (unknown)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "kmsg"
+    ],
+    "call": "ctw_bike_hash_h(pa, pb, kmsg);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (3.760)",
+     "[checkct:info] 0 visited path covering 650 instructions",
+     "[checkct:info] 154417 / 154417 control flow checks pass",
+     "[checkct:info] 268822 / 268822 memory access checks pass",
+     "[checkct:info] 4800 / 4800 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "bike_hash_h_not_constant_time": {
+   "claim": {
+    "module": "bike",
+    "expect": "leak",
+    "note": "Binsec: exploration incomplete (unknown): one control-flow check, on a branch which depends on the SHAKE256 output of the symbolic seed, could not be decided by the solver",
+    "reason": "variable-time sampler and direct writing of the bits",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "kmsg"
+    ],
+    "call": "ctw_bike_hash_h_not_constant_time(pa, pb, kmsg);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 6 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_sample_indices_not_constant_time (bike.c:383)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_polynomial_set_bits_not_constant_time (bike.c:450)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at bike_polynomial_set_bits_not_constant_time (bike.c:452)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "bike_sample_indices_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 383,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_polynomial_set_bits_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 450,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "bike_polynomial_set_bits_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 452,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "bike_hash_l": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "Binsec: the single path to explore is longer than the maximal depth set by the toolchain (-sse-depth 1000000 instructions); the exploration was cut (unknown)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "pa",
+     "pb"
+    ],
+    "call": "ctw_bike_hash_l(hout, pa, pb);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (5.439)",
+     "[checkct:info] 0 visited path covering 299 instructions",
+     "[checkct:info] 61715 / 61715 control flow checks pass",
+     "[checkct:info] 195710 / 195710 memory access checks pass",
+     "[checkct:info] 27896 / 27896 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "bike_hash_k": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "kmsg"
+    ],
+    "call": "bike_hash_k(hout, kmsg, hct);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (19.779)",
+      "[checkct:info] 1 visited path covering 389 instructions",
+      "[checkct:info] 40396 / 40396 control flow checks pass",
+      "[checkct:info] 130392 / 130392 memory access checks pass",
+      "[checkct:info] 19200 / 19200 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "bike_decoder_threshold": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sweight"
+    ],
+    "call": "ctw_bike_decoder_threshold(sweight);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.166)",
+      "[checkct:info] 1 visited path covering 80 instructions",
+      "[checkct:info] 11 / 11 control flow checks pass",
+      "[checkct:info] 26 / 26 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "bike_decoder_threshold_not_constant_time": {
+   "claim": {
+    "module": "bike",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "division by a constant and conditional for the maximum: the compiler emits a multiplication and a conditional move",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sweight"
+    ],
+    "call": "ctw_bike_decoder_threshold_not_constant_time(sweight);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.161)",
+      "[checkct:info] 1 visited path covering 28 instructions",
+      "[checkct:info] 4 / 4 control flow checks pass",
+      "[checkct:info] 9 / 9 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "insecure",
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_decoder_threshold_not_constant_time (bike.c:580)"
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f824d4 has control flow leak (0.601s)",
+      "[checkct:result] Program status is : insecure (0.751)",
+      "[checkct:info] 2 visited paths covering 43 instructions",
+      "[checkct:info] 8 / 9 control flow checks pass",
+      "[checkct:info] 30 / 30 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "bike_decoder_counters_at_least": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "Binsec: the single path to explore is longer than the maximal depth set by the toolchain (-sse-depth 1000000 instructions); the exploration was cut (unknown)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "pa",
+     "sidx",
+     "sthreshold"
+    ],
+    "call": "ctw_bike_decoder_counters_at_least(pc, pa, sidx, sthreshold);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (5.215)",
+     "[checkct:info] 0 visited path covering 345 instructions",
+     "[checkct:info] 136710 / 136710 control flow checks pass",
+     "[checkct:info] 270982 / 270982 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "bike_decoder_counters_at_least_not_constant_time": {
+   "claim": {
+    "module": "bike",
+    "expect": "leak",
+    "note": "",
+    "reason": "syndrome read at the secret positions, branch on each counter",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "pa",
+     "sidx",
+     "sthreshold"
+    ],
+    "call": "ctw_bike_decoder_counters_at_least_not_constant_time(pc, pa, sidx, sthreshold);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at bike_decoder_counter_not_constant_time (bike.c:724)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_decoder_counters_at_least_not_constant_time (bike.c:738)"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "bike_decoder_counter_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 724,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_decoder_counters_at_least_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 738,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: 2 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f8d454 has memory access leak (0.198s)",
+      "[checkct:result] Instruction 0x7ffff7f8d468 has control flow leak (0.209s)",
+      "[checkct:result] Program status is : insecure (17.879)",
+      "[checkct:info] 0 visited path covering 96 instructions",
+      "[checkct:info] 481 / 482 control flow checks pass",
+      "[checkct:info] 565 / 566 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "bike_decoder_counter_not_constant_time",
+       "file": "/repo/src/bike/bike.c",
+       "line": 724,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f8d454 has memory access leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_decoder_counters_at_least_not_constant_time",
+       "file": "/repo/src/bike/bike.c",
+       "line": 738,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f8d468 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "bike_decode": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "Binsec: the single path to explore is longer than the maximal depth set by the toolchain (-sse-depth 1000000 instructions); the exploration was cut (unknown)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "kseed",
+     "ksigma",
+     "kmsg"
+    ],
+    "call": "ctw_bike_decode(pa, pb, kseed, ksigma, kmsg);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.652)",
+     "[checkct:info] 0 visited path covering 706 instructions",
+     "[checkct:info] 149266 / 149266 control flow checks pass",
+     "[checkct:info] 272073 / 272073 memory access checks pass",
+     "[checkct:info] 6000 / 6000 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "bike_decode_not_constant_time": {
+   "claim": {
+    "module": "bike",
+    "expect": "leak",
+    "note": "Binsec: the single path to explore is longer than the maximal depth set by the toolchain (-sse-depth 1000000 instructions); the exploration was cut (unknown) before reaching the decoder (the wrapper first generates the key pair and the ciphertext)",
+    "reason": "early exit, branch on each counter, one syndrome update per flip",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "kseed",
+     "ksigma",
+     "kmsg"
+    ],
+    "call": "ctw_bike_decode_not_constant_time(pa, pb, kseed, ksigma, kmsg);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 10 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_polynomial_weight_not_constant_time (bike.c:329)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at bike_decoder_counter_not_constant_time (bike.c:724)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_decode_not_constant_time (bike.c:875)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_decode_not_constant_time (bike.c:878)",
+      "  ... and 2 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "bike_polynomial_weight_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 329,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "bike_decoder_counter_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 724,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_decode_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 875,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_decode_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 878,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "bike_decoder_flip_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 836,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_decode_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 892,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.652)",
+     "[checkct:info] 0 visited path covering 706 instructions",
+     "[checkct:info] 149266 / 149266 control flow checks pass",
+     "[checkct:info] 272073 / 272073 memory access checks pass",
+     "[checkct:info] 6000 / 6000 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "bike_keygen": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "Binsec: the single path to explore is longer than the maximal depth set by the toolchain (-sse-depth 1000000 instructions); the exploration was cut (unknown)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "kseed",
+     "ksigma"
+    ],
+    "call": "bike_keygen(kpk, ksk, kseed, ksigma);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "bike_keygen_not_constant_time": {
+   "claim": {
+    "module": "bike",
+    "expect": "leak",
+    "note": "Binsec: exploration incomplete (unknown): one control-flow check, on a branch which depends on the SHAKE256 output of the symbolic seed, could not be decided by the solver",
+    "reason": "variable-time sampler, Euclidean inversion and sparse multiplication",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "kseed",
+     "ksigma"
+    ],
+    "call": "bike_keygen_not_constant_time(kpk, ksk, kseed, ksigma);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 13 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_sample_indices_not_constant_time (bike.c:383)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_polynomial_set_bits_not_constant_time (bike.c:450)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at bike_polynomial_set_bits_not_constant_time (bike.c:452)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_degree_not_constant_time (bike.c:246)",
+      "  ... and 2 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "bike_sample_indices_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 383,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_polynomial_set_bits_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 450,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "bike_polynomial_set_bits_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 452,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_degree_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 246,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_degree_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 248,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_polynomial_multiply_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 168,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "bike_encapsulate": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "Binsec: the single path to explore is longer than the maximal depth set by the toolchain (-sse-depth 1000000 instructions); the exploration was cut (unknown)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "kmsg"
+    ],
+    "call": "ctw_bike_encapsulate(kct, kss, kmsg);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (4.948)",
+     "[checkct:info] 0 visited path covering 713 instructions",
+     "[checkct:info] 152899 / 152899 control flow checks pass",
+     "[checkct:info] 267948 / 267948 memory access checks pass",
+     "[checkct:info] 4800 / 4800 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "bike_encapsulate_not_constant_time": {
+   "claim": {
+    "module": "bike",
+    "expect": "leak",
+    "note": "Binsec: exploration incomplete (unknown): one control-flow check, on a branch which depends on the SHAKE256 output of the symbolic seed, could not be decided by the solver",
+    "reason": "variable-time sampling of the error and sparse multiplication",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "kmsg"
+    ],
+    "call": "ctw_bike_encapsulate_not_constant_time(kct, kss, kmsg);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 7 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_sample_indices_not_constant_time (bike.c:383)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_polynomial_set_bits_not_constant_time (bike.c:450)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at bike_polynomial_set_bits_not_constant_time (bike.c:452)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_polynomial_multiply_not_constant_time (bike.c:168)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "bike_sample_indices_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 383,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_polynomial_set_bits_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 450,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "bike_polynomial_set_bits_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 452,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_polynomial_multiply_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 168,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "(Binsec did not report a status: timeout or error)",
+     ""
+    ]
+   }
+  },
+  "bike_decapsulate": {
+   "claim": {
+    "module": "bike",
+    "expect": "ct",
+    "note": "Key pair and ciphertext derived from the secret inputs; a valid ciphertext, then a modified one, are decapsulated. Binsec: the single path to explore is longer than the maximal depth set by the toolchain (-sse-depth 1000000 instructions); the exploration was cut (unknown)",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "kseed",
+     "ksigma",
+     "kmsg"
+    ],
+    "call": "ctw_bike_decapsulate(kss2, kseed, ksigma, kmsg);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (4.177)",
+     "[checkct:info] 0 visited path covering 702 instructions",
+     "[checkct:info] 149267 / 149267 control flow checks pass",
+     "[checkct:info] 272071 / 272071 memory access checks pass",
+     "[checkct:info] 6000 / 6000 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "bike_decapsulate_not_constant_time": {
+   "claim": {
+    "module": "bike",
+    "expect": "leak",
+    "note": "Binsec: the single path to explore is longer than the maximal depth set by the toolchain (-sse-depth 1000000 instructions); the exploration was cut (unknown) before reaching the decapsulation (the wrapper first generates the key pair and the ciphertext)",
+    "reason": "variable-time decoder, memcmp and branch on the result of the comparison",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "kseed",
+     "ksigma",
+     "kmsg"
+    ],
+    "call": "ctw_bike_decapsulate_not_constant_time(kss2, kseed, ksigma, kmsg);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 36 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_polynomial_multiply_not_constant_time (bike.c:168)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_polynomial_weight_not_constant_time (bike.c:329)",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at bike_decoder_counter_not_constant_time (bike.c:724)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at bike_decode_not_constant_time (bike.c:875)",
+      "  ... and 7 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "bike_polynomial_multiply_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 168,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_polynomial_weight_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 329,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "bike_decoder_counter_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 724,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_decode_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 875,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_decode_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 878,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "bike_decoder_flip_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 836,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_decode_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 892,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_sample_indices_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 383,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_polynomial_set_bits_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 450,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "memory-access",
+       "function": "bike_polynomial_set_bits_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 452,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "bike_decapsulate_not_constant_time",
+       "file": "repo/src/bike/bike.c",
+       "line": 1162,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.993)",
+     "[checkct:info] 0 visited path covering 702 instructions",
+     "[checkct:info] 149267 / 149267 control flow checks pass",
+     "[checkct:info] 272071 / 272071 memory access checks pass",
+     "[checkct:info] 6000 / 6000 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  }
+ }
+}

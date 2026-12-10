@@ -1,0 +1,1540 @@
+{
+ "module": "binary_vector_space",
+ "gate_verdict": "PASS",
+ "gate_verdicts": {
+  "timecop": "PASS",
+  "binsec": "PASS"
+ },
+ "gate_reasons": [],
+ "targets": {
+  "binary_vector_space_to_row_echelon_form": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "matrix"
+    ],
+    "call": "ctw_binary_vector_space_to_row_echelon_form(matrix);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.878)",
+      "[checkct:info] 1 visited path covering 799 instructions",
+      "[checkct:info] 2709 / 2709 control flow checks pass",
+      "[checkct:info] 5912 / 5912 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_vector_space_to_row_echelon_form_not_constant_time": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "leak",
+    "note": "",
+    "reason": "textbook Gaussian elimination: pivot search with early exit, conditional swaps and row additions",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "matrix"
+    ],
+    "call": "ctw_binary_vector_space_to_row_echelon_form_not_constant_time(matrix);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_eliminate_not_constant_time (binary_vector_space.c:696)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_eliminate_not_constant_time (binary_vector_space.c:706)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_eliminate_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 696,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_eliminate_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 706,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 18 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f92021 has control flow leak (0.828s)",
+      "[checkct:result] Instruction 0x7ffff7f9207c has control flow leak (0.830s)",
+      "[checkct:result] Program status is : insecure (300.214)",
+      "[checkct:info] 44758 visited paths covering 550 instructions",
+      "[checkct:info] 758827 / 758829 control flow checks pass",
+      "[checkct:info] 1625456 / 1625456 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_eliminate_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 696,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f92021 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_eliminate_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 706,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9207c has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_vector_space_to_reduced_row_echelon_form": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "matrix"
+    ],
+    "call": "ctw_binary_vector_space_to_reduced_row_echelon_form(matrix);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.882)",
+      "[checkct:info] 1 visited path covering 821 instructions",
+      "[checkct:info] 2749 / 2749 control flow checks pass",
+      "[checkct:info] 5989 / 5989 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_vector_space_to_reduced_row_echelon_form_not_constant_time": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "leak",
+    "note": "",
+    "reason": "textbook Gaussian elimination: pivot search with early exit, conditional swaps and row additions",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "matrix"
+    ],
+    "call": "ctw_binary_vector_space_to_reduced_row_echelon_form_not_constant_time(matrix);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_eliminate_not_constant_time (binary_vector_space.c:696)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_eliminate_not_constant_time (binary_vector_space.c:706)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_eliminate_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 696,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_eliminate_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 706,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 32 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f92021 has control flow leak (0.757s)",
+      "[checkct:result] Instruction 0x7ffff7f9207c has control flow leak (0.759s)",
+      "[checkct:result] Program status is : insecure (300.229)",
+      "[checkct:info] 29290 visited paths covering 550 instructions",
+      "[checkct:info] 471484 / 471486 control flow checks pass",
+      "[checkct:info] 1111336 / 1111336 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_eliminate_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 696,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f92021 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_eliminate_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 706,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9207c has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_vector_space_to_systematic_form": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "matrix"
+    ],
+    "call": "ctw_binary_vector_space_to_systematic_form(matrix);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.325)",
+      "[checkct:info] 1 visited path covering 202 instructions",
+      "[checkct:info] 384 / 384 control flow checks pass",
+      "[checkct:info] 1075 / 1075 memory access checks pass",
+      "[checkct:info] 12 / 12 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_vector_space_to_systematic_form_not_constant_time": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "leak",
+    "note": "",
+    "reason": "textbook Gaussian elimination: pivot search with early exit, conditional swaps and row additions",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "matrix"
+    ],
+    "call": "ctw_binary_vector_space_to_systematic_form_not_constant_time(matrix);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_to_systematic_form_not_constant_time (binary_vector_space.c:754)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_to_systematic_form_not_constant_time (binary_vector_space.c:764)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_to_systematic_form_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 754,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_to_systematic_form_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 764,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 26 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f939d2 has control flow leak (0.581s)",
+      "[checkct:result] Instruction 0x7ffff7f93a06 has control flow leak (0.583s)",
+      "[checkct:result] Program status is : insecure (300.218)",
+      "[checkct:info] 31614 visited paths covering 495 instructions",
+      "[checkct:info] 474234 / 474236 control flow checks pass",
+      "[checkct:info] 982469 / 982469 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_to_systematic_form_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 754,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f939d2 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_to_systematic_form_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 764,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f93a06 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_vector_space_rank": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "matrix"
+    ],
+    "call": "ctw_binary_vector_space_rank(matrix);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.944)",
+      "[checkct:info] 1 visited path covering 876 instructions",
+      "[checkct:info] 2749 / 2749 control flow checks pass",
+      "[checkct:info] 5990 / 5990 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_vector_space_rank_not_constant_time": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "leak",
+    "note": "",
+    "reason": "textbook Gaussian elimination: pivot search with early exit, conditional swaps and row additions",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "matrix"
+    ],
+    "call": "ctw_binary_vector_space_rank_not_constant_time(matrix);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_eliminate_not_constant_time (binary_vector_space.c:696)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_eliminate_not_constant_time (binary_vector_space.c:706)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_eliminate_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 696,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_eliminate_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 706,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 19 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f92021 has control flow leak (0.877s)",
+      "[checkct:result] Instruction 0x7ffff7f9207c has control flow leak (0.880s)",
+      "[checkct:result] Program status is : insecure (300.245)",
+      "[checkct:info] 46729 visited paths covering 521 instructions",
+      "[checkct:info] 511871 / 511873 control flow checks pass",
+      "[checkct:info] 669011 / 669011 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_eliminate_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 696,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f92021 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_eliminate_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 706,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9207c has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_vector_space_to_row_echelon_form_uint8_t": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "matrix8"
+    ],
+    "call": "binary_vector_space_to_row_echelon_form_uint8_t(matrix8, number_of_rows);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.676)",
+      "[checkct:info] 1 visited path covering 431 instructions",
+      "[checkct:info] 983 / 983 control flow checks pass",
+      "[checkct:info] 2145 / 2145 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_vector_space_to_reduced_row_echelon_form_uint8_t": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "matrix8"
+    ],
+    "call": "binary_vector_space_to_reduced_row_echelon_form_uint8_t(matrix8, number_of_rows);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.675)",
+      "[checkct:info] 1 visited path covering 449 instructions",
+      "[checkct:info] 1022 / 1022 control flow checks pass",
+      "[checkct:info] 2220 / 2220 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_vector_space_to_systematic_form_uint8_t": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "matrix8"
+    ],
+    "call": "binary_vector_space_to_systematic_form_uint8_t(matrix8, number_of_rows);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.382)",
+      "[checkct:info] 1 visited path covering 140 instructions",
+      "[checkct:info] 68 / 68 control flow checks pass",
+      "[checkct:info] 161 / 161 memory access checks pass",
+      "[checkct:info] 90 / 90 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_vector_space_has_row_echelon_form_not_constant_time": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "leak",
+    "note": "",
+    "reason": "branches on the entries",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "matrix"
+    ],
+    "call": "ctw_binary_vector_space_has_row_echelon_form_not_constant_time(matrix);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_has_row_echelon_form_not_constant_time (binary_vector_space.c:59)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_has_row_echelon_form_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 59,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f928a6 has control flow leak (0.258s)",
+      "[checkct:result] Program status is : insecure (8.278)",
+      "[checkct:info] 4753 visited paths covering 82 instructions",
+      "[checkct:info] 30235 / 30236 control flow checks pass",
+      "[checkct:info] 57054 / 57054 memory access checks pass",
+      "[checkct:info] 9504 / 9504 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_has_row_echelon_form_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 59,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f928a6 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_vector_space_has_reduced_row_echelon_form_not_constant_time": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "leak",
+    "note": "",
+    "reason": "branches on the entries",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "matrix"
+    ],
+    "call": "ctw_binary_vector_space_has_reduced_row_echelon_form_not_constant_time(matrix);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_has_reduced_row_echelon_form_not_constant_time (binary_vector_space.c:122)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_has_reduced_row_echelon_form_not_constant_time (binary_vector_space.c:131)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_has_reduced_row_echelon_form_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 122,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_has_reduced_row_echelon_form_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 131,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 31 pending paths (-sse-timeout)",
+      "Exploration incomplete: 1 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f929e7 has control flow leak (0.371s)",
+      "[checkct:result] Instruction 0x7ffff7f92a02 has control flow leak (0.376s)",
+      "[checkct:result] Program status is : insecure (300.306)",
+      "[checkct:info] 152612 visited paths covering 94 instructions",
+      "[checkct:info] 1055384 / 1055386 control flow checks pass",
+      "[checkct:info] 2104084 / 2104084 memory access checks pass",
+      "[checkct:info] 352138 / 352138 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_has_reduced_row_echelon_form_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 122,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f929e7 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_has_reduced_row_echelon_form_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 131,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f92a02 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_vector_space_is_systematic_not_constant_time": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "leak",
+    "note": "",
+    "reason": "branches on the entries",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "matrix"
+    ],
+    "call": "ctw_binary_vector_space_is_systematic_not_constant_time(matrix);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_is_systematic_not_constant_time (binary_vector_space.c:172)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_is_systematic_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 172,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f92b1c has control flow leak (0.296s)",
+      "[checkct:result] Instruction 0x7ffff7f92aff has control flow leak (0.300s)",
+      "[checkct:result] Program status is : insecure (0.365)",
+      "[checkct:info] 37 visited paths covering 79 instructions",
+      "[checkct:info] 266 / 268 control flow checks pass",
+      "[checkct:info] 462 / 462 memory access checks pass",
+      "[checkct:info] 72 / 72 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_is_systematic_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 172,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f92b1c has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_vector_space_matrix_mul": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_binary_vector_space_matrix_mul(matrix, a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.349)",
+      "[checkct:info] 1 visited path covering 161 instructions",
+      "[checkct:info] 372 / 372 control flow checks pass",
+      "[checkct:info] 906 / 906 memory access checks pass",
+      "[checkct:info] 72 / 72 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_vector_space_matrix_mul_not_constant_time": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "leak",
+    "note": "",
+    "reason": "a row is added only where the entry is 1",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "a",
+     "b"
+    ],
+    "call": "ctw_binary_vector_space_matrix_mul_not_constant_time(matrix, a, b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_matrix_mul_not_constant_time (binary_vector_space.c:791)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_matrix_mul_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 791,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 30 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f93bf2 has control flow leak (0.288s)",
+      "[checkct:result] Program status is : insecure (300.217)",
+      "[checkct:info] 156816 visited paths covering 136 instructions",
+      "[checkct:info] 1896909 / 1896910 control flow checks pass",
+      "[checkct:info] 4264289 / 4264289 memory access checks pass",
+      "[checkct:info] 313692 / 313692 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_matrix_mul_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 791,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f93bf2 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_vector_space_zassenhaus": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "u",
+     "w"
+    ],
+    "call": "ctw_binary_vector_space_zassenhaus(u, w);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.180)",
+      "[checkct:info] 1 visited path covering 978 instructions",
+      "[checkct:info] 2793 / 2793 control flow checks pass",
+      "[checkct:info] 6168 / 6168 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_vector_space_zassenhaus_not_constant_time": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "leak",
+    "note": "",
+    "reason": "variable-time elimination; loops bounded by the secret dimensions",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "u",
+     "w"
+    ],
+    "call": "ctw_binary_vector_space_zassenhaus_not_constant_time(u, w);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 3 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_eliminate_not_constant_time (binary_vector_space.c:696)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_eliminate_not_constant_time (binary_vector_space.c:706)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_zassenhaus_not_constant_time (binary_vector_space.c:824)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_eliminate_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 696,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_eliminate_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 706,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_zassenhaus_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 824,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 19 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f92021 has control flow leak (0.384s)",
+      "[checkct:result] Instruction 0x7ffff7f9207c has control flow leak (0.386s)",
+      "[checkct:result] Program status is : insecure (300.225)",
+      "[checkct:info] 4760 visited paths covering 345 instructions",
+      "[checkct:info] 174505 / 174507 control flow checks pass",
+      "[checkct:info] 214993 / 214993 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_eliminate_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 696,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f92021 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_eliminate_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 706,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f9207c has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_vector_space_fixed_weight_support": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "random_words"
+    ],
+    "call": "binary_vector_space_fixed_weight_support(support, weight, length, random_words);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.322)",
+      "[checkct:info] 1 visited path covering 129 instructions",
+      "[checkct:info] 171 / 171 control flow checks pass",
+      "[checkct:info] 310 / 310 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_vector_space_fixed_weight_support_not_constant_time": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "leak",
+    "note": "",
+    "reason": "the search of a repeated position stops at the first match",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "random_words"
+    ],
+    "call": "binary_vector_space_fixed_weight_support_not_constant_time(support, weight, length, random_words);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_fixed_weight_support_not_constant_time (binary_vector_space.c:843)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_fixed_weight_support_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 843,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 7 pending paths (-sse-timeout)",
+      "Exploration incomplete: 1 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f94053 has control flow leak (0.265s)",
+      "[checkct:result] Program status is : insecure (300.222)",
+      "[checkct:info] 6753 visited paths covering 69 instructions",
+      "[checkct:info] 29015 / 29016 control flow checks pass",
+      "[checkct:info] 34799 / 34799 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_fixed_weight_support_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 843,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f94053 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_vector_space_fixed_weight_support_by_rejection_not_constant_time": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "leak",
+    "note": "",
+    "reason": "rejection of the repeated positions: the number of random words consumed depends on them; remainder computed with a division",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "rejection_words"
+    ],
+    "call": "ctw_binary_vector_space_fixed_weight_support_by_rejection_not_constant_time(rejection_words);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 3 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised",
+      "    at binary_vector_space_fixed_weight_support_by_rejection_not_constant_time (binary_vector_space.c:873)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_fixed_weight_support_by_rejection_not_constant_time (binary_vector_space.c:875)"
+     ],
+     "findings": [
+      {
+       "leak_class": "variable-latency",
+       "function": "binary_vector_space_fixed_weight_support_by_rejection_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 873,
+       "status": "expected",
+       "message": "UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_fixed_weight_support_by_rejection_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 875,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 157 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f940a3 has dividend leak (0.316s)",
+      "[checkct:result] Instruction 0x7ffff7f940ea has control flow leak (0.317s)",
+      "[checkct:result] Program status is : insecure (300.306)",
+      "[checkct:info] 6808 visited paths covering 97 instructions",
+      "[checkct:info] 48821 / 48822 control flow checks pass",
+      "[checkct:info] 90671 / 90671 memory access checks pass",
+      "[checkct:info] 0 / 2 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "variable-latency",
+       "function": "binary_vector_space_fixed_weight_support_by_rejection_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 873,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f940a3 has dividend leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_fixed_weight_support_by_rejection_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 875,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f940ea has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_vector_space_support_to_vector": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "random_words"
+    ],
+    "call": "ctw_binary_vector_space_support_to_vector(vector, random_words);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.251)",
+      "[checkct:info] 1 visited path covering 221 instructions",
+      "[checkct:info] 442 / 442 control flow checks pass",
+      "[checkct:info] 753 / 753 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_vector_space_support_to_vector_not_constant_time": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "leak",
+    "note": "",
+    "reason": "the secret positions are used as memory addresses",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "random_words"
+    ],
+    "call": "ctw_binary_vector_space_support_to_vector_not_constant_time(vector, random_words);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at binary_vector_space_support_to_vector_not_constant_time (binary_vector_space.c:892)"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "binary_vector_space_support_to_vector_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 892,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f94172 has memory access leak (0.528s)",
+      "[checkct:result] Program status is : insecure (0.569)",
+      "[checkct:info] 1 visited path covering 271 instructions",
+      "[checkct:info] 191 / 191 control flow checks pass",
+      "[checkct:info] 339 / 340 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "binary_vector_space_support_to_vector_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 892,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f94172 has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "binary_vector_space_hamming_weight": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "vector"
+    ],
+    "call": "binary_vector_space_hamming_weight(vector, length);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.395)",
+      "[checkct:info] 1 visited path covering 43 instructions",
+      "[checkct:info] 12 / 12 control flow checks pass",
+      "[checkct:info] 16 / 16 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "binary_vector_space_hamming_weight_not_constant_time": {
+   "claim": {
+    "module": "binary_vector_space",
+    "expect": "leak",
+    "note": "",
+    "reason": "loop which clears the lowest set bit: its length is the weight",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "vector"
+    ],
+    "call": "binary_vector_space_hamming_weight_not_constant_time(vector, length);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at binary_vector_space_hamming_weight_not_constant_time (binary_vector_space.c:904)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_hamming_weight_not_constant_time",
+       "file": "repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 904,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 16 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7f941ad has control flow leak (0.317s)",
+      "[checkct:result] Instruction 0x7ffff7f941b8 has control flow leak (0.319s)",
+      "[checkct:result] Program status is : insecure (300.306)",
+      "[checkct:info] 60566 visited paths covering 34 instructions",
+      "[checkct:info] 189276 / 189278 control flow checks pass",
+      "[checkct:info] 189280 / 189280 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "binary_vector_space_hamming_weight_not_constant_time",
+       "file": "/repo/src/binary_vector_space/binary_vector_space.c",
+       "line": 904,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7f941ad has control flow leak"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -34,7 +34,14 @@ The variable-time versions are there to be read and compared, never to be used w
 
 The post-quantum modules are checked against official test vectors, but the library is meant for study:
 it has no secure random generator (all randomness is passed as arguments),
-and its constant-time behaviour has not been verified with a tool.
+and no timing measurement has been made on real hardware.
+
+Every implementation is tested with Timecop and Binsec through the
+[ct-fuzzing-toolchain](https://gitlab.com/adjonyok-group/adjonyok-project) (see `ct_tests/README.md`):
+the constant-time versions must be reported secure, and the variable-time ones must be reported as leaking.
+The results hold for the tested build (`gcc -g -O2`, x86-64); the output of the tools for each function is in the
+appendix "Evidence" of the book. The toolchain is described in
+[Systematic Timing Leakage Analysis of NIST PQDSS Candidates: Tooling and Lessons Learned](https://arxiv.org/abs/2509.04010).
 
 Other folders (such as `venv`) are not relevant to understand and contribute to the project.
 

@@ -226,283 +226,119 @@ binary_vector_space_to_reduced_row_echelon_form_uint8_t_not_constant_time(uint8_
 }
 */
 
-int16_t binary_vector_space_to_reduced_row_echelon_form_uint8_t(uint8_t *matrix, uint8_t number_of_rows) {
-    uint8_t number_of_columns = 8;
-    uint8_t bit1, bit2;
-    uint8_t mask1, mask2, mask3;
-    uint16_t col;
+// Constant-time Gaussian elimination
+
+// Core of the constant-time Gaussian elimination, on rows stored in 32-bit words (column 0 is the least
+// significant bit). If reduced is not 0, the entries above the pivots are eliminated too. Return the rank.
+//
+// The index `row` of the current pivot row is the number of pivots found so far: it depends on the content of
+// the matrix, and it is therefore secret. The pivot row is never accessed as rows[row]: it is read with a scan
+// of all the rows before each column is processed, kept in a local variable, and written back with a second scan.
+// In the same way, the columns of the pivots are recorded with a scan.
+// When all the rows have a pivot, row is equal to number_of_rows: the scans match no row, the local pivot row is
+// zero, and all the masks leave the matrix unchanged.
+static uint16_t binary_vector_space_eliminate(uint32_t *rows, uint16_t number_of_rows, uint8_t number_of_columns,
+                                              uint8_t reduced) {
+    uint32_t pivot_column[number_of_rows];
+    uint32_t pivot, mask, mask1, mask2, mask3, bit, valid;
     uint16_t row = 0;
-    uint16_t i;
-    uint16_t safe_row;
-    uint8_t at_end;
-    uint8_t pivot_col_position[number_of_rows];
-    uint8_t pivot_row_position[number_of_rows];
-    uint8_t verb = 0;
 
-    for (i = 0; i < number_of_rows; ++i) {
-        pivot_col_position[i] = 0;
-        pivot_row_position[i] = 0;
-    }
-    for (col = 0; col < number_of_columns; ++col) {
-        // When all the pivots have been found, row is equal to number_of_rows, which is not a valid index:
-        // in this case the last row is accessed instead, and all the masks below leave the matrix unchanged.
-        at_end = (uint8_t) utils_is_zero_uint16_t(row ^ number_of_rows);
-        safe_row = (uint16_t) (row - at_end);
+    for (uint16_t i = 0; i < number_of_rows; ++i)
+        pivot_column[i] = 0;
 
-        for (i = 0; i < number_of_rows; ++i) {
+    for (uint8_t col = 0; col < number_of_columns; ++col) {
+        // pivot = rows[row], read with a full scan
+        pivot = 0;
+        for (uint16_t i = 0; i < number_of_rows; ++i)
+            pivot |= rows[i] & utils_mask_uint32_t((uint32_t) utils_are_equal_uint32_t(i, row));
 
-            mask1 = -(0x1u - ((uint8_t) (matrix[safe_row] >> col) & 0x1u));
-            mask2 = -((uint8_t) (matrix[i] >> col) & 0x1u);
-            mask3 = -(utils_is_greater_than_uint8_t(i, row));
-
-            matrix[safe_row] = matrix[safe_row] ^ (uint8_t) ((uint8_t) ((uint8_t) (matrix[i] & mask1) & mask2) & mask3);
-            matrix[i] = matrix[i] ^ (uint8_t) ((uint8_t) (matrix[safe_row] & mask2) & mask3);
+        for (uint16_t i = 0; i < number_of_rows; ++i) {
+            // mask1: the pivot entry is still 0; mask2: the entry of row i is 1; mask3: row i is below the pivot row
+            mask1 = 0u - (0x1u ^ ((pivot >> col) & 0x1u));
+            mask2 = 0u - ((rows[i] >> col) & 0x1u);
+            mask3 = 0u - (uint32_t) utils_is_greater_than_uint16_t(i, row);
+            // if the pivot entry is 0 and the entry of row i is 1, row i is added to the pivot row
+            pivot ^= rows[i] & mask1 & mask2 & mask3;
+            // if the entry of row i is 1, the pivot row is added to row i
+            rows[i] ^= pivot & mask2 & mask3;
         }
 
-        bit1 = (uint8_t) (matrix[safe_row] >> col) & 0x1u;
-        // if all the pivots have been found, the stored position is not modified
-        at_end = (uint8_t) (0u - at_end);
-        pivot_col_position[safe_row] = (uint8_t) ((uint8_t) (pivot_col_position[safe_row] & at_end) | (uint8_t) ((col * bit1) & (uint8_t) ~at_end));
-        pivot_row_position[safe_row] = safe_row;
-        bit1 = 0x1u - bit1;
-
-        // check if row-number_of_rows is 0, i.e. if row reached the end of the matrix
-        bit2 = utils_is_zero_uint16_t(row ^ number_of_rows);
-
-        // increase if the pivot is 1 and row has not reached the end of the matrix
-        row = row + ((uint8_t) ((uint8_t) ((uint8_t) (bit1 & bit2) ^ bit1) ^ bit2) ^ 0x1u);
-    }
-
-    if (verb) {
-        for (i = 0; i < number_of_rows; ++i) {
-            printf("pivot_row_position[%d] = %d\n", i, pivot_row_position[i]);
-            printf("pivot_col_position[%d] = %d\n", i, pivot_col_position[i]);
+        // rows[row] = pivot, and pivot_column[row] = col if a pivot was found, both written with a full scan
+        bit = (pivot >> col) & 0x1u;
+        for (uint16_t i = 0; i < number_of_rows; ++i) {
+            mask = utils_mask_uint32_t((uint32_t) utils_are_equal_uint32_t(i, row));
+            rows[i] ^= mask & (rows[i] ^ pivot);
+            mask &= 0u - bit;
+            pivot_column[i] ^= mask & (pivot_column[i] ^ col);
         }
-        printf("m = \n");
-        binary_vector_space_print_binary_matrix_uint8_t(matrix, number_of_rows);
-        printf("\n");
+        // one more pivot if the pivot entry is 1 (it is 0 when all the rows already have a pivot)
+        row = (uint16_t) (row + bit);
     }
 
-    for  (uint16_t j = 0; j < number_of_rows; ++j) {
-        for (i = 0; i < number_of_rows; ++i) {
-            if (verb) {
-                printf("\ncurrent pivot position = %d \n", pivot_col_position[j]);
-                printf("row_%d vs row_%d ", i, j);
-                printf("m = \n");
-                binary_vector_space_print_binary_matrix_uint8_t(matrix, number_of_rows);
-                printf("\n");
+    if (reduced) {
+        // remove the ones above the pivots: row j is a pivot row if and only if j < rank
+        for (uint16_t j = 0; j < number_of_rows; ++j) {
+            valid = (uint32_t) utils_is_greater_than_uint16_t(row, j);
+            for (uint16_t i = 0; i < j; ++i) {
+                // the position of the pivot is secret: it is used as the amount of a shift, not as an address
+                bit = (rows[i] >> pivot_column[j]) & valid;
+                rows[i] ^= rows[j] & (0u - bit);
             }
-//            if ((i < pivot_row_position[j]) && (((matrix[i].value >> pivot_col_position[j]) & 0x1u) == 1)) {
-//                matrix[i].value = matrix[i].value ^ matrix[pivot_row_position[j]].value;
-//            }
-            mask1 = -utils_is_greater_than_uint16_t(pivot_row_position[j], i);
-            mask1 = mask1 & matrix[pivot_row_position[j]];
-            mask2 = -((uint8_t) (matrix[i] >> pivot_col_position[j]) & 0x1u);
-            matrix[i] = matrix[i] ^ (uint8_t) (mask1 & mask2);
         }
     }
-
+    utils_secure_zero(pivot_column, (uint16_t) sizeof(pivot_column));
     return row;
 }
 
+// apply the constant-time elimination to a matrix whose rows are elements of the binary field (23 columns)
+static uint16_t binary_vector_space_eliminate_matrix(binary_field_element_t *matrix, uint16_t number_of_rows, uint8_t reduced) {
+    uint32_t rows[number_of_rows];
+    uint16_t rank;
+
+    for (uint16_t i = 0; i < number_of_rows; ++i)
+        rows[i] = (uint32_t) matrix[i].value[0] | ((uint32_t) matrix[i].value[1] << BINARY_FIELD_UNDERLYING_TYPE_BIT_SIZE);
+    rank = binary_vector_space_eliminate(rows, number_of_rows, BINARY_FIELD_DEGREE, reduced);
+    for (uint16_t i = 0; i < number_of_rows; ++i) {
+        matrix[i].value[0] = (uint16_t) rows[i];
+        matrix[i].value[1] = (uint16_t) (rows[i] >> BINARY_FIELD_UNDERLYING_TYPE_BIT_SIZE) & BINARY_FIELD_MASK_MOST_SIGNIFICANT_WORD;
+    }
+    utils_secure_zero(rows, (uint16_t) sizeof(rows));
+    return rank;
+}
+
+// same, for a matrix whose rows are bytes (8 columns)
+static uint16_t binary_vector_space_eliminate_matrix_uint8_t(uint8_t *matrix, uint8_t number_of_rows, uint8_t reduced) {
+    uint32_t rows[number_of_rows];
+    uint16_t rank;
+
+    for (uint16_t i = 0; i < number_of_rows; ++i)
+        rows[i] = matrix[i];
+    rank = binary_vector_space_eliminate(rows, number_of_rows, 8, reduced);
+    for (uint16_t i = 0; i < number_of_rows; ++i)
+        matrix[i] = (uint8_t) rows[i];
+    utils_secure_zero(rows, (uint16_t) sizeof(rows));
+    return rank;
+}
+
+int16_t binary_vector_space_to_reduced_row_echelon_form_uint8_t(uint8_t *matrix, uint8_t number_of_rows) {
+    return (int16_t) binary_vector_space_eliminate_matrix_uint8_t(matrix, number_of_rows, 1);
+}
+
 int16_t binary_vector_space_to_reduced_row_echelon_form(binary_field_element_t *matrix, uint16_t number_of_rows) {
-    uint8_t number_of_columns = BINARY_FIELD_DEGREE;
-    uint8_t bit1, bit2;
-    binary_field_element_t mask1, mask2, mask3, mask2_and_mask3, tmp;
-    uint16_t col;
-    uint16_t row = 0;
-    uint16_t i;
-    uint16_t safe_row;
-    uint8_t at_end;
-    uint8_t pivot_col_position[number_of_rows];
-    uint8_t pivot_row_position[number_of_rows];
-    uint8_t verb = 0;
-
-    for (i = 0; i < number_of_rows; ++i) {
-        pivot_col_position[i] = 0;
-        pivot_row_position[i] = 0;
-    }
-    for (col = 0; col < number_of_columns; ++col) {
-        // When all the pivots have been found, row is equal to number_of_rows, which is not a valid index:
-        // in this case the last row is accessed instead, and all the masks below leave the matrix unchanged.
-        at_end = (uint8_t) utils_is_zero_uint16_t(row ^ number_of_rows);
-        safe_row = (uint16_t) (row - at_end);
-
-        for (i = 0; i < number_of_rows; ++i) {
-
-            binary_field_compute_mask_inverse(&mask1, &matrix[safe_row], col); // not is_zero(m[r,c])
-            binary_field_compute_mask(&mask2, &matrix[i], col); // is_zero(m[i,c])
-            bit1 = utils_is_greater_than_uint16_t(i, row);
-            binary_field_set_mask(&mask3, bit1);
-
-            binary_field_and(&mask2_and_mask3, &mask2, &mask3);
-            binary_field_and(&tmp, &mask2_and_mask3, &mask1);
-            binary_field_and(&tmp, &matrix[i], &tmp);
-            binary_field_add(&matrix[safe_row], &matrix[safe_row], &tmp);
-
-            binary_field_and(&tmp, &matrix[safe_row], &mask2_and_mask3);
-            binary_field_add(&matrix[i], &matrix[i], &tmp);
-        }
-
-        bit1 = binary_field_ith_coefficient(&matrix[safe_row], col);
-        // if all the pivots have been found, the stored position is not modified
-        at_end = (uint8_t) (0u - at_end);
-        pivot_col_position[safe_row] = (uint8_t) ((uint8_t) (pivot_col_position[safe_row] & at_end) | (uint8_t) ((col * bit1) & (uint8_t) ~at_end));
-        pivot_row_position[safe_row] = safe_row;
-        bit1 = 0x1u - bit1;
-
-        // check if row-number_of_rows is 0, i.e. if row reached the end of the matrix
-        bit2 = utils_is_zero_uint16_t(row ^ number_of_rows);
-
-        // increase if the pivot is 1 and row has not reached the end of the matrix
-        row = row + ((uint16_t) ((uint16_t) ((uint16_t) (bit1 & bit2) ^ bit1) ^ bit2) ^ 0x1u);
-    }
-
-    if (verb) {
-        for (i = 0; i < number_of_rows; ++i) {
-            printf("pivot_row_position[%d] = %d\n", i, pivot_row_position[i]);
-            printf("pivot_col_position[%d] = %d\n", i, pivot_col_position[i]);
-        }
-        printf("m = \n");
-        binary_vector_space_print_binary_matrix(matrix, number_of_rows);
-        printf("\n");
-    }
-
-    for  (uint16_t j = 0; j < number_of_rows; ++j) {
-        for (i = 0; i < number_of_rows; ++i) {
-            if (verb) {
-//                printf("\ncurrent pivot position = %d \n", pivot_col_position[j]);
-//                printf("row_%d vs row_%d ", i, j);
-//                printf("m = \n");
-//                binary_vector_space_print_binary_matrix(matrix, number_of_rows);
-//                printf("\n");
-            }
-//            if ((i < pivot_row_position[j]) && (((matrix[i].value >> pivot_col_position[j]) & 0x1u) == 1)) {
-//                matrix[i].value = matrix[i].value ^ matrix[pivot_row_position[j]].value;
-//            }
-            bit1 = utils_is_greater_than_uint16_t(pivot_row_position[j], i);
-            binary_field_set_mask(&mask1, bit1);
-            binary_field_and(&mask1, &mask1, &matrix[pivot_row_position[j]]);
-            bit2 = binary_field_ith_coefficient(&matrix[i], pivot_col_position[j]);
-            binary_field_set_mask(&mask2, bit2);
-            binary_field_and(&mask1, &mask1, &mask2);
-            binary_field_add(&matrix[i], &matrix[i], &mask1);
-        }
-    }
-
-    return row;
+    return (int16_t) binary_vector_space_eliminate_matrix(matrix, number_of_rows, 1);
 }
 
 // reduces the matrix to row echelon form using gaussian elimination
 // returns SUCCESS if the matrix is full rank (which means invertible if the matrix is square)
 int16_t binary_vector_space_to_row_echelon_form_uint8_t(uint8_t *matrix, uint8_t number_of_rows) {
-
-    uint8_t number_of_columns = 8;
-    uint8_t bit1;
-    uint8_t bit2;
-    uint8_t mask1;
-    uint8_t mask2;
-    uint8_t mask3;
-    uint8_t col = 0;
-    uint8_t row = 0;
-    uint8_t i = 0;
-    uint16_t safe_row;
-    uint8_t at_end;
-
-    for (col = 0; col < number_of_columns; ++col) {
-        // When all the pivots have been found, row is equal to number_of_rows, which is not a valid index:
-        // in this case the last row is accessed instead, and all the masks below leave the matrix unchanged.
-        at_end = (uint8_t) utils_is_zero_uint16_t(row ^ number_of_rows);
-        safe_row = (uint16_t) (row - at_end);
-
-        for (i = 0; i < number_of_rows; ++i) {
-
-            mask1 = -(0x1u - ((uint8_t) (matrix[safe_row] >> col) & 0x1u));
-            mask2 = -((uint8_t) (matrix[i] >> col) & 0x1u);
-            mask3 = -(utils_is_greater_than_uint8_t(i, row));
-
-            matrix[safe_row] = matrix[safe_row] ^ (uint8_t) ((uint8_t) ((uint8_t) (matrix[i] & mask1) & mask2) & mask3);
-            matrix[i] = matrix[i] ^ (uint8_t) ((uint8_t) (matrix[safe_row] & mask2) & mask3);
-        }
-
-        bit1 = 0x1u - ((uint8_t) (matrix[safe_row] >> col) & 0x1u);
-        // check if row-number_of_rows is 0, i.e. if row reached the end of the matrix
-        // bit2 = utils_is_greater_than_uint8_t(row, number_of_rows); // equivalent
-        bit2 = utils_is_zero_uint16_t(row ^ number_of_rows);
-
-        // increase if the pivot is 1 and row has not reached the end of the matrix
-        row = row + ((uint8_t) ((uint8_t) ((uint8_t) (bit1 & bit2) ^ bit1) ^ bit2) ^ 0x1u);
-    }
-
+    binary_vector_space_eliminate_matrix_uint8_t(matrix, number_of_rows, 0);
     return SUCCESS;
 }
 
 // reduces the matrix to row echelon form using gaussian elimination
 // returns the rank of the matrix
 int16_t binary_vector_space_to_row_echelon_form(binary_field_element_t *matrix, uint16_t number_of_rows) {
-    uint8_t number_of_columns = BINARY_FIELD_DEGREE;
-    uint8_t bit1, bit2;
-    binary_field_element_t mask1, mask2, mask3, mask2_and_mask3, tmp;
-    uint16_t col;
-    uint16_t row = 0;
-    uint16_t i;
-    uint16_t safe_row;
-    uint8_t at_end;
-    uint8_t pivot_col_position[number_of_rows];
-    uint8_t pivot_row_position[number_of_rows];
-    uint8_t verb = 0;
-
-    for (i = 0; i < number_of_rows; ++i) {
-        pivot_col_position[i] = 0;
-        pivot_row_position[i] = 0;
-    }
-    for (col = 0; col < number_of_columns; ++col) {
-        // When all the pivots have been found, row is equal to number_of_rows, which is not a valid index:
-        // in this case the last row is accessed instead, and all the masks below leave the matrix unchanged.
-        at_end = (uint8_t) utils_is_zero_uint16_t(row ^ number_of_rows);
-        safe_row = (uint16_t) (row - at_end);
-
-        for (i = 0; i < number_of_rows; ++i) {
-
-            binary_field_compute_mask_inverse(&mask1, &matrix[safe_row], col); // not is_zero(m[r,c])
-            binary_field_compute_mask(&mask2, &matrix[i], col); // is_zero(m[i,c])
-            bit1 = utils_is_greater_than_uint16_t(i, row);
-            binary_field_set_mask(&mask3, bit1);
-
-            binary_field_and(&mask2_and_mask3, &mask2, &mask3);
-            binary_field_and(&tmp, &mask2_and_mask3, &mask1);
-            binary_field_and(&tmp, &matrix[i], &tmp);
-            binary_field_add(&matrix[safe_row], &matrix[safe_row], &tmp);
-
-            binary_field_and(&tmp, &matrix[safe_row], &mask2_and_mask3);
-            binary_field_add(&matrix[i], &matrix[i], &tmp);
-        }
-
-        bit1 = binary_field_ith_coefficient(&matrix[safe_row], col);
-        // if all the pivots have been found, the stored position is not modified
-        at_end = (uint8_t) (0u - at_end);
-        pivot_col_position[safe_row] = (uint8_t) ((uint8_t) (pivot_col_position[safe_row] & at_end) | (uint8_t) ((col * bit1) & (uint8_t) ~at_end));
-        pivot_row_position[safe_row] = safe_row;
-        bit1 = 0x1u - bit1;
-
-        // check if row-number_of_rows is 0, i.e. if row reached the end of the matrix
-        bit2 = utils_is_zero_uint16_t(row ^ number_of_rows);
-
-        // increase if the pivot is 1 and row has not reached the end of the matrix
-        row = row + ((uint16_t) ((uint16_t) ((uint16_t) (bit1 & bit2) ^ bit1) ^ bit2) ^ 0x1u);
-    }
-
-    if (verb) {
-        for (i = 0; i < number_of_rows; ++i) {
-            printf("pivot_row_position[%d] = %d\n", i, pivot_row_position[i]);
-            printf("pivot_col_position[%d] = %d\n", i, pivot_col_position[i]);
-        }
-        printf("m = \n");
-        binary_vector_space_print_binary_matrix(matrix, number_of_rows);
-        printf("\n");
-    }
-
-    return row;
+    return (int16_t) binary_vector_space_eliminate_matrix(matrix, number_of_rows, 0);
 }
 
 

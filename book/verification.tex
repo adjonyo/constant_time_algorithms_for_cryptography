@@ -5,8 +5,11 @@
 The previous chapters explain how to write code which is constant time.
 This chapter explains how to check that it is, after the compiler has transformed it
 and on the processor on which it runs.
-It describes what can be claimed at each level, the three families of tools,
-and a procedure which can be applied to a library such as the one of this book.
+It describes what can be claimed at each level and the families of tools,
+with one tool of each family in more detail: Timecop (dynamic), Binsec (symbolic) and RTLF (statistical).
+These are the tools of the toolchain of~\cite{adjonyo2025systematic}, which is then used to test
+every implementation of the library of this book with Timecop and Binsec.
+The chapter closes with the results of these tests and with a procedure.
 }
 
 \myminitoc
@@ -70,8 +73,12 @@ this is precisely why the operator cannot be trusted.
 
 Reading the assembly does not scale to a library, and it has to be repeated at each change.
 The rest of the chapter is about tools.
-A list of more than thirty of them is maintained at~\cite{cttools};
-they fall in three families.
+A list of more than thirty of them is maintained at~\cite{cttools}, and several of them are compared in~\cite{geimer2023systematic}.
+Following~\cite{jancar2022they,adjonyo2025systematic}, they are grouped here in three families:
+the \emph{dynamic} tools, which run the code and track the secrets,
+the \emph{statistical} tools, which measure the execution time,
+and the \emph{formal} and \emph{symbolic} tools, which reason about all the executions.
+The two first families and the symbolic tools work on the binary; a tool of each kind is described below.
 
 
 \section{Dynamic analysis}
@@ -111,6 +118,35 @@ only the paths which are executed are checked.
 A violation in a branch which is taken for rare inputs only, such as a carry which propagates through all the words,
 is found only if the test inputs exercise it.
 
+\subsection{Timecop}
+\label{sec:timecop}
+
+\emph{Timecop}~\cite{timecop} packages the idea of ctgrind for the SUPERCOP benchmarking suite.
+It provides two macros, \texttt{poison} and \texttt{unpoison}, which mark a memory area as secret and as public again,
+and it runs the unmodified binary under Valgrind.
+A report is one of three kinds:
+\begin{itemize}
+	\item \emph{conditional jump or move depends on uninitialised value(s)}: a secret reaches a branch (first rule);
+	\item \emph{use of uninitialised value of size 8}: a secret is used as an address (second rule);
+	\item with the patch mentioned above, a report on an instruction with a variable latency, such as a division,
+	      one operand of which is secret (third rule).
+\end{itemize}
+Each report comes with the source line and the stack of calls, which makes it easy to locate.
+
+Two properties of the tool matter when its output is read.
+It is not \emph{complete}: Valgrind tracks the secrets with a taint attached to the memory and to the registers,
+and it approximates.
+A value computed from a secret remains tainted even when it no longer depends on it, or when it is public by design:
+the accept bit of a rejection sampling, or the public seed stored in a secret key, are reported.
+In the evaluation of~\cite{adjonyo2025systematic}, about two thirds of the Timecop reports which were reviewed by hand
+were not violations of the constant-time policy.
+It is not \emph{sound} either: it follows one execution, and the taint can be lost.
+An example met in this book is a table lookup: once Valgrind has reported that the address of a load is secret,
+it considers the value which was loaded as defined, and a branch on this value, later in the function, is not reported
+(\autoref{sec:toolchain_results}).
+In exchange, the tool is fast (the slowdown of Valgrind is a few tens), it needs no model of the code,
+and it scales to a complete signature or decapsulation.
+
 
 \section{Statistical analysis}
 \label{sec:statistical_analysis}
@@ -147,8 +183,44 @@ The outcome depends on the choice of the classes, which requires a guess about w
 And the measurements are slow and sensitive to the environment,
 which makes them difficult to run in a continuous integration pipeline.
 
+\subsection{RTLF}
+\label{sec:rtlf}
 
-\section{Formal analysis}
+The $t$-test of dudect compares two means, and it assumes that enough measurements make the two means comparable.
+Timing measurements do not follow a normal distribution: they have a long tail, and several modes.
+A leak which moves only a part of the distribution, such as an early exit taken for some inputs,
+can leave the means almost unchanged; in the other direction, a threshold on $|t|$ which is checked again and again
+while the measurements accumulate ends up being crossed by chance, and dudect gives no bound on the probability of such a false alarm.
+
+\emph{RTLF}~\cite{dunsche2024rtlf} addresses both points.
+It takes the same input, two series of measurements, and it compares their \emph{quantiles} (the nine deciles) instead of their means.
+The decision thresholds are estimated from the measurements themselves, with an empirical bootstrap,
+so that no assumption is made on the shape of the distribution.
+The user chooses the type-1 error $\alpha$, the probability of reporting a difference when there is none,
+and the test guarantees that this bound is respected: a negative result of RTLF has a stated statistical meaning,
+which a value of $t$ below the threshold has not.
+The output says whether a difference was found, at which deciles and of which size.
+
+RTLF is a post-processing tool: it does not run the code.
+Its input is a file with one measurement on each line, labelled with its class:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+static;268
+random;182
+static;192
+\end{Verbatim}
+The measurements can be collected with the harness of dudect, or with any other one.
+What was said above about the measurements remains true, and it is the difficult part:
+they have to be taken on the hardware itself and not in a virtual machine or a container,
+on a processor core reserved for the test, with the classes interleaved at random,
+and the classes have to be chosen so that the suspected leak separates them.
+In~\cite{adjonyo2025systematic} the classes were the two values of one bit of the expanded secret key,
+with 210\,000 measurements for each test and $\alpha = 0.09$.
+A statistical tool reports one bit for the whole function, and does not say where the leak is:
+it is the last line of defence, used once the tools which localise the violations report nothing,
+to check that the policy they verify accounts for what happens on the real processor.
+
+
+\section{Formal and symbolic analysis}
 \label{sec:formal_analysis}
 
 A formal tool proves that \emph{no} execution violates the rules, for all the inputs.
@@ -158,10 +230,11 @@ It reduces the constant-time property to a safety property of a \emph{product pr
 which simulates two executions with the same public inputs and different secret inputs,
 and asserts that the two never diverge in their control flow and in the addresses they access.
 The assertion is then discharged by a general-purpose verifier.
-\emph{Binsec/Rel}~\cite{daniel2020binsec} applies a similar idea, with symbolic execution, directly to the binary:
+\emph{Binsec/Rel}~\cite{daniel2020binsec,daniel2023binsec} applies a similar idea, with symbolic execution, directly to the binary:
 it can therefore find the violations introduced by the compiler,
 and it has been used to show that the same source is compiled into a constant-time binary or not,
 depending on the compiler and on its options.
+It is described in \autoref{sec:binsec}.
 
 A formal proof is the strongest guarantee available, and it comes with conditions.
 A proof on the source or on the intermediate representation says nothing about the passes of the compiler which run afterwards.
@@ -172,6 +245,39 @@ A different route to the same goal is to write the cryptographic code in a langu
 whose compiler is designed, and in some cases proved, to preserve the constant-time property,
 and which rejects the programs with secret-dependent branches at compile time.
 
+\subsection{Binsec}
+\label{sec:binsec}
+
+\emph{Binsec} is a platform for the analysis of binaries;
+its constant-time checker, Binsec/Rel~\cite{daniel2020binsec,daniel2023binsec}, is a \emph{relational symbolic execution}.
+The inputs of the function are replaced with symbols, marked public or secret.
+The engine executes the machine code on these symbols, and it follows \emph{two} executions at once,
+which share the public inputs and may differ in the secret ones.
+At each conditional jump, at each memory access, and on request at each division or multiplication,
+it asks a solver whether the two executions can disagree on the condition, on the address or on the operand.
+If they can, the instruction leaks, and the solver gives two inputs which show it: a counterexample.
+If they cannot, for any value of the secrets, the instruction is safe on this path.
+When a condition depends on public data only, the exploration forks and both outcomes are explored.
+
+The answer is one of three:
+\begin{description}
+	\item[secure:] all the paths have been explored, and no instruction leaks.
+	      This is a proof for all the values of the secret inputs,
+	      for the binary which was analysed and for the public inputs which were fixed;
+	\item[insecure:] at least one instruction leaks. The address of the instruction and the class of the leak
+	      (control flow, memory access, divisor, dividend) are given;
+	\item[unknown:] the exploration was stopped by a limit on the number of instructions or on the time. Nothing is proved.
+\end{description}
+
+Compared with Timecop, the reports of Binsec are exact with respect to its policy:
+none of its alerts which were reviewed in~\cite{adjonyo2025systematic} was a false positive.
+The price is the scalability.
+The symbolic state has to be initialised consistently, which is tedious by hand
+(the toolchain of \autoref{sec:toolchain} takes a snapshot of the running process for this purpose),
+and the number of instructions which can be explored is bounded:
+the complete key generation, signature or decapsulation of a post-quantum scheme is usually out of reach,
+while its building blocks are not.
+
 
 \section{Comparison}
 \label{sec:verification_comparison}
@@ -181,16 +287,19 @@ and which rejects the programs with secret-dependent branches at compile time.
 \small
 \begin{tabular}{p{0.2\textwidth}p{0.21\textwidth}p{0.21\textwidth}p{0.21\textwidth}}
     \toprule
-    & Dynamic & Statistical & Formal \\
+    & Dynamic & Statistical & Formal and symbolic \\
     \midrule
-    Example & ctgrind~\cite{langley2010ctgrind} & dudect~\cite{reparaz2017dude} &
-    ct-verif~\cite{almeida2016verifying}, Binsec/Rel~\cite{daniel2020binsec} \\
+    Examples & ctgrind~\cite{langley2010ctgrind}, Timecop~\cite{timecop} & dudect~\cite{reparaz2017dude}, RTLF~\cite{dunsche2024rtlf} &
+    ct-verif~\cite{almeida2016verifying}, Binsec~\cite{daniel2020binsec} \\
     Works on & binary & binary, on the real processor & intermediate representation or binary \\
-    Branches and memory accesses & yes, on the executed paths & indirectly & yes, on all the paths \\
+    Needs to know the secrets & yes & no, but needs two classes of inputs & yes \\
+    Branches and memory accesses & yes, on the executed path & indirectly & yes, on all the explored paths \\
     Variable-time instructions & only with a patched tool & yes & depends on the model \\
-    Coverage & the test inputs & the two classes of inputs & all the inputs \\
-    A negative result means & no violation on the executed paths & no leak larger than the noise & proof, within the model \\
-    Effort & low & low to set up, high to interpret & high \\
+    Coverage & the test inputs & the two classes of inputs & all the secret inputs \\
+    Locates the leak & yes, source line & no & yes, instruction \\
+    False alarms & frequent (taint) & bounded by $\alpha$ for RTLF & none within the policy \\
+    A negative result means & no violation on the executed path & no leak larger than the noise & proof, within the model and the bound \\
+    Effort & low & low to set up, high to interpret & high without a harness generator \\
     \bottomrule
 \end{tabular}
 \caption{The three families of tools for the verification of constant-time code.}
@@ -202,6 +311,18 @@ The survey of~\cite{jancar2022they} found that the developers of cryptographic l
 know about timing attacks and care about them, and that most of them do not use any of these tools,
 mainly because of the effort required to set them up and to interpret their output.
 The tools based on Valgrind are the ones which are used most.
+
+The evaluation of~\cite{adjonyo2025systematic} is an example of what the combination gives.
+Four tools (Timecop, Binsec, dudect and RTLF) were run on 302 instances of 15 signature schemes
+submitted to the additional call for signatures of NIST.
+Timecop raised about seventeen times more alerts than Binsec, and covered code which Binsec could not reach;
+Binsec raised fewer alerts, all of them exact.
+After a review by hand, 26 issues were reported to the authors of the schemes, and five of them had been fixed when the study was written.
+Most of the remaining alerts came from the three sources which are met again in \autoref{sec:toolchain_results}:
+rejection sampling, public values stored in the secret key, and values which become public without the tool being told.
+The order which the study recommends is the one of \autoref{sec:verification_procedure}:
+first the tools which localise the violations, until they report nothing which is not explained,
+then a statistical tool on the real hardware.
 
 
 \section{The compiler and the hardware, again}
@@ -227,6 +348,216 @@ At the level of the hardware, the implementation should:
 \end{itemize}
 
 
+\section{The toolchain used for this book}
+\label{sec:toolchain}
+
+The constant-time claims of the library have been tested with the \emph{ct-fuzzing-toolchain}~\cite{cttoolchain},
+the toolchain which was built for the analysis of the candidates to the additional call for signatures of NIST
+and which is described in~\cite{adjonyo2025systematic}.
+It packages the tools of this chapter (Timecop, Binsec, dudect and RTLF, among others) behind a single interface,
+and it is designed to be used in the continuous integration pipeline of a cryptographic library.
+Two of its tools have been used for this book: Timecop and Binsec.
+RTLF and dudect have not been run: their measurements have to be taken on a dedicated machine, outside of a container
+(\autoref{sec:rtlf}), and they answer for a complete operation, while the claims of this book are made function by function.
+The toolchain runs RTLF on a file of measurements with
+\texttt{tiicttools.py ct-tests -{}-tools rtlf -{}-input\_file measurements.csv}.
+
+\subsection{What the toolchain does}
+
+The user provides three things: the compiled library, its headers, and an \emph{entry point},
+a file which describes, for each function to test, how to call it and which of its arguments are secret.
+From the entry point the toolchain generates a test harness for the chosen tool, compiles it, runs the tool,
+and converts its output into a report.
+The whole chain runs inside a Docker image which contains the tools.
+
+\begin{description}
+	\item[Timecop]~\cite{timecop} is the dynamic analysis of \autoref{sec:timecop}.
+	      The harness marks the secret arguments as uninitialised memory (it \emph{poisons} them), calls the function
+	      under Valgrind, and declassifies the result.
+	      A conditional jump which depends on a poisoned value is a control-flow leak,
+	      and the use of a poisoned value as an address is a memory-access leak.
+	      The Valgrind of the toolchain is patched to report also the instructions with a variable latency,
+	      such as the division, when one of their operands is poisoned.
+	\item[Binsec]~\cite{daniel2020binsec} is the symbolic analysis of \autoref{sec:binsec}.
+	      The harness is run up to the call of the function, and the state of the process is saved.
+	      Binsec starts from this snapshot, replaces the secret arguments with symbolic values,
+	      and explores \emph{all} the execution paths of the binary:
+	      at each conditional jump, memory access and division it asks whether two executions which differ only in the secrets
+	      could behave differently.
+	      Its answer is \emph{secure}, \emph{insecure}, with the address of the leaking instruction, or \emph{unknown},
+	      when the exploration is not completed.
+\end{description}
+
+The two tools complement each other.
+Timecop is fast, and it scales to a complete signature or decapsulation, but it sees only the path taken by the inputs of one run.
+Binsec covers all the inputs, but only for functions short enough to be explored completely.
+
+\subsection{The gate}
+
+On top of the tools the toolchain provides a \emph{gate}.
+It reads the reports of the tools and a \emph{policy}, a file reviewed by the authors of the library, and it returns a verdict:
+PASS, FAIL or ERROR.
+The policy states what is expected of each target:
+\begin{itemize}
+	\item a target declared \emph{constant time} must be reported as secure by the tools;
+	\item a target declared as a \emph{negative control} is known to leak, and the tools must find the leak:
+	      a negative control which is reported as secure makes the gate fail, since it means that the test is blind;
+	\item a report on a constant-time target can be accepted only by an explicit \emph{suppression},
+	      which names the function and the class of the leak, and gives the reason:
+	      typically a value which is public by design, such as the accept bit of a rejection sampling;
+	\item an \emph{unknown} of Binsec is never counted as secure, and a missing output is an error.
+\end{itemize}
+The pairs of this book fit this scheme exactly:
+each constant-time function is a target which must pass,
+and its variable-time counterpart is the negative control which shows that the tools would have seen the leak.
+
+\subsection{How the library is tested}
+
+The directory \texttt{ct\_tests} of the library contains the description of the targets, one file for each module.
+\autoref{lst:ct_target} is the description of the pair of \autoref{sec:memcmp}:
+the two arrays are secret, their length is public.
+
+\begin{lstlisting}[
+language=Python,
+caption={Description of two targets for the constant-time tests.},
+label={lst:ct_target}
+]
+BUF = ['uint8_t a[LEN] = {0}', 'uint8_t b[LEN] = {0}', 'uint16_t len = LEN']
+
+target('constant_time_memcmp', 'ct',
+       'constant_time_memcmp(a, b, len);', BUF, ['a', 'b'],
+       ret='int8_t', includes=['src/utils/utils.h'], macros={'LEN': '32'}),
+target('utils_memcmp_not_constant_time', 'leak',
+       'utils_memcmp_not_constant_time(a, b, len);', BUF, ['a', 'b'],
+       ret='int8_t', includes=['src/utils/utils.h'], macros={'LEN': '32'},
+       classes=['control-flow'], reason='early exit at the first difference'),
+\end{lstlisting}
+
+The script \texttt{ct\_tests/run.sh} builds the library inside the image of the toolchain,
+generates the entry point and the policy from these descriptions, and runs the gate with both tools.
+For the functions whose arguments are structures, or which need valid public data such as a public key or a ciphertext,
+the directory \texttt{ct\_tests/wrappers} contains small wrappers which take only the secret material as arguments.
+
+These are the outputs of the two tools on the two targets above.
+For the constant-time function:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+
+[checkct:result] Program status is : secure (0.149)
+[checkct:info] 1 visited path covering 32 instructions
+[checkct:info] 36 / 36 control flow checks pass
+[checkct:info] 72 / 72 memory access checks pass
+\end{Verbatim}
+For its variable-time counterpart:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+  UninitCondition: Conditional jump or move depends on uninitialised value(s)
+    at utils_memcmp_not_constant_time (utils.c:169)
+
+[checkct:result] Instruction 0x7ffff7faf1b5 has control flow leak (0.110s)
+[checkct:result] Program status is : insecure (0.216)
+[checkct:info] 33 visited paths covering 35 instructions
+[checkct:info] 100 / 101 control flow checks pass
+[checkct:info] 202 / 202 memory access checks pass
+\end{Verbatim}
+Binsec has explored one path for the first function, and 33 for the second one: one for each possible position of the first difference.
+\autoref{sec:evidence} contains the same capture for every implementation of the library.
+
+\subsection{Results}
+\label{sec:toolchain_results}
+
+\input{evidence_summary}
+
+\autoref{tab:evidence_summary} summarises the tests.
+The library is described by \ctTargets{} targets: \ctClaimedCT{} implementations claimed constant time,
+and \ctLeak{}~+~\ctNoLeak{} variable-time counterparts.
+\ctBothTools{} targets are gated with both tools, and \ctTimecopOnly{} with Timecop only,
+because the exploration of Binsec does not complete on them.
+The tools ran in the image of the toolchain, on x86-64, on a library compiled with \texttt{gcc -g -O2} (GCC 13.3).
+\autoref{sec:evidence} gives, for each target, the claim and the output of the two tools.
+
+\paragraph{The constant-time implementations.}
+Every implementation claimed constant time is reported secure by the tools which gate it,
+or its reports are all explained by one of the reviewed suppressions listed below.
+For the targets gated with both tools, this means a run of Timecop without report,
+and a complete exploration of Binsec which ends with \emph{secure}.
+
+\paragraph{The variable-time implementations.}
+The tools find a leak in each of the \ctLeak{} counterparts declared as leaking, and \ctLeakBoth{} of them are found by both tools.
+This is what gives its value to the first result: on these functions, the tools are not blind.
+
+\paragraph{The tools found leaks which the review had missed.}
+The first run of the tests did not confirm all the claims. The following functions were claimed constant time and were not;
+they have been corrected, and the versions printed in this book are the corrected ones.
+\begin{itemize}
+	\item \emph{Gaussian elimination} (\autoref{sec:gaussian_elimination}).
+	      The row which receives the pivot was read and written with its index,
+	      and this index depends on the content of the matrix: both tools reported a memory access at a secret address.
+	      The pivot row is now read and written by scanning all the rows with a mask (see the remark which follows \autoref{alg:gauss_to_ref}).
+	\item \emph{The challenge polynomial of ML-DSA.}
+	      \texttt{mldsa\_sample\_in\_ball} ended with a loop, taken with a negligible probability, which branched on secret data.
+	      The function now does a fixed amount of work, and returns a status computed without branch.
+	\item \emph{The fixed-weight sampler of HQC.}
+	      The number of positions accepted so far was used as a loop bound and as an index.
+	      The comparisons and the write now scan the whole support; the only thing which remains visible
+	      is the accept bit of each candidate, which the specification makes public.
+	\item \emph{The norm test of FN-DSA} and \emph{the encapsulation of Classic McEliece} tested an accept bit with a branch
+	      in the middle of a function which handles secrets. The bit is public in both cases;
+	      it is now computed without branch and returned to the caller, which removes a report and the need to justify it.
+\end{itemize}
+The first one was a known limitation, which earlier versions of this book documented without correcting it;
+the others had not been noticed when the source was reviewed. None made a functional test fail.
+
+\paragraph{The compiler removes some leaks.}
+\ctNoLeak{} variable-time functions, written with a comparison operator, a conditional expression, a division by a constant
+or a short branch, are reported \emph{secure} by both tools: at \texttt{-O2} GCC translates them without
+branch and without division instruction.
+They were tested again on a library compiled with \texttt{-O0}: \ctNoLeakAtOzero{} of them leak in that build,
+and \ctNoLeakNever{} are still reported secure.
+\begin{center}
+\input{evidence_noleak}
+\end{center}
+This is \autoref{sec:verification_levels} observed on the library:
+the property belongs to the build.
+These functions are not constant time by construction, and nothing guarantees that another compiler, another version
+or another target translates them in the same way: KyberSlash and Clangover are the cases where it did not.
+The constant-time versions do not depend on this.
+
+\paragraph{The two tools do not see the same things.}
+\begin{itemize}
+	\item After a table lookup at a secret index, Timecop reports the access, and then treats the value which was read as public.
+	      A branch on this value is not reported.
+	      On \texttt{binary\_field\_sqr\_not\_constant\_time}, for example, Timecop reports the memory access only,
+	      and Binsec reports the memory access and the control flow.
+	\item Binsec stops after 1\,000\,000 instructions on a path, a limit of the toolchain.
+	      It answers \emph{unknown} on \ctBinsecUnknown{} targets: the complete operations of the schemes,
+	      and long building blocks such as a multiplication of polynomials.
+	      An \emph{unknown} is never counted as a success: these targets are gated with Timecop only,
+	      and the output of Binsec is printed with them in \autoref{sec:evidence}.
+	\item Timecop follows a single execution, with the inputs of the harness.
+	      A complete operation which is reported secure by Timecop only is therefore tested less thoroughly than its building blocks,
+	      which are proved by Binsec for all the values of their secret inputs.
+\end{itemize}
+
+\paragraph{Reports which are accepted.}
+\ctSuppressedTargets{} constant-time targets are reported by the tools on values which are public by design.
+Each report is accepted by a suppression of the policy, which names the function and the class of the leak.
+They fall in the three categories identified in~\cite{adjonyo2025systematic}:
+the accept bit of a rejection sampling, a public value derived from a secret seed (the seed of the public matrix,
+a node of a hash tree which is part of the signature), and a signature which is encoded after it has been accepted.
+\begin{center}
+\input{evidence_suppressions}
+\end{center}
+
+\paragraph{What the results do not say.}
+They hold for one compiler, one set of options and one processor family.
+Multiplications of machine words are assumed to be constant time, and are not checked.
+The secret inputs of each target are the ones named in its description: a mistake in a description is a mistake in the result.
+No statistical measurement has been made on real hardware.
+The code remains meant for study (\autoref{sec:summary}).
+
+
+
 \section{A procedure}
 \label{sec:verification_procedure}
 
@@ -248,20 +579,26 @@ It can be applied to the library of this book, and to any library organised in t
 	      the tests of this library compare each function with a simple variable-time reference,
 	      exhaustively when the set of the inputs is small (\autoref{sec:compression}, \autoref{sec:barrett_reduction})
 	      and on the boundary values otherwise.
-	\item \textbf{Run the tests under a dynamic tool} (\autoref{sec:dynamic_analysis}),
+	\item \textbf{Run a dynamic tool} such as Timecop (\autoref{sec:timecop}) on every function which handles secrets,
 	      with the secret inputs marked as secret, for each supported compiler and set of options.
+	      Run it also on the variable-time counterparts: a tool which does not find a known leak is not testing anything.
+	\item \textbf{Run a symbolic tool} such as Binsec (\autoref{sec:binsec}) on the functions which are short enough.
+	      Its alerts are exact, and its positive answer covers all the secret inputs.
+	\item \textbf{Review each report.} Correct the code, or write down why the value is public,
+	      in a suppression which names the function and is reviewed like the code.
 	\item \textbf{Inspect the assembly} of the functions which select between values or divide
-	      (\autoref{sec:reading_assembly}).
-	\item \textbf{Measure}, with a statistical tool (\autoref{sec:statistical_analysis}),
-	      the functions which are exposed to chosen inputs: decapsulation and signature.
+	      (\autoref{sec:reading_assembly}), when a tool and the source disagree.
+	\item \textbf{Measure}, with a statistical tool such as RTLF (\autoref{sec:rtlf}), on the target hardware,
+	      the operations which are exposed to chosen inputs: decapsulation and signature.
 	\item \textbf{Repeat} at each change of the code, of the compiler or of its options.
-	      Steps 3 and 4 can be automated in a continuous integration pipeline.
+	      Steps 3 to 6 can be automated in a continuous integration pipeline, with a gate (\autoref{sec:toolchain}).
 \end{enumerate}
 
-Of these steps, the library of this book currently performs the first three, and the fifth for a few functions only
+The library of this book performs the steps 1 to 6, and the seventh for a few functions
 (the compression functions, and the arithmetic helpers of ML-DSA).
 The post-quantum algorithms of \autoref{part:pqc} have been validated against the official test vectors,
-which establishes that they compute the right result.
-Their execution time has not been checked with a dynamic, a statistical or a formal tool:
-the constant-time claims of this book rest on the structure of the source code,
-and, as stated in \autoref{sec:summary}, the code is meant for study, and not for production.
+which establishes that they compute the right result,
+and every implementation has been tested with Timecop and, when the size of the function allows it, with Binsec
+(\autoref{sec:toolchain_results}, \autoref{sec:evidence}).
+The step 8 has not been done: no timing measurement has been made on real hardware.
+As stated in \autoref{sec:summary}, the code is meant for study, and not for production.
