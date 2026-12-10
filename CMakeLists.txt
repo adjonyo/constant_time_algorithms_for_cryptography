@@ -46,8 +46,11 @@ FOREACH(DIR ${EXAMPLES_DIRECTORY_LIST})
     add_subdirectory(${DIR})
 ENDFOREACH()
 
+# benchmarks/ also contains scripts, results and documents: only the folders with a CMakeLists.txt are modules
 FOREACH(DIR ${BENCHMARKS_DIRECTORY_LIST})
-    add_subdirectory(${DIR})
+    IF (EXISTS ${DIR}/CMakeLists.txt)
+        add_subdirectory(${DIR})
+    ENDIF ()
 ENDFOREACH()
 
 add_subdirectory(${MAIN_DIRECTORY_NAME})

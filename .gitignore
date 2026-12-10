@@ -159,3 +159,6 @@ TSWLatexianTemp*
 
 # Python caches
 __pycache__/
+
+# LaTeX build of the workshop notes
+benchmarks/workshop_material/build/
