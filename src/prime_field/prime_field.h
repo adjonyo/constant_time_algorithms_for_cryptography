@@ -97,6 +97,24 @@ uint8_t prime_field_x25519(uint8_t output[PRIME_FIELD_ELEMENT_BYTE_SIZE],
 // c = a^exponent mod 2^255 - 19, for a secret exponent of 256 bits
 uint8_t prime_field_25519_pow(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *exponent);
 
+// Constant-time gcd and modular inversion with division steps (Bernstein and Yang, TCHES 2019)
+
+// c = gcd(a, b), for an odd a
+uint8_t prime_field_gcd(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b);
+
+// c = a^(-1) mod m, for an odd public modulus m and a secret a in [0, m) coprime to m (the inverse of 0 is 0).
+// One division step at a time
+uint8_t prime_field_divsteps_inv(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *m);
+
+// same result, with the division steps executed in batches of 30 on single words
+uint8_t prime_field_jump_divsteps_inv(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *m);
+
+// c = a^(-1) mod p, with the batched division steps, for the prime of P-256 and a in [0, p)
+uint8_t prime_field_p256_divsteps_inv(prime_field_element_t *c, const prime_field_element_t *a);
+
+// c = a^(-1) mod p, with the batched division steps, for p = 2^255 - 19 and a in [0, 2^256): c is in [0, p)
+uint8_t prime_field_25519_divsteps_inv(prime_field_element_t *c, const prime_field_element_t *a);
+
 // Variable-time counterparts
 // Each function below has the same inputs and outputs as the constant-time function with the same name
 // (without the suffix), and is written in the natural way. They are here to be compared, not to be used.
@@ -119,8 +137,15 @@ uint8_t prime_field_x25519_not_constant_time(uint8_t output[PRIME_FIELD_ELEMENT_
                                              const uint8_t scalar[PRIME_FIELD_ELEMENT_BYTE_SIZE],
                                              const uint8_t u_coordinate[PRIME_FIELD_ELEMENT_BYTE_SIZE]);
 
+uint8_t prime_field_gcd_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b);
+uint8_t prime_field_divsteps_inv_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *m);
+uint8_t prime_field_jump_divsteps_inv_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *m);
+uint8_t prime_field_p256_divsteps_inv_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a);
+uint8_t prime_field_25519_divsteps_inv_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a);
+
 // number of data-dependent operations of the last call to one of the variable-time functions (for the examples):
-// final subtractions of the Montgomery multiplication, subtractions of the reduction, multiplications of the exponentiation
+// final subtractions of the Montgomery multiplication, subtractions of the reduction, multiplications of the exponentiation,
+// division steps of the gcd and of the inversion
 uint16_t prime_field_not_constant_time_operation_count(void);
 
 #endif //CT_ALGO_PRIME_FIELD_H

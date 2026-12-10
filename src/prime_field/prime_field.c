@@ -704,3 +704,394 @@ uint8_t prime_field_x25519_not_constant_time(uint8_t output[PRIME_FIELD_ELEMENT_
     prime_field_x25519_ladder(output, scalar, u_coordinate, &field);
     return SUCCESS;
 }
+
+// Constant-time gcd and modular inversion with division steps
+// (D. J. Bernstein and B.-Y. Yang, "Fast constant-time gcd computation and modular inversion", TCHES 2019)
+//
+// For an odd integer f, an integer g and an integer delta, a division step is
+//     divstep(delta, f, g) = (1 - delta, g, (g - f) / 2)             if delta > 0 and g is odd,
+//                            (1 + delta, f, (g + (g mod 2) f) / 2)   otherwise.
+// f stays odd, gcd(f, g) does not change, and after enough steps g = 0 and f = +gcd or -gcd.
+// The number of steps which is enough depends only on the size of the inputs: for f and g below 2^d with d >= 46,
+// it is floor((49 d + 57) / 17) (Theorem 11.2 of the paper), i.e. 741 steps for d = 256.
+// The steps are therefore executed a fixed number of times, and each step is computed with masks.
+
+#define PRIME_FIELD_DIVSTEPS 741u
+// the steps are also executed in batches of 30: 25 batches are 750 steps (the extra steps do nothing, since g = 0)
+#define PRIME_FIELD_DIVSTEPS_BATCH_SIZE 30u
+#define PRIME_FIELD_DIVSTEPS_BATCHES 25u
+#define PRIME_FIELD_WIDE_NUMBER_OF_WORDS 10u
+
+// a signed integer of 320 bits in two's complement, least significant word first:
+// f and g can be negative, and they are multiplied by numbers of 31 bits in the batched version
+typedef struct {
+    uint32_t value[PRIME_FIELD_WIDE_NUMBER_OF_WORDS];
+} prime_field_wide_t;
+
+static void prime_field_wide_from_element(prime_field_wide_t *w, const prime_field_element_t *a) {
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i)
+        w->value[i] = a->value[i];
+    for (uint8_t i = PRIME_FIELD_NUMBER_OF_WORDS; i < PRIME_FIELD_WIDE_NUMBER_OF_WORDS; ++i)
+        w->value[i] = 0;
+}
+
+// c = a + (b & mask), where mask is all zeros or all ones
+static void prime_field_wide_add_masked(prime_field_wide_t *c, const prime_field_wide_t *a, const prime_field_wide_t *b,
+                                        uint32_t mask) {
+    uint64_t accumulator = 0;
+    for (uint8_t i = 0; i < PRIME_FIELD_WIDE_NUMBER_OF_WORDS; ++i) {
+        accumulator += (uint64_t) a->value[i] + (b->value[i] & mask);
+        c->value[i] = (uint32_t) accumulator;
+        accumulator >>= 32u;
+    }
+}
+
+// a = -a if mask is all ones, a is unchanged if mask is zero: -a = (a xor mask) + (mask & 1)
+static void prime_field_wide_conditional_negate(prime_field_wide_t *a, uint32_t mask) {
+    uint64_t accumulator = mask & 0x1u;
+    for (uint8_t i = 0; i < PRIME_FIELD_WIDE_NUMBER_OF_WORDS; ++i) {
+        accumulator += (uint64_t) (a->value[i] ^ mask);
+        a->value[i] = (uint32_t) accumulator;
+        accumulator >>= 32u;
+    }
+}
+
+static void prime_field_wide_conditional_swap(prime_field_wide_t *a, prime_field_wide_t *b, uint32_t mask) {
+    uint32_t difference;
+    for (uint8_t i = 0; i < PRIME_FIELD_WIDE_NUMBER_OF_WORDS; ++i) {
+        difference = mask & (a->value[i] ^ b->value[i]);
+        a->value[i] ^= difference;
+        b->value[i] ^= difference;
+    }
+}
+
+// a = a / 2^shift, for 0 < shift < 32 (arithmetic shift: the sign is kept)
+static void prime_field_wide_shift_right(prime_field_wide_t *a, uint8_t shift) {
+    uint32_t sign = 0u - (a->value[PRIME_FIELD_WIDE_NUMBER_OF_WORDS - 1] >> 31u);
+    for (uint8_t i = 0; i < PRIME_FIELD_WIDE_NUMBER_OF_WORDS - 1; ++i)
+        a->value[i] = (a->value[i] >> shift) | (a->value[i + 1] << (32u - shift));
+    a->value[PRIME_FIELD_WIDE_NUMBER_OF_WORDS - 1] =
+            (a->value[PRIME_FIELD_WIDE_NUMBER_OF_WORDS - 1] >> shift) | (sign << (32u - shift));
+}
+
+// c = a * factor, for a signed factor with |factor| <= 2^30.
+// In two's complement the product by |factor| can be computed as if a were unsigned, modulo 2^320
+static void prime_field_wide_mul_small(prime_field_wide_t *c, const prime_field_wide_t *a, int32_t factor) {
+    uint32_t sign = 0u - ((uint32_t) factor >> 31u);
+    uint32_t magnitude = ((uint32_t) factor ^ sign) - sign;
+    uint64_t accumulator = 0;
+    for (uint8_t i = 0; i < PRIME_FIELD_WIDE_NUMBER_OF_WORDS; ++i) {
+        accumulator += (uint64_t) a->value[i] * magnitude;
+        c->value[i] = (uint32_t) accumulator;
+        accumulator >>= 32u;
+    }
+    prime_field_wide_conditional_negate(c, sign);
+}
+
+// 1 if delta > 0, 0 otherwise, for |delta| < 2^31
+static uint32_t prime_field_is_positive(int32_t delta) {
+    return (0u - (uint32_t) delta) >> 31u;
+}
+
+// c = -a mod m, for a in [0, m)
+static void prime_field_neg_mod(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *m) {
+    prime_field_element_t zero = {{0}}, difference, difference_plus_m;
+    uint32_t borrow = prime_field_sub_words(&difference, &zero, a);
+    prime_field_add_words(&difference_plus_m, &difference, m);
+    prime_field_conditional_copy(&difference, &difference_plus_m, borrow);
+    *c = difference;
+}
+
+// c = (a + (b & mask)) / 2 mod m, for a and b in [0, m) and m odd
+static void prime_field_add_masked_half_mod(prime_field_element_t *c, const prime_field_element_t *a,
+                                            const prime_field_element_t *b, uint32_t mask, const prime_field_element_t *m) {
+    prime_field_element_t masked, sum, sum_minus_m;
+    uint32_t carry, borrow, is_odd;
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i)
+        masked.value[i] = b->value[i] & mask;
+    // sum = a + b mod m
+    carry = prime_field_add_words(&sum, a, &masked);
+    borrow = prime_field_sub_words(&sum_minus_m, &sum, m);
+    prime_field_conditional_copy(&sum, &sum_minus_m, carry | (0x1u ^ borrow));
+    // an odd value is made even by adding m, which does not change its class, then the 257-bit value is halved
+    is_odd = prime_field_mask(sum.value[0] & 0x1u);
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i)
+        masked.value[i] = m->value[i] & is_odd;
+    carry = prime_field_add_words(&sum, &sum, &masked);
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS - 1; ++i)
+        c->value[i] = (sum.value[i] >> 1u) | (sum.value[i + 1] << 31u);
+    c->value[PRIME_FIELD_NUMBER_OF_WORDS - 1] = (sum.value[PRIME_FIELD_NUMBER_OF_WORDS - 1] >> 1u) | (carry << 31u);
+}
+
+// c = |f|, the low 256 bits of the absolute value of f
+static void prime_field_wide_absolute_value(prime_field_element_t *c, const prime_field_wide_t *f) {
+    prime_field_wide_t t = *f;
+    prime_field_wide_conditional_negate(&t, 0u - (t.value[PRIME_FIELD_WIDE_NUMBER_OF_WORDS - 1] >> 31u));
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i)
+        c->value[i] = t.value[i];
+}
+
+// c = gcd(a, b), for an odd a (if a is even the result is not the gcd).
+// 741 division steps, each made of the same operations: nothing depends on a and b
+uint8_t prime_field_gcd(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b) {
+    prime_field_wide_t f, g;
+    uint32_t swap, g_is_odd;
+    int32_t delta = 1;
+
+    prime_field_wide_from_element(&f, a);
+    prime_field_wide_from_element(&g, b);
+    for (uint16_t i = 0; i < PRIME_FIELD_DIVSTEPS; ++i) {
+        g_is_odd = prime_field_mask(g.value[0] & 0x1u);
+        swap = prime_field_mask(prime_field_is_positive(delta)) & g_is_odd;
+        // if delta > 0 and g is odd: (delta, f, g) = (-delta, g, -f)
+        delta = (int32_t) (((uint32_t) delta ^ swap) - swap);
+        prime_field_wide_conditional_swap(&f, &g, swap);
+        prime_field_wide_conditional_negate(&g, swap);
+        // (delta, g) = (1 + delta, (g + (g mod 2) f) / 2)
+        prime_field_wide_add_masked(&g, &g, &f, g_is_odd);
+        prime_field_wide_shift_right(&g, 1);
+        delta += 1;
+    }
+    prime_field_wide_absolute_value(c, &f);
+    return SUCCESS;
+}
+
+// c = a^(-1) mod m, for an odd m and a in [0, m) coprime to m. The inverse of 0 is 0.
+// Next to (f, g), which start at (m, a), the steps maintain d and e in [0, m) such that
+//     d * a = f mod m    and    e * a = g mod m.
+// At the end g = 0 and f = 1 or -1: the inverse is d or -d.
+// The value a is secret, the modulus is public.
+uint8_t prime_field_divsteps_inv(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *m) {
+    prime_field_wide_t f, g;
+    prime_field_element_t d = {{0}}, e = {{1, 0, 0, 0, 0, 0, 0, 0}}, negated;
+    uint32_t swap, g_is_odd;
+    int32_t delta = 1;
+
+    prime_field_wide_from_element(&f, m);
+    prime_field_wide_from_element(&g, a);
+    for (uint16_t i = 0; i < PRIME_FIELD_DIVSTEPS; ++i) {
+        g_is_odd = prime_field_mask(g.value[0] & 0x1u);
+        swap = prime_field_mask(prime_field_is_positive(delta)) & g_is_odd;
+        // if delta > 0 and g is odd: (delta, f, g) = (-delta, g, -f) and (d, e) = (e, -d)
+        delta = (int32_t) (((uint32_t) delta ^ swap) - swap);
+        prime_field_wide_conditional_swap(&f, &g, swap);
+        prime_field_wide_conditional_negate(&g, swap);
+        prime_field_conditional_swap(&d, &e, swap & 0x1u);
+        prime_field_neg_mod(&negated, &e, m);
+        prime_field_conditional_copy(&e, &negated, swap & 0x1u);
+        // (delta, g) = (1 + delta, (g + (g mod 2) f) / 2) and e = (e + (g mod 2) d) / 2
+        prime_field_wide_add_masked(&g, &g, &f, g_is_odd);
+        prime_field_wide_shift_right(&g, 1);
+        prime_field_add_masked_half_mod(&e, &e, &d, g_is_odd, m);
+        delta += 1;
+    }
+    // the inverse is d if f = 1, and -d if f = -1
+    prime_field_neg_mod(&negated, &d, m);
+    prime_field_conditional_copy(&d, &negated, f.value[PRIME_FIELD_WIDE_NUMBER_OF_WORDS - 1] >> 31u);
+    *c = d;
+    return SUCCESS;
+}
+
+// 30 division steps computed on the low words of f and g only (Section 10 of the paper).
+// A division step depends on the lowest bit of g, and 30 steps on the 30 lowest bits of f and g.
+// The steps are recorded in a matrix (u, v, q, r), such that for the complete f and g
+//     2^30 * f_new = u * f + v * g    and    2^30 * g_new = q * f + r * g,
+// with |u| + |v| <= 2^30 and |q| + |r| <= 2^30. Return the new value of delta.
+static int32_t prime_field_divsteps_batch(int32_t matrix[4], int32_t delta, uint32_t f, uint32_t g) {
+    uint32_t u = 1, v = 0, q = 0, r = 1, swap, g_is_odd, t;
+
+    for (uint8_t i = 0; i < PRIME_FIELD_DIVSTEPS_BATCH_SIZE; ++i) {
+        g_is_odd = prime_field_mask(g & 0x1u);
+        swap = prime_field_mask(prime_field_is_positive(delta)) & g_is_odd;
+        // if delta > 0 and g is odd: (delta, f, g) = (-delta, g, -f), and the same on the rows of the matrix
+        delta = (int32_t) (((uint32_t) delta ^ swap) - swap);
+        t = swap & (f ^ g); f ^= t; g ^= t; g = (g ^ swap) - swap;
+        t = swap & (u ^ q); u ^= t; q ^= t; q = (q ^ swap) - swap;
+        t = swap & (v ^ r); v ^= t; r ^= t; r = (r ^ swap) - swap;
+        // g = (g + (g mod 2) f) / 2: instead of halving the row of g, the row of f is doubled
+        g += f & g_is_odd;
+        q += u & g_is_odd;
+        r += v & g_is_odd;
+        g >>= 1u;
+        u <<= 1u;
+        v <<= 1u;
+        delta += 1;
+    }
+    matrix[0] = (int32_t) u;
+    matrix[1] = (int32_t) v;
+    matrix[2] = (int32_t) q;
+    matrix[3] = (int32_t) r;
+    return delta;
+}
+
+// c = (x * a + y * b) / 2^30, an exact division
+static void prime_field_wide_combine(prime_field_wide_t *c, const prime_field_wide_t *a, int32_t x,
+                                     const prime_field_wide_t *b, int32_t y) {
+    prime_field_wide_t s, t;
+    prime_field_wide_mul_small(&s, a, x);
+    prime_field_wide_mul_small(&t, b, y);
+    prime_field_wide_add_masked(c, &s, &t, 0xFFFFFFFFu);
+    prime_field_wide_shift_right(c, PRIME_FIELD_DIVSTEPS_BATCH_SIZE);
+}
+
+// c = (x * a + y * b) / 2^30 mod m, with c in [0, m), for a and b in [0, m) and |x| + |y| <= 2^30.
+// The division is made exact by adding the multiple k * m of m which cancels the 30 low bits
+// (as in a Montgomery reduction): k = -(x * a + y * b) / m mod 2^30
+static void prime_field_combine_mod(prime_field_element_t *c, const prime_field_element_t *a, int32_t x,
+                                    const prime_field_element_t *b, int32_t y, const prime_field_wide_t *m,
+                                    uint32_t m_inverse) {
+    prime_field_wide_t s, t, wide;
+    uint32_t k, borrow_free;
+
+    prime_field_wide_from_element(&wide, a);
+    prime_field_wide_mul_small(&s, &wide, x);
+    prime_field_wide_from_element(&wide, b);
+    prime_field_wide_mul_small(&t, &wide, y);
+    prime_field_wide_add_masked(&s, &s, &t, 0xFFFFFFFFu);
+    k = (0u - s.value[0] * m_inverse) & ((1u << PRIME_FIELD_DIVSTEPS_BATCH_SIZE) - 1u);
+    prime_field_wide_mul_small(&t, m, (int32_t) k);
+    prime_field_wide_add_masked(&s, &s, &t, 0xFFFFFFFFu);
+    prime_field_wide_shift_right(&s, PRIME_FIELD_DIVSTEPS_BATCH_SIZE);
+    // s is in (-m, 2m): add m if it is negative, then subtract m if it is not smaller than m
+    prime_field_wide_add_masked(&s, &s, m, 0u - (s.value[PRIME_FIELD_WIDE_NUMBER_OF_WORDS - 1] >> 31u));
+    t = *m;
+    prime_field_wide_conditional_negate(&t, 0xFFFFFFFFu);
+    prime_field_wide_add_masked(&t, &s, &t, 0xFFFFFFFFu);
+    borrow_free = 0x1u ^ (t.value[PRIME_FIELD_WIDE_NUMBER_OF_WORDS - 1] >> 31u);
+    prime_field_wide_conditional_swap(&s, &t, prime_field_mask(borrow_free));
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i)
+        c->value[i] = s.value[i];
+}
+
+// c = a^(-1) mod m, as prime_field_divsteps_inv, with the division steps executed in batches of 30:
+// the steps of a batch are computed on single words, and the 256-bit values are updated once per batch.
+// This is what makes the method fast (the paper uses batches of 62 steps on 64-bit words)
+uint8_t prime_field_jump_divsteps_inv(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *m) {
+    prime_field_wide_t f, g, new_f, modulus;
+    prime_field_element_t d = {{0}}, e = {{1, 0, 0, 0, 0, 0, 0, 0}}, new_d, negated;
+    int32_t matrix[4], delta = 1;
+    uint32_t m_inverse = m->value[0];
+
+    // inverse of the (public) modulus modulo 2^32, by Newton iteration: each step doubles the number of correct bits
+    for (uint8_t i = 0; i < 5; ++i)
+        m_inverse *= 2u - m->value[0] * m_inverse;
+
+    prime_field_wide_from_element(&modulus, m);
+    f = modulus;
+    prime_field_wide_from_element(&g, a);
+    for (uint8_t i = 0; i < PRIME_FIELD_DIVSTEPS_BATCHES; ++i) {
+        delta = prime_field_divsteps_batch(matrix, delta, f.value[0], g.value[0]);
+        prime_field_wide_combine(&new_f, &f, matrix[0], &g, matrix[1]);
+        prime_field_wide_combine(&g, &f, matrix[2], &g, matrix[3]);
+        f = new_f;
+        prime_field_combine_mod(&new_d, &d, matrix[0], &e, matrix[1], &modulus, m_inverse);
+        prime_field_combine_mod(&e, &d, matrix[2], &e, matrix[3], &modulus, m_inverse);
+        d = new_d;
+    }
+    prime_field_neg_mod(&negated, &d, m);
+    prime_field_conditional_copy(&d, &negated, f.value[PRIME_FIELD_WIDE_NUMBER_OF_WORDS - 1] >> 31u);
+    *c = d;
+    return SUCCESS;
+}
+
+// c = a^(-1) mod p, for p = 2^256 - 2^224 + 2^192 + 2^96 - 1 and a in [0, p) (the inverse of 0 is 0)
+uint8_t prime_field_p256_divsteps_inv(prime_field_element_t *c, const prime_field_element_t *a) {
+    return prime_field_jump_divsteps_inv(c, a, &prime_field_p256_modulus);
+}
+
+// c = a^(-1) mod p, for p = 2^255 - 19 and a in [0, 2^256): c is in [0, p) (the inverse of 0 is 0)
+uint8_t prime_field_25519_divsteps_inv(prime_field_element_t *c, const prime_field_element_t *a) {
+    prime_field_element_t reduced;
+    prime_field_25519_reduce(&reduced, a);
+    return prime_field_jump_divsteps_inv(c, &reduced, &prime_field_25519_modulus);
+}
+
+// Variable-time counterparts of the gcd and of the inversion
+
+static uint8_t prime_field_wide_is_non_zero_not_constant_time(const prime_field_wide_t *a) {
+    for (uint8_t i = 0; i < PRIME_FIELD_WIDE_NUMBER_OF_WORDS; ++i)
+        if (a->value[i] != 0)
+            return 1;
+    return 0;
+}
+
+// NOT CONSTANT TIME: the division steps are executed until g = 0, and each step branches on delta and on the parity of g. The number of steps and the sequence of the branches depend on a and b.
+uint8_t prime_field_gcd_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *b) {
+    prime_field_wide_t f, g, t;
+    int32_t delta = 1;
+
+    prime_field_wide_from_element(&f, a);
+    prime_field_wide_from_element(&g, b);
+    prime_field_operation_count = 0;
+    while (prime_field_wide_is_non_zero_not_constant_time(&g)) {
+        if (delta > 0 && (g.value[0] & 0x1u)) {
+            delta = -delta;
+            t = f;
+            f = g;
+            g = t;
+            prime_field_wide_conditional_negate(&g, 0xFFFFFFFFu);
+        }
+        if (g.value[0] & 0x1u)
+            prime_field_wide_add_masked(&g, &g, &f, 0xFFFFFFFFu);
+        prime_field_wide_shift_right(&g, 1);
+        delta += 1;
+        ++prime_field_operation_count;
+    }
+    prime_field_wide_absolute_value(c, &f);
+    return SUCCESS;
+}
+
+// NOT CONSTANT TIME: the division steps are executed until g = 0, and each step branches on delta and on the parity of g. The number of steps and the sequence of the branches depend on the secret a.
+uint8_t prime_field_divsteps_inv_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a,
+                                                   const prime_field_element_t *m) {
+    prime_field_wide_t f, g, t;
+    prime_field_element_t d = {{0}}, e = {{1, 0, 0, 0, 0, 0, 0, 0}}, swapped;
+    int32_t delta = 1;
+
+    prime_field_wide_from_element(&f, m);
+    prime_field_wide_from_element(&g, a);
+    prime_field_operation_count = 0;
+    while (prime_field_wide_is_non_zero_not_constant_time(&g)) {
+        if (delta > 0 && (g.value[0] & 0x1u)) {
+            delta = -delta;
+            t = f;
+            f = g;
+            g = t;
+            prime_field_wide_conditional_negate(&g, 0xFFFFFFFFu);
+            swapped = d;
+            d = e;
+            prime_field_neg_mod(&e, &swapped, m);
+        }
+        if (g.value[0] & 0x1u) {
+            prime_field_wide_add_masked(&g, &g, &f, 0xFFFFFFFFu);
+            prime_field_add_masked_half_mod(&e, &e, &d, 0xFFFFFFFFu, m);
+        } else {
+            prime_field_add_masked_half_mod(&e, &e, &d, 0, m);
+        }
+        prime_field_wide_shift_right(&g, 1);
+        delta += 1;
+        ++prime_field_operation_count;
+    }
+    if (f.value[PRIME_FIELD_WIDE_NUMBER_OF_WORDS - 1] >> 31u)
+        prime_field_neg_mod(&d, &d, m);
+    *c = d;
+    return SUCCESS;
+}
+
+// NOT CONSTANT TIME: see prime_field_divsteps_inv_not_constant_time.
+uint8_t prime_field_jump_divsteps_inv_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a,
+                                                        const prime_field_element_t *m) {
+    return prime_field_divsteps_inv_not_constant_time(c, a, m);
+}
+
+// NOT CONSTANT TIME: see prime_field_divsteps_inv_not_constant_time.
+uint8_t prime_field_p256_divsteps_inv_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a) {
+    return prime_field_divsteps_inv_not_constant_time(c, a, &prime_field_p256_modulus);
+}
+
+// NOT CONSTANT TIME: see prime_field_divsteps_inv_not_constant_time and prime_field_25519_reduce_not_constant_time.
+uint8_t prime_field_25519_divsteps_inv_not_constant_time(prime_field_element_t *c, const prime_field_element_t *a) {
+    prime_field_element_t reduced;
+    prime_field_25519_reduce_not_constant_time(&reduced, a);
+    return prime_field_divsteps_inv_not_constant_time(c, &reduced, &prime_field_25519_modulus);
+}

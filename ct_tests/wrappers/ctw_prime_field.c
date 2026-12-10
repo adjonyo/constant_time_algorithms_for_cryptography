@@ -49,3 +49,20 @@ ANY_UNARY(prime_field_25519_reduce_not_constant_time)
 ANY_UNARY(prime_field_25519_inv)
 ANY_BINARY(prime_field_25519_pow)
 ANY_BINARY(prime_field_25519_pow_not_constant_time)
+
+// division steps (Bernstein-Yang): the modulus is public (the prime of P-256), a is odd for the gcd
+static const prime_field_element_t ctw_p256_modulus = {
+        {0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000001u, 0xFFFFFFFFu}
+};
+#define GCD(f) CTW_PF_BINARY(f) { a[0] |= 0x1u; return f(E(c), E(a), E(b)); }
+#define MODULAR_INV(f) CTW_PF_UNARY(f) { BELOW_P(a); return f(E(c), E(a), &ctw_p256_modulus); }
+GCD(prime_field_gcd)
+GCD(prime_field_gcd_not_constant_time)
+MODULAR_INV(prime_field_divsteps_inv)
+MODULAR_INV(prime_field_divsteps_inv_not_constant_time)
+MODULAR_INV(prime_field_jump_divsteps_inv)
+MODULAR_INV(prime_field_jump_divsteps_inv_not_constant_time)
+P256_UNARY(prime_field_p256_divsteps_inv)
+P256_UNARY(prime_field_p256_divsteps_inv_not_constant_time)
+ANY_UNARY(prime_field_25519_divsteps_inv)
+ANY_UNARY(prime_field_25519_divsteps_inv_not_constant_time)

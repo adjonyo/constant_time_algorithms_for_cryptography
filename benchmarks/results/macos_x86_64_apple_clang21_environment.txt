@@ -1,5 +1,5 @@
 Machine: Intel(R) Core(TM) i9-9980HK CPU @ 2.40GHz, macOS 26.2, Apple clang version 21.0.0 (clang-2100.1.1.101)
-Build: cmake Release (-O3 -DNDEBUG), run on 2026-12-10
+Build: cmake Release (-O3 -DNDEBUG), run on 2026-12-11
 # Measurement environment
 #   operating system without access to the PMU from user code (macOS): only the wall-clock time is reported.
 #   Turbo, the frequency governor and the pinning to a core cannot be controlled here: use these numbers to

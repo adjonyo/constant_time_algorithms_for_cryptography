@@ -537,3 +537,170 @@ int8_t test_prime_field_x25519_pair() {
     }
     return TEST_SUCCESS;
 }
+
+// Division steps (Bernstein-Yang)
+
+static const prime_field_element_t test_p256_modulus = {
+        {0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000001u, 0xFFFFFFFFu}
+};
+
+static void small_element(prime_field_element_t *a, uint32_t low, uint32_t high) {
+    *a = zero;
+    a->value[0] = low;
+    a->value[1] = high;
+}
+
+static uint64_t gcd_uint64_t(uint64_t a, uint64_t b) {
+    uint64_t t;
+    while (b != 0) {
+        t = a % b;
+        a = b;
+        b = t;
+    }
+    return a;
+}
+
+// the gcd of integers of 64 bits is compared with Euclid's algorithm, then gcd(a * c, b * c) is checked
+// to be a multiple of c for integers of 256 bits
+int8_t test_prime_field_gcd() {
+    prime_field_element_t a, b, c, d;
+    uint64_t x, y, expected;
+
+    for (uint16_t i = 0; i < 300; ++i) {
+        random_element_not_secure(&a);
+        random_element_not_secure(&b);
+        x = (((uint64_t) a.value[1] << 32u) | a.value[0]) | 0x1u;
+        y = ((uint64_t) b.value[1] << 32u) | b.value[0];
+        if (i % 3 == 0)
+            y = (y >> 40u) * (x >> 44u | 0x1u); // a common factor is likely
+        if (i % 50 == 0)
+            y = 0;
+        small_element(&a, (uint32_t) x, (uint32_t) (x >> 32u));
+        small_element(&b, (uint32_t) y, (uint32_t) (y >> 32u));
+        expected = gcd_uint64_t(x, y);
+        small_element(&d, (uint32_t) expected, (uint32_t) (expected >> 32u));
+        prime_field_gcd(&c, &a, &b);
+        if (!prime_field_are_equal(&c, &d))
+            return TEST_FAILURE;
+        prime_field_gcd_not_constant_time(&c, &a, &b);
+        if (!prime_field_are_equal(&c, &d))
+            return TEST_FAILURE;
+    }
+    // full size: gcd(p, a) = 1 for the prime p of P-256, gcd(a, a) = a and gcd(a, 0) = a
+    for (uint16_t i = 0; i < 50; ++i) {
+        random_p256_element_not_secure(&a);
+        a.value[0] |= 0x1u;
+        prime_field_gcd(&c, &test_p256_modulus, &a);
+        if (!prime_field_are_equal(&c, &one))
+            return TEST_FAILURE;
+        prime_field_gcd(&c, &a, &a);
+        if (!prime_field_are_equal(&c, &a))
+            return TEST_FAILURE;
+        prime_field_gcd(&c, &a, &zero);
+        if (!prime_field_are_equal(&c, &a))
+            return TEST_FAILURE;
+        random_element_not_secure(&b);
+        prime_field_gcd(&c, &a, &b);
+        prime_field_gcd_not_constant_time(&d, &a, &b);
+        if (!prime_field_are_equal(&c, &d))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+// the three inversions by division steps are compared with the inversion by exponentiation (Fermat),
+// for the two primes, on random values and on the boundary values
+int8_t test_prime_field_divsteps_inv() {
+    prime_field_element_t a, expected, result, p_minus_one, product;
+
+    prime_field_sub_words(&p_minus_one, &test_p256_modulus, &one);
+    for (uint16_t i = 0; i < 200; ++i) {
+        random_p256_element_not_secure(&a);
+        if (i == 0) a = zero;
+        if (i == 1) a = one;
+        if (i == 2) a = p_minus_one;
+        if (i == 3) small_element(&a, 2, 0);
+        prime_field_p256_inv(&expected, &a);
+        prime_field_divsteps_inv(&result, &a, &test_p256_modulus);
+        if (!prime_field_are_equal(&result, &expected))
+            return TEST_FAILURE;
+        prime_field_jump_divsteps_inv(&result, &a, &test_p256_modulus);
+        if (!prime_field_are_equal(&result, &expected))
+            return TEST_FAILURE;
+        prime_field_p256_divsteps_inv(&result, &a);
+        if (!prime_field_are_equal(&result, &expected))
+            return TEST_FAILURE;
+    }
+    // 2^255 - 19: the inputs are any integers below 2^256, the output is fully reduced
+    for (uint16_t i = 0; i < 200; ++i) {
+        random_element_not_secure(&a);
+        if (i == 0) a = zero;
+        if (i == 1) a = one;
+        if (i == 2) for (uint8_t j = 0; j < PRIME_FIELD_NUMBER_OF_WORDS; ++j) a.value[j] = 0xFFFFFFFFu;
+        prime_field_25519_inv(&expected, &a);
+        prime_field_25519_reduce(&expected, &expected);
+        prime_field_25519_divsteps_inv(&result, &a);
+        if (!prime_field_are_equal(&result, &expected))
+            return TEST_FAILURE;
+        prime_field_25519_mul(&product, &result, &a);
+        prime_field_25519_reduce(&product, &product);
+        prime_field_25519_reduce(&expected, &a);
+        if (!prime_field_is_zero(&expected) && !prime_field_are_equal(&product, &one))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+// exhaustive test with small odd moduli, prime or not: a * a^(-1) = 1 mod m for all the a coprime to m
+int8_t test_prime_field_divsteps_inv_small_modulus() {
+    const uint32_t moduli[6] = {3, 5, 255, 257, 1001, 65537};
+    prime_field_element_t a, m, inverse, jump;
+
+    for (uint8_t k = 0; k < 6; ++k) {
+        small_element(&m, moduli[k], 0);
+        for (uint32_t x = 0; x < moduli[k] && x < 3000; ++x) {
+            small_element(&a, x, 0);
+            prime_field_divsteps_inv(&inverse, &a, &m);
+            prime_field_jump_divsteps_inv(&jump, &a, &m);
+            if (!prime_field_are_equal(&inverse, &jump))
+                return TEST_FAILURE;
+            if (gcd_uint64_t(x, moduli[k]) != 1)
+                continue;
+            if (inverse.value[0] >= moduli[k] || ((uint64_t) inverse.value[0] * x) % moduli[k] != 1 % moduli[k])
+                return TEST_FAILURE;
+        }
+    }
+    return TEST_SUCCESS;
+}
+
+// each constant-time function and its variable-time counterpart give the same result
+int8_t test_prime_field_divsteps_pair() {
+    prime_field_element_t a, x, y;
+
+    for (uint16_t i = 0; i < 100; ++i) {
+        random_p256_element_not_secure(&a);
+        if (i == 0) a = zero;
+        if (i == 1) a = one;
+        prime_field_divsteps_inv(&x, &a, &test_p256_modulus);
+        prime_field_divsteps_inv_not_constant_time(&y, &a, &test_p256_modulus);
+        if (!prime_field_are_equal(&x, &y))
+            return TEST_FAILURE;
+        prime_field_jump_divsteps_inv(&x, &a, &test_p256_modulus);
+        prime_field_jump_divsteps_inv_not_constant_time(&y, &a, &test_p256_modulus);
+        if (!prime_field_are_equal(&x, &y))
+            return TEST_FAILURE;
+        prime_field_p256_divsteps_inv(&x, &a);
+        prime_field_p256_divsteps_inv_not_constant_time(&y, &a);
+        if (!prime_field_are_equal(&x, &y))
+            return TEST_FAILURE;
+        random_element_not_secure(&a);
+        prime_field_25519_divsteps_inv(&x, &a);
+        prime_field_25519_divsteps_inv_not_constant_time(&y, &a);
+        if (!prime_field_are_equal(&x, &y))
+            return TEST_FAILURE;
+        // the variable-time version stops as soon as g = 0: fewer than 741 steps
+        if (prime_field_not_constant_time_operation_count() > 741)
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}

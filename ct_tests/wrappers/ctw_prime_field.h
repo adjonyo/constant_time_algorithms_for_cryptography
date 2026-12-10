@@ -48,4 +48,15 @@ CTW_PF_UNARY(prime_field_25519_inv);
 CTW_PF_BINARY(prime_field_25519_pow);
 CTW_PF_BINARY(prime_field_25519_pow_not_constant_time);
 
+CTW_PF_BINARY(prime_field_gcd);
+CTW_PF_BINARY(prime_field_gcd_not_constant_time);
+CTW_PF_UNARY(prime_field_divsteps_inv);
+CTW_PF_UNARY(prime_field_divsteps_inv_not_constant_time);
+CTW_PF_UNARY(prime_field_jump_divsteps_inv);
+CTW_PF_UNARY(prime_field_jump_divsteps_inv_not_constant_time);
+CTW_PF_UNARY(prime_field_p256_divsteps_inv);
+CTW_PF_UNARY(prime_field_p256_divsteps_inv_not_constant_time);
+CTW_PF_UNARY(prime_field_25519_divsteps_inv);
+CTW_PF_UNARY(prime_field_25519_divsteps_inv_not_constant_time);
+
 #endif //CT_ALGO_CTW_PRIME_FIELD_H

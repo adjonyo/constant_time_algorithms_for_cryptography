@@ -544,8 +544,152 @@ static void bench_prime_field_34(void) {
         bench_not_applicable("prime_field", "prime_field_25519_pow_not_constant_time", "leak", "random");
 }
 
-// prime_field_x25519
+// prime_field_gcd
 static void bench_prime_field_35(void) {
+    static uint32_t c[8] = {0};
+    static uint32_t a[8] = {0};
+    static uint32_t b[8] = {0};
+    BENCH("prime_field", "prime_field_gcd", "ct", "test", (void) ctw_prime_field_gcd(c, a, b));
+    uint8_t usable = 0;
+    bench_fill(a, (uint32_t) sizeof(a));
+    bench_fill(b, (uint32_t) sizeof(b));
+    BENCH_PROBE(usable, (void) ctw_prime_field_gcd(c, a, b));
+    if (usable)
+        BENCH("prime_field", "prime_field_gcd", "ct", "random", (void) ctw_prime_field_gcd(c, a, b));
+    else
+        bench_not_applicable("prime_field", "prime_field_gcd", "ct", "random");
+}
+
+// prime_field_gcd_not_constant_time
+static void bench_prime_field_36(void) {
+    static uint32_t c[8] = {0};
+    static uint32_t a[8] = {0};
+    static uint32_t b[8] = {0};
+    BENCH("prime_field", "prime_field_gcd_not_constant_time", "leak", "test", (void) ctw_prime_field_gcd_not_constant_time(c, a, b));
+    uint8_t usable = 0;
+    bench_fill(a, (uint32_t) sizeof(a));
+    bench_fill(b, (uint32_t) sizeof(b));
+    BENCH_PROBE(usable, (void) ctw_prime_field_gcd_not_constant_time(c, a, b));
+    if (usable)
+        BENCH("prime_field", "prime_field_gcd_not_constant_time", "leak", "random", (void) ctw_prime_field_gcd_not_constant_time(c, a, b));
+    else
+        bench_not_applicable("prime_field", "prime_field_gcd_not_constant_time", "leak", "random");
+}
+
+// prime_field_divsteps_inv
+static void bench_prime_field_37(void) {
+    static uint32_t c[8] = {0};
+    static uint32_t a[8] = {0};
+    BENCH("prime_field", "prime_field_divsteps_inv", "ct", "test", (void) ctw_prime_field_divsteps_inv(c, a));
+    uint8_t usable = 0;
+    bench_fill(a, (uint32_t) sizeof(a));
+    BENCH_PROBE(usable, (void) ctw_prime_field_divsteps_inv(c, a));
+    if (usable)
+        BENCH("prime_field", "prime_field_divsteps_inv", "ct", "random", (void) ctw_prime_field_divsteps_inv(c, a));
+    else
+        bench_not_applicable("prime_field", "prime_field_divsteps_inv", "ct", "random");
+}
+
+// prime_field_divsteps_inv_not_constant_time
+static void bench_prime_field_38(void) {
+    static uint32_t c[8] = {0};
+    static uint32_t a[8] = {0};
+    BENCH("prime_field", "prime_field_divsteps_inv_not_constant_time", "leak", "test", (void) ctw_prime_field_divsteps_inv_not_constant_time(c, a));
+    uint8_t usable = 0;
+    bench_fill(a, (uint32_t) sizeof(a));
+    BENCH_PROBE(usable, (void) ctw_prime_field_divsteps_inv_not_constant_time(c, a));
+    if (usable)
+        BENCH("prime_field", "prime_field_divsteps_inv_not_constant_time", "leak", "random", (void) ctw_prime_field_divsteps_inv_not_constant_time(c, a));
+    else
+        bench_not_applicable("prime_field", "prime_field_divsteps_inv_not_constant_time", "leak", "random");
+}
+
+// prime_field_jump_divsteps_inv
+static void bench_prime_field_39(void) {
+    static uint32_t c[8] = {0};
+    static uint32_t a[8] = {0};
+    BENCH("prime_field", "prime_field_jump_divsteps_inv", "ct", "test", (void) ctw_prime_field_jump_divsteps_inv(c, a));
+    uint8_t usable = 0;
+    bench_fill(a, (uint32_t) sizeof(a));
+    BENCH_PROBE(usable, (void) ctw_prime_field_jump_divsteps_inv(c, a));
+    if (usable)
+        BENCH("prime_field", "prime_field_jump_divsteps_inv", "ct", "random", (void) ctw_prime_field_jump_divsteps_inv(c, a));
+    else
+        bench_not_applicable("prime_field", "prime_field_jump_divsteps_inv", "ct", "random");
+}
+
+// prime_field_jump_divsteps_inv_not_constant_time
+static void bench_prime_field_40(void) {
+    static uint32_t c[8] = {0};
+    static uint32_t a[8] = {0};
+    BENCH("prime_field", "prime_field_jump_divsteps_inv_not_constant_time", "leak", "test", (void) ctw_prime_field_jump_divsteps_inv_not_constant_time(c, a));
+    uint8_t usable = 0;
+    bench_fill(a, (uint32_t) sizeof(a));
+    BENCH_PROBE(usable, (void) ctw_prime_field_jump_divsteps_inv_not_constant_time(c, a));
+    if (usable)
+        BENCH("prime_field", "prime_field_jump_divsteps_inv_not_constant_time", "leak", "random", (void) ctw_prime_field_jump_divsteps_inv_not_constant_time(c, a));
+    else
+        bench_not_applicable("prime_field", "prime_field_jump_divsteps_inv_not_constant_time", "leak", "random");
+}
+
+// prime_field_p256_divsteps_inv
+static void bench_prime_field_41(void) {
+    static uint32_t c[8] = {0};
+    static uint32_t a[8] = {0};
+    BENCH("prime_field", "prime_field_p256_divsteps_inv", "ct", "test", (void) ctw_prime_field_p256_divsteps_inv(c, a));
+    uint8_t usable = 0;
+    bench_fill(a, (uint32_t) sizeof(a));
+    BENCH_PROBE(usable, (void) ctw_prime_field_p256_divsteps_inv(c, a));
+    if (usable)
+        BENCH("prime_field", "prime_field_p256_divsteps_inv", "ct", "random", (void) ctw_prime_field_p256_divsteps_inv(c, a));
+    else
+        bench_not_applicable("prime_field", "prime_field_p256_divsteps_inv", "ct", "random");
+}
+
+// prime_field_p256_divsteps_inv_not_constant_time
+static void bench_prime_field_42(void) {
+    static uint32_t c[8] = {0};
+    static uint32_t a[8] = {0};
+    BENCH("prime_field", "prime_field_p256_divsteps_inv_not_constant_time", "leak", "test", (void) ctw_prime_field_p256_divsteps_inv_not_constant_time(c, a));
+    uint8_t usable = 0;
+    bench_fill(a, (uint32_t) sizeof(a));
+    BENCH_PROBE(usable, (void) ctw_prime_field_p256_divsteps_inv_not_constant_time(c, a));
+    if (usable)
+        BENCH("prime_field", "prime_field_p256_divsteps_inv_not_constant_time", "leak", "random", (void) ctw_prime_field_p256_divsteps_inv_not_constant_time(c, a));
+    else
+        bench_not_applicable("prime_field", "prime_field_p256_divsteps_inv_not_constant_time", "leak", "random");
+}
+
+// prime_field_25519_divsteps_inv
+static void bench_prime_field_43(void) {
+    static uint32_t c[8] = {0};
+    static uint32_t a[8] = {0};
+    BENCH("prime_field", "prime_field_25519_divsteps_inv", "ct", "test", (void) ctw_prime_field_25519_divsteps_inv(c, a));
+    uint8_t usable = 0;
+    bench_fill(a, (uint32_t) sizeof(a));
+    BENCH_PROBE(usable, (void) ctw_prime_field_25519_divsteps_inv(c, a));
+    if (usable)
+        BENCH("prime_field", "prime_field_25519_divsteps_inv", "ct", "random", (void) ctw_prime_field_25519_divsteps_inv(c, a));
+    else
+        bench_not_applicable("prime_field", "prime_field_25519_divsteps_inv", "ct", "random");
+}
+
+// prime_field_25519_divsteps_inv_not_constant_time
+static void bench_prime_field_44(void) {
+    static uint32_t c[8] = {0};
+    static uint32_t a[8] = {0};
+    BENCH("prime_field", "prime_field_25519_divsteps_inv_not_constant_time", "leak", "test", (void) ctw_prime_field_25519_divsteps_inv_not_constant_time(c, a));
+    uint8_t usable = 0;
+    bench_fill(a, (uint32_t) sizeof(a));
+    BENCH_PROBE(usable, (void) ctw_prime_field_25519_divsteps_inv_not_constant_time(c, a));
+    if (usable)
+        BENCH("prime_field", "prime_field_25519_divsteps_inv_not_constant_time", "leak", "random", (void) ctw_prime_field_25519_divsteps_inv_not_constant_time(c, a));
+    else
+        bench_not_applicable("prime_field", "prime_field_25519_divsteps_inv_not_constant_time", "leak", "random");
+}
+
+// prime_field_x25519
+static void bench_prime_field_45(void) {
     static uint8_t output[32] = {0};
     static uint8_t scalar[32] = {0};
     static uint8_t point[32] = {9};
@@ -560,7 +704,7 @@ static void bench_prime_field_35(void) {
 }
 
 // prime_field_x25519_not_constant_time
-static void bench_prime_field_36(void) {
+static void bench_prime_field_46(void) {
     static uint8_t output[32] = {0};
     static uint8_t scalar[32] = {0};
     static uint8_t point[32] = {9};
@@ -612,11 +756,21 @@ static void bench_prime_field_all(void) {
     bench_prime_field_34();
     bench_prime_field_35();
     bench_prime_field_36();
+    bench_prime_field_37();
+    bench_prime_field_38();
+    bench_prime_field_39();
+    bench_prime_field_40();
+    bench_prime_field_41();
+    bench_prime_field_42();
+    bench_prime_field_43();
+    bench_prime_field_44();
+    bench_prime_field_45();
+    bench_prime_field_46();
 }
 
 int8_t benchmark_prime_field_functions() {
     bench_environment();
-    printf("\n# module prime_field: 37 implementations\n");
+    printf("\n# module prime_field: 47 implementations\n");
     bench_run_aligned(bench_prime_field_all);
     return 0;
 }

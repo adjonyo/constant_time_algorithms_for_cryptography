@@ -9,7 +9,7 @@ The second column says what the variable-time version leaks: it is the comment w
 The list is generated from the source code by the script \texttt{make\_catalogue.py}.
 }
 
-In total, the library contains 164 such pairs.
+In total, the library contains 169 such pairs.
 
 \section{Basic utilities}
 
@@ -83,6 +83,11 @@ Constant-time function & What its variable-time counterpart leaks \\
 \texttt{prime\_\allowbreak field\_\allowbreak 25519\_\allowbreak reduce} & p is subtracted "while the value is not smaller than p": the number of subtractions (0, 1 or 2), and the early exit of the comparison, depend on the value. \\
 \texttt{prime\_\allowbreak field\_\allowbreak 25519\_\allowbreak pow} & branch on each bit of the secret exponent; the multiplication is executed only for the bits equal to 1. \\
 \texttt{prime\_\allowbreak field\_\allowbreak x25519} & the ladder itself is the same, but each of its steps leaks: the swap is a branch on a bit of the secret scalar, and the field operations are the variable-time ones. \\
+\texttt{prime\_\allowbreak field\_\allowbreak gcd} & the division steps are executed until g = 0, and each step branches on delta and on the parity of g. The number of steps and the sequence of the branches depend on a and b. \\
+\texttt{prime\_\allowbreak field\_\allowbreak divsteps\_\allowbreak inv} & the division steps are executed until g = 0, and each step branches on delta and on the parity of g. The number of steps and the sequence of the branches depend on the secret a. \\
+\texttt{prime\_\allowbreak field\_\allowbreak jump\_\allowbreak divsteps\_\allowbreak inv} & see prime\_field\_divsteps\_inv\_not\_constant\_time. \\
+\texttt{prime\_\allowbreak field\_\allowbreak p256\_\allowbreak divsteps\_\allowbreak inv} & see prime\_field\_divsteps\_inv\_not\_constant\_time. \\
+\texttt{prime\_\allowbreak field\_\allowbreak 25519\_\allowbreak divsteps\_\allowbreak inv} & see prime\_field\_divsteps\_inv\_not\_constant\_time and prime\_field\_25519\_reduce\_not\_constant\_time. \\
 \bottomrule
 \end{longtable}
 }
