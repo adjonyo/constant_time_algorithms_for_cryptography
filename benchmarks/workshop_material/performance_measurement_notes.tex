@@ -1,0 +1,807 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\definecolor{codebg}{gray}{0.95}
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{black!30},
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  showstringspaces=false,
+  captionpos=b,
+  aboveskip=0.8em,
+  belowskip=0.6em
+}
+\renewcommand{\lstlistingname}{Listing}
+
+\newcommand{\unclear}{\textit{[unclear in the recording]}}
+\newcommand{\uncertain}[1]{\textit{[uncertain: #1]}}
+\newcommand{\us}{\,$\mu$s}
+\newcommand{\shown}{\paragraph{What was shown.}}
+\newcommand{\observed}{\paragraph{What is observed.}}
+\newcommand{\why}{\paragraph{Why it happens.}}
+\newcommand{\fix}{\paragraph{What to do about it.}}
+\newcommand{\qa}{\paragraph{Questions and answers.}}
+\newcommand{\stdcap}{Standard Linux command for this setting (not copied from the screen)}
+
+\setlist{itemsep=0.15em,topsep=0.3em}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\emergencystretch=4em
+
+\title{Performance measurement workshop: notes}
+\author{Speaker: D\'ecio Gazzoni}
+\date{Part 1: 20 November 2026 \qquad Part 2: 24 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{About these notes.}
+\begin{itemize}
+\item The workshop was given in two sessions (20 and 24 November 2026, about two hours each). The speaker's name is taken from the owner of the recording; nothing in the transcripts contradicts it.
+\item These notes were reconstructed from the \emph{automatic speech transcripts} of the two recordings. The video and the slides were not available.
+\item Because the screen content was not available, the \emph{exact commands shown on screen are reconstructed}: where the speaker names a Linux setting, the standard command or path is given in a listing labelled ``standard Linux command for this setting (not copied from the screen)''. Code sketches are labelled as reconstructions.
+\item \emph{All numbers are those spoken aloud.} The speaker often points at the screen (``this value'', ``here'') without reading the figure; such values are missing. Units that were not spoken are not guessed.
+\item Uncertain passages are marked: \unclear{} where the transcript could not be interpreted, \uncertain{reason} where a reading is probable but not certain. Where the speaker himself says he is unsure, the notes say so.
+\end{itemize}
+\end{minipage}}
+\end{center}
+
+\tableofcontents
+\newpage
+
+%======================================================================
+\section{Purpose and setting}
+%======================================================================
+
+\paragraph{Goal.} The workshop discusses what is involved in measuring performance correctly, for papers and for the team's library. The speaker's comparison is with medicine: a new drug is not validated by giving it to people and noting that they improved; it is validated by randomised controlled trials with a placebo group, so that the effect seen is a true effect and not noise. Benchmarking needs the same methodological care, from the configuration of the computer up to the statistics.
+
+\paragraph{Format.} The talk is a sequence of live demos (16 were announced; about half were shown in part~1). The effects are well known and ``everyone talks about them''; the point of the demos is to \emph{see} each effect happen and then see it fixed, so that the reason for each precaution is clear. The demo programs and scripts were written by the AI assistant Claude at the speaker's request; several times the speaker says he does not know exactly how a demo obtains a value. The talk is told ``like a detective story'': questions about the demo just run are welcome, other questions should wait so that later demos are not spoiled.
+
+\paragraph{Machine.} All demos run on the team's dedicated performance machine, called ``Bob'': an Intel Core i9-13900K, a hybrid CPU with 8 performance cores (P-cores, Linux CPUs 0--7) and 16 efficiency cores (E-cores). Nominal clock 3~GHz, up to 5.8~GHz with Turbo Boost. The machine has 63~GB of memory. Many of the configurations described here are already applied on it; the demos undo them temporarily to show the effect.
+
+\paragraph{Workloads.} ML-KEM (about 50\,000 cycles per operation on a P-core, a number that recurs throughout), ChaCha20-Poly1305 on 1~KB, Argon2id (memory-hard), AES-CTR on a large buffer, ML-DSA signing.
+
+\paragraph{The starting harness (version 0).} Read the clock, run a number of iterations of the workload in a loop (30\,000 in the demos), read the clock again, print the difference divided by the iteration count. The audience agrees it looks reasonable; it is ``more or less what we do in our library''. The successive demos turn it into versions 1 to 4 and a final harness (Section~\ref{sec:finalharness}).
+
+%======================================================================
+\part{Session of 20 November 2026}
+%======================================================================
+
+\section{Turbo Boost}
+
+\shown The version-0 harness (wall-clock time per operation) runs pinned alone on one CPU. Phase 1: machine idle. Phase 2: other threads load all the other CPUs. Phase 3: the load is removed. A second run of the demo also prints package power, temperature and the frequency of the measured core.
+
+\observed
+\begin{itemize}
+\item The time per operation rises steadily while the other cores are loaded: from 9.2 to 9.53 (unit not spoken), and returns to roughly the starting value when the load is removed. The drift is about 8\%.
+\item Idle machine: the measured core runs at 5.8~GHz. Intel's specification gives a nominal clock of 3~GHz for this CPU.
+\item Under load the package reaches the 90~$^\circ$C limit; from then on the CPU is temperature-limited and lowers the frequency to stay at that temperature.
+\item The audience's guesses (cache, context switches, other processes taking CPU time) are wrong: the measured process is pinned to a CPU that runs nothing else, and executes the same instructions.
+\item With turbo disabled: the core runs at the nominal 3~GHz, the time per operation is longer than before but roughly constant, including when the other CPUs are loaded. Package power is limited to 55~W and the temperature stays far from 90~$^\circ$C; this can be sustained for hours.
+\item The PMU cycle count (also printed, anticipating Section~\ref{sec:rdtsc}) is roughly the same with and without turbo.
+\end{itemize}
+
+\why A CPU is a digital circuit driven by a clock; a higher clock means less time for the same instructions. Old CPUs (around the turn of the century) were limited by how fast the transistors could switch. Today the limit is delivering power and removing heat, especially with many cores. When only one core is busy there is headroom, so the CPU raises the clock, almost doubling it here. When other cores are loaded, power and temperature rise and the clock has to come down. The change is not immediate because the heat sink has thermal mass and heats up over time. This is excellent for a user, but for a measurement it is noise.
+
+\fix Disable Turbo Boost. This is the first thing listed in the methodology section of any paper reporting performance, and the speaker put it first on purpose: ``if you can only do one thing, turn off turbo''. That alone already gives reasonably good measurements.
+
+\begin{lstlisting}[language=bash,caption={\stdcap}]
+# intel_pstate driver (recent Intel CPUs): 1 = turbo disabled
+echo 1 | sudo tee /sys/devices/system/cpu/intel_pstate/no_turbo
+# acpi-cpufreq driver: 0 = boost disabled
+echo 0 | sudo tee /sys/devices/system/cpu/cpufreq/boost
+\end{lstlisting}
+
+\qa
+\begin{itemize}
+\item \emph{What if I have a Mac?} It is a problem: on macOS this cannot be disabled, and a process cannot be pinned to a core either (unless a debug kernel is booted with a specific option). In general a single loaded core runs at its maximum frequency and is unlikely to drop as in the demo, where the other cores were loaded deliberately to provoke the thermal effect. With only one thing running the frequency stays fairly constant.
+\item The speaker announces 16 demos and one spoiler: changing the file name of the benchmark binary changes the performance (Section~\ref{sec:filename}).
+\end{itemize}
+
+%----------------------------------------------------------------------
+\section{Frequency governor}
+
+\shown The same harness, with the iteration count reduced from 30\,000 down to 30, under the \texttt{powersave} governor. A second demo prints the frequency measured at the end of runs of different durations. A third demo pauses 300~ms, runs a workload of 1, 2, 3, \dots\ ms and prints the frequency.
+
+\observed
+\begin{itemize}
+\item With 30 iterations the time per operation is almost 200\% higher than with 30\,000.
+\item The idle clock of this CPU is 1.1~GHz (nominal 3~GHz, turbo 5.8~GHz).
+\item A workload of 1.4~ms runs entirely at the idle speed. At 30~ms the clock has ramped up a little, at 50~ms it has still not reached 3~GHz; about half a second is enough to reach the maximum.
+\item After a 300~ms pause: workloads of 1 to about 7~ms see 1.1~GHz; the clock starts rising at 8~ms and reaches its maximum at 9~ms. The speaker is not entirely sure why this ramp is faster than in the previous demo; possibly because the pause was only 300~ms, too short for the frequency to drop completely.
+\item With the \texttt{performance} governor: at 5~ms the clock is already at its maximum. For extremely short runs the reported frequency is still not the full clock; the speaker does not know why, and says Claude also noted it without explanation. (A listener suggests noise in the frequency measurement on very short runs; the speaker agrees this is possible.) It does not matter in the end because such short measurements should not be made anyway, for reasons given later.
+\item The PMU cycle counts printed alongside vary much less than the wall-clock time.
+\end{itemize}
+
+\why The governor is the policy that chooses between power saving and performance. To save power (battery, energy), the CPU lowers its clock when idle and raises it when load arrives, but the ramp-up is not instantaneous. Governors have heuristic rules (a machine used recently is likely to be used again soon; after a long pause the ramp can take longer), and the electronics also limit how fast the change can be made. Anything short is therefore measured at a low frequency.
+
+\fix Either run code before the measurement and wait for an unknown, vendor-dependent time, or, better, set the \texttt{performance} governor.
+
+\begin{lstlisting}[language=bash,caption={\stdcap}]
+cat /sys/devices/system/cpu/cpu3/cpufreq/scaling_governor
+echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
+# current frequency of one core, in kHz (compare idle and loaded)
+cat /sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq
+# base (nominal) frequency, intel_pstate driver
+cat /sys/devices/system/cpu/cpu3/cpufreq/base_frequency
+\end{lstlisting}
+
+The speaker says the frequency can be read from files under \texttt{/proc} or similar and checked by hand (read it idle, start a load, read it again); he did not know which mechanism the demo uses.
+
+%----------------------------------------------------------------------
+\section{RDTSC is not a cycle counter; use the PMU}
+\label{sec:rdtsc}
+
+\shown Since cycle counts vary less than time, why measure time at all? Harness version 1 keeps the wall clock for comparison and adds the \texttt{RDTSC} instruction (Read Time Stamp Counter, introduced around 1993 with the original Pentium). The turbo demo is repeated (idle, load, idle). Then the same demo with cycles read from the PMU.
+
+\observed
+\begin{itemize}
+\item The RDTSC ``cycles'' rise exactly like the time: 26.2, 27, up to 29 under load, back to 26 when the load is removed (thousands, by context); the percentage difference of the RDTSC count tracks the percentage difference of the time (for example +3.3\% on both).
+\item The demo prints the count rate of RDTSC: it matches the nominal 3~GHz whatever the actual core frequency (1.1 or 5.8~GHz). The speaker does not know how Claude obtained it but believes it.
+\item The RDTSC counts (about 26 thousand) are about half the roughly 50 thousand seen elsewhere, consistent with a counter running at 3~GHz while the core runs at 5.8~GHz.
+\item Reading the PMU cycle counter instead: when the frequency drops and the time increases, the number of cycles is basically fixed. With turbo on (5.8~GHz), turbo off (3~GHz, twice the time) and \texttt{powersave} (1.1~GHz), the cycle count stays basically the same.
+\end{itemize}
+
+\why On the original Pentium and many later processors, RDTSC counted actual CPU clock cycles. At some point Intel changed this: today it is a high-resolution counter that ticks at a fixed rate, asynchronous to the core clock. It is a wall clock, not a cycle counter. The speaker recalls reading that on some Intel laptop CPUs the rate is not even the nominal clock of that CPU, and does not know what an E-core (different nominal clock) reports.
+
+The PMU (the speaker says ``Performance Management Unit''; the usual expansion is Performance Monitoring Unit, with its performance monitoring counters) exposes information from inside the CPU, like reading engine parameters through a car's OBD-II connector. It counts real core cycles and many other events (cache misses, mispredicted branches, \dots); it is worth becoming familiar with it.
+
+\fix
+\begin{itemize}
+\item Do not use RDTSC to count cycles: ``you will think you are measuring cycles, you are not''. It remains a good high-resolution timer when actual time is what is wanted.
+\item For a paper measuring performance, report PMU cycles. With D.~J.~Bernstein's \texttt{libcpucycles}, check which implementation the library selected and that it is the PMU one.
+\item Access to the PMU needs configuration: modern Linux installs restrict it by default through \texttt{perf\_event\_paranoid}, because the same information is useful to an attacker mounting side-channel attacks. It has to be relaxed as root.
+\end{itemize}
+
+\begin{lstlisting}[language=bash,caption={\stdcap}]
+cat /proc/sys/kernel/perf_event_paranoid
+# lower = more permissive; 2 allows unprivileged user-space-only counting,
+# 1 or lower also allows counting kernel events, -1 removes the restrictions
+sudo sysctl -w kernel.perf_event_paranoid=2
+\end{lstlisting}
+
+\qa
+\begin{itemize}
+\item \emph{Is RDTSC proportional to the frequency?} It is proportional to a fixed frequency, always 3~GHz here, regardless of whether the core is at 1.1 or 5.8~GHz.
+\item \emph{What is RDTSC good for, then?} A high-resolution timer for when time itself is needed.
+\item \emph{(Lucas) With cycles, could one measure the minimum instead of the average to ``cheat'' turbo and get the actual performance?} Deferred; the answer comes in part~2 (Section~\ref{sec:stats}).
+\end{itemize}
+
+%----------------------------------------------------------------------
+\section{Memory-bound workloads: cycles are not enough}
+
+\shown Tempting conclusion from the previous section: leave the machine in its stock configuration (turbo is good for the user) and just count PMU cycles. Counter-example: the workload is changed from ML-KEM to Argon2id, a memory-hard function that chases pointers over a large memory area, so its performance is tied to the memory system and not to the CPU. Same idle/load/idle scenario (the other CPUs run CPU-bound work), measuring PMU cycles on the measured core.
+
+\observed
+\begin{itemize}
+\item As the other CPUs are loaded and the frequency of the measured core drops from 5.8~GHz, the number of \emph{cycles} per operation \emph{decreases}: 1.615, 1.647 at the start, down to 1.518 (unit not spoken). On a cycle basis the program gets faster when the CPU gets slower.
+\item A memory access to a location never loaded before costs 400 cycles at full turbo, then 387, then 306 as the frequency falls. In time it stays roughly the same.
+\item With turbo off the core is pinned at one frequency and the cycle count is stable. In time it is worse, in cycles better. The memory access takes a little longer in time: almost 90 instead of 70-something (the speaker says ``milliseconds''; \uncertain{nanoseconds is the plausible unit, he refers to the column as nanoseconds just before}).
+\end{itemize}
+
+\why CPU frequency is modulated between 1.1 and 5.8~GHz, but the memory always runs at the same speed. Memory latency is constant in time, so it is fewer cycles when the cycle is longer. This would not show on ML-KEM; the workload was chosen to be memory-bound. The slightly longer access time at 3~GHz is because the caches are inside the CPU and are slaves to its clock: a load first checks L1, then L2, then L3, and only then goes to memory, and that lookup is slower at a lower clock. What is measured is not the pure memory transaction.
+
+\fix PMU cycles do not remove the need to fix the frequency: turbo still has to be off (and the governor fixed) for the cycle count to be repeatable.
+
+\qa
+\begin{itemize}
+\item \emph{Could memory barriers be used to bypass the cache hierarchy?} Barrier instructions enforce the ordering of memory operations (useful for correctness, for example in multithreaded code) and add a lot of overhead; they are not wanted in a benchmark. The speaker believes (not sure, never tried) that they do not let a load skip the cache lookup.
+\item \emph{But then the number is wrong compared with real life?} A fair point. This is precision versus accuracy. Two ways to configure a CI performance-regression job: (1) numbers close to what a real user sees but noisy; (2) numbers whose absolute value is somewhat off but very repeatable. The bullseye picture from electrical engineering courses: darts all over the place but centred on average, versus darts slightly off the bullseye but always in the same place. For regression detection and optimisation work the second is preferred: from one iteration to the next one must compare apples to apples. The bathroom scale analogy: it may not agree with the pharmacy's scale, but if it tracks well, daily changes are known.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\section{Overhead of reading the counter}
+\label{sec:overhead}
+
+\shown Harness version 2 measures cycles with calls of the form \emph{cycles open}, \emph{cycles start}, \emph{cycles stop}, which use the Linux \texttt{perf\_event} API; each start/stop is a system call that switches to kernel mode. Demo: (a) start and stop the counter with no workload in between; (b) ChaCha20-Poly1305 on 1~KB measured one call at a time, repeated 3000 times, then with 10, 100, \dots, 30\,000 calls between the two counter reads.
+
+\observed
+\begin{itemize}
+\item Empty start/stop: about 1\us{} of wall time, ``an eternity'' for a CPU whose cycle is 200 to 300~ps. The wall time does not even match the number of cycles reported, because it depends on where exactly inside the system call the counter is read.
+\item One call per measurement: 2.4\us{} per operation by the wall clock.
+\item As the number of operations per measurement grows, the time per operation falls until it hits a floor, the actual value, where the overhead is negligible. The single-call wall time is 2.5 times the floor. The effect is smaller on the cycle count but present: about 119 cycles of overhead.
+\end{itemize}
+
+\why The cost of entering and leaving the kernel to start and stop the counter is charged to whatever is between the two reads.
+
+\fix
+\begin{itemize}
+\item Bundle many operations between two reads of the counter and divide: the overhead is amortised. This is a second reason, after the governor ramp-up, not to measure a single call.
+\item Much of the overhead can be removed, since kernel mode is not needed: \texttt{libcpucycles} uses an inline assembly block with the \texttt{RDPMC} instruction (read performance monitoring counter) from user mode. With it, the overhead is far smaller (already little difference at around 100 operations).
+\item ARM on Linux (for example a Raspberry Pi): the instruction that reads the cycle counter is not available to user code by default; a kernel module has to be loaded to enable it.
+\item macOS: no such option. The counters go through undocumented code that people reverse-engineered and posted on GitHub gists, which has to be trusted, and the overhead is significant; on the Mac this overhead is an important issue (see the differencing trick in Section~\ref{sec:stats}).
+\end{itemize}
+
+%----------------------------------------------------------------------
+\section{Interrupts and other processes on the same CPU}
+\label{sec:interrupts}
+
+\shown The benchmark is alone on CPU~3 (using techniques described below). (a) A simulated interrupt is added on the same CPU: a small task that wakes periodically and runs briefly. (b) A second copy of the benchmark is put on the same CPU. (c) The disturbing workload is moved to CPU~1. The demo also prints context-switch counts.
+
+\observed
+\begin{itemize}
+\item Simulated interrupt on the same CPU: about 6\% more wall time. The context-switch count confirms the interrupt runs about 500 times per second. \emph{The PMU cycle count is not affected.}
+\item Second copy on the same CPU: the two time-share, the wall time doubles, the PMU cycles stay basically the same.
+\item Disturbance moved to CPU~1: not even the time changes.
+\end{itemize}
+
+\why An interrupt is how slow devices (the speaker's example: a mechanical disk arm taking milliseconds; ``don't call us, we'll call you'') notify the CPU instead of being polled for millions of cycles. It is asynchronous and can preempt the CPU at any unpredictable moment, for example when the system decides to download an update and network traffic arrives. Wall time includes it. The PMU cycle counter, at least as read through \texttt{perf\_event}, counts cycles of \emph{your thread only}, not of the CPU; the speaker admits he had not been fully aware of this, and is not sure \texttt{libcpucycles} behaves exactly the same. So the cycle count is fairly well protected, but the operating system cannot be fully controlled (not every background service can be turned off), and less noise to filter means less noise getting through, so the precautions below are still taken.
+
+\fix
+\begin{itemize}
+\item Do not run anything else, especially nothing CPU-heavy.
+\item When physically at the machine, the speaker turns off Wi-Fi or unplugs the Ethernet cable before measuring for a paper.
+\item IRQ affinity: each interrupt request has a CPU mask saying which CPUs may serve it; remove the measurement CPU from the masks.
+\item \texttt{isolcpus} kernel boot parameter: the CPU boots and works but is not available to the Linux scheduler. Threads compete for all other CPUs; something runs on the isolated CPU only if placed there explicitly. The speaker isolates at least one core on every measurement machine.
+\end{itemize}
+
+\begin{lstlisting}[language=bash,caption={\stdcap}]
+cat /proc/interrupts                 # which IRQ fires on which CPU
+cat /proc/irq/<N>/smp_affinity       # hexadecimal CPU mask of IRQ <N>
+echo <mask> | sudo tee /proc/irq/<N>/smp_affinity
+# kernel command line (e.g. GRUB_CMDLINE_LINUX in /etc/default/grub), then reboot:
+#   isolcpus=3
+cat /sys/devices/system/cpu/isolated # check after reboot
+\end{lstlisting}
+
+%----------------------------------------------------------------------
+\section{PMU cycles count user mode only: the SQIsign randomness anecdote}
+\label{sec:usermode}
+
+\shown Background: SQIsign draws its randomness in many small calls (4 bytes here, 8 bytes there) that add up to kilobytes, instead of one large draw into a buffer. In the NIST competition code, \texttt{randombytes} is an AES-CTR-DRBG. The speaker optimised the DRBG for the case of small draws (one block at a time) and then saw that taking randomness from the system (\texttt{/dev/urandom}) was faster still in his benchmarks, although the measured throughput of the system source was lower than that of his implementation. Demo: the same number of random bytes obtained from the Linux \texttt{getrandom} system call and from an AES-CTR-DRBG.
+
+\observed Measured in time, the DRBG takes about 400~ns and \texttt{getrandom} is over 50\% slower (\uncertain{the transcript gives ``400 nanoseconds'' and ``6\dots'' for the two values; which is which follows from the conclusion}). Measured in PMU cycles, \texttt{getrandom} is faster.
+
+\why The cycle counter, as configured, counts user-mode code only; cycles spent inside the kernel are not counted. Reading system randomness was therefore almost free in the SQIsign benchmark (only the mode switch showed), and could not be beaten. On ARM, where a kernel module enables the cycle counter, configuration bits control whether it counts user space only or kernel space too; the speaker and a colleague (Marco) wrote such a module with Claude's help and confirmed that once kernel cycles are counted the cycle count agrees with the time.
+
+\fix If the code under test makes system calls, watch out: the cycle count hides them.
+
+\qa \emph{Which number should be reported, then? Is reporting the PMU cycles cheating?} If the code spends a significant share in system calls (not 0.1\%), the wall-clock time is the right thing to report, or the counter must be configured to count kernel cycles too. Time is the fairer number in that case.
+
+%----------------------------------------------------------------------
+\section{Hyper-threading (SMT)}
+\label{sec:smt}
+
+Papers say ``we disabled Turbo Boost and hyper-threading''; these are the two settings always found in a methodology section.
+
+\subsection{Background given by the speaker}
+\begin{itemize}
+\item Early CPUs executed one instruction at a time, possibly over several clock cycles; the first Intel CPU had something like 29\,000 transistors (figure as spoken).
+\item The performance equation from computer architecture textbooks: execution time = number of instructions $\times$ cycles per instruction $\times$ cycle time. Switching speed is bounded by physics and improved by the foundries. Smaller transistors also mean more transistors on a die of the same area (the cost of a chip is a function of die area; the die is about the size of a fingernail and went from thousands to billions of transistors). Extra transistors cannot make switching faster, but they can do more work per cycle.
+\item A modern core has many execution units working in parallel. On the diagram of the Apple M1 shown, the speaker counts 14 units, and 17 on newer CPUs \uncertain{the count of the newer generation is garbled}.
+\item Serial workloads use one unit at a time and leave the others idle. Hyper-threading (introduced by Intel around 2000 with the Pentium~4, probably earlier in workstation CPUs) duplicates the cheap front end of the core and feeds the shared back end from two threads: ``a poor man's multi-core''. Each thread may be somewhat slower, but the total throughput is higher. SMT (the speaker expands it as ``symmetric multi-threading''; the usual expansion is simultaneous multithreading) is the academic name.
+\end{itemize}
+
+\subsection{Demos}
+
+\shown ML-KEM is measured on CPU~7. CPU~8 is its hyper-threading sibling (same physical core); CPU~6 is an independent core. Hyper-threading is normally off on Bob; the demo turns it on and off again. Scenarios: (a) nothing else; (b) a second copy of ML-KEM on CPU~6; (c) the second copy on CPU~8; (d) a loop of \texttt{NOP} instructions on CPU~8; (e) a loop of \texttt{PAUSE} instructions on CPU~8; (f) CPU~8 online with nothing scheduled on it, only periodically polled by the operating system; (g) SMT switched off at run time.
+
+\observed
+\begin{itemize}
+\item (b) Copy on an independent core: no change in cycles or time.
+\item (c) Copy on the sibling: twice the time and twice the cycles for the same number of instructions.
+\item (d) NOP loop on the sibling: again basically twice as slow (the speaker reads ``the other one was like 32, this one is 16'' \unclear).
+\item (e) PAUSE loop on the sibling: still about 20\% slower.
+\item (f) Sibling merely online and polled (``are you still alive?''): still about 18\% slower.
+\item (g) SMT off at run time (no reboot, no BIOS change): full performance, the same roughly 50 thousand cycles seen in all other demos. Trying to start a process on CPU~8 then fails because the CPU is offline.
+\end{itemize}
+
+\why The siblings share the execution resources of one core, and a hyper-threaded sibling running anything, even a very light load, steals cycles. The speaker gives a partial explanation and says twice that he thinks it cannot account for the whole of the measured slow-down (``you cannot argue with reality''):
+\begin{itemize}
+\item Modern cores are out-of-order. History: scalar CPUs, then superscalar ones (the first Pentium) with ad hoc pairing rules that forced CPU-specific code, then out-of-order execution. Instructions are decoded in program order, a scheduler analyses their dependencies and dispatches independent ones to the execution units in parallel and out of order, and results are retired (committed to architectural state, ``like git commits'') in program order again. This needs queues holding the in-flight instructions.
+\item With SMT on, some structures are shared dynamically (execution units go to whichever thread has work), but the queues get a \emph{hard split}: a 36-entry scheduler becomes 18 entries per sibling. The reason is fairness and simplicity: otherwise one thread could monopolise the queue and stall the other. With half the window the core cannot look as far ahead to find parallel work.
+\item NOPs do not even reach the execution units: the front end decodes and discards them. They still occupy the split structures.
+\end{itemize}
+
+\paragraph{Measuring the reorder buffer.} ``The nicest demo'': a program does one load from memory (a cache miss), then $n$ NOPs, then a second load, then $n$ NOPs, and so on. While both loads fit in the instruction window, they overlap. Instructions retire in order, so the NOPs cannot retire before the load ahead of them; once $n$ is large enough the window holds one load plus NOPs and cannot see the next load, and the time per pair jumps. Varying $n$ reveals the window size. Results: 93~ns with no NOPs between the loads, flat for 100, 200, \dots, then a big jump around 500 NOPs with hyper-threading off; with hyper-threading on the threshold is about half, around 250. This proves the queue is divided in two. The technique was published by Henry Wong in a blog post on measuring the reorder buffer capacity, and is one of those used by the author of the reverse-engineered Apple M1 microarchitecture page (which predates Apple's own Apple Silicon CPU optimisation guide and was produced by black-box experiments: how else could anyone state that a queue has 36 entries?).
+
+\paragraph{What the speaker got wrong before preparing the talk.} (1) He expected a NOP loop on the sibling to cost 10 to 20\%, not a factor two. (2) He believed disabling SMT at run time was worse than disabling it in the BIOS, because he thought an offlined sibling was only hidden from the scheduler while the resources stayed split (costing the roughly 20\% seen with PAUSE). In fact, when the sibling is put into a deep sleep state it gives the shared resources back to the other thread, and Linux does this when the CPU is taken offline. Disabling from the BIOS makes no real difference.
+
+\fix Disable hyper-threading, or be absolutely sure that nothing touches the sibling: it must stay in deep sleep, because if it wakes up, even just to answer a poll, the resources are split again. Strictly, disabling is not mandatory if nothing can ever run on the sibling, but the kernel may schedule something there.
+
+\begin{lstlisting}[language=bash,caption={\stdcap}]
+cat /sys/devices/system/cpu/cpu7/topology/thread_siblings_list
+cat /sys/devices/system/cpu/smt/control          # on, off, forceoff, notsupported
+echo off | sudo tee /sys/devices/system/cpu/smt/control
+echo on  | sudo tee /sys/devices/system/cpu/smt/control
+# take a single logical CPU offline
+echo 0 | sudo tee /sys/devices/system/cpu/cpu8/online
+\end{lstlisting}
+
+\qa
+\begin{itemize}
+\item \emph{Can SMT be switched while the machine is running?} Yes, through the \texttt{smt/control} file.
+\item \emph{The PMU counts per thread; the sibling is another thread with its own counter, so why do the cycles of CPU~7 increase?} Both siblings run on the same core clock; the measured thread really does need more cycles, because it has fewer resources per cycle.
+\item \emph{Why exactly half?} Fairness, see above. On the block diagram one could draw a dashed line through the queues: half for each logical CPU.
+\item \emph{Can hyper-threading be turned off on the M1?} There is none on Apple CPUs.
+\item \emph{Does offlining really switch the sibling off?} Yes: it must be in the special power-saving state, not merely unscheduled; the speaker is sure the kernel issues the corresponding instruction but did not locate it.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\section{P-cores and E-cores}
+
+\shown The same code is run on CPU~3 and on CPU~9.
+
+\observed CPU~3 (P-core): about 50\,000 cycles. CPU~9 (E-core): 77\,000 cycles, about 50\% more, and 100\% more time because the E-core clock is also lower. Same number of instructions.
+
+\why Hybrid CPUs (big.LITTLE on ARM first, now Intel desktops) pair large cores for interactive work with small cores for background tasks. E-cores have much less parallelism, a lower clock, a much smaller die area and lower power; their circuits make different trade-offs (for instance simpler, slower adders). Bob has 8 P-cores and 16 E-cores. For servers the metric is operations per second for a given power, cost and thermal envelope, not the latency of one operation: for the same cost one may have 200 E-cores instead of 50 P-cores, each half as fast, giving twice the throughput. The speaker says server CPUs now mostly use such cores, and that the team's CI machines \uncertain{the transcript says ``kiosk''} give performance closer to the E-core figure.
+
+\fix Never leave the choice of core to chance; know which core the measurement runs on and say so. The Linux scheduler normally prefers P-cores unless they are all busy, but may still place the process on an E-core and yield a completely different number. Use \texttt{taskset} to pin to one CPU, or to restrict to a list (0--7 for the P-cores, which also confines every thread the process spawns). Combined with \texttt{isolcpus}, the benchmark is very likely the sole user of its CPU. For a paper reporting the best performance, use a P-core.
+
+\begin{lstlisting}[language=bash,caption={\stdcap}]
+taskset -c 3 ./bench          # run only on CPU 3
+taskset -c 0-7 ./bench        # run only on the P-cores of this machine
+lscpu --extended              # list CPUs, cores, max frequencies
+\end{lstlisting}
+
+\qa
+\begin{itemize}
+\item \emph{With several threads?} With more than 8 threads some necessarily land on E-cores; keep fewer than 8 threads and restrict the process to CPUs 0--7.
+\item On macOS there is no pinning; threads carry quality-of-service classes (interactive, background, \dots) through the pthread QoS calls. The default is treated as interactive, so one has to go out of one's way to land on efficiency cores, unless the P-cores are saturated.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\section{Cold start: caches and branch predictor}
+\label{sec:warmup}
+
+\shown The iteration count is reduced from 30\,000 to 10, 3 and 1 (one process start, one measured iteration, exit), with PMU cycles, cache misses and mispredicted branches printed per call.
+
+\observed
+\begin{itemize}
+\item With one iteration the cycle count is already 50\% higher; combined with the residual frequency effect (the frequency is not stuck at 3~GHz even under the \texttt{performance} governor) the time is about three times higher.
+\item The counter-read overhead (about 100 cycles) does not explain the excess, which is in the tens of thousands of cycles (the speaker says ``twenty-five thousand'').
+\item First call: 699 cache misses and 287 mispredicted branches. Second call: no cache misses, still some mispredictions. After about 100 calls it is stable: calls 51 to 100 are fixed at 29 mispredicted branches.
+\item With a warm-up before the timed part, the cycle count is basically constant even with a single timed iteration. A residual difference remains in one column; the speaker supposes part of it is measurement overhead and does not know the rest.
+\item A variant using AES-CTR over 1~MB of data shows that data cache misses add to the instruction cache misses.
+\end{itemize}
+
+\why Three causes, in increasing importance:
+\begin{itemize}
+\item \emph{Pipeline fill} (suggested by a listener): true but it dissipates within tens or hundreds of cycles. The pipeline is explained with a self-service canteen line: the second person starts at the first station as soon as the first person has moved on, rather than waiting for him to finish the whole line.
+\item \emph{Caches}, instruction and data: code and data never touched before come from memory at hundreds of cycles per access.
+\item \emph{Branch prediction}: pipelines are deep (30-something stages on one Pentium~4 version). At a conditional branch the front end must fetch the next instructions before the condition is computed, so it speculates using a branch predictor that learns the history of taken and not-taken outcomes (a four-iteration loop: taken, taken, taken, not taken, repeated). A wrong prediction flushes the pipeline. The predictor has to be trained, which happens during the first iterations.
+\end{itemize}
+
+\fix Warm-up: call the function to be measured before the timed part (the calls must be real calls to the same, non-inlined function, so that the same instruction addresses and branch patterns are trained). Harness version 3 adds a warm-up loop; 100 iterations are enough. And still do not measure a single iteration.
+
+\qa
+\begin{itemize}
+\item \emph{Is this misleading? On my phone, connecting to one website performs one operation with a cold CPU; the real time is the single-iteration one.} The speaker agrees and offers two defences. (1) Where performance really matters is the server, which runs the same operations continuously; earlier transactions act as the warm-up, so the warm number is the right one there. (2) The warm measurement identifies clearly which of two implementations is faster, and the cold overheads would also apply to the slower one, probably more. The scale analogy again: a scale that is consistently off by one kilogram is more useful than one that is right on average but off by two kilograms either way from day to day.
+\item \emph{Request for a written document and the scripts, so that everyone uses the same configuration.} The speaker has a document and scripts (developed on his own machine, then moved to the performance machines) and will share them. On the Macs very little can be configured; on the Linux (Lenovo) machines it can.
+\end{itemize}
+
+%======================================================================
+\part{Session of 24 November 2026}
+%======================================================================
+
+The session opens with a recap of warm-up and of harness version 3 (cycles from the PMU plus a warm-up loop of 100 iterations). On the objection ``is the warm number the real performance?'': hard to say, not every workload repeats the same operation, but the warm number is repeatable, and optimisation work that looks for changes of a few percent is impossible if the measurement is corrupted by noise.
+
+\section{Shared last-level cache (L3)}
+
+\shown Argon2id with a working set of 24~MB is measured on CPU~3 (a P-core; hyper-threading off). Scenarios: alone; ML-KEM on CPU~7; a second Argon2id on CPU~7; alone again; then Argon2id copies on CPUs 5, 6 and 7 at once. The demo prints L3 cache misses from the PMU, and a sweep over working-set sizes. The topology is displayed with \texttt{lstopo}.
+
+\observed
+\begin{itemize}
+\item Alone: 720 to 730 cycles \uncertain{by the arithmetic, millions of cycles} and 241 to 244~ms per operation.
+\item ML-KEM on CPU~7: very little difference (the miss figures move from 1.4 to 2.3 in one run and 1.7 to 1.8 in another; unit not spoken).
+\item Second Argon2id on CPU~7: 11 to 12\% worse, in cycles as well as time. Back to baseline when it stops.
+\item Four copies (CPUs 3, 5, 6, 7): L3 misses increase again and performance degrades further.
+\item L3 misses per operation with the 24~MB working set: 58\,000 alone, 12 million with a competing copy.
+\item Even alone the L3 miss count is not zero although 24~MB is less than 36~MB.
+\item Sweep of the working set, second copy on CPU~7: 16~KB, 1~MB, 8~MB (larger than L2, but $8+8=16$~MB fits in L3) show very little difference; the effect appears at 16~MB ($16+16=32$~MB); 24 and 32~MB are the worst; at 1~GB the effect decreases.
+\end{itemize}
+
+\why Cache hierarchy of this CPU, as read from \texttt{lstopo}: per P-core 32~KB L1 instruction cache, 48~KB L1 data cache, 2~MB L2; one L3 of 36~MB shared by all cores; 63~GB of memory. The kitchen analogy: fridge (L1), pantry (L2), corner supermarket (L3), hypermarket by car or importing from abroad (memory): each level offers more choice and is slower to reach. L1 is practically instantaneous, L2 costs on the order of 10 cycles, L3 somewhat more, memory ``is a turtle''. Two 24~MB working sets exceed the 36~MB L3, so accesses overflow to memory. ML-KEM uses a few kilobytes and adds no cache pressure. The non-zero misses when alone come from other things always running and from associativity: addresses that are equal modulo some size (for example all aligned on 4~KB) compete for the same set and cannot all be kept, depending on the number of ways, so 36~MB of arbitrary data does not fit exactly. At 1~GB the L3 holds only 3.6\% of the working set alone and 1.8\% when shared; the difference between those matters little.
+
+Background on the workload: Argon2id is memory-hard by design. The speaker's account: Bitcoin mining moved to ASICs and FPGAs, far faster than CPUs and GPUs; other currencies such as Ethereum found this unfair and chose a memory-hard proof of work (before moving to proof of stake), because memory is expensive and dedicated hardware then makes less sense. Argon2 does the same for password hashing: with a parameter requiring gigabytes of memory, dedicated cracking hardware becomes much more expensive. It is a legitimate cryptographic workload.
+
+\fix Run nothing in parallel with the benchmark: only what is being measured. Close everything else.
+
+\begin{lstlisting}[language=bash,caption={\stdcap}]
+lstopo            # hwloc: cores, caches and which cores share them
+lscpu --caches    # cache sizes and sharing
+perf stat -e cycles,instructions,cache-misses,branch-misses taskset -c 3 ./bench
+\end{lstlisting}
+
+\qa \emph{How is this achieved on a modern OS with many services, and in CI?} Bob is reserved through a channel: whoever uses it announces it and nobody else touches it. At home the speaker is the only user. In CI it is harder; the speaker thinks the library has few memory-intensive workloads like Argon2, so this particular effect may not matter there. For the rest it is system administration: hunt down services and disable them; unplug the network; for the extreme case reboot into single-user mode. His main concern, and the first service he would look for and pause during measurements, is automatic system updates starting to download and install in the middle of a run.
+
+%----------------------------------------------------------------------
+\section{Shared L2 on E-cores}
+
+\shown On the P-cores L2 is private; on the E-cores it is shared by clusters of four: CPUs 9--12 share one L2 and CPUs 13--16 another (CPU~8 is the disabled hyper-threading sibling of CPU~7, which keeps its number). Argon2id is measured on CPU~9 while other work runs on E-cores of the same cluster or of the other cluster.
+
+\observed
+\begin{itemize}
+\item ML-KEM on other CPUs: no change.
+\item Argon2id on cores of the other cluster: no change.
+\item Argon2id on CPUs 10, 11, 12 (same L2): the cost rises by 7\%, and the L2 misses go from about 100\,000 to 5 million.
+\item Measuring ML-KEM with Argon2id on the cluster siblings: a small effect, less than the 7\%; the speaker is not entirely sure why there is any (perhaps some contention for the little memory ML-KEM uses).
+\end{itemize}
+
+\why Same mechanism one level down: the cores of a cluster fight for the same L2.
+
+\fix Same as before: run only what is benchmarked. Otherwise there are issues with power (Turbo) and with cache sharing.
+
+%----------------------------------------------------------------------
+\section{Migration between cores}
+\label{sec:migration}
+
+\shown ``The most artificial demo of all'', motivated by what the speaker sees in Apple's Instruments profiler: a single-threaded load does not stay on one core, the macOS scheduler moves it from core to core. To simulate this on Linux, the demo forces the task to move between two cores every 2~ms (500 times per second), using \texttt{taskset -c} with one core (9), two cores of the same L2 cluster (9,10) and two cores of different clusters (9,13). Workloads: Argon2id (with about 3~MB of data) and ML-KEM. Linux does not do this in practice.
+
+\observed
+\begin{itemize}
+\item Argon2id, 9 and 10 (same L2): 2.5\% lost in time, basically nothing in cycles.
+\item Argon2id, 9 and 13 (different L2): 6.7\% lost in time and 2.5 to 2.7\% in cycles. L2 misses: a few tens of thousands (under 100\,000) in the first two cases, millions in this one. The number of moves is about the same.
+\item ML-KEM: some wall time is lost; the cycle count even decreases slightly, which the speaker cannot explain.
+\item These are averages over many calls (steady state). Looking at the first, second, third call after a move, there are many more cache misses and mispredicted branches.
+\item A related scheduling experiment with the simulated interrupt (about 1000 times per second, about 50\us{} each): with no pinning, Linux puts the benchmark and the interrupt task on different CPUs and nothing is lost; with the benchmark allowed on any P-core (0--7), also nothing. Counter-intuitively, when the benchmark is allowed on CPUs 3 \emph{or} 1 and the interrupt is forced on CPU~3, they sometimes clash (the speaker does not know why the kernel does not always choose CPU~1), whereas with the benchmark on 1 only and the interrupt on 3 there is no loss.
+\end{itemize}
+
+\why After a move to a core with another L2, the working set (3~MB here) has to be reloaded into the new cache. How expensive that is depends on the cache coherence protocol (the speaker mentions MESI and MOESI: E for exclusive, S for shared, \dots): some CPUs can transfer a line from cache to cache, others write it back to memory and reload it, which is slow but makes it easier to guarantee that all threads have one consistent view of memory. Caches must be invisible to program correctness, so time is spent moving data around. The branch predictor of the new core also has to be trained. Migration is ``the warm-up problem all over again'', except that the benchmark cannot react: the operating system pulls the rug from under it.
+
+\fix
+\begin{itemize}
+\item Linux: \texttt{taskset} with a \emph{single} core (this sets the CPU affinity), so no migration is possible. The best arrangement: isolate that core with \texttt{isolcpus} so nothing can accidentally be scheduled on it, and place the benchmark on it with \texttt{taskset}.
+\item macOS: no control over this short of installing a debug kernel and passing a boot parameter. The speaker has seen the macOS kernel really move tasks around, does not know how large the effect is there, and considers it a concern.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\section{The file name of the binary changes the performance (stack position)}
+\label{sec:filename}
+
+\shown The speaker's favourite. A ChaCha20-Poly1305 benchmark on 1~KB (harness version 3) is copied to a file with a longer name; a compare program (\texttt{cmp}) confirms the two files are byte-for-byte identical. Both are run with address space layout randomisation disabled. A further demo passes extra, ignored command-line arguments of varying length (one of them 4080 characters long) and prints the address where the stack starts.
+
+\observed
+\begin{itemize}
+\item Original name: 0.94\us{}, 2823 to 2830 cycles.
+\item Longer name, same bytes: 2.5 to 2.7 times slower, and the cycles reflect it \uncertain{the factor is spoken as ``2.5 to 2.7 times''; a later sentence says ``2.5\%''. The first statement is the explicit one}. Running the first name again restores the original performance.
+\item The initial stack pointer differs: it ends in \texttt{\dots e790} for one run and \texttt{\dots e780} for the other. \texttt{790} gives the baseline speed; \texttt{780} is the expensive one. For most stack positions there is no difference; the big differences are between these two neighbouring positions, 16 bytes apart.
+\item Extra unused arguments shift the stack in the same way and have the same effect.
+\item With the fix below, the two file names give the same performance and the sweep over stack positions is flat: differences of 0.1\% $\pm$ 0.1\%.
+\end{itemize}
+
+\why When a program starts, the kernel places the program name and the arguments (\texttt{argv}) at the top of the stack. Their total length shifts the initial stack pointer, which changes the alignment of the stack data relative to cache lines, and the code behaves slightly differently. The speaker ran into this years ago and asked a Stack Overflow question about performance changing with the file name. ASLR (address space layout randomisation, a defence against exploits that rely on fixed addresses) randomises where the stack starts and where dynamic libraries are loaded; it was disabled in the demo only to make the demonstration repeatable. With ASLR on, the effect still exists, at a different position from run to run. The speaker does not explain the exact microarchitectural mechanism that makes position \texttt{780} slow.
+
+The practical danger: when comparing several variants of an algorithm (different parameters, different compilers), each binary has a name of a different length, so part of the measured differences can come from this. The effect could equally have made the second run faster; nobody will publish ``renaming the binary makes it faster''. It has to be controlled for.
+
+\fix Two measures, both used in the small benchmarking library the speaker wrote for a paper:
+\begin{enumerate}
+\item Disable ASLR for the benchmark run.
+\item At the very start of \texttt{main}, realign the stack to a fixed position: allocate a small block on the stack to learn the current stack pointer, then allocate enough additional stack to bring the stack pointer down to a 4~KB page boundary. Whatever the file name and the arguments, the benchmark then always starts with the stack at the same offset within a page. This is harness version 4.
+\end{enumerate}
+
+\begin{lstlisting}[language=bash,caption={\stdcap}]
+cmp bench_a bench_longer_name               # no output: files are identical
+setarch "$(uname -m)" -R ./bench            # run one program without ASLR
+echo 0 | sudo tee /proc/sys/kernel/randomize_va_space   # system-wide (2 = default)
+\end{lstlisting}
+
+\begin{lstlisting}[language=C,caption={Reconstruction of the stack realignment idea described by the speaker (not the code shown on screen)}]
+#include <alloca.h>
+#include <stdint.h>
+
+__attribute__((noinline)) static int bench_main(int argc, char **argv);
+
+int main(int argc, char **argv)
+{
+    volatile char *probe = alloca(16);            /* where is the stack now? */
+    size_t pad = (uintptr_t)probe & 4095;         /* distance down to the page start */
+    volatile char *fill = alloca(pad);            /* push the stack down to it */
+    (void)fill;
+    return bench_main(argc, argv);                /* everything runs below this point */
+}
+\end{lstlisting}
+
+\qa
+\begin{itemize}
+\item \emph{Why 4096?} Chosen by Claude; the speaker finds the reasoning sound. It is the page size, and most alignment effects involve units smaller than a page (the cache line size divides it; the effect seen here came from a 16-byte shift). Starting at a page boundary also makes page-related effects repeatable. One could align to anything larger, such as the size of a cache.
+\item \emph{(Ismael) Is 4096 related to the maximum file name length?} Not the reason; and the shift comes from the arguments too, which can be much longer than that.
+\item \emph{(Michael) Should the 16 bytes already allocated by the first allocation be subtracted, so that the stack is exactly at a page start?} Probably yes; the speaker agrees the result may not be exactly a page start. What matters is that it is repeatable: always the same position.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\section{Code layout: adding unrelated code changes the performance}
+\label{sec:codelayout}
+
+\shown Harness version 4 (warm-up, PMU cycles, stack realignment) gets command-line options (number of timed operations, of warm-up operations, the CPU to run on): 37 more lines of argument parsing. Both versions are run \emph{without} passing any option, so the measured loop, the warm-up count and the iteration count are identical. A second demo inserts padding (NOPs) before the ML-KEM code to shift where the function starts.
+
+\observed
+\begin{itemize}
+\item The version with options is about 1\% faster on ML-KEM: around 500 cycles fewer, same number of instructions, repeatable over many runs, and restored when going back to the version without options. (``Maybe CHES will not accept the paper, but I know how to make ML-KEM 1\% faster: add options to the benchmark.'')
+\item PMU counter ``legacy micro-ops'': 111 to 112 thousand in the slower binary, 99 to 100 thousand in the faster one.
+\item Padding sweep (0 up to 768 or more bytes): fastest around 512 and around 1024, slower in between and beyond; total spread 1.3\%, very repeatable for each padding value.
+\item With the code forced to a fixed alignment, binaries with different amounts of surrounding code differ by 0.1 to 0.2\% instead of 1\%.
+\item This would be invisible with harness version 0, Turbo Boost and hyper-threading on: only when the other noise sources are controlled does a repeatable 1.3\% become visible.
+\end{itemize}
+
+\why The same effect as the stack, now on code memory: the extra code moves the benchmarked functions to different addresses. Mechanism given by the speaker: x86 instructions have variable length (1, 2, 3, 4 bytes, prefixes, up to 17 bytes ``or whatever'' as spoken), unlike ARMv8 where instructions are 4 bytes with fixed fields. Fetching several instructions per cycle therefore requires complex decoders, which is a significant cost, especially for small cores. Since about 1995--96 Intel CPUs decode instructions into fixed-format RISC-like micro-operations, and later added a cache of decoded micro-ops. Like every cache it has placement rules, and what does not fit goes through the slow legacy decoder. The ``legacy micro-ops'' counter counts micro-ops delivered by that decoder: the faster layout had a better micro-op cache hit rate. Why exactly one layout hits better than another is hard to say.
+
+Related work mentioned: BOLT, from Facebook (Meta) research, takes a finished binary and only rearranges it, guided by profiles; it does not change the generated instructions. The paper reports non-negligible gains from layout alone.
+
+\fix Fix the code position so that it does not depend on what else is in the binary:
+\begin{itemize}
+\item linker settings forcing the benchmarked code to a fixed alignment (a page in the demo; \uncertain{the transcript names a GNU tool or linker script, garbled}); the speaker doubts this will actually be done in the team's code, but the fix exists;
+\item assembly alignment directives at the start of routines (\texttt{.align 64}, \texttt{.p2align}), which pad with NOPs so that the routine starts at a multiple of the given value;
+\item the corresponding GCC and Clang command-line options.
+\end{itemize}
+Caveats: padding increases code size, which is bad for embedded targets and also for large CPUs, whose instruction caches are small; too much padding risks cache thrashing. For a benchmark that must be as reproducible as possible it makes sense. Whether the pinned position is the fast or the slow one does not matter: ``I prefer something always at the same speed to something usually faster but sometimes 1\% slower.''
+
+\begin{lstlisting}[caption={Standard toolchain options for this setting (not copied from the screen)}]
+gcc   -O3 -falign-functions=64 ...      # also accepted by clang
+.p2align 6                              # GNU assembler: align to 2^6 = 64 bytes
+.balign 64                              # same, byte count
+\end{lstlisting}
+
+On Intel cores, the \texttt{perf} events \texttt{idq.mite\_uops} (legacy decoder) and \texttt{idq.dsb\_uops} (micro-op cache) are the usual way to read these counts; the notes cannot confirm which event the demo used.
+
+%----------------------------------------------------------------------
+\section{Data-independent timing mode (DOIT on Intel, DIT on ARM)}
+\label{sec:doit}
+
+\subsection{Background}
+Constant-time code ultimately relies on a contract with the CPU: that a set of instructions takes a time independent of the operand values. This is not always true:
+\begin{itemize}
+\item division takes a variable number of cycles (``do not use divisions in your code'');
+\item shifts took a time dependent on the shift amount on some CPUs (the speaker cites an old Intel CPU \unclear{} and some microcontrollers);
+\item on the Cortex-M3 a $32\times32\rightarrow64$-bit multiplication has an operand-dependent cycle count (early termination when the high words are zero). A table of such cases was shown; on old Intel CPUs (386, 486) some timings varied, on recent ones they do not.
+\end{itemize}
+Constant time depends on the algorithm, on the code, on the compiler not turning masked code into a branch, and finally on the CPU. Intel introduced DOIT (data operand independent timing) and ARM introduced DIT (data independent timing): a mode bit which, when set, makes the CPU guarantee that a listed set of instructions executes in a fixed number of cycles. Division is excluded, and the speaker thinks floating point is too; basically everything used in cryptography is covered. Intel's documentation states that on CPUs older than the introduction of the bit the covered instructions were already constant time; the guarantee is needed for what comes from then on.
+
+\subsection{Demos}
+\shown Run with the bit off and on (``off is bad, on is good''; the speaker remarks the demo should print OFF in red): (a) ML-KEM; (b) AES-CTR encryption of a buffer of about 1~GB \emph{filled with valid pointers}; (c) the same with the buffer filled with offsets (random integers that are not addresses); (d) a buffer in which one entry in eight is a pointer, at random.
+
+\observed
+\begin{itemize}
+\item (a) ML-KEM: no difference.
+\item (b) Bit off: 15\us{} and 45\,000 cycles (per measured unit). Bit on: almost 100\% slower.
+\item (c) Offsets instead of pointers: the same time with the bit off and on. With the bit on, pointers and offsets give the same performance.
+\item (d) The artificial one-in-eight case was slightly \emph{faster} with the bit on.
+\end{itemize}
+
+\why One gigabyte does not fit in any cache and has to be fetched from memory at hundreds of cycles per miss. CPUs have had prefetchers for decades: hardware that learns the pattern of memory accesses (for example a fixed stride through a matrix) and requests data speculatively, as branch predictors learn branch patterns. This CPU also has a \emph{data-dependent} prefetcher: it looks at the values being loaded, and when they look like pointers it fetches what they point to, on the assumption that the program will dereference them. Claude laid out the pointers so that this speculation was useful, hence the speed-up with the bit off. The values being ``looked at'' are the data under encryption, so execution time depends on secret-adjacent data: this is a side channel. The same kind of prefetcher exists on Apple silicon, where it was turned into a published attack named GoFetch. The speaker noticed anomalous benchmark results on his Mac \uncertain{the model is garbled, probably an M3} a few days before the attack was released, and understood them only when it came out. Case (d) shows that the bit does not always cost performance: useless prefetches generate memory traffic.
+
+\fix Enable the data-independent timing mode whenever cryptographic code is run and benchmarked. Leaving it off to look faster than a competitor is not an option: it exposes the code to attacks, and it makes the benchmark depend on the data.
+\begin{itemize}
+\item ARM (including Apple silicon): a system register that user code can write; the speaker's harness sets it with a short assembly sequence at start-up. (He intended to look up the exact sequence used in one of his papers and did not get to it.)
+\item Intel: worse. It requires writing a model-specific register (MSR), which needs root and \uncertain{``marks the CPU as tainted'' in the transcript; presumably the kernel taint flag set by MSR writes from user space}. The speaker wonders why the operating system offers no system call for ``I am about to run crypto code''; Claude did not find one.
+\item Open question from the audience: is the bit per CPU, system-wide or per thread? The speaker had assumed it travels with the thread (saved on context switch) but does not know; the demo's command appears to target CPU~3 (\texttt{-p 3}).
+\end{itemize}
+
+\begin{lstlisting}[language=bash,caption={Standard commands for this setting (not copied from the screen; MSR name and number from Intel's DOITM documentation)}]
+# Intel: IA32_UARCH_MISC_CTL (MSR 0x1B01), bit 0 = DOITM. Needs msr-tools, root.
+sudo modprobe msr
+sudo wrmsr -p 3 0x1b01 1        # CPU 3 only
+sudo rdmsr -p 3 0x1b01
+# AArch64, from user code:   msr dit, #1
+\end{lstlisting}
+
+%----------------------------------------------------------------------
+\section{Input-dependent run time: ML-DSA and rejection sampling}
+\label{sec:mldsa}
+
+\shown ML-DSA signing uses rejection sampling: a candidate signature is computed and checked, and recomputed until it satisfies the required properties. The DRBG is seeded with sequential seeds 0, 1, 2, \dots{} and the signing time is measured for each seed (each figure is an average of many runs, the seed being reinitialised every time), together with the number of attempts.
+
+\observed
+\begin{itemize}
+\item Seed 0 takes 215\us{}; seeds 1 and 2 are much faster; measuring seed 0 again gives the same value, so there is no confounding factor. Over the first few seeds, the slowest is 3.18 times the fastest, and this is not a bound.
+\item The time tracks the number of attempts: seed 0 needs 11 attempts, seed 1 two, seed 2 one. One seed needs 15 attempts and takes 825 (same unit). The per-seed attempt counts read from the screen vary widely (the transcript gives the digit string ``112122722211134153268'', not separable with certainty).
+\item Distribution of the number of attempts: the first signature is accepted 18.9\% of the time, one rejection is needed 15\% of the time, the next value is 13\%, and so on.
+\item Averaging over 32 consecutive seeds with different starting seeds (0, 32, 64, \dots): 95, 104, 100, 128. Still large variance.
+\item Averaging over 4096 seeds, starting from 0, from 4096 or from 8192: the same value. The median and the mean both agree across starting points, and so do the low percentiles, although the distribution itself has a wide spread (about 30\% between the first and last percentiles shown).
+\end{itemize}
+
+\why The cost is dominated by the number of rejection-sampling iterations, which depends on the randomness and the message.
+
+\fix
+\begin{itemize}
+\item Never report the time for one seed. Picking a favourable seed (first attempt accepted) and comparing with someone else's unfavourable one would ``make ML-DSA four times faster''; a mistake on both sides. The answer to ``which seed is the right one?'' is: all of them.
+\item Sweep over many different seeds and report the aggregate. 32 seeds are too few; 4096 were enough empirically (found by Claude; the speaker suggests the distribution could be analysed to justify the number).
+\item With enough seeds the starting seed need not be fixed. Fixing it is still good, since it reduces variability further and makes runs deterministic.
+\end{itemize}
+
+\paragraph{Second example: cost of an option.} The mldsa-native project has a configuration option \texttt{MLD\_CONFIG\_REDUCE\_RAM} for embedded deployment. How much performance does it cost? For one seed 1.8 times slower, for another 2.7, for another 4.7: the option makes each attempt more expensive while fixed costs are unaffected, so the ratio grows with the number of attempts. Averaged over many seeds: 3.9 times, and that ratio is stable across different starting seeds. A merge request could quote 1.8 or 4.7 by hand-picking a seed; the fair figure is the average over many seeds.
+
+\qa
+\begin{itemize}
+\item \emph{(Lucas) In the library's PQC benchmarks the entropy source is replaced by a function that starts at zero, the DRBG is seeded once from it and then called repeatedly, so successive signatures consume different randomness but every run starts from the same point. Is that right?} That is the intended approach. The aim of fixing the seed is not to obtain the true average but to make two executions comparable, so that a small code change can be detected. The 4096-seed result shows that even an unfixed start would add little noise.
+\item \emph{A listener reports 50 to 100\% variability in mean and median over 100\,000 ML-DSA signatures in past measurements} (without the methodology of this workshop). The speaker's reading: with everything else controlled this should not happen; left as ``homework'' to find what was wrong.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\section{Harness structure and statistics: sets, repetitions, which statistic}
+\label{sec:stats}
+
+\shown ChaCha20-Poly1305 with the simulated interrupt of Section~\ref{sec:interrupts} on the same CPU (about 1000 wake-ups per second of about 50\us{} each, a load of 5\%). The harness has two nested loops: an inner loop running the workload $R$ times between one start and one stop of the cycle counter (one uninterrupted pass), and an outer loop collecting $S$ such samples, from which one statistic is extracted. The gym analogy: $R$ repetitions per set, $S$ sets. The demo shows a histogram of the samples and a table of minimum, 5th percentile, median and mean for $R$ from 1 to 30\,000.
+
+\observed
+\begin{itemize}
+\item Wall time: 950~ns with nothing else running; with the interrupt about 6\% more (the transcript says ``one second'', by context about 1\us). PMU cycles: no difference on average.
+\item Histogram for $R=100$, $S=3000$: with nothing else running 85\% of the samples fall in the bin next to the fastest; with the interrupt 75 to 77\%, and about 10\% of the samples show a big slow-down: the interrupt fired during those samples.
+\item $R=1$ (300\,000 samples): minimum, 5th percentile and median agree with each other, but all include the counter overhead, about 250 cycles per measurement here; the mean is higher because 5\% of the time the sample was interrupted. Not a number to report.
+\item $R=30\,000$: the overhead is a fraction of a cycle per operation, but one sample lasts tens of milliseconds and the interrupt fires every millisecond, so \emph{every} sample is contaminated: minimum, 5th percentile, median and mean are all 5\% too high.
+\item $R=100$ to 300: the cycle count equals the amortised value (overhead gone) and the minimum, 5th percentile and median are not polluted by the interrupt.
+\end{itemize}
+(As spoken, the contamination shows in the cycle statistics of the table although the average PMU count is said to be unaffected; the transcript does not resolve which column each statement refers to.)
+
+\why Two opposing errors. Few operations per sample: the fixed cost of reading the counter is not amortised. Many operations per sample: the sample is long, so the probability that something interrupts it approaches one, and no robust statistic can recover an uninterrupted value because none exists.
+
+\fix
+\begin{itemize}
+\item \emph{Many short counts}: many samples, each short. Choose $R$ in the middle (100 to 300 for this workload). The right value depends on the duration of the operation: very fast operations must be packed, slow ones should not be. A sample should be long enough for the overhead to be negligible and shorter than the interval at which the scheduler switches tasks (it can be looked up for the kernel), so that it is unlikely to contain an interruption or a migration.
+\item Take a robust statistic over the samples, not the mean.
+\item \emph{Do not use the bare minimum.} Claude's finding, new to the speaker: as the number of samples grows, the minimum catches flukes. Example: if ML-DSA contains 10 effectively random branches, once in 1024 attempts all are predicted correctly by luck, and the minimum reports an artificially lucky run. Recommendation: the \emph{5th percentile}, ``almost the minimum'', which was more stable in the examples. (An aside about ``average of minimums'' is \unclear.) This answers the question from part~1 about using the minimum.
+\item This reasoning is for code with a fixed run time, such as symmetric primitives. For code with input-dependent run time such as ML-DSA the question is different (Section~\ref{sec:mldsa}: aggregate over many seeds); the speaker says he could not discuss this distinction fully for lack of time.
+\item The median requires each sample to be measured separately and sorted, so every sample pays the counter overhead. With \texttt{libcpucycles} (RDPMC) the overhead is very small. Where it is large (macOS, system call): the differencing trick. Measure a block of 10 units of work and a block of 20 units; both include the same overhead; the difference is the cost of 10 units without overhead.
+\end{itemize}
+
+\begin{lstlisting}[language=C,caption={Reconstruction of the structure of the harness described by the speaker (not the code shown on screen)}]
+for (i = 0; i < WARMUP; i++) op();          /* e.g. 100: caches, branch predictor */
+for (s = 0; s < SETS; s++) {                /* many samples ...                  */
+    start = cycles();
+    for (r = 0; r < REPS; r++) op();        /* ... each one short (e.g. 100-300) */
+    sample[s] = (cycles() - start) / (double)REPS;
+}
+sort(sample, SETS);
+report(sample[SETS * 5 / 100],              /* 5th percentile */
+       sample[SETS / 2],                    /* median         */
+       mean(sample, SETS));
+\end{lstlisting}
+
+\qa
+\begin{itemize}
+\item \emph{The right $R$ depends heavily on what is measured.} Agreed; it was found empirically here. See Chandler Carruth's talk on benchmarking (recommended by the listener as the best on the subject besides this one), which deals with operations lasting a few cycles: too fast, pack them; too slow, do not.
+\item \emph{How does this compare with Google Benchmark, which runs the test, applies statistical tests and configures the iteration counts automatically? How much do the machine-level controls matter with such a framework? And why not simply always take the minimum?} Only the minimum question was answered (above); time ran out.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\section{Final comparison}
+\label{sec:finalharness}
+
+\shown The last demo compares the very first harness (wall clock, one long loop, stock machine) with the last one with all controls, under three disturbances: the simulated interrupt, a second copy of the workload, and all other CPUs busy.
+
+\observed With the first harness the results change a lot under each disturbance. With the final harness everything is more or less stable: ``even if other things try to ruin your benchmark, you take care of them and get a very repeatable result''.
+
+\paragraph{Evolution of the harness through the talk.}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Version & Content \\
+\midrule
+0 & wall clock around one loop of 30\,000 iterations \\
+1 & adds RDTSC (shown to be a wall clock, rejected) \\
+2 & PMU cycle counter (\texttt{perf\_event}; RDPMC through \texttt{libcpucycles} preferred) \\
+3 & adds a warm-up loop (100 iterations) \\
+4 & adds stack realignment at the start of \texttt{main}; run with ASLR disabled \\
+final & many short samples, robust statistic (5th percentile, median), sweep over seeds for \\
+      & input-dependent code, fixed code alignment, DOIT/DIT enabled, pinned to an isolated core \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Closing.} No time was left for questions. The speaker has a written document covering the same material (a large Markdown file of a few tens of pages, originally written for another purpose, to be updated with what he discovered while preparing the workshop) and will share it.
+
+%======================================================================
+\newpage
+\section{Checklist: how to set up a machine and a benchmark}
+%======================================================================
+{\footnotesize\setlist{itemsep=0pt,topsep=1pt,parsep=0pt}\enlargethispage{2\baselineskip}
+\subsection*{Machine configuration (Linux)}
+\begin{itemize}[leftmargin=1.5em]
+\item Use a dedicated machine, reserved for the duration of the run; nobody else logged in or running jobs.
+\item Disable Turbo Boost (first priority; needed even when counting cycles, because memory latency is constant in time).
+\item Set the \texttt{performance} frequency governor.
+\item Disable hyper-threading (\texttt{smt/control}, run-time is as good as BIOS), or guarantee the sibling stays offline and asleep.
+\item Reserve at least one P-core with \texttt{isolcpus}; run the benchmark on it with \texttt{taskset -c <one cpu>}. Never let the scheduler choose between P- and E-cores, and never allow more than one CPU in the affinity mask.
+\item Move interrupts away from the measurement core (IRQ affinity masks).
+\item Stop everything else: background services, above all automatic updates; unplug the network or turn off Wi-Fi when possible; single-user mode for the extreme case. Nothing memory-hungry on cores sharing L3 (all cores) or L2 (E-core clusters of four).
+\item Allow PMU access (\texttt{perf\_event\_paranoid}); on ARM load the kernel module that enables the user-mode cycle counter.
+\item Enable data-independent timing (Intel DOIT via MSR, ARM DIT) for cryptographic code.
+\end{itemize}
+
+\subsection*{Harness design}
+\begin{itemize}[leftmargin=1.5em]
+\item Count core cycles from the PMU (\texttt{libcpucycles}/RDPMC in user mode; check which back end was selected). Never RDTSC for cycles. Keep wall time as a second column.
+\item If the code makes system calls, the user-mode cycle counter hides them: report time, or count kernel cycles too.
+\item Warm up before timing (about 100 calls of the same, non-inlined function).
+\item Two loops: many samples (sets), each of a moderate number of repetitions, enough to amortise the counter overhead (about 120 to 250 cycles per read with a system call), short enough to stay well under the scheduler time slice. Tune the repetition count to the duration of the operation.
+\item If the counter read is expensive: measure blocks of $n$ and $2n$ operations and subtract.
+\item Realign the stack to a page boundary at the start of \texttt{main} and run with ASLR disabled, so that the binary name, arguments and environment do not shift the data.
+\item Fix the alignment of the benchmarked code (linker or compiler alignment options, \texttt{.p2align}), so that unrelated code in the binary does not move it; compare variants built the same way.
+\item For input-dependent run time (rejection sampling): deterministic seeds, sweep over thousands of them (4096 sufficed for ML-DSA), same seed sequence for the variants being compared.
+\item Read other PMU counters to explain anomalies: instructions, cache misses per level, mispredicted branches, legacy-decoder micro-ops, context switches.
+\end{itemize}
+
+\subsection*{Statistics and reporting}
+\begin{itemize}[leftmargin=1.5em]
+\item Report a robust statistic of the samples: 5th percentile and median. Not the mean (pulled up by interruptions), not the bare minimum (lucky flukes).
+\item For input-dependent code report the aggregate (mean and median) over the seed sweep, never a single seed; quote ratios between variants over the same sweep.
+\item Prefer repeatability (precision) to closeness to a user's cold single call (accuracy) for optimisation work and regression tracking; say that numbers are warm, steady-state figures.
+\item State in the methodology: CPU model and core type used, Turbo Boost and hyper-threading off, governor, pinning and isolation, counter used (and whether kernel time is included), compiler and flags, DOIT/DIT state, warm-up, sets $\times$ repetitions, statistic reported, seeds.
+\item Check that the result is stable when a deliberate disturbance is added (other cores busy, an interrupt, a second copy elsewhere).
+\end{itemize}
+
+\subsection*{What cannot be done on macOS}
+\begin{itemize}[leftmargin=1.5em]
+\item No way to disable frequency scaling or boost, and very little is configurable in general.
+\item No CPU pinning or isolation (only with a debug kernel and a boot argument); the scheduler migrates threads between cores. Only QoS classes hint at P- or E-cores.
+\item No documented user-mode cycle counter: reverse-engineered, undocumented interfaces with a high per-read overhead; use the differencing trick and enough repetitions per sample.
+\item No hyper-threading on Apple silicon, so nothing to disable there.
+\item DIT can be set from user code and should be (the data-dependent prefetcher is the one exploited by GoFetch).
+\item Practical advice given: run a single thing on an otherwise idle machine so that the frequency stays roughly constant.
+\end{itemize}
+}
+
+%======================================================================
+\newpage
+\section{Glossary}
+%======================================================================
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=0.2em]
+\item[Accuracy / precision] Accuracy: closeness to the true value. Precision: repeatability. The talk favours precision for comparisons.
+\item[ASLR] Address space layout randomisation: the kernel randomises the position of the stack, libraries, etc.\ at each program start.
+\item[Branch predictor] Hardware that guesses the outcome of conditional branches from their history so that the pipeline can keep fetching; a wrong guess flushes the pipeline. Needs training.
+\item[Cache (L1, L2, L3), last-level cache] Small fast memories between the core and RAM. On the i9-13900K: L1 and L2 private per P-core, L2 shared by four E-cores, L3 shared by all.
+\item[Cache associativity (ways)] Each address can only be stored in one set of a few entries (ways); addresses that collide modulo the set count evict each other.
+\item[CPU affinity] The set of CPUs a thread is allowed to run on (set with \texttt{taskset}).
+\item[DOIT / DIT] Data (operand) independent timing: a CPU mode bit guaranteeing that a listed set of instructions has operand-independent timing; also disables data-dependent prefetching.
+\item[DRBG] Deterministic random bit generator (AES-CTR-DRBG in the NIST reference code).
+\item[Front end / back end] Front end: fetch and decode. Back end: scheduling, execution units, retirement.
+\item[Governor] The Linux policy choosing the CPU frequency (\texttt{powersave}, \texttt{performance}, \dots).
+\item[Hyper-threading / SMT] Two logical CPUs (siblings) sharing one physical core.
+\item[Interrupt / IRQ] Asynchronous request from a device that preempts whatever runs on the CPU.
+\item[isolcpus] Kernel boot parameter removing CPUs from the general scheduler.
+\item[Micro-op, micro-op cache, legacy decoder] x86 instructions are decoded into fixed-format micro-operations; decoded micro-ops are cached; on a miss the slow legacy decoder is used.
+\item[MSR] Model-specific register, written with privileged instructions.
+\item[Out-of-order execution] Executing instructions as soon as their inputs are ready, not in program order, while retiring them in program order.
+\item[P-core / E-core] Performance and efficiency cores of a hybrid CPU.
+\item[perf\_event, perf\_event\_paranoid] The Linux interface to the PMU and the sysctl restricting unprivileged access to it.
+\item[Pipeline] Division of instruction processing into stages so that several instructions are in progress at once.
+\item[PMU, PMC] Performance monitoring unit and its counters: cycles, instructions, cache misses, mispredictions, etc.
+\item[Prefetcher, data-dependent prefetcher] Hardware that loads memory speculatively from observed access patterns; the data-dependent kind dereferences loaded values that look like pointers.
+\item[RDPMC] x86 instruction reading a performance counter from user mode.
+\item[RDTSC] x86 instruction reading the time stamp counter: a fixed-rate high-resolution clock, not a cycle counter.
+\item[Rejection sampling] Repeating a computation until the result satisfies a condition; makes run time input-dependent.
+\item[Reorder buffer, scheduler queue] Structures holding in-flight instructions of an out-of-order core; their size bounds the instruction window. Split in two under SMT.
+\item[Retirement] Committing an instruction's result to architectural state, in program order.
+\item[Sample / set / repetition] One counter-to-counter measurement; it contains several repetitions of the operation.
+\item[taskset] Linux command that sets the CPU affinity of a process.
+\item[Turbo Boost] Raising the clock above nominal when power and thermal headroom allow.
+\item[Warm-up] Running the measured code before timing it so that caches and predictors are in steady state.
+\item[Working set] The memory a workload actively uses.
+\end{description}
+
+%======================================================================
+\section{References mentioned by the speaker and the audience}
+%======================================================================
+Described by name; no link was captured from the recordings.
+\begin{itemize}
+\item \textbf{libcpucycles}, D.~J.~Bernstein: library for cycle counting with several back ends, including user-mode RDPMC.
+\item \textbf{Henry Wong}, blog post ``Measuring Reorder Buffer Capacity'': the loads-separated-by-NOPs technique.
+\item \textbf{Apple M1 (Firestorm) microarchitecture page}: independent black-box reverse engineering of the core's structures, with the block diagram shown in the talk; predates Apple's own \textbf{Apple Silicon CPU Optimization Guide}, also mentioned.
+\item \textbf{Intel specification page} of the Core i9-13900K (nominal frequency).
+\item \textbf{Stack Overflow question} asked by the speaker years ago on performance changing with the executable's file name.
+\item \textbf{BOLT}, Facebook/Meta: post-link binary layout optimiser, and its paper.
+\item \textbf{Intel documentation on Data Operand Independent Timing (DOIT)} and the \textbf{ARM DIT} feature.
+\item A \textbf{table of instructions with operand-dependent timing} on various CPUs (Cortex-M3 multiplication, old x86), shown on screen; source not named.
+\item \textbf{GoFetch}: attack exploiting the data-dependent prefetcher of Apple silicon.
+\item \textbf{mldsa-native} project, option \texttt{MLD\_CONFIG\_REDUCE\_RAM}.
+\item \textbf{Chandler Carruth}, conference talk on benchmarking and micro-benchmarks (recommended by a listener).
+\item \textbf{Google Benchmark} (raised by a listener).
+\item \textbf{hwloc} (\texttt{lstopo}), used to display the cache topology.
+\item The speaker's own written document and configuration scripts, to be circulated.
+\end{itemize}
+
+\end{document}
