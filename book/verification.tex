@@ -554,6 +554,13 @@ They hold for one compiler, one set of options and one processor family.
 Multiplications of machine words are assumed to be constant time, and are not checked.
 The secret inputs of each target are the ones named in its description: a mistake in a description is a mistake in the result.
 No statistical measurement has been made on real hardware.
+The first limit is not theoretical.
+The benchmarks of the library measure each constant-time function on two different inputs,
+and on a build made with another compiler (Apple Clang 21, \texttt{-O3}) the two times of the subtraction modulo $p$
+of \autoref{sec:prime_fiels} differed by 30\%:
+that compiler had turned the masked copy which ends the function into a branch on the borrow.
+GCC, on which the tools were run, does not.
+The mask is now computed behind a value barrier (\autoref{lst:utils_value_barrier}, \autoref{sec:compiler}).
 The code remains meant for study (\autoref{sec:summary}).
 
 

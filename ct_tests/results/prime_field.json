@@ -41,7 +41,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.275)",
+      "[checkct:result] Program status is : secure (0.306)",
       "[checkct:info] 1 visited path covering 32 instructions",
       "[checkct:info] 12 / 12 control flow checks pass",
       "[checkct:info] 32 / 32 memory access checks pass",
@@ -85,7 +85,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.223)",
+      "[checkct:result] Program status is : secure (0.177)",
       "[checkct:info] 1 visited path covering 34 instructions",
       "[checkct:info] 12 / 12 control flow checks pass",
       "[checkct:info] 32 / 32 memory access checks pass",
@@ -128,7 +128,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.282)",
+      "[checkct:result] Program status is : secure (0.332)",
       "[checkct:info] 1 visited path covering 36 instructions",
       "[checkct:info] 12 / 12 control flow checks pass",
       "[checkct:info] 48 / 48 memory access checks pass",
@@ -171,7 +171,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.276)",
+      "[checkct:result] Program status is : secure (0.168)",
       "[checkct:info] 1 visited path covering 36 instructions",
       "[checkct:info] 12 / 12 control flow checks pass",
       "[checkct:info] 72 / 72 memory access checks pass",
@@ -216,10 +216,10 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.256)",
-      "[checkct:info] 1 visited path covering 39 instructions",
+      "[checkct:result] Program status is : secure (0.330)",
+      "[checkct:info] 1 visited path covering 42 instructions",
       "[checkct:info] 4 / 4 control flow checks pass",
-      "[checkct:info] 25 / 25 memory access checks pass",
+      "[checkct:info] 26 / 26 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass"
      ],
      "findings": []
@@ -253,14 +253,14 @@
      "capture": [
       "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_conditional_copy_not_constant_time (prime_field.c:489)"
+      "    at prime_field_conditional_copy_not_constant_time (prime_field.c:500)"
      ],
      "findings": [
       {
        "leak_class": "control-flow",
        "function": "prime_field_conditional_copy_not_constant_time",
        "file": "repo/src/prime_field/prime_field.c",
-       "line": 489,
+       "line": 500,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -272,8 +272,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7faab36 has control flow leak (0.207s)",
-      "[checkct:result] Program status is : insecure (0.215)",
+      "[checkct:result] Instruction 0x7ffff7faab46 has control flow leak (0.171s)",
+      "[checkct:result] Program status is : insecure (0.178)",
       "[checkct:info] 2 visited paths covering 27 instructions",
       "[checkct:info] 6 / 7 control flow checks pass",
       "[checkct:info] 24 / 24 memory access checks pass",
@@ -284,9 +284,9 @@
        "leak_class": "control-flow",
        "function": "prime_field_conditional_copy_not_constant_time",
        "file": "/repo/src/prime_field/prime_field.c",
-       "line": 489,
+       "line": 500,
        "status": "expected",
-       "message": "Instruction 0x7ffff7faab36 has control flow leak"
+       "message": "Instruction 0x7ffff7faab46 has control flow leak"
       }
      ]
     }
@@ -327,10 +327,10 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.280)",
-      "[checkct:info] 1 visited path covering 41 instructions",
+      "[checkct:result] Program status is : secure (0.332)",
+      "[checkct:info] 1 visited path covering 44 instructions",
       "[checkct:info] 6 / 6 control flow checks pass",
-      "[checkct:info] 37 / 37 memory access checks pass",
+      "[checkct:info] 38 / 38 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass"
      ],
      "findings": []
@@ -364,14 +364,14 @@
      "capture": [
       "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_conditional_swap_not_constant_time (prime_field.c:498)"
+      "    at prime_field_conditional_swap_not_constant_time (prime_field.c:509)"
      ],
      "findings": [
       {
        "leak_class": "control-flow",
        "function": "prime_field_conditional_swap_not_constant_time",
        "file": "repo/src/prime_field/prime_field.c",
-       "line": 498,
+       "line": 509,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -383,8 +383,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa9ba6 has control flow leak (0.208s)",
-      "[checkct:result] Program status is : insecure (0.219)",
+      "[checkct:result] Instruction 0x7ffff7fa9ba6 has control flow leak (0.165s)",
+      "[checkct:result] Program status is : insecure (0.178)",
       "[checkct:info] 2 visited paths covering 31 instructions",
       "[checkct:info] 6 / 7 control flow checks pass",
       "[checkct:info] 36 / 36 memory access checks pass",
@@ -395,7 +395,7 @@
        "leak_class": "control-flow",
        "function": "prime_field_conditional_swap_not_constant_time",
        "file": "/repo/src/prime_field/prime_field.c",
-       "line": 498,
+       "line": 509,
        "status": "expected",
        "message": "Instruction 0x7ffff7fa9ba6 has control flow leak"
       }
@@ -436,7 +436,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.200)",
+      "[checkct:result] Program status is : secure (0.331)",
       "[checkct:info] 1 visited path covering 33 instructions",
       "[checkct:info] 4 / 4 control flow checks pass",
       "[checkct:info] 12 / 12 memory access checks pass",
@@ -471,14 +471,14 @@
      "capture": [
       "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_is_zero_not_constant_time (prime_field.c:509)"
+      "    at prime_field_is_zero_not_constant_time (prime_field.c:520)"
      ],
      "findings": [
       {
        "leak_class": "control-flow",
        "function": "prime_field_is_zero_not_constant_time",
        "file": "repo/src/prime_field/prime_field.c",
-       "line": 509,
+       "line": 520,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -490,8 +490,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7faab64 has control flow leak (0.258s)",
-      "[checkct:result] Program status is : insecure (0.300)",
+      "[checkct:result] Instruction 0x7ffff7faab74 has control flow leak (0.168s)",
+      "[checkct:result] Program status is : insecure (0.192)",
       "[checkct:info] 9 visited paths covering 29 instructions",
       "[checkct:info] 28 / 29 control flow checks pass",
       "[checkct:info] 40 / 40 memory access checks pass",
@@ -502,9 +502,9 @@
        "leak_class": "control-flow",
        "function": "prime_field_is_zero_not_constant_time",
        "file": "/repo/src/prime_field/prime_field.c",
-       "line": 509,
+       "line": 520,
        "status": "expected",
-       "message": "Instruction 0x7ffff7faab64 has control flow leak"
+       "message": "Instruction 0x7ffff7faab74 has control flow leak"
       }
      ]
     }
@@ -544,7 +544,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.216)",
+      "[checkct:result] Program status is : secure (0.326)",
       "[checkct:info] 1 visited path covering 38 instructions",
       "[checkct:info] 4 / 4 control flow checks pass",
       "[checkct:info] 16 / 16 memory access checks pass",
@@ -580,14 +580,14 @@
      "capture": [
       "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_are_equal_not_constant_time (prime_field.c:518)"
+      "    at prime_field_are_equal_not_constant_time (prime_field.c:529)"
      ],
      "findings": [
       {
        "leak_class": "control-flow",
        "function": "prime_field_are_equal_not_constant_time",
        "file": "repo/src/prime_field/prime_field.c",
-       "line": 518,
+       "line": 529,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -599,8 +599,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7faab96 has control flow leak (0.215s)",
-      "[checkct:result] Program status is : insecure (0.243)",
+      "[checkct:result] Instruction 0x7ffff7faaba6 has control flow leak (0.170s)",
+      "[checkct:result] Program status is : insecure (0.195)",
       "[checkct:info] 9 visited paths covering 30 instructions",
       "[checkct:info] 28 / 29 control flow checks pass",
       "[checkct:info] 48 / 48 memory access checks pass",
@@ -611,9 +611,9 @@
        "leak_class": "control-flow",
        "function": "prime_field_are_equal_not_constant_time",
        "file": "/repo/src/prime_field/prime_field.c",
-       "line": 518,
+       "line": 529,
        "status": "expected",
-       "message": "Instruction 0x7ffff7faab96 has control flow leak"
+       "message": "Instruction 0x7ffff7faaba6 has control flow leak"
       }
      ]
     }
@@ -645,14 +645,14 @@
      "capture": [
       "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_is_less_than_not_constant_time (prime_field.c:479)"
+      "    at prime_field_is_less_than_not_constant_time (prime_field.c:490)"
      ],
      "findings": [
       {
        "leak_class": "control-flow",
        "function": "prime_field_is_less_than_not_constant_time",
        "file": "repo/src/prime_field/prime_field.c",
-       "line": 479,
+       "line": 490,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -664,9 +664,9 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7faaa58 has control flow leak (0.197s)",
-      "[checkct:result] Instruction 0x7ffff7faaa5c has control flow leak (0.201s)",
-      "[checkct:result] Program status is : insecure (0.428)",
+      "[checkct:result] Instruction 0x7ffff7faaa68 has control flow leak (0.303s)",
+      "[checkct:result] Instruction 0x7ffff7faaa6c has control flow leak (0.320s)",
+      "[checkct:result] Program status is : insecure (0.528)",
       "[checkct:info] 17 visited paths covering 33 instructions",
       "[checkct:info] 44 / 46 control flow checks pass",
       "[checkct:info] 72 / 72 memory access checks pass",
@@ -677,17 +677,17 @@
        "leak_class": "control-flow",
        "function": "prime_field_is_less_than_not_constant_time",
        "file": "/repo/src/prime_field/prime_field.c",
-       "line": 479,
+       "line": 490,
        "status": "expected",
-       "message": "Instruction 0x7ffff7faaa58 has control flow leak"
+       "message": "Instruction 0x7ffff7faaa68 has control flow leak"
       },
       {
        "leak_class": "control-flow",
        "function": "prime_field_is_less_than_not_constant_time",
        "file": "/repo/src/prime_field/prime_field.c",
-       "line": 481,
+       "line": 492,
        "status": "expected",
-       "message": "Instruction 0x7ffff7faaa5c has control flow leak"
+       "message": "Instruction 0x7ffff7faaa6c has control flow leak"
       }
      ]
     }
@@ -727,10 +727,10 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.262)",
-      "[checkct:info] 1 visited path covering 117 instructions",
+      "[checkct:result] Program status is : secure (0.240)",
+      "[checkct:info] 1 visited path covering 120 instructions",
       "[checkct:info] 27 / 27 control flow checks pass",
-      "[checkct:info] 109 / 109 memory access checks pass",
+      "[checkct:info] 110 / 110 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass"
      ],
      "findings": []
@@ -763,16 +763,16 @@
      "capture": [
       "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_p256_add_not_constant_time (prime_field.c:530)",
+      "    at prime_field_p256_add_not_constant_time (prime_field.c:541)",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_is_less_than_not_constant_time (prime_field.c:479)"
+      "    at prime_field_is_less_than_not_constant_time (prime_field.c:490)"
      ],
      "findings": [
       {
        "leak_class": "control-flow",
        "function": "prime_field_p256_add_not_constant_time",
        "file": "repo/src/prime_field/prime_field.c",
-       "line": 530,
+       "line": 541,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       },
@@ -780,7 +780,7 @@
        "leak_class": "control-flow",
        "function": "prime_field_is_less_than_not_constant_time",
        "file": "repo/src/prime_field/prime_field.c",
-       "line": 479,
+       "line": 490,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -792,9 +792,9 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7faaa58 has control flow leak (0.210s)",
-      "[checkct:result] Instruction 0x7ffff7faaa5c has control flow leak (0.256s)",
-      "[checkct:result] Program status is : insecure (0.368)",
+      "[checkct:result] Instruction 0x7ffff7faaa68 has control flow leak (0.318s)",
+      "[checkct:result] Instruction 0x7ffff7faaa6c has control flow leak (0.361s)",
+      "[checkct:result] Program status is : insecure (0.486)",
       "[checkct:info] 10 visited paths covering 95 instructions",
       "[checkct:info] 113 / 115 control flow checks pass",
       "[checkct:info] 251 / 251 memory access checks pass",
@@ -805,17 +805,17 @@
        "leak_class": "control-flow",
        "function": "prime_field_is_less_than_not_constant_time",
        "file": "/repo/src/prime_field/prime_field.c",
-       "line": 479,
+       "line": 490,
        "status": "expected",
-       "message": "Instruction 0x7ffff7faaa58 has control flow leak"
+       "message": "Instruction 0x7ffff7faaa68 has control flow leak"
       },
       {
        "leak_class": "control-flow",
        "function": "prime_field_is_less_than_not_constant_time",
        "file": "/repo/src/prime_field/prime_field.c",
-       "line": 481,
+       "line": 492,
        "status": "expected",
-       "message": "Instruction 0x7ffff7faaa5c has control flow leak"
+       "message": "Instruction 0x7ffff7faaa6c has control flow leak"
       }
      ]
     }
@@ -855,10 +855,10 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.262)",
-      "[checkct:info] 1 visited path covering 115 instructions",
+      "[checkct:result] Program status is : secure (0.258)",
+      "[checkct:info] 1 visited path covering 118 instructions",
       "[checkct:info] 27 / 27 control flow checks pass",
-      "[checkct:info] 109 / 109 memory access checks pass",
+      "[checkct:info] 110 / 110 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass"
      ],
      "findings": []
@@ -891,14 +891,14 @@
      "capture": [
       "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_p256_sub_not_constant_time (prime_field.c:540)"
+      "    at prime_field_p256_sub_not_constant_time (prime_field.c:551)"
      ],
      "findings": [
       {
        "leak_class": "control-flow",
        "function": "prime_field_p256_sub_not_constant_time",
        "file": "repo/src/prime_field/prime_field.c",
-       "line": 540,
+       "line": 551,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -910,8 +910,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7faac1f has control flow leak (0.200s)",
-      "[checkct:result] Program status is : insecure (0.234)",
+      "[checkct:result] Instruction 0x7ffff7faac2f has control flow leak (0.206s)",
+      "[checkct:result] Program status is : insecure (0.250)",
       "[checkct:info] 2 visited paths covering 70 instructions",
       "[checkct:info] 26 / 27 control flow checks pass",
       "[checkct:info] 72 / 72 memory access checks pass",
@@ -922,9 +922,9 @@
        "leak_class": "control-flow",
        "function": "prime_field_p256_sub_not_constant_time",
        "file": "/repo/src/prime_field/prime_field.c",
-       "line": 540,
+       "line": 551,
        "status": "expected",
-       "message": "Instruction 0x7ffff7faac1f has control flow leak"
+       "message": "Instruction 0x7ffff7faac2f has control flow leak"
       }
      ]
     }
@@ -964,10 +964,10 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.270)",
-      "[checkct:info] 1 visited path covering 171 instructions",
+      "[checkct:result] Program status is : secure (0.299)",
+      "[checkct:info] 1 visited path covering 174 instructions",
       "[checkct:info] 145 / 145 control flow checks pass",
-      "[checkct:info] 509 / 509 memory access checks pass",
+      "[checkct:info] 510 / 510 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass"
      ],
      "findings": []
@@ -1000,16 +1000,16 @@
      "capture": [
       "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_p256_montgomery_mul_not_constant_time (prime_field.c:582)",
+      "    at prime_field_p256_montgomery_mul_not_constant_time (prime_field.c:593)",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_is_less_than_not_constant_time (prime_field.c:479)"
+      "    at prime_field_is_less_than_not_constant_time (prime_field.c:490)"
      ],
      "findings": [
       {
        "leak_class": "control-flow",
        "function": "prime_field_p256_montgomery_mul_not_constant_time",
        "file": "repo/src/prime_field/prime_field.c",
-       "line": 582,
+       "line": 593,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       },
@@ -1017,7 +1017,7 @@
        "leak_class": "control-flow",
        "function": "prime_field_is_less_than_not_constant_time",
        "file": "repo/src/prime_field/prime_field.c",
-       "line": 479,
+       "line": 490,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -1031,8 +1031,8 @@
       "Exploration incomplete: 2 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7faad90 has control flow leak (0.314s)",
-      "[checkct:result] Program status is : insecure (14.476)",
+      "[checkct:result] Instruction 0x7ffff7faada0 has control flow leak (0.242s)",
+      "[checkct:result] Program status is : insecure (14.565)",
       "[checkct:info] 1 visited path covering 169 instructions",
       "[checkct:info] 144 / 146 control flow checks pass",
       "[checkct:info] 496 / 496 memory access checks pass",
@@ -1044,9 +1044,9 @@
        "leak_class": "control-flow",
        "function": "prime_field_p256_montgomery_mul_not_constant_time",
        "file": "/repo/src/prime_field/prime_field.c",
-       "line": 582,
+       "line": 593,
        "status": "expected",
-       "message": "Instruction 0x7ffff7faad90 has control flow leak"
+       "message": "Instruction 0x7ffff7faada0 has control flow leak"
       }
      ]
     }
@@ -1086,10 +1086,10 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.326)",
-      "[checkct:info] 1 visited path covering 197 instructions",
+      "[checkct:result] Program status is : secure (0.198)",
+      "[checkct:info] 1 visited path covering 200 instructions",
       "[checkct:info] 291 / 291 control flow checks pass",
-      "[checkct:info] 1020 / 1020 memory access checks pass",
+      "[checkct:info] 1022 / 1022 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass"
      ],
      "findings": []
@@ -1122,16 +1122,16 @@
      "capture": [
       "valgrind (timecop): 4 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_p256_montgomery_mul_not_constant_time (prime_field.c:582)",
+      "    at prime_field_p256_montgomery_mul_not_constant_time (prime_field.c:593)",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_is_less_than_not_constant_time (prime_field.c:479)"
+      "    at prime_field_is_less_than_not_constant_time (prime_field.c:490)"
      ],
      "findings": [
       {
        "leak_class": "control-flow",
        "function": "prime_field_p256_montgomery_mul_not_constant_time",
        "file": "repo/src/prime_field/prime_field.c",
-       "line": 582,
+       "line": 593,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       },
@@ -1139,7 +1139,7 @@
        "leak_class": "control-flow",
        "function": "prime_field_is_less_than_not_constant_time",
        "file": "repo/src/prime_field/prime_field.c",
-       "line": 479,
+       "line": 490,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -1153,8 +1153,8 @@
       "Exploration incomplete: 3 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7faad90 has control flow leak (0.219s)",
-      "[checkct:result] Program status is : insecure (21.061)",
+      "[checkct:result] Instruction 0x7ffff7faada0 has control flow leak (0.244s)",
+      "[checkct:result] Program status is : insecure (20.026)",
       "[checkct:info] 0 visited path covering 182 instructions",
       "[checkct:info] 273 / 275 control flow checks pass",
       "[checkct:info] 934 / 934 memory access checks pass",
@@ -1166,9 +1166,9 @@
        "leak_class": "control-flow",
        "function": "prime_field_p256_montgomery_mul_not_constant_time",
        "file": "/repo/src/prime_field/prime_field.c",
-       "line": 582,
+       "line": 593,
        "status": "expected",
-       "message": "Instruction 0x7ffff7faad90 has control flow leak"
+       "message": "Instruction 0x7ffff7faada0 has control flow leak"
       }
      ]
     }
@@ -1207,10 +1207,10 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.276)",
-      "[checkct:info] 1 visited path covering 174 instructions",
+      "[checkct:result] Program status is : secure (0.423)",
+      "[checkct:info] 1 visited path covering 177 instructions",
       "[checkct:info] 146 / 146 control flow checks pass",
-      "[checkct:info] 508 / 508 memory access checks pass",
+      "[checkct:info] 509 / 509 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass"
      ],
      "findings": []
@@ -1250,10 +1250,10 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.283)",
-      "[checkct:info] 1 visited path covering 188 instructions",
+      "[checkct:result] Program status is : secure (0.281)",
+      "[checkct:info] 1 visited path covering 191 instructions",
       "[checkct:info] 148 / 148 control flow checks pass",
-      "[checkct:info] 523 / 523 memory access checks pass",
+      "[checkct:info] 524 / 524 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass"
      ],
      "findings": []
@@ -1293,10 +1293,10 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (2.864)",
-      "[checkct:info] 1 visited path covering 291 instructions",
+      "[checkct:result] Program status is : secure (2.938)",
+      "[checkct:info] 1 visited path covering 294 instructions",
       "[checkct:info] 55865 / 55865 control flow checks pass",
-      "[checkct:info] 193464 / 193464 memory access checks pass",
+      "[checkct:info] 193851 / 193851 memory access checks pass",
       "[checkct:info] 512 / 512 division checks pass"
      ],
      "findings": []
@@ -1337,7 +1337,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.199)",
+      "[checkct:result] Program status is : secure (0.226)",
       "[checkct:info] 1 visited path covering 63 instructions",
       "[checkct:info] 30 / 30 control flow checks pass",
       "[checkct:info] 69 / 69 memory access checks pass",
@@ -1373,14 +1373,14 @@
      "capture": [
       "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_25519_add_not_constant_time (prime_field.c:604)"
+      "    at prime_field_25519_add_not_constant_time (prime_field.c:615)"
      ],
      "findings": [
       {
        "leak_class": "control-flow",
        "function": "prime_field_25519_add_not_constant_time",
        "file": "repo/src/prime_field/prime_field.c",
-       "line": 604,
+       "line": 615,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -1392,9 +1392,9 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa9ccf has control flow leak (0.204s)",
-      "[checkct:result] Instruction 0x7ffff7fa9d0d has control flow leak (0.246s)",
-      "[checkct:result] Program status is : insecure (0.276)",
+      "[checkct:result] Instruction 0x7ffff7fa9ccf has control flow leak (0.326s)",
+      "[checkct:result] Instruction 0x7ffff7fa9d0d has control flow leak (0.338s)",
+      "[checkct:result] Program status is : insecure (0.379)",
       "[checkct:info] 3 visited paths covering 59 instructions",
       "[checkct:info] 34 / 36 control flow checks pass",
       "[checkct:info] 77 / 77 memory access checks pass",
@@ -1405,7 +1405,7 @@
        "leak_class": "control-flow",
        "function": "prime_field_25519_add_not_constant_time",
        "file": "/repo/src/prime_field/prime_field.c",
-       "line": 604,
+       "line": 615,
        "status": "expected",
        "message": "Instruction 0x7ffff7fa9ccf has control flow leak"
       }
@@ -1447,7 +1447,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.231)",
+      "[checkct:result] Program status is : secure (0.240)",
       "[checkct:info] 1 visited path covering 72 instructions",
       "[checkct:info] 30 / 30 control flow checks pass",
       "[checkct:info] 69 / 69 memory access checks pass",
@@ -1483,14 +1483,14 @@
      "capture": [
       "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_25519_sub_not_constant_time (prime_field.c:614)"
+      "    at prime_field_25519_sub_not_constant_time (prime_field.c:625)"
      ],
      "findings": [
       {
        "leak_class": "control-flow",
        "function": "prime_field_25519_sub_not_constant_time",
        "file": "repo/src/prime_field/prime_field.c",
-       "line": 614,
+       "line": 625,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -1502,9 +1502,9 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa9ddf has control flow leak (0.213s)",
-      "[checkct:result] Instruction 0x7ffff7fa9e0d has control flow leak (0.306s)",
-      "[checkct:result] Program status is : insecure (0.368)",
+      "[checkct:result] Instruction 0x7ffff7fa9ddf has control flow leak (0.354s)",
+      "[checkct:result] Instruction 0x7ffff7fa9e0d has control flow leak (0.438s)",
+      "[checkct:result] Program status is : insecure (0.509)",
       "[checkct:info] 3 visited paths covering 62 instructions",
       "[checkct:info] 34 / 36 control flow checks pass",
       "[checkct:info] 77 / 77 memory access checks pass",
@@ -1515,7 +1515,7 @@
        "leak_class": "control-flow",
        "function": "prime_field_25519_sub_not_constant_time",
        "file": "/repo/src/prime_field/prime_field.c",
-       "line": 614,
+       "line": 625,
        "status": "expected",
        "message": "Instruction 0x7ffff7fa9ddf has control flow leak"
       }
@@ -1557,7 +1557,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.270)",
+      "[checkct:result] Program status is : secure (0.379)",
       "[checkct:info] 1 visited path covering 114 instructions",
       "[checkct:info] 101 / 101 control flow checks pass",
       "[checkct:info] 312 / 312 memory access checks pass",
@@ -1593,14 +1593,14 @@
      "capture": [
       "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_25519_mul_not_constant_time (prime_field.c:644)"
+      "    at prime_field_25519_mul_not_constant_time (prime_field.c:655)"
      ],
      "findings": [
       {
        "leak_class": "control-flow",
        "function": "prime_field_25519_mul_not_constant_time",
        "file": "repo/src/prime_field/prime_field.c",
-       "line": 644,
+       "line": 655,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -1610,24 +1610,22 @@
      "status": "insecure",
      "raw_status": "insecure",
      "gate": "PASS",
-     "notes": [
-      "Exploration incomplete: 1 SMT solver queries remain unsolved (-fml-solver-timeout)"
-     ],
+     "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa9b25 has control flow leak (0.267s)",
-      "[checkct:result] Program status is : insecure (15.792)",
+      "[checkct:result] Instruction 0x7ffff7fa9b25 has control flow leak (0.228s)",
+      "[checkct:result] Instruction 0x7ffff7fa9b5d has control flow leak (2.682s)",
+      "[checkct:result] Program status is : insecure (7.754)",
       "[checkct:info] 3 visited paths covering 111 instructions",
-      "[checkct:info] 108 / 110 control flow checks pass",
+      "[checkct:info] 107 / 109 control flow checks pass",
       "[checkct:info] 354 / 354 memory access checks pass",
-      "[checkct:info] 0 / 0 division checks pass",
-      "[checkct:warning] Exploration is incomplete:"
+      "[checkct:info] 0 / 0 division checks pass"
      ],
      "findings": [
       {
        "leak_class": "control-flow",
        "function": "prime_field_25519_mul_not_constant_time",
        "file": "/repo/src/prime_field/prime_field.c",
-       "line": 644,
+       "line": 655,
        "status": "expected",
        "message": "Instruction 0x7ffff7fa9b25 has control flow leak"
       }
@@ -1668,10 +1666,10 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.250)",
-      "[checkct:info] 1 visited path covering 108 instructions",
+      "[checkct:result] Program status is : secure (0.396)",
+      "[checkct:info] 1 visited path covering 111 instructions",
       "[checkct:info] 29 / 29 control flow checks pass",
-      "[checkct:info] 136 / 136 memory access checks pass",
+      "[checkct:info] 138 / 138 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass"
      ],
      "findings": []
@@ -1701,26 +1699,16 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_is_less_than_not_constant_time (prime_field.c:479)",
-      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_is_less_than_not_constant_time (prime_field.c:481)"
+      "    at prime_field_is_less_than_not_constant_time (prime_field.c:490)"
      ],
      "findings": [
       {
        "leak_class": "control-flow",
        "function": "prime_field_is_less_than_not_constant_time",
        "file": "repo/src/prime_field/prime_field.c",
-       "line": 479,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "prime_field_is_less_than_not_constant_time",
-       "file": "repo/src/prime_field/prime_field.c",
-       "line": 481,
+       "line": 490,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -1732,9 +1720,9 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7faaa58 has control flow leak (0.210s)",
-      "[checkct:result] Instruction 0x7ffff7faaa5c has control flow leak (0.216s)",
-      "[checkct:result] Program status is : insecure (0.545)",
+      "[checkct:result] Instruction 0x7ffff7faaa68 has control flow leak (0.226s)",
+      "[checkct:result] Instruction 0x7ffff7faaa6c has control flow leak (0.231s)",
+      "[checkct:result] Program status is : insecure (0.524)",
       "[checkct:info] 21 visited paths covering 95 instructions",
       "[checkct:info] 202 / 204 control flow checks pass",
       "[checkct:info] 700 / 700 memory access checks pass",
@@ -1745,17 +1733,17 @@
        "leak_class": "control-flow",
        "function": "prime_field_is_less_than_not_constant_time",
        "file": "/repo/src/prime_field/prime_field.c",
-       "line": 479,
+       "line": 490,
        "status": "expected",
-       "message": "Instruction 0x7ffff7faaa58 has control flow leak"
+       "message": "Instruction 0x7ffff7faaa68 has control flow leak"
       },
       {
        "leak_class": "control-flow",
        "function": "prime_field_is_less_than_not_constant_time",
        "file": "/repo/src/prime_field/prime_field.c",
-       "line": 481,
+       "line": 492,
        "status": "expected",
-       "message": "Instruction 0x7ffff7faaa5c has control flow leak"
+       "message": "Instruction 0x7ffff7faaa6c has control flow leak"
       }
      ]
     }
@@ -1794,7 +1782,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (2.202)",
+      "[checkct:result] Program status is : secure (2.144)",
       "[checkct:info] 1 visited path covering 187 instructions",
       "[checkct:info] 50910 / 50910 control flow checks pass",
       "[checkct:info] 156074 / 156074 memory access checks pass",
@@ -1838,10 +1826,10 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (2.784)",
-      "[checkct:info] 1 visited path covering 199 instructions",
+      "[checkct:result] Program status is : secure (2.666)",
+      "[checkct:info] 1 visited path covering 202 instructions",
       "[checkct:info] 51461 / 51461 control flow checks pass",
-      "[checkct:info] 162349 / 162349 memory access checks pass",
+      "[checkct:info] 162605 / 162605 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass"
      ],
      "findings": []
@@ -1874,14 +1862,14 @@
      "capture": [
       "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_25519_pow_not_constant_time (prime_field.c:673)"
+      "    at prime_field_25519_pow_not_constant_time (prime_field.c:684)"
      ],
      "findings": [
       {
        "leak_class": "control-flow",
        "function": "prime_field_25519_pow_not_constant_time",
        "file": "repo/src/prime_field/prime_field.c",
-       "line": 673,
+       "line": 684,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -1889,28 +1877,22 @@
     },
     "binsec": {
      "status": "insecure",
-     "raw_status": "insecure",
+     "raw_status": "unknown",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 251 pending paths (-sse-timeout)"
+      "No 'Program status' line: BINSEC did not finish (log starts with: [checkct:result] Instruction 0x7ffff7faaf00 has control flow leak (0.335s))"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7faaef0 has control flow leak (0.229s)",
-      "[checkct:result] Program status is : insecure (300.171)",
-      "[checkct:info] 37012 visited paths covering 175 instructions",
-      "[checkct:info] 7563200 / 7563201 control flow checks pass",
-      "[checkct:info] 23804998 / 23804998 memory access checks pass",
-      "[checkct:info] 74524 / 74524 division checks pass",
-      "[checkct:warning] Exploration is incomplete:"
+      "[checkct:result] Instruction 0x7ffff7faaf00 has control flow leak (0.335s)"
      ],
      "findings": [
       {
        "leak_class": "control-flow",
        "function": "prime_field_25519_pow_not_constant_time",
        "file": "/repo/src/prime_field/prime_field.c",
-       "line": 673,
+       "line": 684,
        "status": "expected",
-       "message": "Instruction 0x7ffff7faaef0 has control flow leak"
+       "message": "Instruction 0x7ffff7faaf00 has control flow leak"
       }
      ]
     }
@@ -1947,10 +1929,10 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (3.806)",
-     "[checkct:info] 0 visited path covering 439 instructions",
-     "[checkct:info] 93093 / 93093 control flow checks pass",
-     "[checkct:info] 280191 / 280191 memory access checks pass",
+     "[checkct:result] Program status is : unknown (12.357)",
+     "[checkct:info] 0 visited path covering 442 instructions",
+     "[checkct:info] 93051 / 93051 control flow checks pass",
+     "[checkct:info] 280231 / 280231 memory access checks pass",
      "[checkct:info] 0 / 0 division checks pass",
      "[checkct:warning] Exploration is incomplete:",
      "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
@@ -1982,14 +1964,14 @@
      "capture": [
       "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at prime_field_conditional_swap_not_constant_time (prime_field.c:498)"
+      "    at prime_field_conditional_swap_not_constant_time (prime_field.c:509)"
      ],
      "findings": [
       {
        "leak_class": "control-flow",
        "function": "prime_field_conditional_swap_not_constant_time",
        "file": "repo/src/prime_field/prime_field.c",
-       "line": 498,
+       "line": 509,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -1997,29 +1979,20 @@
     },
     "binsec": {
      "status": "insecure",
-     "raw_status": "insecure",
+     "raw_status": "unknown",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 84 pending paths (-sse-timeout)",
-      "Exploration incomplete: 11400 paths have reached the maximal depth and have been cut (-sse-depth)"
+      "No 'Program status' line: BINSEC did not finish (log starts with: [checkct:result] Instruction 0x7ffff7fa9ba6 has control flow leak (0.335s) | [sse:warning] Cut path 90 (max depth) @ 0x7ffff7fa9ac7 | [sse:warning] Cut path 89 (max depth) @ 0x7ffff7fa9ad4)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa9ba6 has control flow leak (0.276s)",
-      "              - 11400 paths have reached the maximal depth and have been cut (-sse-depth)",
-      "[checkct:result] Program status is : insecure (300.119)",
-      "[checkct:info] 0 visited path covering 412 instructions",
-      "[checkct:info] 13366258 / 13366259 control flow checks pass",
-      "[checkct:info] 42301622 / 42301622 memory access checks pass",
-      "[checkct:info] 0 / 0 division checks pass",
-      "[checkct:warning] Exploration is incomplete:",
-      "                  - 11400 paths have reached the maximal depth and have been cut (-sse-depth)"
+      "[checkct:result] Instruction 0x7ffff7fa9ba6 has control flow leak (0.335s)"
      ],
      "findings": [
       {
        "leak_class": "control-flow",
        "function": "prime_field_conditional_swap_not_constant_time",
        "file": "/repo/src/prime_field/prime_field.c",
-       "line": 498,
+       "line": 509,
        "status": "expected",
        "message": "Instruction 0x7ffff7fa9ba6 has control flow leak"
       }

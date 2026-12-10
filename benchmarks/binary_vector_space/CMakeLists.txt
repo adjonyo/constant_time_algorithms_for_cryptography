@@ -4,37 +4,15 @@ message("Running CMAKE in directory: " ${RELATIVE_CURRENT_DIRECTORY})
 cmake_minimum_required(${MINIMUM_VERSION})
 project(${PROJECT_NAME})
 
-# ADD .c AND .h FILES
-# -------------------
-
-file(GLOB SOURCE_LIST *.c)
-message( STATUS "Adding the following .c files to the source list: ")
-FOREACH(FILE ${SOURCE_LIST})
-    message("    " ${FILE} )
-ENDFOREACH()
-
+# the benchmarks call the library through the wrappers of the constant-time tests
+file(GLOB SOURCE_LIST *.c ${CMAKE_SOURCE_DIR}/ct_tests/wrappers/ctw_${RELATIVE_CURRENT_DIRECTORY}.c)
 file(GLOB HEADER_LIST *.h)
-message( STATUS "Adding the following .h files to the header list: ")
-FOREACH(FILE ${HEADER_LIST})
-    message("    " ${FILE} )
-ENDFOREACH()
-
-set(SRC ${SOURCE_LIST})
-set(HDR ${HEADER_LIST})
-
-# INCLUDE DIRECTORIES
-# -------------------
 
 include_directories(${CMAKE_SOURCE_DIR})
+include_directories(${CMAKE_SOURCE_DIR}/ct_tests/wrappers)
+include_directories(${CMAKE_SOURCE_DIR}/benchmarks/common)
 
-# SET ERRORS
-# ----------
+add_library(benchmark_${RELATIVE_CURRENT_DIRECTORY} ${SOURCE_LIST})
+target_link_libraries(benchmark_${RELATIVE_CURRENT_DIRECTORY} benchmark_common)
 
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Werror")
-
-# ADD LIBRARY AND INSTALL
-# -----------------------
-
-add_library(benchmark_${RELATIVE_CURRENT_DIRECTORY} ${SRC})
-
-install(FILES ${HDR} DESTINATION include/${RELATIVE_CURRENT_DIRECTORY})
+install(FILES ${HEADER_LIST} DESTINATION include/${RELATIVE_CURRENT_DIRECTORY})

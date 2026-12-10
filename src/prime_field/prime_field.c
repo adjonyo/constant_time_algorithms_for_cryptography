@@ -39,9 +39,20 @@ uint32_t prime_field_sub_words(prime_field_element_t *c, const prime_field_eleme
     return borrow;
 }
 
+
+// A compiler which sees that a mask is all zeros or all ones may turn the masked operations which use it back
+// into a branch on the secret bit (Apple Clang 21 does it at -O3 for the conditional copy which ends the
+// subtraction modulo p). Reading a volatile variable, always zero, hides the value of the bit from the compiler.
+static volatile uint32_t prime_field_optimization_blocker = 0;
+
+// 0xFFFFFFFF if bit != 0, 0 otherwise
+static uint32_t prime_field_mask(uint32_t bit) {
+    uint32_t is_non_zero = (bit | (0u - bit)) >> 31u;
+    return 0u - (is_non_zero ^ prime_field_optimization_blocker);
+}
 // if bit != 0 then b = a
 uint8_t prime_field_conditional_copy(prime_field_element_t *b, const prime_field_element_t *a, uint32_t bit) {
-    uint32_t mask = 0u - ((bit | (0u - bit)) >> 31u);
+    uint32_t mask = prime_field_mask(bit);
 
     for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i)
         b->value[i] ^= mask & (a->value[i] ^ b->value[i]);
@@ -50,7 +61,7 @@ uint8_t prime_field_conditional_copy(prime_field_element_t *b, const prime_field
 
 // if bit != 0 then (a, b) = (b, a)
 uint8_t prime_field_conditional_swap(prime_field_element_t *a, prime_field_element_t *b, uint32_t bit) {
-    uint32_t mask = 0u - ((bit | (0u - bit)) >> 31u);
+    uint32_t mask = prime_field_mask(bit);
     uint32_t tmp;
 
     for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i) {

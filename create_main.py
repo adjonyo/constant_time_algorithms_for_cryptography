@@ -15,7 +15,8 @@ src_folders = os.listdir('./src')
 tests_folders = os.listdir('./tests')
 # tests_folders.remove('testall') # Removing testall folder from the tests_folder list.
 examples_folders = os.listdir('./examples')
-benchmarks_folders = os.listdir('./benchmarks')
+# only the folders which contain benchmarks (benchmarks/ also holds the harness, scripts and results)
+benchmarks_folders = sorted(d for d in os.listdir('./benchmarks') if glob.glob('benchmarks/' + d + '/benchmark_*.h'))
 
 
 
@@ -76,7 +77,7 @@ for folder in examples_folders:
     f.write('               "    example-' + folder + ' -> To print examples for the module: ' + folder + '.\\n"\n')
 #benchmarks
 f.write('               "    benchmark-all -> To run all benchmarks.\\n"\n')
-for folder in examples_folders:
+for folder in benchmarks_folders:
     f.write('               "    benchmark-' + folder + ' -> To print benchmarks for the module: ' + folder + '.\\n"\n')
 f.write('               , argv[0]);\n')
 f.write('        printf("\\n");\n')

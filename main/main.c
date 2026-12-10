@@ -2,33 +2,47 @@
 #include <string.h>
 #include "../tests/prime_field/test_prime_field.h"
 #include "../examples/prime_field/example_prime_field.h"
+#include "../benchmarks/prime_field/benchmark_prime_field_functions.h"
 #include "../tests/slhdsa/test_slhdsa.h"
 #include "../examples/slhdsa/example_slhdsa.h"
+#include "../benchmarks/slhdsa/benchmark_slhdsa_functions.h"
 #include "../tests/sha3/test_sha3.h"
 #include "../examples/sha3/example_sha3.h"
+#include "../benchmarks/sha3/benchmark_sha3_functions.h"
 #include "../tests/bike/test_bike.h"
 #include "../examples/bike/example_bike.h"
+#include "../benchmarks/bike/benchmark_bike_functions.h"
 #include "../tests/polynomial_ring/test_polynomial_ring.h"
 #include "../examples/polynomial_ring/example_polynomial_ring.h"
+#include "../benchmarks/polynomial_ring/benchmark_polynomial_ring_functions.h"
 #include "../tests/utils/test_utils.h"
 #include "../examples/utils/example_utils.h"
+#include "../benchmarks/utils/benchmark_utils_functions.h"
 #include "../tests/fndsa/test_fndsa.h"
 #include "../examples/fndsa/example_fndsa.h"
+#include "../benchmarks/fndsa/benchmark_fndsa_functions.h"
 #include "../tests/lattice/test_lattice.h"
 #include "../examples/lattice/example_lattice.h"
+#include "../benchmarks/lattice/benchmark_lattice_functions.h"
 #include "../tests/mlkem/test_mlkem.h"
 #include "../examples/mlkem/example_mlkem.h"
+#include "../benchmarks/mlkem/benchmark_mlkem_functions.h"
 #include "../tests/hqc/test_hqc.h"
 #include "../examples/hqc/example_hqc.h"
+#include "../benchmarks/hqc/benchmark_hqc_functions.h"
 #include "../tests/mldsa/test_mldsa.h"
 #include "../examples/mldsa/example_mldsa.h"
+#include "../benchmarks/mldsa/benchmark_mldsa_functions.h"
 #include "../tests/classic_mceliece/test_classic_mceliece.h"
 #include "../examples/classic_mceliece/example_classic_mceliece.h"
+#include "../benchmarks/classic_mceliece/benchmark_classic_mceliece_functions.h"
 #include "../tests/binary_field/test_binary_field.h"
 #include "../examples/binary_field/example_binary_field.h"
+#include "../benchmarks/binary_field/benchmark_binary_field_functions.h"
 #include "../benchmarks/binary_field/benchmark_binary_field.h"
 #include "../tests/binary_vector_space/test_binary_vector_space.h"
 #include "../examples/binary_vector_space/example_binary_vector_space.h"
+#include "../benchmarks/binary_vector_space/benchmark_binary_vector_space_functions.h"
 #include "../benchmarks/binary_vector_space/benchmark_binary_vector_space.h"
 
 static void print_test_result(int result) {
@@ -95,20 +109,20 @@ int main(int argc, char **argv) {
                "    example-binary_field -> To print examples for the module: binary_field.\n"
                "    example-binary_vector_space -> To print examples for the module: binary_vector_space.\n"
                "    benchmark-all -> To run all benchmarks.\n"
-               "    benchmark-prime_field -> To print benchmarks for the module: prime_field.\n"
-               "    benchmark-slhdsa -> To print benchmarks for the module: slhdsa.\n"
-               "    benchmark-sha3 -> To print benchmarks for the module: sha3.\n"
                "    benchmark-bike -> To print benchmarks for the module: bike.\n"
-               "    benchmark-polynomial_ring -> To print benchmarks for the module: polynomial_ring.\n"
-               "    benchmark-utils -> To print benchmarks for the module: utils.\n"
-               "    benchmark-fndsa -> To print benchmarks for the module: fndsa.\n"
-               "    benchmark-lattice -> To print benchmarks for the module: lattice.\n"
-               "    benchmark-mlkem -> To print benchmarks for the module: mlkem.\n"
-               "    benchmark-hqc -> To print benchmarks for the module: hqc.\n"
-               "    benchmark-mldsa -> To print benchmarks for the module: mldsa.\n"
-               "    benchmark-classic_mceliece -> To print benchmarks for the module: classic_mceliece.\n"
                "    benchmark-binary_field -> To print benchmarks for the module: binary_field.\n"
                "    benchmark-binary_vector_space -> To print benchmarks for the module: binary_vector_space.\n"
+               "    benchmark-classic_mceliece -> To print benchmarks for the module: classic_mceliece.\n"
+               "    benchmark-fndsa -> To print benchmarks for the module: fndsa.\n"
+               "    benchmark-hqc -> To print benchmarks for the module: hqc.\n"
+               "    benchmark-lattice -> To print benchmarks for the module: lattice.\n"
+               "    benchmark-mldsa -> To print benchmarks for the module: mldsa.\n"
+               "    benchmark-mlkem -> To print benchmarks for the module: mlkem.\n"
+               "    benchmark-polynomial_ring -> To print benchmarks for the module: polynomial_ring.\n"
+               "    benchmark-prime_field -> To print benchmarks for the module: prime_field.\n"
+               "    benchmark-sha3 -> To print benchmarks for the module: sha3.\n"
+               "    benchmark-slhdsa -> To print benchmarks for the module: slhdsa.\n"
+               "    benchmark-utils -> To print benchmarks for the module: utils.\n"
                , argv[0]);
         printf("\n");
     }
@@ -2218,8 +2232,27 @@ int main(int argc, char **argv) {
 
     }
 
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-bike") == 0)) {
+        printf("\nEXECUTING ALL bike BENCHMARKS: \n");
+
+        printf("\n===== benchmark_bike_functions.h Benchmarks ===== \n\n");
+
+        printf("\nExecuting benchmark_bike_functions... ");
+        result = (int16_t) benchmark_bike_functions();
+        total_failed += result;
+        print_benchmark_result(result);
+
+    }
+
     if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-binary_field") == 0)) {
         printf("\nEXECUTING ALL binary_field BENCHMARKS: \n");
+
+        printf("\n===== benchmark_binary_field_functions.h Benchmarks ===== \n\n");
+
+        printf("\nExecuting benchmark_binary_field_functions... ");
+        result = (int16_t) benchmark_binary_field_functions();
+        total_failed += result;
+        print_benchmark_result(result);
 
         printf("\n===== benchmark_binary_field.h Benchmarks ===== \n\n");
 
@@ -2438,7 +2471,146 @@ int main(int argc, char **argv) {
     if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-binary_vector_space") == 0)) {
         printf("\nEXECUTING ALL binary_vector_space BENCHMARKS: \n");
 
+        printf("\n===== benchmark_binary_vector_space_functions.h Benchmarks ===== \n\n");
+
+        printf("\nExecuting benchmark_binary_vector_space_functions... ");
+        result = (int16_t) benchmark_binary_vector_space_functions();
+        total_failed += result;
+        print_benchmark_result(result);
+
         printf("\n===== benchmark_binary_vector_space.h Benchmarks ===== \n\n");
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-classic_mceliece") == 0)) {
+        printf("\nEXECUTING ALL classic_mceliece BENCHMARKS: \n");
+
+        printf("\n===== benchmark_classic_mceliece_functions.h Benchmarks ===== \n\n");
+
+        printf("\nExecuting benchmark_classic_mceliece_functions... ");
+        result = (int16_t) benchmark_classic_mceliece_functions();
+        total_failed += result;
+        print_benchmark_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-fndsa") == 0)) {
+        printf("\nEXECUTING ALL fndsa BENCHMARKS: \n");
+
+        printf("\n===== benchmark_fndsa_functions.h Benchmarks ===== \n\n");
+
+        printf("\nExecuting benchmark_fndsa_functions... ");
+        result = (int16_t) benchmark_fndsa_functions();
+        total_failed += result;
+        print_benchmark_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-hqc") == 0)) {
+        printf("\nEXECUTING ALL hqc BENCHMARKS: \n");
+
+        printf("\n===== benchmark_hqc_functions.h Benchmarks ===== \n\n");
+
+        printf("\nExecuting benchmark_hqc_functions... ");
+        result = (int16_t) benchmark_hqc_functions();
+        total_failed += result;
+        print_benchmark_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-lattice") == 0)) {
+        printf("\nEXECUTING ALL lattice BENCHMARKS: \n");
+
+        printf("\n===== benchmark_lattice_functions.h Benchmarks ===== \n\n");
+
+        printf("\nExecuting benchmark_lattice_functions... ");
+        result = (int16_t) benchmark_lattice_functions();
+        total_failed += result;
+        print_benchmark_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-mldsa") == 0)) {
+        printf("\nEXECUTING ALL mldsa BENCHMARKS: \n");
+
+        printf("\n===== benchmark_mldsa_functions.h Benchmarks ===== \n\n");
+
+        printf("\nExecuting benchmark_mldsa_functions... ");
+        result = (int16_t) benchmark_mldsa_functions();
+        total_failed += result;
+        print_benchmark_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-mlkem") == 0)) {
+        printf("\nEXECUTING ALL mlkem BENCHMARKS: \n");
+
+        printf("\n===== benchmark_mlkem_functions.h Benchmarks ===== \n\n");
+
+        printf("\nExecuting benchmark_mlkem_functions... ");
+        result = (int16_t) benchmark_mlkem_functions();
+        total_failed += result;
+        print_benchmark_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-polynomial_ring") == 0)) {
+        printf("\nEXECUTING ALL polynomial_ring BENCHMARKS: \n");
+
+        printf("\n===== benchmark_polynomial_ring_functions.h Benchmarks ===== \n\n");
+
+        printf("\nExecuting benchmark_polynomial_ring_functions... ");
+        result = (int16_t) benchmark_polynomial_ring_functions();
+        total_failed += result;
+        print_benchmark_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-prime_field") == 0)) {
+        printf("\nEXECUTING ALL prime_field BENCHMARKS: \n");
+
+        printf("\n===== benchmark_prime_field_functions.h Benchmarks ===== \n\n");
+
+        printf("\nExecuting benchmark_prime_field_functions... ");
+        result = (int16_t) benchmark_prime_field_functions();
+        total_failed += result;
+        print_benchmark_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-sha3") == 0)) {
+        printf("\nEXECUTING ALL sha3 BENCHMARKS: \n");
+
+        printf("\n===== benchmark_sha3_functions.h Benchmarks ===== \n\n");
+
+        printf("\nExecuting benchmark_sha3_functions... ");
+        result = (int16_t) benchmark_sha3_functions();
+        total_failed += result;
+        print_benchmark_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-slhdsa") == 0)) {
+        printf("\nEXECUTING ALL slhdsa BENCHMARKS: \n");
+
+        printf("\n===== benchmark_slhdsa_functions.h Benchmarks ===== \n\n");
+
+        printf("\nExecuting benchmark_slhdsa_functions... ");
+        result = (int16_t) benchmark_slhdsa_functions();
+        total_failed += result;
+        print_benchmark_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-utils") == 0)) {
+        printf("\nEXECUTING ALL utils BENCHMARKS: \n");
+
+        printf("\n===== benchmark_utils_functions.h Benchmarks ===== \n\n");
+
+        printf("\nExecuting benchmark_utils_functions... ");
+        result = (int16_t) benchmark_utils_functions();
+        total_failed += result;
+        print_benchmark_result(result);
 
     }
 
