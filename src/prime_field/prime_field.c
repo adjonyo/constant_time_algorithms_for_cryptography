@@ -1095,3 +1095,81 @@ uint8_t prime_field_25519_divsteps_inv_not_constant_time(prime_field_element_t *
     prime_field_25519_reduce_not_constant_time(&reduced, a);
     return prime_field_divsteps_inv_not_constant_time(c, &reduced, &prime_field_25519_modulus);
 }
+
+// Conditional move and swap hardened against power analysis
+// (D. Santos and M. Scott, "Side-channel safe conditional moves and swaps", ePrint 2025/935)
+//
+// The masked conditional move b ^= mask & (a ^ b) is constant time, but it turns the secret bit into a word of
+// 32 zeros or 32 ones, and when the bit is 0 it writes back to memory the value which was already there.
+// The power consumed by a register or a memory cell depends on the number of its bits which change:
+// both facts can be seen in a single power or electromagnetic trace.
+// Here the move is computed arithmetically, b = (1 - bit) b + bit a, with a blinding value r added to the two
+// multipliers and removed afterwards:
+//     b = ((1 - bit) + r) b + (bit + r) a - r (a + b)        (modulo 2^32, word by word).
+// - The secret bit only changes the lowest bit of the two multipliers: r is even, so there is no carry.
+// - The value is written in two steps through a volatile pointer: the compiler has to perform both writes, the
+//   first one never writes back the old value, and the blinding cannot be simplified away.
+// - (1 - bit) + r is computed as (~bit) & (r + 1), which the compiler cannot recognise as a selection.
+// - r changes at each call (a counter, not a random number: no generator is needed). The counter is shared
+//   between threads without protection: a race changes r, which does not change the result.
+// - The functions must not be inlined, so that the compiler does not learn that bit is 0 or 1.
+// The result is the same as the one of prime_field_conditional_copy. What these functions add is not
+// measured by the constant-time tests of this library, which see timing only: see the paper for the power traces.
+#define PRIME_FIELD_BLINDING_INCREMENT 0x5aa5a55au
+
+__attribute__((noinline))
+uint8_t prime_field_conditional_copy_blinded(prime_field_element_t *b, const prime_field_element_t *a, uint32_t bit) {
+    static uint32_t counter = 0;
+    volatile uint32_t *destination = b->value;
+    uint32_t r, c0, c1, s, t, aux;
+
+    // one bit: 1 if bit != 0
+    bit = (bit | (0u - bit)) >> 31u;
+    counter += PRIME_FIELD_BLINDING_INCREMENT;
+    r = counter;
+    c0 = (~bit) & (r + 1u);
+    c1 = bit + r;
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i) {
+        t = destination[i];
+        s = a->value[i];
+        destination[i] = aux = c0 * t + c1 * s;
+        destination[i] = aux - r * (t + s);
+    }
+    return SUCCESS;
+}
+
+__attribute__((noinline))
+uint8_t prime_field_conditional_swap_blinded(prime_field_element_t *a, prime_field_element_t *b, uint32_t bit) {
+    static uint32_t counter = 0;
+    volatile uint32_t *first = a->value, *second = b->value;
+    uint32_t r, c0, c1, s, t, v, aux;
+
+    bit = (bit | (0u - bit)) >> 31u;
+    counter += PRIME_FIELD_BLINDING_INCREMENT;
+    r = counter;
+    c0 = (~bit) & (r + 1u);
+    c1 = bit + r;
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i) {
+        t = first[i];
+        s = second[i];
+        v = r * (t + s);
+        first[i] = aux = c0 * t + c1 * s;
+        first[i] = aux - v;
+        second[i] = aux = c0 * s + c1 * t;
+        second[i] = aux - v;
+    }
+    return SUCCESS;
+}
+
+// The X25519 function, with the blinded conditional swap in the Montgomery ladder
+uint8_t prime_field_x25519_blinded(uint8_t output[PRIME_FIELD_ELEMENT_BYTE_SIZE],
+                                   const uint8_t scalar[PRIME_FIELD_ELEMENT_BYTE_SIZE],
+                                   const uint8_t u_coordinate[PRIME_FIELD_ELEMENT_BYTE_SIZE]) {
+    const prime_field_ladder_operations_t field = {
+            prime_field_25519_add, prime_field_25519_sub, prime_field_25519_mul,
+            prime_field_25519_reduce, prime_field_conditional_swap_blinded
+    };
+
+    prime_field_x25519_ladder(output, scalar, u_coordinate, &field);
+    return SUCCESS;
+}

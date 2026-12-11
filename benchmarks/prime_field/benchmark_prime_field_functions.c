@@ -718,6 +718,55 @@ static void bench_prime_field_46(void) {
         bench_not_applicable("prime_field", "prime_field_x25519_not_constant_time", "leak", "random");
 }
 
+// prime_field_conditional_copy_blinded
+static void bench_prime_field_47(void) {
+    static uint32_t a[8] = {0};
+    static uint32_t b[8] = {0};
+    static uint32_t bit;
+    bench_fill(&bit, (uint32_t) sizeof(bit));
+    BENCH("prime_field", "prime_field_conditional_copy_blinded", "ct", "test", (void) ctw_prime_field_conditional_copy_blinded(a, b, bit));
+    uint8_t usable = 0;
+    bench_fill(a, (uint32_t) sizeof(a));
+    bench_fill(b, (uint32_t) sizeof(b));
+    BENCH_PROBE(usable, (void) ctw_prime_field_conditional_copy_blinded(a, b, bit));
+    if (usable)
+        BENCH("prime_field", "prime_field_conditional_copy_blinded", "ct", "random", (void) ctw_prime_field_conditional_copy_blinded(a, b, bit));
+    else
+        bench_not_applicable("prime_field", "prime_field_conditional_copy_blinded", "ct", "random");
+}
+
+// prime_field_conditional_swap_blinded
+static void bench_prime_field_48(void) {
+    static uint32_t a[8] = {0};
+    static uint32_t b[8] = {0};
+    static uint32_t bit;
+    bench_fill(&bit, (uint32_t) sizeof(bit));
+    BENCH("prime_field", "prime_field_conditional_swap_blinded", "ct", "test", (void) ctw_prime_field_conditional_swap_blinded(a, b, bit));
+    uint8_t usable = 0;
+    bench_fill(a, (uint32_t) sizeof(a));
+    bench_fill(b, (uint32_t) sizeof(b));
+    BENCH_PROBE(usable, (void) ctw_prime_field_conditional_swap_blinded(a, b, bit));
+    if (usable)
+        BENCH("prime_field", "prime_field_conditional_swap_blinded", "ct", "random", (void) ctw_prime_field_conditional_swap_blinded(a, b, bit));
+    else
+        bench_not_applicable("prime_field", "prime_field_conditional_swap_blinded", "ct", "random");
+}
+
+// prime_field_x25519_blinded
+static void bench_prime_field_49(void) {
+    static uint8_t output[32] = {0};
+    static uint8_t scalar[32] = {0};
+    static uint8_t point[32] = {9};
+    BENCH("prime_field", "prime_field_x25519_blinded", "ct", "test", (void) prime_field_x25519_blinded(output, scalar, point));
+    uint8_t usable = 0;
+    bench_fill(scalar, (uint32_t) sizeof(scalar));
+    BENCH_PROBE(usable, (void) prime_field_x25519_blinded(output, scalar, point));
+    if (usable)
+        BENCH("prime_field", "prime_field_x25519_blinded", "ct", "random", (void) prime_field_x25519_blinded(output, scalar, point));
+    else
+        bench_not_applicable("prime_field", "prime_field_x25519_blinded", "ct", "random");
+}
+
 static void bench_prime_field_all(void) {
     bench_prime_field_0();
     bench_prime_field_1();
@@ -766,11 +815,14 @@ static void bench_prime_field_all(void) {
     bench_prime_field_44();
     bench_prime_field_45();
     bench_prime_field_46();
+    bench_prime_field_47();
+    bench_prime_field_48();
+    bench_prime_field_49();
 }
 
 int8_t benchmark_prime_field_functions() {
     bench_environment();
-    printf("\n# module prime_field: 47 implementations\n");
+    printf("\n# module prime_field: 50 implementations\n");
     bench_run_aligned(bench_prime_field_all);
     return 0;
 }

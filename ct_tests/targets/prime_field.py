@@ -60,6 +60,12 @@ TARGETS = (
               ['uint8_t output[32] = {0}', 'uint8_t scalar[32] = {0}', 'uint8_t point[32] = {9}'], ['scalar'],
               includes=['src/prime_field/prime_field.h'], classes=BRANCH,
               reason='the swap is a branch on a bit of the scalar; variable-time field operations')]
+    # conditional move and swap with arithmetic blinding
+    + [t('prime_field_conditional_copy_blinded', 'ct', 'a, b, bit', [A, B, 'uint32_t bit'], ['a', 'b', 'bit'], note='Hardened against power analysis (Santos and Scott, ePrint 2025/935): Timecop and Binsec test the timing only.'),
+       t('prime_field_conditional_swap_blinded', 'ct', 'a, b, bit', [A, B, 'uint32_t bit'], ['a', 'b', 'bit'], note='Hardened against power analysis (Santos and Scott, ePrint 2025/935): Timecop and Binsec test the timing only.'),
+       target('prime_field_x25519_blinded', 'ct', 'prime_field_x25519_blinded(output, scalar, point);',
+              ['uint8_t output[32] = {0}', 'uint8_t scalar[32] = {0}', 'uint8_t point[32] = {9}'], ['scalar'],
+              includes=['src/prime_field/prime_field.h'], tools=('timecop',), note=DEPTH)]
 )
 
 NOT_TESTED = {

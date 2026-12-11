@@ -14,8 +14,10 @@ version. The method follows the two sessions of the *Performance measurement wor
 | `binary_field/benchmark_binary_field.{c,h}` | the older benchmarks of the binary field (they use `clock()` and none of the precautions below) |
 | `report.py` | turns the CSV of a run into a Markdown report |
 | `setup_linux_machine.sh` | checks or applies the configuration of a Linux machine for measurements |
-| `results/` | the results of the runs which have been kept |
-| `workshop_material/` | the transcripts of the workshop and the notes written from them |
+| `BENCHMARK_MACHINE.md` | the reference machine, its configuration and the exact procedure of a run |
+| `results/` | the results of the runs which have been kept: `linux_i9-10900T_gcc13.*` is the reference run (CPU cycles, isolated core), `macos_*` an earlier wall-clock run on a laptop |
+| `make_book_tables.py` | generates the tables of the chapter "The cost of constant time" of the book from the reference run |
+| `workshop_material/` | the notes written from the two sessions of the workshop (the installer `install-bench.sh` and the other material of the speaker are internal and are not distributed in this repository) |
 
 ## Running
 
@@ -32,7 +34,19 @@ BENCH_CSV=run.csv ./main/ct-alg-executable benchmark-all > run.log
 python3 ../benchmarks/report.py run.csv > RESULTS.md
 ```
 
-On a Linux machine dedicated to the measurement:
+On the Linux machine dedicated to the measurements, the configuration is installed once with the script of the
+workshop, `install-bench.sh` (internal, not distributed in this repository; `BENCHMARK_MACHINE.md` lists everything it sets: kernel parameters which isolate cores from the scheduler, from the
+timer tick and from the interrupts, and a boot-time script: turbo off, fixed frequency, ASLR off, access to the
+PMU). Hyper-threading is disabled in the firmware setup. The benchmarks are then pinned to an isolated core:
+
+```bash
+sudo ./install-bench.sh --system 0-2 --isolated 3-7 --dry-run   # look first
+sudo ./install-bench.sh --system 0-2 --isolated 3-7 && sudo reboot
+BENCH_CPU=3 ./main/ct-alg-executable benchmark-all                       # on an isolated performance core
+```
+
+On another Linux machine, without changing its boot configuration, the settings which can be changed at run time
+are applied until the next reboot with:
 
 ```bash
 ./benchmarks/setup_linux_machine.sh check 3          # what is the configuration?
@@ -84,8 +98,9 @@ different ratios.
 
 ## Limits
 
-- **macOS**: the PMU is not accessible from user code, the core cannot be chosen, and turbo and the frequency
-  policy cannot be controlled. Only the wall-clock time is reported there, and the numbers are good for
+- **macOS**: the PMU is not accessible from user code without private interfaces and root, the core cannot be
+  chosen (the harness only sets the quality-of-service class which favours the performance cores), and turbo and
+  the frequency policy cannot be controlled. Only the wall-clock time is reported there, and the numbers are good for
   comparing implementations measured in the same run, not as absolute values.
 - **The PMU path has only been tested for compilation**: the Linux environment available when the harness was
   written (a container in a virtual machine) gives no access to the PMU. It has to be checked on a real Linux

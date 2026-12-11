@@ -31,5 +31,7 @@ int8_t test_prime_field_gcd();
 int8_t test_prime_field_divsteps_inv();
 int8_t test_prime_field_divsteps_inv_small_modulus();
 int8_t test_prime_field_divsteps_pair();
+int8_t test_prime_field_conditional_copy_swap_blinded();
+int8_t test_prime_field_x25519_blinded();
 
 #endif //CT_ALGO_TEST_PRIME_FIELD_H

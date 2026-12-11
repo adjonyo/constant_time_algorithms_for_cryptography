@@ -22,6 +22,7 @@ ML-DSA~\cite{fips204}, derived from CRYSTALS-Dilithium~\cite{ducas2018dilithium}
 and SLH-DSA~\cite{fips205}, derived from SPHINCS+.
 A fourth one, FN-DSA, derived from Falcon, is in preparation at the time of writing,
 and in March 2025 NIST selected the code-based mechanism HQC as a second key encapsulation mechanism.
+NIST also runs a separate call for additional signature schemes, in which SQIsign, based on isogenies of elliptic curves, is a candidate.
 \autoref{tab:pqc_algorithms} lists the algorithms discussed in this part of the book.
 
 \begin{table}[h]
@@ -35,6 +36,7 @@ and in March 2025 NIST selected the code-based mechanism HQC as a second key enc
     ML-DSA & signature & module lattices & FIPS 204 \\
     SLH-DSA & signature & hash functions & FIPS 205 \\
     FN-DSA & signature & NTRU lattices & in preparation \\
+    SQIsign & signature & isogenies & candidate (additional signatures) \\
     HQC & key encapsulation & quasi-cyclic codes & selected in 2025 \\
     BIKE & key encapsulation & quasi-cyclic codes & fourth round candidate \\
     Classic McEliece & key encapsulation & binary Goppa codes & fourth round candidate \\
@@ -46,6 +48,7 @@ and in March 2025 NIST selected the code-based mechanism HQC as a second key enc
 
 
 All of them are implemented in the library, each in its own module, with tests against the official test vectors.
+SQIsign is the exception: the library contains its building blocks, not the scheme.
 \autoref{tab:pqc_modules} lists what is implemented and how it has been validated.
 
 \begin{table}[h]
@@ -59,6 +62,7 @@ All of them are implemented in the library, each in its own module, with tests a
     \texttt{mldsa} & ML-DSA-44, 65, 87 & 345 of NIST: key generation, signature, verification \\
     \texttt{slhdsa} & the six SHAKE parameter sets & 396 of NIST: key generation, signature, verification \\
     \texttt{fndsa} & Falcon-512 (round 3) & verification of 100 signatures; one complete signature trace; the sampler \\
+    \texttt{sqisign} & building blocks of SQIsign 3.0, level 1: fields, curves, isogenies of dimension 1 & none (the scheme is not implemented): values of an independent implementation with big integers \\
     \texttt{hqc} & HQC level 1 (version 5.1) & 100 of the reference package: key generation, encapsulation, decapsulation \\
     \texttt{bike} & BIKE level 1 & 100 of the additional implementation: key generation, encapsulation, decapsulation \\
     \texttt{classic\_mceliece} & mceliece348864 & 10 of the submission: key generation, encapsulation, decapsulation \\
@@ -872,11 +876,14 @@ see \autoref{sec:toolchain_results}, and \autoref{sec:evidence} for the output o
 \label{sec:pqc_signatures}
 
 {\itshape
-This chapter covers the three post-quantum signature schemes: ML-DSA, FN-DSA and SLH-DSA.
+This chapter covers the three post-quantum signature schemes: ML-DSA, FN-DSA and SLH-DSA,
+and ends with a candidate of a different kind, SQIsign.
 The first one raises a new question, since its signing algorithm has a number of iterations
 which is variable by design.
 The second one is the hardest to implement in constant time, because it uses floating-point arithmetic and Gaussian sampling.
 The third one is the easiest: it is made of hash functions only.
+SQIsign, based on isogenies, has the smallest keys and signatures, and a signing procedure which nobody knows yet how to make constant time:
+the library implements its lower layers only.
 }
 
 \myminitoc
@@ -1807,6 +1814,1078 @@ mostly for the parameter set SLH-DSA-SHAKE-128f, whose signatures are the fastes
 Signing is slow: about half a second for this parameter set with the unoptimised hash function of the library.
 
 
+\section{SQIsign}
+\label{sec:sqisign}
+
+SQIsign~\cite{defeo2020sqisign,sqisign2026spec} is the only signature scheme of this chapter which is not built on lattices or on hash functions:
+its security relies on the difficulty of finding an isogeny between two supersingular elliptic curves,
+or equivalently of computing the endomorphism ring of such a curve.
+It is a candidate of the NIST call for additional signature schemes;
+the version described here is the version 3.0 of its specification, dated 1 September 2026,
+which its authors published as the third-round version of the submission.
+
+Its interest is the size.
+At NIST security level 1, a public key has 83 bytes and a signature 200 bytes:
+the sum is the smallest of all the post-quantum signature schemes, several times smaller than the one of FN-DSA.
+The price is a signing procedure which is slow, and which the specification itself calls intricate:
+it works with quaternion algebras, lattices, elliptic curves and isogenies of abelian surfaces at the same time.
+The specification states that the implementations which are submitted \emph{do not run in constant time}, but only some restricted portions of them.
+It is the right scheme to end this chapter with:
+it shows where the rules of this book are applied without difficulty, and where they are still a research problem.
+
+\subsection{The scheme in one page}
+\label{sec:sqisign_scheme}
+
+The prime is $p = c \cdot 2^f - 1$ with a small $c$.
+For level 1, $p = 3 \cdot 2^{324} - 1$, a prime of 326 bits.
+The previous version of the scheme used $5 \cdot 2^{248} - 1$:
+the specification explains that the parameters were increased in reaction to an improvement, found in 2026,
+of the attacks which compute endomorphism rings.
+All the computations on curves are done in $\mathbb{F}_{p^2} = \mathbb{F}_p[i] / (i^2 + 1)$,
+on supersingular Montgomery curves $y^2 = x^3 + A x^2 + x$,
+whose group of points is isomorphic to $(\mathbb{Z} / (p + 1))^2$:
+the points of order $2^{324}$ are all defined over $\mathbb{F}_{p^2}$.
+
+The Deuring correspondence relates two worlds.
+On one side are the supersingular curves and the isogenies between them.
+On the other side are the left ideals of a maximal order $\mathcal{O}_0$ of a quaternion algebra,
+which is the endomorphism ring of the curve $E_0 : y^2 = x^3 + x$.
+An ideal $I$ corresponds to an isogeny from $E_0$, of degree the norm of $I$.
+Whoever knows the ideal can compute with the isogeny, even when its degree is huge;
+whoever only sees the two curves cannot find a path between them.
+
+\begin{itemize}
+	\item \emph{Key generation.} The secret key is a random ideal $I_{sk}$ of large prime norm.
+	      It is translated into the curve $E_{pk}$, the public key, by the algorithm \emph{ideal to isogeny}.
+	      The secret key also contains a matrix $M_{sk}$ which describes the action of the secret isogeny on a basis of the $2^\lambda$-torsion.
+	\item \emph{Signature.} It is a proof of knowledge of the secret isogeny, made non-interactive with a hash function.
+	      The signer draws a second random ideal $I_{com}$ and computes the commitment curve $E_{com}$.
+	      The hash of the message, of the public key and of $E_{com}$ is the challenge:
+	      a scalar which selects an isogeny of degree $2^\lambda$ from $E_{pk}$ to a curve $E_{chl}$.
+	      The response is an isogeny of odd degree from $E_{com}$ to $E_{chl}$.
+	      The signer finds it with quaternions, and represents it by its action on a torsion basis:
+	      the signature is the challenge, one auxiliary curve, a matrix of four integers and two hints.
+	\item \emph{Verification.} The verifier recomputes the challenge isogeny with a chain of isogenies of degree 4,
+	      then an isogeny of dimension 2 between products of curves, in the theta model, which exists only if the response is valid.
+	      Everything is public.
+\end{itemize}
+
+\paragraph{What is secret.}
+The ideal $I_{sk}$ and the matrix $M_{sk}$; the seed of the signature and everything which is derived from it;
+the commitment ideal; and all the quaternions, ideals and lattices computed from them on the way to the response.
+The curves $E_{pk}$, $E_{com}$, $E_{chl}$ and the auxiliary curve are public, or can be recomputed from the signature.
+The secret is therefore not a scalar which multiplies a point, as it is for classical elliptic curves:
+it is mostly a collection of \emph{integers}, some of them of several thousand bits, on which the signer runs
+divisions, gcds, modular square roots, primality tests and lattice reductions.
+
+\subsection{The state of constant time in the reference implementation}
+\label{sec:sqisign_reference}
+
+The specification devotes a section to timing side channels, and the reference implementation is tested
+with Valgrind in the manner of Timecop (\autoref{sec:timecop}): the output of the random generator is marked as secret.
+The test passes with a list of accepted reports, which is itself a precise description of what is not constant time.
+\autoref{tab:sqisign_reference} summarises the two sources.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.27\textwidth}p{0.17\textwidth}p{0.46\textwidth}}
+    \toprule
+    Layer of the reference & Status & What depends on the secrets \\
+    \midrule
+    Fields $\mathbb{F}_p$ and $\mathbb{F}_{p^2}$ & constant time &
+    nothing: Montgomery arithmetic, fixed exponentiations, masked selections. One function, an exponentiation with a public exponent, is variable time by name \\
+    Curves, pairings, isogenies of dimension 1 and 2 & constant time &
+    a few validity bits, which are declared public: a failure never happens for honest inputs \\
+    Lattice reduction (dimension 2 and 4) & constant time by design &
+    new in this version, tested by a dedicated harness; one finding is listed as known \\
+    Fixed-precision integers & variable time &
+    division, comparison, normalisation, Lehmer gcd and modular inversion, sliding-window exponentiation with a table indexed by secret bits, primality test \\
+    Quaternions and ideals & variable time &
+    everything which is built on the integers above \\
+    Ideal to isogeny & variable time &
+    loops whose number of iterations depends on the secret ideal; norm equations solved with primality tests \\
+    Sampling & variable time &
+    rejection loops: random ideals of prime norm, random elements of odd norm \\
+    \bottomrule
+\end{tabular}
+\caption{Constant-time status of the layers of the reference implementation of SQIsign 3.0, according to its specification and to the suppression list of its own constant-time test.}
+\label{tab:sqisign_reference}
+\end{table}
+
+Two remarks put the table in perspective.
+\begin{itemize}
+	\item The progress since the previous version is real.
+	      The integers have a fixed size, with proved bounds, where the previous version used a multi-precision library
+	      whose running time depends on the size of the values, and floating-point numbers have been removed.
+	      A fixed size is a precondition of constant time, not constant time:
+	      the specification says that generic constant-time versions of the integer functions would cost too much at this stage.
+	\item The rejection loops are of the kind met with ML-DSA (\autoref{sec:mldsa_rejection}) only in part.
+	      Sampling a random ideal until its norm is prime rejects \emph{fresh} candidates, and the accept bit can be declared public.
+	      The loops of the ideal-to-isogeny translation run on the secret ideal itself:
+	      the number of iterations is a function of the secret key, and declaring it public would be wrong.
+	      The specification mentions dummy iterations up to a proved bound as a possible, and expensive, way out.
+\end{itemize}
+
+\subsection{What the library implements}
+\label{sec:sqisign_implementation}
+
+The module \texttt{sqisign} is \emph{not} an implementation of the signature scheme.
+It contains the building blocks of the constant-time layers, for the parameters of level 1,
+written from the specification, each with its variable-time counterpart when the natural implementation leaks:
+\begin{itemize}
+	\item the field $\mathbb{F}_p$ for $p = 3 \cdot 2^{324} - 1$: Montgomery arithmetic on eleven words of 32 bits,
+	      canonical encoding on 41 bytes, inversion, Legendre symbol and square root;
+	\item the field $\mathbb{F}_{p^2}$, with the square root and the total order which the specification prescribes,
+	      and the discrete logarithm in the group of $2^e$-th roots of unity;
+	\item Montgomery curves in $x$-only projective coordinates: doubling, differential addition,
+	      the Montgomery ladder, the three-point ladder, the double-scalar multiplication, the $j$-invariant, the tests on points and curves;
+	\item the isogenies of degree 2 and 4, the chain of isogenies of degree 4 with its strategy,
+	      and the choice of the canonical Montgomery coefficient of a curve.
+\end{itemize}
+The quaternions, the lattice reductions, the norm equations, the ideal-to-isogeny translation,
+the pairings, the generation of torsion bases and the isogenies of dimension 2 are not implemented:
+the library can neither sign nor verify.
+(The generation of a torsion basis is a search on a public curve, whose number of attempts is published as the \emph{hint} of the key or of the signature:
+it is variable time on public data.)
+The module depends on \texttt{utils} only.
+The inversion by division steps of \autoref{sec:prime_field_divsteps} is written for integers of 256 bits and could not be reused for a prime of 326 bits.
+
+The expected values of the tests come from a second implementation, in Python, with big integers:
+the group law in affine coordinates and the isogenies of degree 2 by the formulas of V\'elu.
+The formulas of the specification are first checked against it, then the C code is compared with both.
+The tests also walk a chain of 161 isogenies of degree 4 and its dual, and check that the last curve is the first one.
+No official test vector is reproduced: the test vectors of the submission are complete signatures.
+
+\paragraph{The field: one exponentiation for three functions.}
+
+The arithmetic of $\mathbb{F}_p$ is the one of \autoref{sec:montgomery}, with eleven words instead of eight:
+the addition, the subtraction and the Montgomery multiplication end with a subtraction or an addition of $p$
+which is always computed and copied with a mask, and their natural versions execute it only when needed.
+
+Since $p \equiv 3 \pmod 4$, the specification derives the inverse, the Legendre symbol and the square root
+from a single exponentiation, $h(a) = a^{(p-3)/4}$:
+\[ a^{-1} = h(a)^4 \cdot a, \qquad a^{(p-1)/2} = h(a)^2 \cdot a, \qquad \sqrt{a} = h(a) \cdot a. \]
+The exponent is $3 \cdot 2^{322} - 1$, a constant of the parameter set.
+The sequence of squarings and multiplications is fixed: 323 squarings and 12 multiplications, whatever $a$.
+
+\notctlabel\ The natural way to invert modulo $p$ is the extended Euclidean algorithm, here in its binary form.
+The number of iterations and the branches taken in each of them depend on the value:
+the example of the library counts 1 iteration for $a = 2$ and 164 for $a = 686$.
+This is the algorithm of the integer layer of \autoref{tab:sqisign_reference}.
+
+\begin{lstlisting}[
+style=notct,
+caption={SQIsign: inversion in the field by the binary extended Euclidean algorithm.},
+label={lst:sqisign_inv_not_constant_time}
+]
+static void sqisign_fp_halve_not_constant_time(sqisign_fp_t *x) {
+    if (x->value[0] & 0x1u)
+        sqisign_fp_add_words(x, x, &sqisign_fp_modulus);
+    sqisign_fp_shift_right(x);
+}
+
+uint8_t sqisign_fp_inv_not_constant_time(sqisign_fp_t *c, const sqisign_fp_t *a) {
+    const sqisign_fp_t one = {{1}};
+    sqisign_fp_t u, v = sqisign_fp_modulus, x1 = one, x2 = {{0}};
+
+    sqisign_operation_count = 0;
+    sqisign_fp_from_montgomery(&u, a);
+    if (sqisign_fp_is_zero_not_constant_time(&u)) {
+        *c = u;
+        return SUCCESS;
+    }
+    // invariants: x1 * a = u mod p and x2 * a = v mod p
+    while (!sqisign_fp_are_equal_not_constant_time(&u, &one) && !sqisign_fp_are_equal_not_constant_time(&v, &one)) {
+        while (!(u.value[0] & 0x1u)) {
+            sqisign_fp_shift_right(&u);
+            sqisign_fp_halve_not_constant_time(&x1);
+        }
+        while (!(v.value[0] & 0x1u)) {
+            sqisign_fp_shift_right(&v);
+            sqisign_fp_halve_not_constant_time(&x2);
+        }
+        if (!sqisign_fp_words_are_less_than_not_constant_time(&u, &v)) {
+            sqisign_fp_sub_words(&u, &u, &v);
+            sqisign_fp_sub_not_constant_time(&x1, &x1, &x2);
+        } else {
+            sqisign_fp_sub_words(&v, &v, &u);
+            sqisign_fp_sub_not_constant_time(&x2, &x2, &x1);
+        }
+        ++sqisign_operation_count;
+    }
+    if (sqisign_fp_are_equal_not_constant_time(&u, &one))
+        sqisign_fp_to_montgomery(c, &x1);
+    else
+        sqisign_fp_to_montgomery(c, &x2);
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\ctlabel\ \autoref{lst:sqisign_inv} is the exponentiation.
+The branches of its first function are on the bits of the number 322, not on the operand.
+
+\begin{lstlisting}[
+style=ct,
+caption={SQIsign: the fixed exponentiation, and the inverse, the Legendre symbol and the square root which are derived from it.},
+label={lst:sqisign_inv}
+]
+static void sqisign_fp_pow_all_ones(sqisign_fp_t *c, const sqisign_fp_t *a, uint16_t n) {
+    sqisign_fp_t result = *a, tmp;
+    uint16_t length = 1;
+    int8_t top = 15;
+
+    // invariant: result = a^(2^length - 1), where length is made of the bits of n read so far
+    while (!((n >> top) & 0x1u))
+        --top;
+    for (int8_t i = (int8_t) (top - 1); i >= 0; --i) {
+        // a^(2^(2 length) - 1) = (a^(2^length - 1))^(2^length) * a^(2^length - 1)
+        tmp = result;
+        for (uint16_t j = 0; j < length; ++j)
+            sqisign_fp_sqr(&tmp, &tmp);
+        sqisign_fp_mul(&result, &tmp, &result);
+        length = (uint16_t) (2 * length);
+        if ((n >> i) & 0x1u) {
+            // a^(2^(length + 1) - 1) = (a^(2^length - 1))^2 * a
+            sqisign_fp_sqr(&result, &result);
+            sqisign_fp_mul(&result, &result, a);
+            ++length;
+        }
+    }
+    *c = result;
+}
+
+uint8_t sqisign_fp_exp3div4(sqisign_fp_t *c, const sqisign_fp_t *a) {
+    sqisign_fp_t y, y_cubed, a_squared;
+
+    sqisign_fp_pow_all_ones(&y, a, SQISIGN_TORSION_EVEN_POWER - 2);
+    sqisign_fp_sqr(&y_cubed, &y);
+    sqisign_fp_mul(&y_cubed, &y_cubed, &y);
+    sqisign_fp_sqr(&a_squared, a);
+    sqisign_fp_mul(c, &y_cubed, &a_squared);
+    return SUCCESS;
+}
+
+uint8_t sqisign_fp_inv(sqisign_fp_t *c, const sqisign_fp_t *a) {
+    sqisign_fp_t h;
+
+    sqisign_fp_exp3div4(&h, a);
+    sqisign_fp_sqr(&h, &h);
+    sqisign_fp_sqr(&h, &h);
+    sqisign_fp_mul(c, &h, a);
+    return SUCCESS;
+}
+
+uint8_t sqisign_fp_is_square(const sqisign_fp_t *a) {
+    sqisign_fp_t h;
+
+    sqisign_fp_exp3div4(&h, a);
+    sqisign_fp_sqr(&h, &h);
+    sqisign_fp_mul(&h, &h, a);
+    return sqisign_fp_are_equal(&h, &sqisign_fp_one) | sqisign_fp_is_zero(a);
+}
+
+uint8_t sqisign_fp_sqrt(sqisign_fp_t *c, const sqisign_fp_t *a) {
+    sqisign_fp_t h;
+
+    sqisign_fp_exp3div4(&h, a);
+    sqisign_fp_mul(c, &h, a);
+    return SUCCESS;
+}
+\end{lstlisting}
+
+The same contrast exists for the Legendre symbol.
+The integer layer of a signer computes it as a Jacobi symbol, with the binary algorithm of \autoref{lst:sqisign_jacobi}:
+quadratic reciprocity replaces the exponentiation by a sequence of subtractions and shifts,
+which is much faster and depends on the value at every step.
+
+\notctlabel
+
+\begin{lstlisting}[
+style=notct,
+caption={SQIsign: Legendre symbol by the binary algorithm for the Jacobi symbol.},
+label={lst:sqisign_jacobi}
+]
+uint8_t sqisign_fp_is_square_not_constant_time(const sqisign_fp_t *a) {
+    sqisign_fp_t x, n = sqisign_fp_modulus, tmp;
+    uint8_t is_negative = 0;
+
+    sqisign_operation_count = 0;
+    sqisign_fp_from_montgomery(&x, a);
+    if (sqisign_fp_is_zero_not_constant_time(&x))
+        return 1;
+    while (!sqisign_fp_is_zero_not_constant_time(&x)) {
+        while (!(x.value[0] & 0x1u)) {
+            sqisign_fp_shift_right(&x);
+            // (2 / n) = -1 if and only if n = 3 or 5 mod 8
+            if ((n.value[0] & 0x7u) == 3 || (n.value[0] & 0x7u) == 5)
+                is_negative ^= 1u;
+        }
+        if (sqisign_fp_words_are_less_than_not_constant_time(&x, &n)) {
+            // quadratic reciprocity
+            tmp = x;
+            x = n;
+            n = tmp;
+            if ((x.value[0] & 0x3u) == 3 && (n.value[0] & 0x3u) == 3)
+                is_negative ^= 1u;
+        }
+        sqisign_fp_sub_words(&x, &x, &n);
+        ++sqisign_operation_count;
+    }
+    // p is prime: the loop ends with n = 1
+    return (uint8_t) (0x1u ^ is_negative);
+}
+\end{lstlisting}
+
+\ctlabel\ The constant-time version is the function \texttt{sqisign\_fp\_is\_square} of \autoref{lst:sqisign_inv}.
+
+\paragraph{Square roots in the quadratic extension.}
+
+The algorithm \texttt{Fp2SQRT} of the specification computes a square root of $x = x_0 + i x_1$
+with two exponentiations in $\mathbb{F}_p$.
+Its pseudo-code contains two tests: one on $x_1 = 0$, and one which chooses between two forms of the result.
+The root which is returned is fixed by the algorithm; no sign is normalised afterwards.
+
+\notctlabel\ Written as in the pseudo-code, the function skips the first exponentiation when the operand is in $\mathbb{F}_p$,
+which halves its running time, and reveals which form the root has.
+
+\begin{lstlisting}[
+style=notct,
+caption={SQIsign: square root in the quadratic extension, with the two tests of the pseudo-code.},
+label={lst:sqisign_sqrt_not_constant_time}
+]
+uint8_t sqisign_fp2_sqrt_not_constant_time(sqisign_fp2_t *c, const sqisign_fp2_t *a) {
+    sqisign_fp_t x0, x1, t0, t1;
+
+    if (sqisign_fp_is_zero_not_constant_time(&a->im)) {
+        x0 = a->re;
+    } else {
+        sqisign_fp_sqr(&x0, &a->re);
+        sqisign_fp_sqr(&x1, &a->im);
+        sqisign_fp_add(&x0, &x0, &x1);
+        sqisign_fp_sqrt(&x0, &x0);
+    }
+    sqisign_fp_add(&x0, &x0, &a->re);
+    sqisign_fp_add(&t0, &x0, &x0);
+    sqisign_fp_exp3div4(&x1, &t0);
+    sqisign_fp_mul(&x0, &x0, &x1);
+    sqisign_fp_mul(&x1, &x1, &a->im);
+    sqisign_fp_add(&t1, &x0, &x0);
+    sqisign_fp_sqr(&t1, &t1);
+    if (sqisign_fp_are_equal_not_constant_time(&t0, &t1)) {
+        c->re = x0;
+        c->im = x1;
+    } else {
+        c->re = x1;
+        sqisign_fp_neg(&c->im, &x0);
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\ctlabel\ Both tests become conditional copies (\autoref{sec:cswap}): the two candidates are computed, and one is selected.
+
+\begin{lstlisting}[
+style=ct,
+caption={SQIsign: square root in the quadratic extension, with selections.},
+label={lst:sqisign_sqrt}
+]
+uint8_t sqisign_fp2_sqrt(sqisign_fp2_t *c, const sqisign_fp2_t *a) {
+    sqisign_fp_t x0, x1, t0, t1, minus_x0;
+    uint32_t is_first_form;
+
+    // x0 = delta = sqrt(a0^2 + a1^2)
+    sqisign_fp_sqr(&x0, &a->re);
+    sqisign_fp_sqr(&x1, &a->im);
+    sqisign_fp_add(&x0, &x0, &x1);
+    sqisign_fp_sqrt(&x0, &x0);
+    // if a1 = 0 then delta = a0 (delta = -a0 would give x0 = 0 below)
+    sqisign_fp_conditional_copy(&x0, &a->re, sqisign_fp_is_zero(&a->im));
+    // x0 = a0 + delta, t0 = 2 x0
+    sqisign_fp_add(&x0, &x0, &a->re);
+    sqisign_fp_add(&t0, &x0, &x0);
+    // x1 = t0^((p - 3) / 4)
+    sqisign_fp_exp3div4(&x1, &t0);
+    // x0 = x0 * x1, x1 = a1 * x1, t1 = (2 x0)^2
+    sqisign_fp_mul(&x0, &x0, &x1);
+    sqisign_fp_mul(&x1, &x1, &a->im);
+    sqisign_fp_add(&t1, &x0, &x0);
+    sqisign_fp_sqr(&t1, &t1);
+    // the root is x0 + i x1 if t1 = t0, and x1 - i x0 otherwise: both are computed, one is selected
+    is_first_form = sqisign_fp_are_equal(&t0, &t1);
+    sqisign_fp_neg(&minus_x0, &x0);
+    c->re = x1;
+    c->im = minus_x0;
+    sqisign_fp_conditional_copy(&c->re, &x0, is_first_form);
+    sqisign_fp_conditional_copy(&c->im, &x1, is_first_form);
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\paragraph{Scalar multiplications.}
+
+A point is known by its abscissa only, in projective form $(X : Z)$,
+and the curve by $(A_{24} : C_{24}) = (A + 2C : 4C)$.
+The doubling \texttt{xDBL}, the differential addition \texttt{xADD} and their combination \texttt{xDBLADD}
+are fixed sequences of operations of $\mathbb{F}_{p^2}$, as in \autoref{sec:ladder}; they have no counterpart.
+
+\notctlabel\ The specification writes the Montgomery ladder with a test on each bit of the scalar.
+Both branches do the same amount of work, on different variables:
+the total time does not change, but the branch predictor and the cache see the bit.
+
+\begin{lstlisting}[
+style=notct,
+caption={SQIsign: Montgomery ladder with a branch on each bit of the scalar.},
+label={lst:sqisign_ladder_not_constant_time}
+]
+uint8_t sqisign_ladder_not_constant_time(sqisign_point_t *q, const sqisign_point_t *p, const uint32_t scalar[SQISIGN_SCALAR_NUMBER_OF_WORDS],
+                                         uint16_t bits, const sqisign_curve_t *curve) {
+    sqisign_point_t r0, r1;
+
+    sqisign_point_set_to_infinity(&r0);
+    r1 = *p;
+    for (int16_t i = (int16_t) (bits - 1); i >= 0; --i) {
+        if (sqisign_scalar_bit(scalar, (uint16_t) i))
+            sqisign_xdbladd(&r1, &r0, &r1, &r0, p, curve);
+        else
+            sqisign_xdbladd(&r0, &r1, &r0, &r1, p, curve);
+    }
+    *q = r0;
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\ctlabel\ The two points are swapped with a mask before the step.
+The swap which would undo it is merged with the swap of the next bit.
+
+\begin{lstlisting}[
+style=ct,
+caption={SQIsign: Montgomery ladder with conditional swaps.},
+label={lst:sqisign_ladder}
+]
+static uint32_t sqisign_scalar_bit(const uint32_t scalar[SQISIGN_SCALAR_NUMBER_OF_WORDS], uint16_t i) {
+    return (scalar[i / 32] >> (i % 32u)) & 0x1u;
+}
+
+uint8_t sqisign_ladder(sqisign_point_t *q, const sqisign_point_t *p, const uint32_t scalar[SQISIGN_SCALAR_NUMBER_OF_WORDS],
+                       uint16_t bits, const sqisign_curve_t *curve) {
+    sqisign_point_t r0, r1;
+    uint32_t bit, previous_bit = 0;
+
+    sqisign_point_set_to_infinity(&r0);
+    r1 = *p;
+    for (int16_t i = (int16_t) (bits - 1); i >= 0; --i) {
+        bit = sqisign_scalar_bit(scalar, (uint16_t) i);
+        sqisign_point_conditional_swap(&r0, &r1, bit ^ previous_bit);
+        sqisign_xdbladd(&r0, &r1, &r0, &r1, p, curve);
+        previous_bit = bit;
+    }
+    sqisign_point_conditional_swap(&r0, &r1, previous_bit);
+    *q = r0;
+    return SUCCESS;
+}
+\end{lstlisting}
+
+The three-point ladder, which computes $P + [m] Q$ from the abscissas of $P$, $Q$ and $P - Q$, is treated in the same way.
+
+The double-scalar multiplication $[m] P + [n] Q$ is the instructive case, because the reference implementation contains both versions, and uses each of them where it belongs.
+The signer applies the secret matrix $M_{sk}$ to a public basis: the scalars are secret.
+The verifier applies the matrix of the signature: the scalars are public.
+
+\notctlabel\ For public scalars, the fastest method is a Euclidean chain~\cite{costello2018montgomery}.
+It maintains two points $x_0$, $x_1$ and two scalars $s_0$, $s_1$ such that the result is $[s_0] x_0 + [s_1] x_1$,
+and reduces the scalars as the Euclidean algorithm does.
+Everything depends on the scalars: the number of steps, the comparisons, the parities.
+For three pairs of scalars of 32 bits, the example of the library counts 2, 33 and 35 steps.
+
+\begin{lstlisting}[
+style=notct,
+caption={SQIsign: double-scalar multiplication by a Euclidean chain.},
+label={lst:sqisign_biscalar_not_constant_time}
+]
+uint8_t sqisign_biscalar_mul_not_constant_time(sqisign_point_t *r, const sqisign_point_t *p, const sqisign_point_t *q,
+                                               const sqisign_point_t *p_minus_q, const uint32_t m[SQISIGN_SCALAR_NUMBER_OF_WORDS],
+                                               const uint32_t n[SQISIGN_SCALAR_NUMBER_OF_WORDS], uint16_t bits,
+                                               const sqisign_curve_t *curve) {
+    const sqisign_fp_t one = {{1}};
+    sqisign_fp_t s0, s1, quarter, tmp;
+    sqisign_point_t x0 = *p, x1 = *q, xd = *p_minus_q, saved;
+
+    sqisign_operation_count = 0;
+    if (sqisign_point_has_zero_coordinate(p) || sqisign_point_has_zero_coordinate(q) || sqisign_point_has_zero_coordinate(p_minus_q))
+        return 0;
+    sqisign_xadd(&saved, p, q, p_minus_q);
+    if (sqisign_point_has_zero_coordinate(&saved))
+        return 0;
+    sqisign_scalar_copy_bits(s0.value, m, bits);
+    sqisign_scalar_copy_bits(s1.value, n, bits);
+    while (!sqisign_fp_is_zero_not_constant_time(&s0)) {
+        if (sqisign_fp_words_are_less_than_not_constant_time(&s1, &s0)) {
+            tmp = s0;
+            s0 = s1;
+            s1 = tmp;
+            saved = x0;
+            x0 = x1;
+            x1 = saved;
+        }
+        quarter = s1;
+        sqisign_fp_shift_right(&quarter);
+        sqisign_fp_shift_right(&quarter);
+        if (sqisign_fp_words_are_less_than_not_constant_time(&quarter, &s0)) {
+            // s1 < 4 s0: (s0, s1) = (s0, s1 - s0) and (x0, x1) = (x0 + x1, x1)
+            sqisign_fp_sub_words(&s1, &s1, &s0);
+            saved = x0;
+            sqisign_xadd(&x0, &x1, &x0, &xd);
+            xd = saved;
+        } else if (((s0.value[0] ^ s1.value[0]) & 0x1u) == 0) {
+            // same parity: (s0, s1) = (s0, (s1 - s0) / 2) and (x0, x1) = (x0 + x1, [2] x1)
+            sqisign_fp_sub_words(&s1, &s1, &s0);
+            sqisign_fp_shift_right(&s1);
+            sqisign_xadd(&x0, &x1, &x0, &xd);
+            sqisign_xdbl(&x1, &x1, curve);
+        } else if ((s1.value[0] & 0x1u) == 0) {
+            // s1 is even: (s0, s1) = (s0, s1 / 2) and (x0, x1) = (x0, [2] x1)
+            sqisign_fp_shift_right(&s1);
+            sqisign_xadd(&xd, &x1, &xd, &x0);
+            sqisign_xdbl(&x1, &x1, curve);
+        } else {
+            // s0 is even: (s0, s1) = (s0 / 2, s1) and (x0, x1) = ([2] x0, x1)
+            sqisign_fp_shift_right(&s0);
+            sqisign_xadd(&xd, &x0, &xd, &x1);
+            sqisign_xdbl(&x0, &x0, curve);
+        }
+        ++sqisign_operation_count;
+    }
+    // the result is [s1] x1
+    if (sqisign_fp_is_zero_not_constant_time(&s1)) {
+        sqisign_point_set_to_infinity(r);
+        return 1;
+    }
+    while ((s1.value[0] & 0x1u) == 0) {
+        sqisign_fp_shift_right(&s1);
+        sqisign_xdbl(&x1, &x1, curve);
+    }
+    if (!sqisign_fp_are_equal_not_constant_time(&s1, &one))
+        sqisign_ladder_not_constant_time(&x1, &x1, s1.value, bits, curve);
+    *r = x1;
+    return 1;
+}
+\end{lstlisting}
+
+\ctlabel\ For secret scalars, the specification gives \texttt{LadderBiscalar}.
+The two scalars are first made odd, and recoded into two bits per step.
+Each step computes one doubling and two differential additions on three points;
+the recoding decides which points, and the choice is made by conditional copies and swaps.
+The sequence of operations depends on the number of bits only.
+
+\begin{lstlisting}[
+style=ct,
+caption={SQIsign: double-scalar multiplication with a regular recoding.},
+label={lst:sqisign_biscalar}
+]
+static void sqisign_scalar_make_odd(uint32_t odd[SQISIGN_SCALAR_NUMBER_OF_WORDS],
+                                    const uint32_t scalar[SQISIGN_SCALAR_NUMBER_OF_WORDS], uint16_t bits) {
+    uint32_t reduced[SQISIGN_SCALAR_NUMBER_OF_WORDS], decremented[SQISIGN_SCALAR_NUMBER_OF_WORDS];
+    uint32_t mask, borrow = 1;
+    uint64_t accumulator;
+
+    sqisign_scalar_copy_bits(reduced, scalar, bits);
+    for (uint8_t i = 0; i < SQISIGN_SCALAR_NUMBER_OF_WORDS; ++i) {
+        accumulator = (uint64_t) reduced[i] - borrow;
+        decremented[i] = (uint32_t) accumulator;
+        borrow = (uint32_t) (accumulator >> 63u);
+    }
+    sqisign_scalar_copy_bits(decremented, decremented, bits);
+    mask = utils_mask_uint32_t(reduced[0] & 0x1u);
+    for (uint8_t i = 0; i < SQISIGN_SCALAR_NUMBER_OF_WORDS; ++i)
+        odd[i] = decremented[i] ^ (mask & (decremented[i] ^ reduced[i]));
+}
+
+uint8_t sqisign_biscalar_mul(sqisign_point_t *r, const sqisign_point_t *p, const sqisign_point_t *q, const sqisign_point_t *p_minus_q,
+                             const uint32_t m[SQISIGN_SCALAR_NUMBER_OF_WORDS], const uint32_t n[SQISIGN_SCALAR_NUMBER_OF_WORDS],
+                             uint16_t bits, const sqisign_curve_t *curve) {
+    uint32_t k[SQISIGN_SCALAR_NUMBER_OF_WORDS], l[SQISIGN_SCALAR_NUMBER_OF_WORDS];
+    uint8_t recoding[2 * SQISIGN_SCALAR_MAX_BIT_SIZE];
+    sqisign_point_t r0, r1, r2, t0, t1, t2, difference_1a, difference_1b, difference_2a, difference_2b;
+    uint32_t m_is_odd = m[0] & 0x1u, n_is_odd = n[0] & 0x1u;
+    uint32_t sigma0, sigma1, exactly_one_is_even, previous_sigma0 = 0, tmp, h;
+    uint32_t current_k, current_l, next_k, next_l;
+    uint8_t is_valid;
+
+    is_valid = 0x1u ^ (sqisign_point_has_zero_coordinate(p) | sqisign_point_has_zero_coordinate(q)
+                       | sqisign_point_has_zero_coordinate(p_minus_q));
+
+    // sigma = (1, 0) if m is even and n is odd, (0, 1) otherwise
+    exactly_one_is_even = m_is_odd ^ n_is_odd;
+    sigma0 = (0x1u ^ m_is_odd) & exactly_one_is_even;
+    sigma1 = ((0x1u ^ n_is_odd) & exactly_one_is_even) | (0x1u ^ exactly_one_is_even);
+    sqisign_scalar_make_odd(k, m, bits);
+    sqisign_scalar_make_odd(l, n, bits);
+
+    // recoding: k holds the scalar designated by sigma0, l the other one
+    for (uint16_t i = 0; i < bits; ++i) {
+        sqisign_scalar_conditional_swap(k, l, sigma0 ^ previous_sigma0);
+        current_k = 0;
+        current_l = 0;
+        if (i != bits - 1) {
+            current_k = k[0] & 0x1u;
+            current_l = l[0] & 0x1u;
+            sqisign_scalar_shift_right(k);
+            sqisign_scalar_shift_right(l);
+        }
+        next_k = k[0] & 0x1u;
+        next_l = l[0] & 0x1u;
+        recoding[2 * i] = (uint8_t) (current_k ^ next_k);
+        recoding[2 * i + 1] = (uint8_t) (current_l ^ next_l);
+        // sigma0 and sigma1 are exchanged if the second bit is 1
+        previous_sigma0 = sigma0;
+        tmp = utils_mask_uint32_t(recoding[2 * i + 1]) & (sigma0 ^ sigma1);
+        sigma0 ^= tmp;
+        sigma1 ^= tmp;
+    }
+
+    // R0 = infinity, (R1, R2) = (p, q) or (q, p), then R2 = p + q
+    sqisign_point_set_to_infinity(&r0);
+    r1 = *p;
+    sqisign_point_conditional_copy(&r1, q, sigma0);
+    r2 = *q;
+    sqisign_point_conditional_copy(&r2, p, sigma0);
+    difference_1a = r1;
+    difference_1b = r2;
+    sqisign_xadd(&r2, &r1, &r2, p_minus_q);
+    is_valid &= 0x1u ^ sqisign_point_has_zero_coordinate(&r2);
+    difference_2a = r2;
+    difference_2b = *p_minus_q;
+
+    for (int16_t i = (int16_t) (bits - 1); i >= 0; --i) {
+        h = (uint32_t) recoding[2 * i] + recoding[2 * i + 1];
+        // T0 = [2] R_h
+        t0 = r0;
+        sqisign_point_conditional_copy(&t0, &r1, h & 0x1u);
+        sqisign_point_conditional_copy(&t0, &r2, h >> 1u);
+        sqisign_xdbl(&t0, &t0, curve);
+        // T1 = R_b + R_(b + 1), where b is the second bit
+        t1 = r0;
+        sqisign_point_conditional_copy(&t1, &r1, recoding[2 * i + 1]);
+        t2 = r1;
+        sqisign_point_conditional_copy(&t2, &r2, recoding[2 * i + 1]);
+        sqisign_point_conditional_swap(&difference_1a, &difference_1b, recoding[2 * i + 1]);
+        sqisign_xadd(&t1, &t1, &t2, &difference_1a);
+        // T2 = R0 + R2
+        sqisign_xadd(&t2, &r0, &r2, &difference_2a);
+        sqisign_point_conditional_swap(&difference_2a, &difference_2b, h & 0x1u);
+        r0 = t0;
+        r1 = t1;
+        r2 = t2;
+    }
+
+    // the result is R0, R1 or R2 when 0, 1 or 2 of the scalars are odd
+    *r = r0;
+    sqisign_point_conditional_copy(r, &r1, exactly_one_is_even);
+    sqisign_point_conditional_copy(r, &r2, m_is_odd & n_is_odd);
+    return is_valid;
+}
+\end{lstlisting}
+
+One detail of this algorithm deserves attention: an even scalar $s$ is replaced by $s - 1$ modulo $2^{bits}$.
+For $s = 0$ this is correct only when the order of the points divides $2^{bits}$,
+which holds for the torsion bases of the scheme and not for arbitrary points.
+A test of the library with short scalars and points of large order found it.
+
+\paragraph{Discrete logarithm with a regular structure.}
+
+To express a point in a torsion basis, the scheme computes pairings, which are $2^e$-th roots of unity in $\mathbb{F}_{p^2}$,
+and then discrete logarithms in this group.
+Since the order is a power of 2, the algorithm of Pohlig and Hellman finds the logarithm bit by bit;
+a recursion keeps the cost quasi-linear in $e$.
+A leaf of the recursion finds one bit, by comparing a value with 1,
+and then removes this bit from the values which are waiting on the stack.
+
+\notctlabel\ The natural leaf multiplies only when the bit is 1.
+The number of multiplications is the Hamming weight of the logarithm, counted with multiplicity:
+5, 48 and 80 multiplications for three logarithms of 32 bits in the example of the library.
+
+\begin{lstlisting}[
+style=notct,
+caption={SQIsign: discrete logarithm, the multiplications depend on the bits.},
+label={lst:sqisign_dlog_not_constant_time}
+]
+static uint8_t sqisign_fp2_dlog_2e_recursive_not_constant_time(sqisign_dlog_t *dlog, uint16_t offset, uint16_t len, uint8_t depth) {
+    sqisign_fp2_t one;
+    uint16_t right, left;
+
+    if (len == 0)
+        return 1;
+    if (len == 1) {
+        sqisign_fp2_set_small(&one, 1);
+        if (!sqisign_fp2_are_equal(&dlog->f[depth - 1], &one)) {
+            if (!sqisign_fp2_are_equal(&dlog->f[depth - 1], &dlog->g[depth - 1]))
+                return 0;
+            dlog->scalar[offset / 32] |= 0x1u << (offset % 32u);
+            for (uint8_t k = 0; k + 1 < depth; ++k) {
+                sqisign_fp2_mul(&dlog->f[k], &dlog->f[k], &dlog->g[k]);
+                ++sqisign_operation_count;
+            }
+        }
+        for (uint8_t k = 0; k + 1 < depth; ++k)
+            sqisign_fp2_sqr(&dlog->g[k], &dlog->g[k]);
+        return 1;
+    }
+    right = len / 2;
+    left = (uint16_t) (len - right);
+    dlog->f[depth] = dlog->f[depth - 1];
+    dlog->g[depth] = dlog->g[depth - 1];
+    for (uint16_t k = 0; k < left; ++k) {
+        sqisign_fp2_sqr(&dlog->f[depth], &dlog->f[depth]);
+        sqisign_fp2_sqr(&dlog->g[depth], &dlog->g[depth]);
+    }
+    if (!sqisign_fp2_dlog_2e_recursive_not_constant_time(dlog, offset, right, (uint8_t) (depth + 1)))
+        return 0;
+    return sqisign_fp2_dlog_2e_recursive_not_constant_time(dlog, (uint16_t) (offset + right), left, depth);
+}
+\end{lstlisting}
+
+\ctlabel\ The product is always computed, and copied with a mask.
+The bit is written in the scalar with a shift by a public position.
+The validity of the input is accumulated in a bit instead of an early exit.
+
+\begin{lstlisting}[
+style=ct,
+caption={SQIsign: discrete logarithm, the same operations for every logarithm.},
+label={lst:sqisign_dlog}
+]
+static void sqisign_fp2_dlog_2e_recursive(sqisign_dlog_t *dlog, uint16_t offset, uint16_t len, uint8_t depth) {
+    sqisign_fp2_t one, product;
+    uint32_t is_one, is_generator, bit;
+    uint16_t right, left;
+
+    if (len == 0)
+        return;
+    if (len == 1) {
+        // f is 1 or -1 (the element of order 2, which is its own inverse): the bit is 0 or 1
+        sqisign_fp2_set_small(&one, 1);
+        is_one = sqisign_fp2_are_equal(&dlog->f[depth - 1], &one);
+        is_generator = sqisign_fp2_are_equal(&dlog->f[depth - 1], &dlog->g[depth - 1]);
+        dlog->is_valid &= is_one | is_generator;
+        bit = 0x1u ^ is_one;
+        dlog->scalar[offset / 32] |= bit << (offset % 32u);
+        for (uint8_t k = 0; k + 1 < depth; ++k) {
+            // f = f * g^(-bit): the product is always computed, and copied if the bit is 1
+            sqisign_fp2_mul(&product, &dlog->f[k], &dlog->g[k]);
+            sqisign_fp2_conditional_copy(&dlog->f[k], &product, bit);
+            sqisign_fp2_sqr(&dlog->g[k], &dlog->g[k]);
+        }
+        return;
+    }
+    right = len / 2;
+    left = (uint16_t) (len - right);
+    // f^(2^left) has order at most 2^right: its logarithm is made of the right low bits
+    dlog->f[depth] = dlog->f[depth - 1];
+    dlog->g[depth] = dlog->g[depth - 1];
+    for (uint16_t k = 0; k < left; ++k) {
+        sqisign_fp2_sqr(&dlog->f[depth], &dlog->f[depth]);
+        sqisign_fp2_sqr(&dlog->g[depth], &dlog->g[depth]);
+    }
+    sqisign_fp2_dlog_2e_recursive(dlog, offset, right, (uint8_t) (depth + 1));
+    // the low bits have been removed from f[depth - 1], which now has order at most 2^left
+    sqisign_fp2_dlog_2e_recursive(dlog, (uint16_t) (offset + right), left, depth);
+}
+
+uint8_t sqisign_fp2_dlog_2e(uint32_t scalar[SQISIGN_SCALAR_NUMBER_OF_WORDS], const sqisign_fp2_t *f,
+                            const sqisign_fp2_t *g_inverse, uint16_t e) {
+    sqisign_dlog_t dlog;
+
+    for (uint8_t i = 0; i < SQISIGN_SCALAR_NUMBER_OF_WORDS; ++i)
+        scalar[i] = 0;
+    dlog.f[0] = *f;
+    dlog.g[0] = *g_inverse;
+    dlog.scalar = scalar;
+    dlog.is_valid = 1;
+    sqisign_fp2_dlog_2e_recursive(&dlog, 0, e, 1);
+    return (uint8_t) dlog.is_valid;
+}
+\end{lstlisting}
+
+\paragraph{Isogenies and the canonical model of a curve.}
+
+The isogenies of degree 4 are two short functions: the codomain is computed from the kernel point with two squarings and one multiplication,
+and a point is evaluated with a fixed sequence of operations.
+A chain of such isogenies is computed from a kernel generator of order $2^n$.
+The generator and some of its multiples are kept on a stack, following a \emph{strategy}
+which balances doublings and evaluations; the shape of the strategy depends on $n$ only, which is public.
+\autoref{lst:sqisign_chain} shows the chain.
+The tests on the validity of the kernel are accumulated in a bit, where the reference returns early
+(on a failure which, as it notes, does not happen for honest inputs).
+
+\begin{lstlisting}[
+style=ct,
+caption={SQIsign: isogeny of degree 4 and chain of isogenies.},
+label={lst:sqisign_chain}
+]
+uint8_t sqisign_isogeny4_codomain(sqisign_curve_t *codomain, sqisign_isogeny4_t *isogeny, const sqisign_point_t *kernel) {
+    sqisign_fp2_t c0, t0, t3, t4;
+
+    sqisign_fp2_sqr(&c0, &kernel->z);
+    sqisign_fp2_sub(&isogeny->k[1], &kernel->x, &kernel->z);
+    sqisign_fp2_add(&isogeny->k[2], &kernel->x, &kernel->z);
+    sqisign_fp2_sqr(&t0, &kernel->x);
+    sqisign_fp2_add(&t3, &c0, &t0);
+    sqisign_fp2_sub(&t4, &c0, &t0);
+    sqisign_fp2_mul(&codomain->a24, &t3, &t4);
+    sqisign_fp2_sqr(&codomain->c24, &c0);
+    sqisign_fp2_add(&c0, &c0, &c0);
+    sqisign_fp2_add(&isogeny->k[0], &c0, &c0);
+    return SUCCESS;
+}
+
+uint8_t sqisign_isogeny4_eval(sqisign_point_t *image, const sqisign_point_t *p, const sqisign_isogeny4_t *isogeny) {
+    sqisign_fp2_t t0, t1, x, z;
+
+    sqisign_fp2_add(&t0, &p->x, &p->z);
+    sqisign_fp2_sub(&t1, &p->x, &p->z);
+    sqisign_fp2_mul(&x, &t0, &isogeny->k[1]);
+    sqisign_fp2_mul(&z, &t1, &isogeny->k[2]);
+    sqisign_fp2_mul(&t0, &t0, &t1);
+    sqisign_fp2_mul(&t0, &t0, &isogeny->k[0]);
+    sqisign_fp2_add(&t1, &x, &z);
+    sqisign_fp2_sub(&z, &x, &z);
+    sqisign_fp2_sqr(&t1, &t1);
+    sqisign_fp2_sqr(&z, &z);
+    sqisign_fp2_add(&x, &t0, &t1);
+    sqisign_fp2_sub(&t0, &t0, &z);
+    sqisign_fp2_mul(&image->x, &x, &t1);
+    sqisign_fp2_mul(&image->z, &z, &t0);
+    return SUCCESS;
+}
+
+uint8_t sqisign_isogeny_chain(sqisign_fp2_t *normalized_a, sqisign_curve_t *codomain, sqisign_point_t *points,
+                              uint8_t number_of_points, sqisign_point_t *four_torsion, const sqisign_point_t *kernel,
+                              const sqisign_curve_t *curve, uint16_t length) {
+    sqisign_point_t stack[SQISIGN_CHAIN_STACK_SIZE], doubled, quadrupled;
+    uint16_t orders[SQISIGN_CHAIN_STACK_SIZE], number_of_doublings;
+    sqisign_curve_t current_curve = *curve;
+    sqisign_isogeny4_t isogeny;
+    uint8_t is_valid = 1;
+    int8_t top = 0;
+
+    // stack[k] is a point of order 2^orders[k]
+    stack[0] = *kernel;
+    orders[0] = length;
+    for (uint16_t step = 0; step + 1 < length / 2; ++step) {
+        // bring a point of order 4 at the top of the stack
+        while (orders[top] != 2) {
+            ++top;
+            number_of_doublings = (uint16_t) (orders[top - 1] / 4 * 2 + orders[top - 1] % 2);
+            orders[top] = (uint16_t) (orders[top - 1] - number_of_doublings);
+            sqisign_xdbl_iter(&stack[top], &stack[top - 1], &current_curve, number_of_doublings);
+        }
+        if (step == 0) {
+            // the kernel must have order 2^length, and must not be above the point (0 : 1)
+            sqisign_xdbl(&doubled, &stack[top], &current_curve);
+            sqisign_xdbl(&quadrupled, &doubled, &current_curve);
+            is_valid &= (0x1u ^ sqisign_point_is_infinity(&doubled)) & sqisign_point_is_infinity(&quadrupled);
+            is_valid &= 0x1u ^ sqisign_fp2_is_zero(&doubled.x);
+        }
+        sqisign_isogeny4_codomain(&current_curve, &isogeny, &stack[top]);
+        for (int8_t k = 0; k < top; ++k) {
+            sqisign_isogeny4_eval(&stack[k], &stack[k], &isogeny);
+            orders[k] = (uint16_t) (orders[k] - 2);
+        }
+        for (uint8_t k = 0; k < number_of_points; ++k)
+            sqisign_isogeny4_eval(&points[k], &points[k], &isogeny);
+        --top;
+    }
+    // what remains of the kernel generator is a point of order 4 of the codomain
+    *codomain = current_curve;
+    *four_torsion = stack[0];
+    is_valid &= sqisign_normalize_montgomery(normalized_a, &stack[0]);
+    return is_valid;
+}
+\end{lstlisting}
+
+An elliptic curve has up to six Montgomery coefficients.
+A curve is part of the public key and of the signature, and it has to be encoded in a unique way:
+the specification chooses the largest of the six, for a total order on $\mathbb{F}_{p^2}$.
+The curves concerned end up in the public key, or can be recomputed from the signature;
+the reference implementation nevertheless treats their coefficients as derived from secrets, and compares them with masks.
+It is the one place of this layer where the natural code branches on values.
+
+\notctlabel\ The maximum is searched with a comparison which stops at the first difference, and a branch on each result.
+
+\begin{lstlisting}[
+style=notct,
+caption={SQIsign: canonical Montgomery coefficient, with comparisons and branches.},
+label={lst:sqisign_normalize_not_constant_time}
+]
+uint8_t sqisign_fp2_is_less_than_not_constant_time(const sqisign_fp2_t *a, const sqisign_fp2_t *b) {
+    sqisign_fp_t a_re, a_im, b_re, b_im;
+
+    sqisign_fp_from_montgomery(&a_im, &a->im);
+    sqisign_fp_from_montgomery(&b_im, &b->im);
+    if (sqisign_fp_words_are_less_than_not_constant_time(&a_im, &b_im))
+        return 1;
+    if (sqisign_fp_words_are_less_than_not_constant_time(&b_im, &a_im))
+        return 0;
+    sqisign_fp_from_montgomery(&a_re, &a->re);
+    sqisign_fp_from_montgomery(&b_re, &b->re);
+    return sqisign_fp_words_are_less_than_not_constant_time(&a_re, &b_re);
+}
+
+uint8_t sqisign_normalize_montgomery_not_constant_time(sqisign_fp2_t *a, const sqisign_point_t *p) {
+    sqisign_fp2_t numerators[3], denominators[3], candidates[6], largest;
+
+    sqisign_three_montgomery_coefficients(numerators, denominators, p);
+    for (uint8_t i = 0; i < 3; ++i) {
+        if (sqisign_fp_is_zero_not_constant_time(&denominators[i].re) && sqisign_fp_is_zero_not_constant_time(&denominators[i].im))
+            return 0;
+        sqisign_fp2_inv(&candidates[i], &denominators[i]);
+        sqisign_fp2_mul(&candidates[i], &candidates[i], &numerators[i]);
+        sqisign_fp2_neg(&candidates[i + 3], &candidates[i]);
+    }
+    largest = candidates[0];
+    for (uint8_t i = 1; i < 6; ++i) {
+        if (sqisign_fp2_is_less_than_not_constant_time(&largest, &candidates[i]))
+            largest = candidates[i];
+    }
+    *a = largest;
+    return 1;
+}
+\end{lstlisting}
+
+\ctlabel\ The comparison is the borrow of a subtraction (\autoref{sec:comparison}), and the maximum is updated with a conditional copy.
+The three inversions are grouped into one.
+
+\begin{lstlisting}[
+style=ct,
+caption={SQIsign: canonical Montgomery coefficient, with masked comparisons.},
+label={lst:sqisign_normalize}
+]
+uint8_t sqisign_fp2_is_less_than(const sqisign_fp2_t *a, const sqisign_fp2_t *b) {
+    sqisign_fp_t a_re, a_im, b_re, b_im, tmp;
+    uint32_t im_is_less, im_is_equal, re_is_less;
+
+    sqisign_fp_from_montgomery(&a_re, &a->re);
+    sqisign_fp_from_montgomery(&a_im, &a->im);
+    sqisign_fp_from_montgomery(&b_re, &b->re);
+    sqisign_fp_from_montgomery(&b_im, &b->im);
+    im_is_less = sqisign_fp_sub_words(&tmp, &a_im, &b_im);
+    im_is_equal = sqisign_fp_are_equal(&a_im, &b_im);
+    re_is_less = sqisign_fp_sub_words(&tmp, &a_re, &b_re);
+    return (uint8_t) (im_is_less | (im_is_equal & re_is_less));
+}
+
+uint8_t sqisign_normalize_montgomery(sqisign_fp2_t *a, const sqisign_point_t *p) {
+    sqisign_fp2_t numerators[3], denominators[3], candidates[6], product_01, product_012, inverse, t, largest;
+    uint8_t is_valid;
+
+    sqisign_three_montgomery_coefficients(numerators, denominators, p);
+    // inversion of the three denominators with one inversion
+    sqisign_fp2_mul(&product_01, &denominators[0], &denominators[1]);
+    sqisign_fp2_mul(&product_012, &product_01, &denominators[2]);
+    is_valid = 0x1u ^ sqisign_fp2_is_zero(&product_012);
+    sqisign_fp2_inv(&inverse, &product_012);
+    sqisign_fp2_mul(&t, &inverse, &denominators[2]);
+    sqisign_fp2_mul(&candidates[2], &inverse, &product_01);
+    sqisign_fp2_mul(&candidates[1], &t, &denominators[0]);
+    sqisign_fp2_mul(&candidates[0], &t, &denominators[1]);
+    for (uint8_t i = 0; i < 3; ++i) {
+        sqisign_fp2_mul(&candidates[i], &candidates[i], &numerators[i]);
+        sqisign_fp2_neg(&candidates[i + 3], &candidates[i]);
+    }
+    largest = candidates[0];
+    for (uint8_t i = 1; i < 6; ++i)
+        sqisign_fp2_conditional_copy(&largest, &candidates[i], sqisign_fp2_is_less_than(&largest, &candidates[i]));
+    *a = largest;
+    return is_valid;
+}
+\end{lstlisting}
+
+\paragraph{The price of regularity.}
+\autoref{tab:sqisign_timings} gives the running times of some of the pairs, measured with the benchmarks of the library.
+The variable-time versions are faster, sometimes by an order of magnitude, and their time depends on the input:
+this is the reason why they are attractive, and why a signer which handles thousands of secret integers cannot simply switch to the regular versions.
+The two ladders show the opposite case: the branch on the bit does not change the time, and only a tool sees the leak.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrr}
+    \toprule
+    Function & Constant time & \multicolumn{2}{c}{Variable time} \\
+     & & random input & special input \\
+    \midrule
+    Multiplication in $\mathbb{F}_p$ & 0.20 & 0.19 & 0.20 \\
+    Inversion in $\mathbb{F}_p$ & 66 & 11 & 0.2 (zero) \\
+    Legendre symbol & 66 & 4.5 & 0.2 (zero) \\
+    Square root in $\mathbb{F}_{p^2}$ & 133 & 133 & 67 (element of $\mathbb{F}_p$) \\
+    Canonical Montgomery coefficient & 86 & 213 & \\
+    Montgomery ladder, 324 bits & 2610 & 2600 & 2590 (zero) \\
+    Double-scalar multiplication, 324 bits & 4120 & 2650 & 9 (zero scalars) \\
+    Discrete logarithm, 324 bits & 3420 & 2920 & 2470 (zero) \\
+    \bottomrule
+\end{tabular}
+\caption{Median running times in microseconds of some functions of the module \texttt{sqisign}, on the laptop used for the development (wall-clock time, one run): they compare the versions with each other and are not absolute figures. The variable-time canonical coefficient is slower because it does three inversions instead of one batched inversion.}
+\label{tab:sqisign_timings}
+\end{table}
+
+\paragraph{Verification of the claims.}
+
+The functions of the module have been tested with Timecop and Binsec, as described in \autoref{sec:verification}
+(all of them but the two printing functions, the counter of the examples and one function without input);
+the reports are in \autoref{sec:evidence_sqisign}.
+The module is described by 92 targets: 68 implementations claimed constant time and 24 variable-time counterparts.
+\begin{itemize}
+	\item Timecop reports the 68 constant-time implementations as secure, and the 24 counterparts as leaking, each with a branch on secret data.
+	\item Binsec reaches the same verdict on the 68 targets whose execution fits in its maximal depth of 1\,000\,000 instructions:
+	      50 constant-time implementations and 18 counterparts.
+	\item A multiplication in $\mathbb{F}_p$ is about 3400 instructions, so that the exponentiation $a^{(p-3)/4}$ alone exceeds the depth.
+	      The 18 constant-time targets which contain it, or which run over the 324 bits of the parameter set, are gated with Timecop only; Binsec answers \emph{unknown} on them.
+	      For the three scalar multiplications and for the discrete logarithm, Binsec verifies the same function, through the same wrapper,
+	      with scalars of 2, 4 or 6 bits: the number of bits is a public parameter, and the body of the loops does not depend on it.
+	      For the exponentiation there is no such reduction: the claim rests on Timecop, on the verification of the multiplication by Binsec,
+	      and on the fact that its sequence of operations is fixed by constants.
+	\item Six counterparts are gated with Timecop only. Binsec, run without gating, reports four of them as leaking;
+	      it cannot reach the first secret-dependent branch of the two others (the discrete logarithm and the chain on 324 bits) within its depth.
+	      One of the four, the variable-time comparison, needs a solver query which was not solved in one run out of three.
+	\item No report is suppressed, and no counterpart is compiled into a leak-free binary.
+\end{itemize}
+In the targets of the scalar multiplications, of the chain and of the discrete logarithm, the curve, the points and the root of unity are public and fixed,
+and the scalars are secret; the kernel of the chain is the secret point $P + [2s] Q$.
+In all the other targets, the field elements, the points and the curves are secret.
+As for the rest of the library, the verdicts hold for the binary which was tested: GCC 13.3 at \texttt{-O2} on x86-64.
+
+\subsection{What is not implemented, and why it is hard}
+\label{sec:sqisign_open}
+
+The functions above are the easy half: they are the part of SQIsign which looks like classical elliptic curve cryptography.
+The other half is the arithmetic of the signer on secret integers, and this book has no constant-time version of it to offer.
+\begin{itemize}
+	\item \emph{Division, gcd and modular inversion of integers of several thousand bits.}
+	      The reference uses schoolbook and recursive division and the gcd of Lehmer, whose steps depend on the quotients.
+	      Constant-time alternatives exist: the division steps of \autoref{sec:gcd_inversion} for the gcd and the inversion,
+	      and division by a fixed number of masked subtractions.
+	      At these sizes, and with moduli which are themselves secret, their cost is what the specification calls a wide range of performance penalties.
+	\item \emph{Norm equations.}
+	      Representing an integer as a sum of two squares (the algorithm of Cornacchia) starts by factoring it,
+	      which in practice means drawing candidates until one of them is prime:
+	      a primality test whose running time depends on the candidate, inside a rejection loop.
+	      When the candidates are fresh random values the accept bit can be made public; the test itself still has to be regular.
+	\item \emph{Lattice reduction.}
+	      The reduction of a basis is a loop which runs until the basis is reduced.
+	      The specification now gives constant-time algorithms in dimension 2 and 4, following~\cite{hanyecz2025constant};
+	      they are specific to the lattices of the scheme, and long.
+	      They are not reproduced here.
+	\item \emph{Ideal to isogeny.}
+	      The translation of the secret ideal into an isogeny contains loops whose number of iterations depends on the ideal.
+	      This is the central open point named by the specification.
+\end{itemize}
+A signer built today from the reference implementation is therefore exposed to timing attacks,
+and the authors say so.
+The module of the library must be read in the same way:
+it shows that the lower layers can be written, and checked, by the rules of this book,
+and it does not make a signature scheme constant time.
+
+
 \section{Summary}
 \label{sec:signatures_summary}
 
@@ -1823,6 +2902,8 @@ Signing is slow: about half a second for this parameter set with the unoptimised
     floating-point operations, base sampler, evaluation of $\exp(-x)$ \\
     SLH-DSA & path in the trees and lengths of the chains, which depend on the message &
     the hash function \\
+    SQIsign & in the reference implementation: the integer and quaternion arithmetic of the signer, the loops of the ideal-to-isogeny translation, the rejection loops of the samplers &
+    field, curve, pairing and isogeny arithmetic, lattice reduction (done in the reference); all the rest of the signer (open) \\
     \bottomrule
 \end{tabular}
 \caption{Timing behaviour of the post-quantum signature schemes.}

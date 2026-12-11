@@ -3165,6 +3165,130 @@ together with \emph{complete} addition formulas, which are valid for all the pai
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\subsection{Beyond timing: the conditional swap and power analysis}
+\label{sec:blinded_cswap}
+
+The ladder above is constant time, and the conditional swap is the only place where a bit of the scalar is used.
+This makes the swap the natural target of an attacker who can measure something other than time:
+the power consumed by the processor, or its electromagnetic radiation.
+A constant-time implementation even helps such an attacker, who knows exactly where in the trace the swap of each bit is.
+Santos and Scott~\cite{santos2025sidechannel} study this problem for conditional moves and swaps written in C and Rust,
+and this section follows their paper.
+
+\paragraph{Why the masked swap leaks.}
+The power consumed by an instruction depends on the number of bits it changes in a register or in a memory cell:
+this is the Hamming distance model~\cite{brier2004correlation}.
+The swap of \autoref{sec:cswap} has two weaknesses in this model.
+\begin{itemize}
+	\item It \emph{amplifies} the secret bit into a mask of 32 zeros or 32 ones.
+	      The two values of the mask differ in all their bits, and so do the intermediate values computed from it:
+	      the secret is shouted, where it could be whispered.
+	\item When the bit is zero, the value which is written back to memory is the one which was already there:
+	      no bit of the memory cell changes. When the bit is one, about half of them change.
+\end{itemize}
+Both have been exploited with a single trace, i.e. with one execution of the scalar multiplication:
+on the conditional moves of embedded elliptic curve implementations~\cite{nascimento2016attacking},
+and on the swap of the Montgomery ladder in mobile phones, through the electromagnetic radiation~\cite{alam2021nonce}.
+The arithmetic selection $X \leftarrow (1 - b) X + b Y$ avoids the amplification, and not the write-back.
+
+\paragraph{Earlier countermeasures.}
+Masking the difference with a random value $R$ ($M = ((X \oplus Y) \wedge D) \oplus R$, then $X = (X \oplus M) \oplus R$)
+was proposed in~\cite{alam2021nonce}; the mask $D$ is still all zeros or all ones.
+Blinding the two multipliers of the arithmetic selection with two random values was proposed in~\cite{loiseau2020template}.
+At the level of the protocol, the projective coordinates $(X : Z)$ of a point can be multiplied by a random value
+before they are written back, which changes the stored words without changing the point~\cite{batina2023sok};
+this is effective, and it costs field multiplications and random numbers.
+The study of~\cite{batina2023sok} asks in its title whether an elliptic curve implementation in software secure against these attacks
+is a ``mission impossible'': the measures below raise the cost of the attack, they do not make it impossible.
+
+\paragraph{The blinded conditional move.}
+The construction of~\cite{santos2025sidechannel} is the arithmetic selection with one blinding value $r$,
+added to the two multipliers and removed afterwards, word by word and modulo $2^{32}$:
+\[
+X \leftarrow \big((1 - b) + r\big) X + (b + r)\, Y - r\, (X + Y).
+\]
+Four details make it work, and each of them is aimed at the compiler as much as at the attacker
+(\autoref{lst:prime_field_conditional_swap_blinded}).
+\begin{itemize}
+	\item \emph{The bit changes one bit.} The value $r$ is even, so adding $b$ or $1 - b$ to it changes its lowest bit only, without carry.
+	      The multipliers $c_0 = (1 - b) + r$ and $c_1 = b + r$ differ from $r$ in one bit, whatever the secret.
+	\item \emph{Two writes.} The result is written in two steps, first $c_0 X + c_1 Y$, then that value minus $r (X + Y)$,
+	      through a pointer declared \texttt{volatile}. The compiler has to perform both writes.
+	      The first one never writes back the old value, which removes the second weakness;
+	      and since the intermediate value must exist in memory, the compiler has nothing to gain by simplifying the blinding away.
+	      Without \texttt{volatile}, the authors observed that Clang removes $r$ and generates the plain arithmetic selection.
+	\item \emph{An obfuscated complement.} $(1 - b) + r$ is computed as $(\neg b) \wedge (r + 1)$:
+	      for $b = 0$ this is $r + 1$, and for $b = 1$ it clears the lowest bit of the odd number $r + 1$, which gives $r$.
+	      The compiler does not know that $b$ is 0 or 1, and cannot recognise a selection.
+	\item \emph{No inlining.} The function is marked \texttt{noinline}: the less the compiler knows about the caller, the better.
+\end{itemize}
+The blinding value is not random: it is a counter, incremented by a fixed even constant at each call.
+No random generator is needed, which matters on the small devices where power analysis is a realistic threat.
+The counter is shared between the calls without protection; a race between two threads changes $r$, and not the result.
+
+\begin{lstlisting}[
+style=ct,
+caption={Conditional swap blinded against power analysis.},
+label={lst:prime_field_conditional_swap_blinded}
+]
+__attribute__((noinline))
+uint8_t prime_field_conditional_swap_blinded(prime_field_element_t *a, prime_field_element_t *b, uint32_t bit) {
+    static uint32_t counter = 0;
+    volatile uint32_t *first = a->value, *second = b->value;
+    uint32_t r, c0, c1, s, t, v, aux;
+
+    bit = (bit | (0u - bit)) >> 31u;
+    counter += PRIME_FIELD_BLINDING_INCREMENT;
+    r = counter;
+    c0 = (~bit) & (r + 1u);
+    c1 = bit + r;
+    for (uint8_t i = 0; i < PRIME_FIELD_NUMBER_OF_WORDS; ++i) {
+        t = first[i];
+        s = second[i];
+        v = r * (t + s);
+        first[i] = aux = c0 * t + c1 * s;
+        first[i] = aux - v;
+        second[i] = aux = c0 * s + c1 * t;
+        second[i] = aux - v;
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+The conditional move \texttt{prime\_field\_conditional\_copy\_blinded} is the same loop with one destination,
+and \texttt{prime\_field\_x25519\_blinded} is the ladder of \autoref{lst:prime_field_x25519} with this swap.
+
+\paragraph{Check the binary.}
+None of this is guaranteed by the C standard, and the paper gives an example of what can go wrong:
+with the countermeasure of~\cite{alam2021nonce}, GCC copies the random mask into a working register and then clears that copy,
+so that the compiled code is not protected at all.
+The property to check is simple: for each word, the loop must contain three multiplications and two writes for a move
+(five multiplications and four writes for a swap), and no branch.
+For this library it has been checked on the two builds used in this book:
+GCC 13.3 (\texttt{-O3}, x86-64) and Apple Clang 21 (\texttt{-O3}, x86-64) both generate 24 multiplications and 16 writes
+for the move of eight words, and 40 and 32 for the swap.
+It has to be checked again for each compiler, version and target.
+
+\paragraph{Cost.}
+On the machine of \autoref{sec:performance_machine}, the blinded move of a 256-bit value takes 30 cycles where the masked one takes 9,
+and the blinded swap 43 where the masked one takes 11.
+A complete X25519 takes 732\,500 cycles with the blinded swap and 715\,100 with the masked one: 2.4\% more.
+The paper reports 100 clock cycles against 69 on an Arm Cortex-M4 for the move, and 5\% for a complete key exchange.
+
+\paragraph{What is and is not established.}
+The tools of \autoref{sec:verification} measure time, not power:
+Timecop and Binsec report the three functions as constant time, and say nothing more.
+The evidence about power comes from the paper: a simulation of the leakage of a Cortex-M0 (ELMO),
+and measurements on a Cortex-M4 (ChipWhisperer), in which an analysis of 256 traces separates the two values of the bit for the masked and for the
+arithmetic move, and does not separate them for the blinded one.
+The authors state the limits themselves.
+An attacker who can first profile an identical device, and locate the instants which leak most, distinguishes the bit better.
+The blinding is deterministic: the same inputs give the same intermediate values,
+and a randomisation of the projective coordinates before each scalar multiplication remains a recommended complement.
+Finally the construction multiplies secret words:
+it must not be used on a processor whose multiplication takes a time which depends on its operands
+(\autoref{sec:variable_time_instructions}), where it would turn a leak in power into a leak in time.
+
 
 \chapter{Binary vector spaces}
 \label{sec:binary_vector_spaces}

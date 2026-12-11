@@ -11,6 +11,11 @@
 #include <unistd.h>
 #include <sys/wait.h>
 
+#if defined(__APPLE__)
+#include <pthread.h>
+#include <pthread/qos.h>
+#endif
+
 #if defined(__linux__)
 #include <sched.h>
 #include <sys/ioctl.h>
@@ -145,6 +150,12 @@ void bench_environment(void) {
             printf("#   %-28s PMU (perf_event), this thread, user mode only\n", "cycle counter");
     }
 #else
+#if defined(__APPLE__)
+    // macOS has no public interface to pin a thread to a core. The quality-of-service class is a hint to the
+    // scheduler: "user initiated" work is scheduled on the performance cores
+    if (pthread_set_qos_class_self_np(QOS_CLASS_USER_INITIATED, 0) == 0)
+        printf("#   %-28s QOS_CLASS_USER_INITIATED (hint to run on a performance core)\n", "scheduling class");
+#endif
     printf("#   operating system without access to the PMU from user code (macOS): only the wall-clock time is reported.\n"
            "#   Turbo, the frequency governor and the pinning to a core cannot be controlled here: use these numbers to\n"
            "#   compare implementations measured in the same run, not as absolute values.\n");

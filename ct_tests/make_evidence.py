@@ -17,10 +17,10 @@ RESULTS = os.path.join(HERE, 'results')
 OUT = os.path.join(HERE, '..', 'book', 'evidence.tex')
 
 MODULES = ['utils', 'binary_field', 'prime_field', 'binary_vector_space', 'polynomial_ring', 'sha3', 'lattice',
-           'mlkem', 'mldsa', 'slhdsa', 'fndsa', 'hqc', 'bike', 'classic_mceliece']
+           'mlkem', 'mldsa', 'slhdsa', 'fndsa', 'sqisign', 'hqc', 'bike', 'classic_mceliece']
 TITLES = {'utils': 'Basic utilities', 'binary_field': 'Binary finite fields', 'prime_field': 'Prime finite fields',
           'binary_vector_space': 'Binary vector spaces', 'polynomial_ring': 'Polynomial rings', 'sha3': 'SHA-3',
-          'lattice': 'Lattices', 'mlkem': 'ML-KEM', 'mldsa': 'ML-DSA', 'slhdsa': 'SLH-DSA', 'fndsa': 'FN-DSA',
+          'lattice': 'Lattices', 'mlkem': 'ML-KEM', 'mldsa': 'ML-DSA', 'slhdsa': 'SLH-DSA', 'fndsa': 'FN-DSA', 'sqisign': 'SQIsign',
           'hqc': 'HQC', 'bike': 'BIKE', 'classic_mceliece': 'Classic McEliece'}
 CLAIMS = {'ct': 'constant time',
           'leak': 'not constant time (the tools must find a leak)',

@@ -26,7 +26,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, 'ct_tests'), os.path.join(ROOT, 'ct_tests', 'targets')]
 MODULES = ['utils', 'binary_field', 'prime_field', 'binary_vector_space', 'polynomial_ring', 'sha3', 'lattice',
-           'mlkem', 'mldsa', 'slhdsa', 'fndsa', 'hqc', 'bike', 'classic_mceliece']
+           'mlkem', 'mldsa', 'slhdsa', 'fndsa', 'sqisign', 'hqc', 'bike', 'classic_mceliece']
 
 CMAKE = '''get_filename_component(RELATIVE_CURRENT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} NAME)
 message("Running CMAKE in directory: " ${RELATIVE_CURRENT_DIRECTORY})

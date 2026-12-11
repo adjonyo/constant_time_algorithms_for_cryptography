@@ -44,6 +44,9 @@
 #include "../examples/binary_vector_space/example_binary_vector_space.h"
 #include "../benchmarks/binary_vector_space/benchmark_binary_vector_space_functions.h"
 #include "../benchmarks/binary_vector_space/benchmark_binary_vector_space.h"
+#include "../tests/sqisign/test_sqisign.h"
+#include "../examples/sqisign/example_sqisign.h"
+#include "../benchmarks/sqisign/benchmark_sqisign_functions.h"
 
 static void print_test_result(int result) {
     if (result == 0) {
@@ -93,6 +96,7 @@ int main(int argc, char **argv) {
                "    test-unit-classic_mceliece -> To run unit tests for the module: classic_mceliece.\n"
                "    test-unit-binary_field -> To run unit tests for the module: binary_field.\n"
                "    test-unit-binary_vector_space -> To run unit tests for the module: binary_vector_space.\n"
+               "    test-unit-sqisign -> To run unit tests for the module: sqisign.\n"
                "    example-all -> To run all examples.\n"
                "    example-prime_field -> To print examples for the module: prime_field.\n"
                "    example-slhdsa -> To print examples for the module: slhdsa.\n"
@@ -108,6 +112,7 @@ int main(int argc, char **argv) {
                "    example-classic_mceliece -> To print examples for the module: classic_mceliece.\n"
                "    example-binary_field -> To print examples for the module: binary_field.\n"
                "    example-binary_vector_space -> To print examples for the module: binary_vector_space.\n"
+               "    example-sqisign -> To print examples for the module: sqisign.\n"
                "    benchmark-all -> To run all benchmarks.\n"
                "    benchmark-bike -> To print benchmarks for the module: bike.\n"
                "    benchmark-binary_field -> To print benchmarks for the module: binary_field.\n"
@@ -122,6 +127,7 @@ int main(int argc, char **argv) {
                "    benchmark-prime_field -> To print benchmarks for the module: prime_field.\n"
                "    benchmark-sha3 -> To print benchmarks for the module: sha3.\n"
                "    benchmark-slhdsa -> To print benchmarks for the module: slhdsa.\n"
+               "    benchmark-sqisign -> To print benchmarks for the module: sqisign.\n"
                "    benchmark-utils -> To print benchmarks for the module: utils.\n"
                , argv[0]);
         printf("\n");
@@ -639,6 +645,28 @@ int main(int argc, char **argv) {
 
     }
 
+    if (argc > 1 && (strcmp(argv[1], "example-all") == 0 || strcmp(argv[1], "example-sqisign") == 0)) {
+        printf("\nEXECUTING ALL sqisign EXAMPLES: \n");
+
+        printf("\n===== example_sqisign.h Examples ===== \n\n");
+
+        printf("\nExecuting example_sqisign_field... ");
+        result = (int16_t) example_sqisign_field();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_sqisign_isogeny_walk... ");
+        result = (int16_t) example_sqisign_isogeny_walk();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_sqisign_pairs... ");
+        result = (int16_t) example_sqisign_pairs();
+        total_failed += result;
+        print_example_result(result);
+
+    }
+
     if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-prime_field") == 0)) {
         printf("\nEXECUTING ALL prime_field TESTS: \n");
 
@@ -756,6 +784,16 @@ int main(int argc, char **argv) {
 
         printf("Executing test_prime_field_divsteps_pair... ");
         result = (int16_t) test_prime_field_divsteps_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_conditional_copy_swap_blinded... ");
+        result = (int16_t) test_prime_field_conditional_copy_swap_blinded();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_prime_field_x25519_blinded... ");
+        result = (int16_t) test_prime_field_x25519_blinded();
         total_failed += result;
         print_test_result(result);
 
@@ -2252,6 +2290,123 @@ int main(int argc, char **argv) {
 
     }
 
+    if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-sqisign") == 0)) {
+        printf("\nEXECUTING ALL sqisign TESTS: \n");
+
+        printf("\n===== test_sqisign.h Tests ===== \n\n");
+
+        printf("Executing test_sqisign_fp_known_values... ");
+        result = (int16_t) test_sqisign_fp_known_values();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_fp_boundary_values... ");
+        result = (int16_t) test_sqisign_fp_boundary_values();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_fp_identities... ");
+        result = (int16_t) test_sqisign_fp_identities();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_fp_pair... ");
+        result = (int16_t) test_sqisign_fp_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_fp2_known_values... ");
+        result = (int16_t) test_sqisign_fp2_known_values();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_fp2_identities... ");
+        result = (int16_t) test_sqisign_fp2_identities();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_fp2_pair... ");
+        result = (int16_t) test_sqisign_fp2_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_dlog_known_values... ");
+        result = (int16_t) test_sqisign_dlog_known_values();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_dlog_pair... ");
+        result = (int16_t) test_sqisign_dlog_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_curve_known_values... ");
+        result = (int16_t) test_sqisign_curve_known_values();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_curve_pair... ");
+        result = (int16_t) test_sqisign_curve_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_ladder_known_values... ");
+        result = (int16_t) test_sqisign_ladder_known_values();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_ladder_boundary_values... ");
+        result = (int16_t) test_sqisign_ladder_boundary_values();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_ladder_pair... ");
+        result = (int16_t) test_sqisign_ladder_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_biscalar_mul_pair... ");
+        result = (int16_t) test_sqisign_biscalar_mul_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_isogeny_known_values... ");
+        result = (int16_t) test_sqisign_isogeny_known_values();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_isogeny_kernel_goes_to_infinity... ");
+        result = (int16_t) test_sqisign_isogeny_kernel_goes_to_infinity();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_isogeny_chain_known_values... ");
+        result = (int16_t) test_sqisign_isogeny_chain_known_values();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_isogeny_chain_in_two_parts... ");
+        result = (int16_t) test_sqisign_isogeny_chain_in_two_parts();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_isogeny_chain_and_its_dual... ");
+        result = (int16_t) test_sqisign_isogeny_chain_and_its_dual();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_isogeny_chain_invalid_kernels... ");
+        result = (int16_t) test_sqisign_isogeny_chain_invalid_kernels();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_sqisign_isogeny_pair... ");
+        result = (int16_t) test_sqisign_isogeny_pair();
+        total_failed += result;
+        print_test_result(result);
+
+    }
+
     if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-bike") == 0)) {
         printf("\nEXECUTING ALL bike BENCHMARKS: \n");
 
@@ -2617,6 +2772,18 @@ int main(int argc, char **argv) {
 
         printf("\nExecuting benchmark_slhdsa_functions... ");
         result = (int16_t) benchmark_slhdsa_functions();
+        total_failed += result;
+        print_benchmark_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-sqisign") == 0)) {
+        printf("\nEXECUTING ALL sqisign BENCHMARKS: \n");
+
+        printf("\n===== benchmark_sqisign_functions.h Benchmarks ===== \n\n");
+
+        printf("\nExecuting benchmark_sqisign_functions... ");
+        result = (int16_t) benchmark_sqisign_functions();
         total_failed += result;
         print_benchmark_result(result);
 
