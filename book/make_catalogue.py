@@ -10,10 +10,10 @@ import re
 
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src')
 MODULES = ['utils', 'binary_field', 'prime_field', 'binary_vector_space', 'polynomial_ring',
-           'lattice', 'mlkem', 'mldsa', 'slhdsa', 'fndsa', 'hqc', 'bike', 'classic_mceliece']
+           'lattice', 'mlkem', 'mldsa', 'slhdsa', 'fndsa', 'sqisign', 'hqc', 'bike', 'classic_mceliece']
 TITLES = {'utils': 'Basic utilities', 'binary_field': 'Binary finite fields', 'prime_field': 'Prime finite fields',
           'binary_vector_space': 'Binary vector spaces', 'polynomial_ring': 'Polynomial rings', 'lattice': 'Lattices',
-          'mlkem': 'ML-KEM', 'mldsa': 'ML-DSA', 'slhdsa': 'SLH-DSA', 'fndsa': 'FN-DSA', 'hqc': 'HQC', 'bike': 'BIKE',
+          'mlkem': 'ML-KEM', 'mldsa': 'ML-DSA', 'slhdsa': 'SLH-DSA', 'fndsa': 'FN-DSA', 'sqisign': 'SQIsign', 'hqc': 'HQC', 'bike': 'BIKE',
           'classic_mceliece': 'Classic McEliece'}
 # counterparts whose name is not the name of the constant-time function plus the suffix
 SPECIAL = {'utils_memcmp_not_constant_time': 'constant_time_memcmp',

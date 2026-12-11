@@ -1,0 +1,4812 @@
+{
+ "module": "sqisign",
+ "gate_verdict": "PASS",
+ "gate_verdicts": {
+  "timecop": "PASS",
+  "binsec": "PASS"
+ },
+ "gate_reasons": [],
+ "targets": {
+  "sqisign_fp_add": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b"
+    ],
+    "call": "ctw_sqisign_fp_add(sq_c, sq_a, sq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.219)",
+      "[checkct:info] 1 visited path covering 136 instructions",
+      "[checkct:info] 48 / 48 control flow checks pass",
+      "[checkct:info] 160 / 160 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp_add_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "",
+    "reason": "the subtraction of p is executed only if needed",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b"
+    ],
+    "call": "ctw_sqisign_fp_add_not_constant_time(sq_c, sq_a, sq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:332)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 332,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa79c8 has control flow leak (0.157s)",
+      "[checkct:result] Instruction 0x7ffff7fa79cc has control flow leak (0.192s)",
+      "[checkct:result] Program status is : insecure (0.376)",
+      "[checkct:info] 13 visited paths covering 91 instructions",
+      "[checkct:info] 105 / 107 control flow checks pass",
+      "[checkct:info] 210 / 210 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 332,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa79c8 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 334,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa79cc has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "sqisign_fp_sub": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b"
+    ],
+    "call": "ctw_sqisign_fp_sub(sq_c, sq_a, sq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.211)",
+      "[checkct:info] 1 visited path covering 138 instructions",
+      "[checkct:info] 48 / 48 control flow checks pass",
+      "[checkct:info] 162 / 162 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp_sub_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "",
+    "reason": "the addition of p is executed only if needed",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b"
+    ],
+    "call": "ctw_sqisign_fp_sub_not_constant_time(sq_c, sq_a, sq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_sub_not_constant_time (sqisign_fp.c:398)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_sub_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 398,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa7b7f has control flow leak (0.170s)",
+      "[checkct:result] Program status is : insecure (0.213)",
+      "[checkct:info] 2 visited paths covering 70 instructions",
+      "[checkct:info] 32 / 33 control flow checks pass",
+      "[checkct:info] 91 / 91 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_sub_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 398,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa7b7f has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "sqisign_fp_neg": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp_neg(sq_c, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.218)",
+      "[checkct:info] 1 visited path covering 156 instructions",
+      "[checkct:info] 51 / 51 control flow checks pass",
+      "[checkct:info] 179 / 179 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp_neg_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "",
+    "reason": "branch on a = 0, with an early exit of the test",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp_neg_not_constant_time(sq_c, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_is_zero_not_constant_time (sqisign_fp.c:369)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.157s)",
+      "[checkct:result] Program status is : insecure (0.201)",
+      "[checkct:info] 12 visited paths covering 81 instructions",
+      "[checkct:info] 205 / 206 control flow checks pass",
+      "[checkct:info] 519 / 519 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa7ac4 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "sqisign_fp_mul": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b"
+    ],
+    "call": "ctw_sqisign_fp_mul(sq_c, sq_a, sq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.274)",
+      "[checkct:info] 1 visited path covering 199 instructions",
+      "[checkct:info] 277 / 277 control flow checks pass",
+      "[checkct:info] 923 / 923 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp_mul_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "",
+    "reason": "the final subtraction is executed only if needed",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b"
+    ],
+    "call": "ctw_sqisign_fp_mul_not_constant_time(sq_c, sq_a, sq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_mul_not_constant_time (sqisign_fp.c:449)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:332)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_mul_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 449,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 332,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: 2 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa79c8 has control flow leak (0.237s)",
+      "[checkct:result] Program status is : insecure (16.494)",
+      "[checkct:info] 1 visited path covering 155 instructions",
+      "[checkct:info] 251 / 253 control flow checks pass",
+      "[checkct:info] 845 / 845 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 332,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa79c8 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "sqisign_fp_sqr": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp_sqr(sq_c, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.238)",
+      "[checkct:info] 1 visited path covering 202 instructions",
+      "[checkct:info] 278 / 278 control flow checks pass",
+      "[checkct:info] 922 / 922 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp_to_montgomery": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp_to_montgomery(sq_c, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.299)",
+      "[checkct:info] 1 visited path covering 202 instructions",
+      "[checkct:info] 278 / 278 control flow checks pass",
+      "[checkct:info] 922 / 922 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp_from_montgomery": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp_from_montgomery(sq_c, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.270)",
+      "[checkct:info] 1 visited path covering 217 instructions",
+      "[checkct:info] 280 / 280 control flow checks pass",
+      "[checkct:info] 938 / 938 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp_set_small": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_small"
+    ],
+    "call": "ctw_sqisign_fp_set_small(sq_c, sq_small);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.245)",
+      "[checkct:info] 1 visited path covering 221 instructions",
+      "[checkct:info] 281 / 281 control flow checks pass",
+      "[checkct:info] 938 / 938 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp_encode": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp_encode(sq_bytes, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.315)",
+      "[checkct:info] 1 visited path covering 250 instructions",
+      "[checkct:info] 324 / 324 control flow checks pass",
+      "[checkct:info] 1029 / 1029 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp_decode": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "The bytes are secret, and so is the validity bit which is returned: the comparison with p is a subtraction, and the invalid value is cleared with a mask.",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_bytes"
+    ],
+    "call": "ctw_sqisign_fp_decode(sq_a, sq_bytes);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.298)",
+      "[checkct:info] 1 visited path covering 262 instructions",
+      "[checkct:info] 343 / 343 control flow checks pass",
+      "[checkct:info] 1133 / 1133 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp_is_zero": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp_is_zero(sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.172)",
+      "[checkct:info] 1 visited path covering 33 instructions",
+      "[checkct:info] 9 / 9 control flow checks pass",
+      "[checkct:info] 21 / 21 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp_is_zero_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "",
+    "reason": "early exit at the first nonzero word",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp_is_zero_not_constant_time(sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_is_zero_not_constant_time (sqisign_fp.c:369)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.154s)",
+      "[checkct:result] Program status is : insecure (0.174)",
+      "[checkct:info] 12 visited paths covering 30 instructions",
+      "[checkct:info] 37 / 38 control flow checks pass",
+      "[checkct:info] 54 / 54 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa7ac4 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "sqisign_fp_are_equal": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b"
+    ],
+    "call": "ctw_sqisign_fp_are_equal(sq_a, sq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.203)",
+      "[checkct:info] 1 visited path covering 35 instructions",
+      "[checkct:info] 15 / 15 control flow checks pass",
+      "[checkct:info] 34 / 34 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp_are_equal_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "",
+    "reason": "early exit at the first difference",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b"
+    ],
+    "call": "ctw_sqisign_fp_are_equal_not_constant_time(sq_a, sq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_are_equal_not_constant_time (sqisign_fp.c:378)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_are_equal_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 378,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa7af6 has control flow leak (0.162s)",
+      "[checkct:result] Program status is : insecure (0.199)",
+      "[checkct:info] 12 visited paths covering 32 instructions",
+      "[checkct:info] 37 / 38 control flow checks pass",
+      "[checkct:info] 67 / 67 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_are_equal_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 378,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa7af6 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "sqisign_fp_conditional_copy": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b",
+     "sq_bit"
+    ],
+    "call": "ctw_sqisign_fp_conditional_copy(sq_a, sq_b, sq_bit);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.191)",
+      "[checkct:info] 1 visited path covering 62 instructions",
+      "[checkct:info] 19 / 19 control flow checks pass",
+      "[checkct:info] 57 / 57 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp_conditional_copy_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "",
+    "reason": "branch on the secret bit",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b",
+     "sq_bit"
+    ],
+    "call": "ctw_sqisign_fp_conditional_copy_not_constant_time(sq_a, sq_b, sq_bit);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_conditional_copy_not_constant_time (sqisign_fp.c:349)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_conditional_copy_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 349,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa7a36 has control flow leak (0.156s)",
+      "[checkct:result] Program status is : insecure (0.174)",
+      "[checkct:info] 2 visited paths covering 31 instructions",
+      "[checkct:info] 6 / 7 control flow checks pass",
+      "[checkct:info] 34 / 34 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_conditional_copy_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 349,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa7a36 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "sqisign_fp_conditional_swap": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b",
+     "sq_bit"
+    ],
+    "call": "ctw_sqisign_fp_conditional_swap(sq_a, sq_b, sq_bit);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.181)",
+      "[checkct:info] 1 visited path covering 63 instructions",
+      "[checkct:info] 19 / 19 control flow checks pass",
+      "[checkct:info] 79 / 79 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp_conditional_swap_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "",
+    "reason": "branch on the secret bit",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b",
+     "sq_bit"
+    ],
+    "call": "ctw_sqisign_fp_conditional_swap_not_constant_time(sq_a, sq_b, sq_bit);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_conditional_swap_not_constant_time (sqisign_fp.c:358)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_conditional_swap_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 358,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa7a66 has control flow leak (0.144s)",
+      "[checkct:result] Program status is : insecure (0.152)",
+      "[checkct:info] 2 visited paths covering 39 instructions",
+      "[checkct:info] 6 / 7 control flow checks pass",
+      "[checkct:info] 50 / 50 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_conditional_swap_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 358,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa7a66 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "sqisign_fp_exp3div4": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "Timecop only. Binsec: the path is longer than the maximal depth of the configuration, 1 000 000 instructions (unknown). The function is dominated by the exponentiation a^((p - 3) / 4), 323 squarings and 12 multiplications of GF(p), about 3400 instructions each. The exponent is a constant of the parameter set: the sequence of operations is fixed, and sqisign_fp_mul is verified by Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp_exp3div4(sq_c, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (3.082)",
+     "[checkct:info] 0 visited path covering 269 instructions",
+     "[checkct:info] 81488 / 81488 control flow checks pass",
+     "[checkct:info] 269345 / 269345 memory access checks pass",
+     "[checkct:info] 14 / 14 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_fp_inv": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "Timecop only. Binsec: the path is longer than the maximal depth of the configuration, 1 000 000 instructions (unknown). The function is dominated by the exponentiation a^((p - 3) / 4), 323 squarings and 12 multiplications of GF(p), about 3400 instructions each. The exponent is a constant of the parameter set: the sequence of operations is fixed, and sqisign_fp_mul is verified by Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp_inv(sq_c, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.829)",
+     "[checkct:info] 0 visited path covering 284 instructions",
+     "[checkct:info] 81487 / 81487 control flow checks pass",
+     "[checkct:info] 269349 / 269349 memory access checks pass",
+     "[checkct:info] 14 / 14 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_fp_inv_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "",
+    "reason": "binary extended Euclidean algorithm: number of iterations and branches on the parities and on the comparisons",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp_inv_not_constant_time(sq_c, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 13 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_is_zero_not_constant_time (sqisign_fp.c:369)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_are_equal_not_constant_time (sqisign_fp.c:378)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_inv_not_constant_time (sqisign_fp.c:477)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:332)",
+      "  ... and 2 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_are_equal_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 378,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_inv_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 477,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 332,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_inv_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 481,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 334,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: 2 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.322s)",
+      "[checkct:result] Instruction 0x7ffff7fa7af6 has control flow leak (5.830s)",
+      "[checkct:result] Program status is : insecure (11.104)",
+      "[checkct:info] 0 visited path covering 311 instructions",
+      "[checkct:info] 285 / 287 control flow checks pass",
+      "[checkct:info] 1008 / 1008 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa7ac4 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_are_equal_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 378,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa7af6 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "sqisign_fp_is_square": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "Timecop only. Binsec: the path is longer than the maximal depth of the configuration, 1 000 000 instructions (unknown). The function is dominated by the exponentiation a^((p - 3) / 4), 323 squarings and 12 multiplications of GF(p), about 3400 instructions each. The exponent is a constant of the parameter set: the sequence of operations is fixed, and sqisign_fp_mul is verified by Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp_is_square(sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (3.071)",
+     "[checkct:info] 0 visited path covering 282 instructions",
+     "[checkct:info] 81488 / 81488 control flow checks pass",
+     "[checkct:info] 269348 / 269348 memory access checks pass",
+     "[checkct:info] 14 / 14 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_fp_is_square_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "",
+    "reason": "binary algorithm for the Jacobi symbol: number of iterations and branches on the parities and on the comparisons",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp_is_square_not_constant_time(sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 7 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_is_zero_not_constant_time (sqisign_fp.c:369)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_is_square_not_constant_time (sqisign_fp.c:513)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:332)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_is_square_not_constant_time (sqisign_fp.c:524)",
+      "  ... and 1 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_square_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 513,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 332,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_square_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 524,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 334,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: 3 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.259s)",
+      "[checkct:result] Instruction 0x7ffff7fa8156 has control flow leak (5.761s)",
+      "[checkct:result] Instruction 0x7ffff7fa79c8 has control flow leak (6.032s)",
+      "[checkct:result] Program status is : insecure (20.907)",
+      "[checkct:info] 0 visited path covering 321 instructions",
+      "[checkct:info] 295 / 298 control flow checks pass",
+      "[checkct:info] 992 / 992 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa7ac4 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_square_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 513,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa8156 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 332,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa79c8 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "sqisign_fp_sqrt": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "Timecop only. Binsec: the path is longer than the maximal depth of the configuration, 1 000 000 instructions (unknown). The function is dominated by the exponentiation a^((p - 3) / 4), 323 squarings and 12 multiplications of GF(p), about 3400 instructions each. The exponent is a constant of the parameter set: the sequence of operations is fixed, and sqisign_fp_mul is verified by Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp_sqrt(sq_c, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.827)",
+     "[checkct:info] 0 visited path covering 284 instructions",
+     "[checkct:info] 81487 / 81487 control flow checks pass",
+     "[checkct:info] 269349 / 269349 memory access checks pass",
+     "[checkct:info] 14 / 14 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_fp2_add": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b"
+    ],
+    "call": "ctw_sqisign_fp2_add(sq_c, sq_a, sq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.231)",
+      "[checkct:info] 1 visited path covering 157 instructions",
+      "[checkct:info] 96 / 96 control flow checks pass",
+      "[checkct:info] 324 / 324 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp2_sub": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b"
+    ],
+    "call": "ctw_sqisign_fp2_sub(sq_c, sq_a, sq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.198)",
+      "[checkct:info] 1 visited path covering 159 instructions",
+      "[checkct:info] 96 / 96 control flow checks pass",
+      "[checkct:info] 328 / 328 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp2_mul": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b"
+    ],
+    "call": "ctw_sqisign_fp2_mul(sq_c, sq_a, sq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.346)",
+      "[checkct:info] 1 visited path covering 365 instructions",
+      "[checkct:info] 1060 / 1060 control flow checks pass",
+      "[checkct:info] 3537 / 3537 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp2_neg": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp2_neg(sq_c, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.196)",
+      "[checkct:info] 1 visited path covering 174 instructions",
+      "[checkct:info] 102 / 102 control flow checks pass",
+      "[checkct:info] 360 / 360 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp2_conjugate": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp2_conjugate(sq_c, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.284)",
+      "[checkct:info] 1 visited path covering 173 instructions",
+      "[checkct:info] 53 / 53 control flow checks pass",
+      "[checkct:info] 202 / 202 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp2_sqr": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp2_sqr(sq_c, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.282)",
+      "[checkct:info] 1 visited path covering 347 instructions",
+      "[checkct:info] 693 / 693 control flow checks pass",
+      "[checkct:info] 2311 / 2311 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp2_inv": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "Timecop only. Binsec: the path is longer than the maximal depth of the configuration, 1 000 000 instructions (unknown). The function is dominated by the exponentiation a^((p - 3) / 4), 323 squarings and 12 multiplications of GF(p), about 3400 instructions each. The exponent is a constant of the parameter set: the sequence of operations is fixed, and sqisign_fp_mul is verified by Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp2_inv(sq_c, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (3.122)",
+     "[checkct:info] 0 visited path covering 370 instructions",
+     "[checkct:info] 81499 / 81499 control flow checks pass",
+     "[checkct:info] 269405 / 269405 memory access checks pass",
+     "[checkct:info] 14 / 14 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_fp2_set_small": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_small"
+    ],
+    "call": "ctw_sqisign_fp2_set_small(sq_c, sq_small);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.257)",
+      "[checkct:info] 1 visited path covering 233 instructions",
+      "[checkct:info] 562 / 562 control flow checks pass",
+      "[checkct:info] 1875 / 1875 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp2_is_zero": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp2_is_zero(sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.155)",
+      "[checkct:info] 1 visited path covering 50 instructions",
+      "[checkct:info] 18 / 18 control flow checks pass",
+      "[checkct:info] 44 / 44 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp2_are_equal": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b"
+    ],
+    "call": "ctw_sqisign_fp2_are_equal(sq_a, sq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.161)",
+      "[checkct:info] 1 visited path covering 55 instructions",
+      "[checkct:info] 30 / 30 control flow checks pass",
+      "[checkct:info] 72 / 72 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp2_conditional_copy": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b",
+     "sq_bit"
+    ],
+    "call": "ctw_sqisign_fp2_conditional_copy(sq_a, sq_b, sq_bit);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.181)",
+      "[checkct:info] 1 visited path covering 83 instructions",
+      "[checkct:info] 38 / 38 control flow checks pass",
+      "[checkct:info] 117 / 117 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp2_conditional_swap": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b",
+     "sq_bit"
+    ],
+    "call": "ctw_sqisign_fp2_conditional_swap(sq_a, sq_b, sq_bit);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.182)",
+      "[checkct:info] 1 visited path covering 84 instructions",
+      "[checkct:info] 38 / 38 control flow checks pass",
+      "[checkct:info] 161 / 161 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp2_is_square": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "Timecop only. Binsec: the path is longer than the maximal depth of the configuration, 1 000 000 instructions (unknown). The function is dominated by the exponentiation a^((p - 3) / 4), 323 squarings and 12 multiplications of GF(p), about 3400 instructions each. The exponent is a constant of the parameter set: the sequence of operations is fixed, and sqisign_fp_mul is verified by Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp2_is_square(sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.869)",
+     "[checkct:info] 0 visited path covering 363 instructions",
+     "[checkct:info] 81500 / 81500 control flow checks pass",
+     "[checkct:info] 269403 / 269403 memory access checks pass",
+     "[checkct:info] 14 / 14 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_fp2_sqrt": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "Timecop only. Binsec: the path is longer than the maximal depth of the configuration, 1 000 000 instructions (unknown). The function is three exponentiations of GF(p) (sqisign_fp_sqrt, sqisign_fp_exp3div4, each verified by Binsec) and two masked selections.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp2_sqrt(sq_c, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (3.212)",
+     "[checkct:info] 0 visited path covering 372 instructions",
+     "[checkct:info] 81499 / 81499 control flow checks pass",
+     "[checkct:info] 269406 / 269406 memory access checks pass",
+     "[checkct:info] 14 / 14 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_fp2_sqrt_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "",
+    "reason": "the two tests of the algorithm are branches: on a zero imaginary part (the first exponentiation is skipped), and on the form of the root",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp2_sqrt_not_constant_time(sq_c, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_is_zero_not_constant_time (sqisign_fp.c:369)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_are_equal_not_constant_time (sqisign_fp.c:378)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_are_equal_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 378,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: 12 paths have reached the maximal depth and have been cut (-sse-depth)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.147s)",
+      "              - 12 paths have reached the maximal depth and have been cut (-sse-depth)",
+      "[checkct:result] Program status is : insecure (41.257)",
+      "[checkct:info] 0 visited path covering 412 instructions",
+      "[checkct:info] 977961 / 977962 control flow checks pass",
+      "[checkct:info] 3232562 / 3232562 memory access checks pass",
+      "[checkct:info] 168 / 168 division checks pass",
+      "[checkct:warning] Exploration is incomplete:",
+      "                  - 12 paths have reached the maximal depth and have been cut (-sse-depth)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa7ac4 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "sqisign_fp2_is_less_than": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b"
+    ],
+    "call": "ctw_sqisign_fp2_is_less_than(sq_a, sq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.280)",
+      "[checkct:info] 1 visited path covering 298 instructions",
+      "[checkct:info] 1156 / 1156 control flow checks pass",
+      "[checkct:info] 3853 / 3853 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp2_is_less_than_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "Timecop only. Binsec has to decide whether the first branch, a comparison of two values which come out of a Montgomery multiplication, depends on the secret: the query is not always solved within the timeout of the solver. In three complete runs it answered insecure (control-flow) twice and unknown once, on a loaded machine. The result of the run recorded here is given below, ungated.",
+    "reason": "comparison from the most significant word, with early exit",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_a",
+     "sq_b"
+    ],
+    "call": "ctw_sqisign_fp2_is_less_than_not_constant_time(sq_a, sq_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:332)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 332,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "insecure",
+    "capture": [
+     "[checkct:result] Instruction 0x7ffff7fa79c8 has control flow leak (0.235s)",
+     "[checkct:result] Program status is : insecure (5.418)",
+     "[checkct:info] 0 visited path covering 260 instructions",
+     "[checkct:info] 559 / 560 control flow checks pass",
+     "[checkct:info] 1886 / 1886 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:"
+    ]
+   }
+  },
+  "sqisign_fp2_encode": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_fp2_encode(sq_bytes, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.253)",
+      "[checkct:info] 1 visited path covering 268 instructions",
+      "[checkct:info] 648 / 648 control flow checks pass",
+      "[checkct:info] 2060 / 2060 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp2_decode": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_bytes"
+    ],
+    "call": "ctw_sqisign_fp2_decode(sq_a, sq_bytes);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.259)",
+      "[checkct:info] 1 visited path covering 280 instructions",
+      "[checkct:info] 686 / 686 control flow checks pass",
+      "[checkct:info] 2270 / 2270 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp2_dlog_2e": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "The wrapper computes f = g^a for the secret a (with masked copies), then the logarithm of f: f is in the group generated by g, as in the scheme. Timecop only, with the 324 bits of the parameter set. Binsec: the path is longer than the maximal depth of the configuration, 1 000 000 instructions (unknown). The same function is verified by Binsec on sqisign_fp2_dlog_2e_6_bits.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_secret"
+    ],
+    "call": "ctw_sqisign_fp2_dlog_2e(sq_scalar, sq_secret);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.417)",
+     "[checkct:info] 0 visited path covering 640 instructions",
+     "[checkct:info] 86478 / 86478 control flow checks pass",
+     "[checkct:info] 287163 / 287163 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_fp2_dlog_2e_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "The wrapper computes f = g^a for the secret a (with masked copies), then the logarithm of f: f is in the group generated by g, as in the scheme. ",
+    "reason": "branch on each bit of the logarithm: the multiplications which remove the bit are executed only if it is 1",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_secret"
+    ],
+    "call": "ctw_sqisign_fp2_dlog_2e_not_constant_time(sq_scalar, sq_secret);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 7 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp2_dlog_2e_recursive_not_constant_time (sqisign_fp2.c:316)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp2_dlog_2e_recursive_not_constant_time (sqisign_fp2.c:317)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp2_dlog_2e_recursive_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp2.c",
+       "line": 316,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp2_dlog_2e_recursive_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp2.c",
+       "line": 317,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.451)",
+     "[checkct:info] 0 visited path covering 640 instructions",
+     "[checkct:info] 86478 / 86478 control flow checks pass",
+     "[checkct:info] 287163 / 287163 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_fp2_dlog_2e_6_bits": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "The wrapper computes f = g^a for the secret a (with masked copies), then the logarithm of f: f is in the group generated by g, as in the scheme. Same function and same wrapper as sqisign_fp2_dlog_2e, with a scalar of 6 bits instead of 324: the number of bits is a public parameter, and with this one the path fits in the maximal depth of Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_secret"
+    ],
+    "call": "ctw_sqisign_fp2_dlog_2e_6_bits(sq_scalar, sq_secret);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.346)",
+      "[checkct:info] 1 visited path covering 911 instructions",
+      "[checkct:info] 41349 / 41349 control flow checks pass",
+      "[checkct:info] 137606 / 137606 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_fp2_dlog_2e_6_bits_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "The wrapper computes f = g^a for the secret a (with masked copies), then the logarithm of f: f is in the group generated by g, as in the scheme. Same function and same wrapper as sqisign_fp2_dlog_2e, with a scalar of 6 bits instead of 324: the number of bits is a public parameter, and with this one the path fits in the maximal depth of Binsec.",
+    "reason": "branch on each bit of the logarithm: the multiplications which remove the bit are executed only if it is 1",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_secret"
+    ],
+    "call": "ctw_sqisign_fp2_dlog_2e_6_bits_not_constant_time(sq_scalar, sq_secret);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 5 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp2_dlog_2e_recursive_not_constant_time (sqisign_fp2.c:316)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp2_dlog_2e_recursive_not_constant_time (sqisign_fp2.c:317)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp2_dlog_2e_recursive_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp2.c",
+       "line": 316,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp2_dlog_2e_recursive_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp2.c",
+       "line": 317,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "unknown",
+     "gate": "PASS",
+     "notes": [
+      "No 'Program status' line: BINSEC did not finish (log starts with: [checkct:result] Instruction 0x7ffff7fa8822 has control flow leak (0.933s))"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa8822 has control flow leak (0.933s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp2_dlog_2e_recursive_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp2.c",
+       "line": 316,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa8822 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "sqisign_curve_from_a": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_curve_from_a(sq_curve, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.346)",
+      "[checkct:info] 1 visited path covering 343 instructions",
+      "[checkct:info] 1219 / 1219 control flow checks pass",
+      "[checkct:info] 4071 / 4071 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_curve_to_a": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "Timecop only. Binsec: the path is longer than the maximal depth of the configuration, 1 000 000 instructions (unknown). The function is dominated by the exponentiation a^((p - 3) / 4), 323 squarings and 12 multiplications of GF(p), about 3400 instructions each. The exponent is a constant of the parameter set: the sequence of operations is fixed, and sqisign_fp_mul is verified by Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_curve"
+    ],
+    "call": "ctw_sqisign_curve_to_a(sq_a, sq_curve);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.747)",
+     "[checkct:info] 0 visited path covering 492 instructions",
+     "[checkct:info] 81573 / 81573 control flow checks pass",
+     "[checkct:info] 269682 / 269682 memory access checks pass",
+     "[checkct:info] 14 / 14 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_curve_normalize": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "Timecop only. Binsec: the path is longer than the maximal depth of the configuration, 1 000 000 instructions (unknown). The function is dominated by the exponentiation a^((p - 3) / 4), 323 squarings and 12 multiplications of GF(p), about 3400 instructions each. The exponent is a constant of the parameter set: the sequence of operations is fixed, and sqisign_fp_mul is verified by Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_curve"
+    ],
+    "call": "ctw_sqisign_curve_normalize(sq_curve);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.676)",
+     "[checkct:info] 0 visited path covering 387 instructions",
+     "[checkct:info] 81499 / 81499 control flow checks pass",
+     "[checkct:info] 269412 / 269412 memory access checks pass",
+     "[checkct:info] 14 / 14 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_curve_is_valid": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_curve_is_valid(sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.387)",
+      "[checkct:info] 1 visited path covering 448 instructions",
+      "[checkct:info] 1284 / 1284 control flow checks pass",
+      "[checkct:info] 4250 / 4250 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_curve_is_valid_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "",
+    "reason": "early exits of the comparisons with 2 and -2",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_curve_is_valid_not_constant_time(sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_are_equal_not_constant_time (sqisign_fp.c:378)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_are_equal_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 378,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa7af6 has control flow leak (0.315s)",
+      "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.432s)",
+      "[checkct:result] Program status is : insecure (0.479)",
+      "[checkct:info] 33 visited paths covering 405 instructions",
+      "[checkct:info] 1884 / 1886 control flow checks pass",
+      "[checkct:info] 6154 / 6154 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_are_equal_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 378,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa7af6 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa7ac4 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "sqisign_curve_j_invariant": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "Timecop only. Binsec: the path is longer than the maximal depth of the configuration, 1 000 000 instructions (unknown). The function is dominated by the exponentiation a^((p - 3) / 4), 323 squarings and 12 multiplications of GF(p), about 3400 instructions each. The exponent is a constant of the parameter set: the sequence of operations is fixed, and sqisign_fp_mul is verified by Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_curve"
+    ],
+    "call": "ctw_sqisign_curve_j_invariant(sq_c, sq_curve);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.828)",
+     "[checkct:info] 0 visited path covering 659 instructions",
+     "[checkct:info] 82138 / 82138 control flow checks pass",
+     "[checkct:info] 271671 / 271671 memory access checks pass",
+     "[checkct:info] 14 / 14 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_curve_has_point_with_x": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "Timecop only. Binsec: the path is longer than the maximal depth of the configuration, 1 000 000 instructions (unknown). The function is dominated by the exponentiation a^((p - 3) / 4), 323 squarings and 12 multiplications of GF(p), about 3400 instructions each. The exponent is a constant of the parameter set: the sequence of operations is fixed, and sqisign_fp_mul is verified by Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_curve",
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_curve_has_point_with_x(sq_curve, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.731)",
+     "[checkct:info] 0 visited path covering 580 instructions",
+     "[checkct:info] 81855 / 81855 control flow checks pass",
+     "[checkct:info] 270730 / 270730 memory access checks pass",
+     "[checkct:info] 14 / 14 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_point_from_x": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_a"
+    ],
+    "call": "ctw_sqisign_point_from_x(sq_p, sq_a);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.275)",
+      "[checkct:info] 1 visited path covering 257 instructions",
+      "[checkct:info] 564 / 564 control flow checks pass",
+      "[checkct:info] 1913 / 1913 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_point_normalize": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "Timecop only. Binsec: the path is longer than the maximal depth of the configuration, 1 000 000 instructions (unknown). The function is dominated by the exponentiation a^((p - 3) / 4), 323 squarings and 12 multiplications of GF(p), about 3400 instructions each. The exponent is a constant of the parameter set: the sequence of operations is fixed, and sqisign_fp_mul is verified by Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_p"
+    ],
+    "call": "ctw_sqisign_point_normalize(sq_p);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.595)",
+     "[checkct:info] 0 visited path covering 387 instructions",
+     "[checkct:info] 81499 / 81499 control flow checks pass",
+     "[checkct:info] 269412 / 269412 memory access checks pass",
+     "[checkct:info] 14 / 14 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_point_is_infinity": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_p"
+    ],
+    "call": "ctw_sqisign_point_is_infinity(sq_p);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.163)",
+      "[checkct:info] 1 visited path covering 57 instructions",
+      "[checkct:info] 19 / 19 control flow checks pass",
+      "[checkct:info] 49 / 49 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_point_are_equal": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_p",
+     "sq_q"
+    ],
+    "call": "ctw_sqisign_point_are_equal(sq_p, sq_q);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.403)",
+      "[checkct:info] 1 visited path covering 496 instructions",
+      "[checkct:info] 2183 / 2183 control flow checks pass",
+      "[checkct:info] 7219 / 7219 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_point_are_equal_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "",
+    "reason": "branches on the points at infinity, then comparisons with early exit",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_p",
+     "sq_q"
+    ],
+    "call": "ctw_sqisign_point_are_equal_not_constant_time(sq_p, sq_q);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 3 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_is_zero_not_constant_time (sqisign_fp.c:369)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_are_equal_not_constant_time (sqisign_fp.c:378)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_are_equal_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 378,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 31 pending paths (-sse-timeout)",
+      "Exploration incomplete: 24 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.143s)",
+      "[checkct:result] Program status is : insecure (301.021)",
+      "[checkct:info] 24 visited paths covering 465 instructions",
+      "[checkct:info] 27739 / 27752 control flow checks pass",
+      "[checkct:info] 92064 / 92064 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa7ac4 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "sqisign_point_conditional_copy": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_q",
+     "sq_p",
+     "sq_bit"
+    ],
+    "call": "ctw_sqisign_point_conditional_copy(sq_q, sq_p, sq_bit);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.167)",
+      "[checkct:info] 1 visited path covering 106 instructions",
+      "[checkct:info] 76 / 76 control flow checks pass",
+      "[checkct:info] 237 / 237 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_point_conditional_swap": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_p",
+     "sq_q",
+     "sq_bit"
+    ],
+    "call": "ctw_sqisign_point_conditional_swap(sq_p, sq_q, sq_bit);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.148)",
+      "[checkct:info] 1 visited path covering 107 instructions",
+      "[checkct:info] 76 / 76 control flow checks pass",
+      "[checkct:info] 325 / 325 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_point_has_order_two": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_p",
+     "sq_curve"
+    ],
+    "call": "ctw_sqisign_point_has_order_two(sq_p, sq_curve);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.680)",
+      "[checkct:info] 1 visited path covering 597 instructions",
+      "[checkct:info] 6032 / 6032 control flow checks pass",
+      "[checkct:info] 20075 / 20075 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_point_has_order_four": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_p",
+     "sq_curve"
+    ],
+    "call": "ctw_sqisign_point_has_order_four(sq_p, sq_curve);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.846)",
+      "[checkct:info] 1 visited path covering 623 instructions",
+      "[checkct:info] 12028 / 12028 control flow checks pass",
+      "[checkct:info] 40057 / 40057 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_xdbl": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_p",
+     "sq_curve"
+    ],
+    "call": "ctw_sqisign_xdbl(sq_q, sq_p, sq_curve);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.709)",
+      "[checkct:info] 1 visited path covering 528 instructions",
+      "[checkct:info] 5995 / 5995 control flow checks pass",
+      "[checkct:info] 19992 / 19992 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_xadd": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_p",
+     "sq_q",
+     "sq_d"
+    ],
+    "call": "ctw_sqisign_xadd(sq_r, sq_p, sq_q, sq_d);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.595)",
+      "[checkct:info] 1 visited path covering 557 instructions",
+      "[checkct:info] 6183 / 6183 control flow checks pass",
+      "[checkct:info] 20662 / 20662 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_xdbladd": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_p",
+     "sq_q",
+     "sq_d",
+     "sq_curve"
+    ],
+    "call": "ctw_sqisign_xdbladd(sq_r, sq_s, sq_p, sq_q, sq_d, sq_curve);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.789)",
+      "[checkct:info] 1 visited path covering 639 instructions",
+      "[checkct:info] 11985 / 11985 control flow checks pass",
+      "[checkct:info] 40099 / 40099 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_xdbl_iter": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "Five doublings: the number of doublings is public.",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_p",
+     "sq_curve"
+    ],
+    "call": "ctw_sqisign_xdbl_iter(sq_q, sq_p, sq_curve);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.574)",
+      "[checkct:info] 1 visited path covering 582 instructions",
+      "[checkct:info] 29975 / 29975 control flow checks pass",
+      "[checkct:info] 99953 / 99953 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_ladder": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "The curve and the points are public (ctw_sqisign_data.h); the scalar is secret. Timecop only, with the 324 bits of the parameter set. Binsec: the path is longer than the maximal depth of the configuration, 1 000 000 instructions (unknown). The same function is verified by Binsec on sqisign_ladder_4_bits.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_scalar"
+    ],
+    "call": "ctw_sqisign_ladder(sq_q, sq_scalar);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (3.032)",
+     "[checkct:info] 0 visited path covering 1002 instructions",
+     "[checkct:info] 87137 / 87137 control flow checks pass",
+     "[checkct:info] 291679 / 291679 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_ladder_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "The curve and the points are public (ctw_sqisign_data.h); the scalar is secret. ",
+    "reason": "branch on each bit of the scalar",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_scalar"
+    ],
+    "call": "ctw_sqisign_ladder_not_constant_time(sq_q, sq_scalar);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_ladder_not_constant_time (sqisign_ec.c:479)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_ladder_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_ec.c",
+       "line": 479,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "insecure",
+    "capture": [
+     "[checkct:result] Instruction 0x7ffff7fa6102 has control flow leak (0.491s)",
+     "              - 128 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : insecure (51.331)",
+     "[checkct:info] 0 visited path covering 967 instructions",
+     "[checkct:info] 2580814 / 2580815 control flow checks pass",
+     "[checkct:info] 8616340 / 8616340 memory access checks pass",
+     "[checkct:info] 254 / 254 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 128 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_ladder_4_bits": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "The curve and the points are public (ctw_sqisign_data.h); the scalar is secret. Same function and same wrapper as sqisign_ladder, with a scalar of 4 bits instead of 324: the number of bits is a public parameter, and with this one the path fits in the maximal depth of Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_scalar"
+    ],
+    "call": "ctw_sqisign_ladder_4_bits(sq_q, sq_scalar);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (2.145)",
+      "[checkct:info] 1 visited path covering 1051 instructions",
+      "[checkct:info] 55077 / 55077 control flow checks pass",
+      "[checkct:info] 184534 / 184534 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_ladder_4_bits_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "The curve and the points are public (ctw_sqisign_data.h); the scalar is secret. Same function and same wrapper as sqisign_ladder, with a scalar of 4 bits instead of 324: the number of bits is a public parameter, and with this one the path fits in the maximal depth of Binsec.",
+    "reason": "branch on each bit of the scalar",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_scalar"
+    ],
+    "call": "ctw_sqisign_ladder_4_bits_not_constant_time(sq_q, sq_scalar);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_ladder_not_constant_time (sqisign_ec.c:479)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_ladder_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_ec.c",
+       "line": 479,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa6102 has control flow leak (0.526s)",
+      "[checkct:result] Program status is : insecure (7.514)",
+      "[checkct:info] 16 visited paths covering 981 instructions",
+      "[checkct:info] 366366 / 366367 control flow checks pass",
+      "[checkct:info] 1225908 / 1225908 memory access checks pass",
+      "[checkct:info] 30 / 30 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_ladder_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_ec.c",
+       "line": 479,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa6102 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "sqisign_ladder3pt": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "The curve and the points are public (ctw_sqisign_data.h); the scalar is secret. Timecop only, with the 324 bits of the parameter set. Binsec: the path is longer than the maximal depth of the configuration, 1 000 000 instructions (unknown). The same function is verified by Binsec on sqisign_ladder3pt_4_bits.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_scalar"
+    ],
+    "call": "ctw_sqisign_ladder3pt(sq_r, sq_scalar);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.419)",
+     "[checkct:info] 0 visited path covering 1071 instructions",
+     "[checkct:info] 87315 / 87315 control flow checks pass",
+     "[checkct:info] 292732 / 292732 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_ladder3pt_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "The curve and the points are public (ctw_sqisign_data.h); the scalar is secret. ",
+    "reason": "branch on each bit of the scalar",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_scalar"
+    ],
+    "call": "ctw_sqisign_ladder3pt_not_constant_time(sq_r, sq_scalar);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_ladder3pt_not_constant_time (sqisign_ec.c:495)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_ladder3pt_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_ec.c",
+       "line": 495,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "insecure",
+    "capture": [
+     "[checkct:result] Instruction 0x7ffff7fa642f has control flow leak (0.456s)",
+     "              - 128 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : insecure (55.827)",
+     "[checkct:info] 0 visited path covering 1003 instructions",
+     "[checkct:info] 2734316 / 2734317 control flow checks pass",
+     "[checkct:info] 9128058 / 9128058 memory access checks pass",
+     "[checkct:info] 254 / 254 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 128 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_ladder3pt_4_bits": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "The curve and the points are public (ctw_sqisign_data.h); the scalar is secret. Same function and same wrapper as sqisign_ladder3pt, with a scalar of 4 bits instead of 324: the number of bits is a public parameter, and with this one the path fits in the maximal depth of Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_scalar"
+    ],
+    "call": "ctw_sqisign_ladder3pt_4_bits(sq_r, sq_scalar);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (2.087)",
+      "[checkct:info] 1 visited path covering 1086 instructions",
+      "[checkct:info] 54177 / 54177 control flow checks pass",
+      "[checkct:info] 181839 / 181839 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_ladder3pt_4_bits_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "The curve and the points are public (ctw_sqisign_data.h); the scalar is secret. Same function and same wrapper as sqisign_ladder3pt, with a scalar of 4 bits instead of 324: the number of bits is a public parameter, and with this one the path fits in the maximal depth of Binsec.",
+    "reason": "branch on each bit of the scalar",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_scalar"
+    ],
+    "call": "ctw_sqisign_ladder3pt_4_bits_not_constant_time(sq_r, sq_scalar);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_ladder3pt_not_constant_time (sqisign_ec.c:495)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_ladder3pt_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_ec.c",
+       "line": 495,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa642f has control flow leak (0.436s)",
+      "[checkct:result] Program status is : insecure (8.083)",
+      "[checkct:info] 16 visited paths covering 1018 instructions",
+      "[checkct:info] 365244 / 365245 control flow checks pass",
+      "[checkct:info] 1222330 / 1222330 memory access checks pass",
+      "[checkct:info] 30 / 30 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_ladder3pt_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_ec.c",
+       "line": 495,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa642f has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "sqisign_biscalar_mul": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "The curve and the points are public (ctw_sqisign_data.h); the scalar is secret. Timecop only, with the 324 bits of the parameter set. Binsec: the path is longer than the maximal depth of the configuration, 1 000 000 instructions (unknown). The same function is verified by Binsec on sqisign_biscalar_mul_2_bits.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_m",
+     "sq_n"
+    ],
+    "call": "ctw_sqisign_biscalar_mul(sq_r, sq_m, sq_n);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (4.371)",
+     "[checkct:info] 0 visited path covering 1673 instructions",
+     "[checkct:info] 89191 / 89191 control flow checks pass",
+     "[checkct:info] 298080 / 298080 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_biscalar_mul_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "The curve and the points are public (ctw_sqisign_data.h); the scalar is secret. ",
+    "reason": "Euclidean chain: number of iterations, comparisons and parities of the two scalars, then a variable-time ladder",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_m",
+     "sq_n"
+    ],
+    "call": "ctw_sqisign_biscalar_mul_not_constant_time(sq_r, sq_m, sq_n);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 10 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_is_zero_not_constant_time (sqisign_fp.c:369)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:332)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:334)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_biscalar_mul_not_constant_time (sqisign_ec.c:542)",
+      "  ... and 3 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 332,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 334,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_biscalar_mul_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_ec.c",
+       "line": 542,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_biscalar_mul_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_ec.c",
+       "line": 548,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_biscalar_mul_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_ec.c",
+       "line": 566,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_are_equal_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 378,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "insecure",
+    "capture": [
+     "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.665s)",
+     "[checkct:result] Instruction 0x7ffff7fa6dc8 has control flow leak (18.342s)",
+     "[checkct:result] Instruction 0x7ffff7fa6dee has control flow leak (18.479s)",
+     "[checkct:result] Instruction 0x7ffff7fa7af6 has control flow leak (18.493s)",
+     "... 5 leaking instruction(s) reported in total",
+     "              - 783 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : insecure (300.138)",
+     "[checkct:info] 14 visited paths covering 1478 instructions",
+     "[checkct:info] 15814788 / 15814793 control flow checks pass",
+     "[checkct:info] 52838510 / 52838510 memory access checks pass",
+     "[checkct:info] 2048 / 2048 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 783 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_biscalar_mul_2_bits": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "The curve and the points are public (ctw_sqisign_data.h); the scalar is secret. Same function and same wrapper as sqisign_biscalar_mul, with a scalar of 2 bits instead of 324: the number of bits is a public parameter, and with this one the path fits in the maximal depth of Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_m",
+     "sq_n"
+    ],
+    "call": "ctw_sqisign_biscalar_mul_2_bits(sq_r, sq_m, sq_n);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (2.359)",
+      "[checkct:info] 1 visited path covering 1708 instructions",
+      "[checkct:info] 51221 / 51221 control flow checks pass",
+      "[checkct:info] 171524 / 171524 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_biscalar_mul_2_bits_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "The curve and the points are public (ctw_sqisign_data.h); the scalar is secret. Same function and same wrapper as sqisign_biscalar_mul, with a scalar of 2 bits instead of 324: the number of bits is a public parameter, and with this one the path fits in the maximal depth of Binsec.",
+    "reason": "Euclidean chain: number of iterations, comparisons and parities of the two scalars, then a variable-time ladder",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_m",
+     "sq_n"
+    ],
+    "call": "ctw_sqisign_biscalar_mul_2_bits_not_constant_time(sq_r, sq_m, sq_n);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 10 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_is_zero_not_constant_time (sqisign_fp.c:369)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:332)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:334)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_biscalar_mul_not_constant_time (sqisign_ec.c:542)",
+      "  ... and 3 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 332,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 334,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_biscalar_mul_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_ec.c",
+       "line": 542,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_biscalar_mul_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_ec.c",
+       "line": 548,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_biscalar_mul_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_ec.c",
+       "line": 566,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_are_equal_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 378,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.724s)",
+      "[checkct:result] Instruction 0x7ffff7fa6dc8 has control flow leak (0.765s)",
+      "[checkct:result] Instruction 0x7ffff7fa7af6 has control flow leak (0.938s)",
+      "[checkct:result] Instruction 0x7ffff7fa79c8 has control flow leak (1.529s)",
+      "... 6 leaking instruction(s) reported in total",
+      "[checkct:result] Program status is : insecure (11.030)",
+      "[checkct:info] 16 visited paths covering 1679 instructions",
+      "[checkct:info] 298078 / 298084 control flow checks pass",
+      "[checkct:info] 998647 / 998647 memory access checks pass",
+      "[checkct:info] 12 / 12 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa7ac4 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_biscalar_mul_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_ec.c",
+       "line": 566,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa6dc8 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_are_equal_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 378,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa7af6 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 332,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa79c8 has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 334,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa79cc has control flow leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_biscalar_mul_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_ec.c",
+       "line": 542,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa6860 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "sqisign_isogeny2_codomain": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_p"
+    ],
+    "call": "ctw_sqisign_isogeny2_codomain(sq_curve, sq_p);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.292)",
+      "[checkct:info] 1 visited path covering 403 instructions",
+      "[checkct:info] 1481 / 1481 control flow checks pass",
+      "[checkct:info] 4947 / 4947 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_isogeny2_eval": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_p",
+     "sq_q"
+    ],
+    "call": "ctw_sqisign_isogeny2_eval(sq_r, sq_p, sq_q);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.480)",
+      "[checkct:info] 1 visited path covering 484 instructions",
+      "[checkct:info] 4801 / 4801 control flow checks pass",
+      "[checkct:info] 16016 / 16016 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_isogeny4_codomain": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_p"
+    ],
+    "call": "ctw_sqisign_isogeny4_codomain(sq_curve, sq_isogeny, sq_p);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.508)",
+      "[checkct:info] 1 visited path covering 525 instructions",
+      "[checkct:info] 3700 / 3700 control flow checks pass",
+      "[checkct:info] 12336 / 12336 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_isogeny4_eval": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_p",
+     "sq_isogeny"
+    ],
+    "call": "ctw_sqisign_isogeny4_eval(sq_r, sq_p, sq_isogeny);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.536)",
+      "[checkct:info] 1 visited path covering 548 instructions",
+      "[checkct:info] 8302 / 8302 control flow checks pass",
+      "[checkct:info] 27670 / 27670 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_normalize_montgomery": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "The three inversions are batched into one. Timecop only. Binsec: the path is longer than the maximal depth of the configuration, 1 000 000 instructions (unknown). The function is dominated by the exponentiation a^((p - 3) / 4), 323 squarings and 12 multiplications of GF(p), about 3400 instructions each. The exponent is a constant of the parameter set: the sequence of operations is fixed, and sqisign_fp_mul is verified by Binsec.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_p"
+    ],
+    "call": "ctw_sqisign_normalize_montgomery(sq_a, sq_p);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.707)",
+     "[checkct:info] 0 visited path covering 803 instructions",
+     "[checkct:info] 82431 / 82431 control flow checks pass",
+     "[checkct:info] 272865 / 272865 memory access checks pass",
+     "[checkct:info] 14 / 14 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_normalize_montgomery_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "",
+    "reason": "early exit on a zero denominator; the maximum is found with early-exit comparisons and a branch on each result",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_p"
+    ],
+    "call": "ctw_sqisign_normalize_montgomery_not_constant_time(sq_a, sq_p);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 4 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_is_zero_not_constant_time (sqisign_fp.c:369)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:332)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:334)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 332,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 334,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: 1 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.590s)",
+      "[checkct:result] Program status is : insecure (16.514)",
+      "[checkct:info] 0 visited path covering 579 instructions",
+      "[checkct:info] 9762 / 9763 control flow checks pass",
+      "[checkct:info] 32605 / 32605 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "/repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa7ac4 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "sqisign_curve_move_four_torsion": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sq_p",
+     "sq_q",
+     "sq_r"
+    ],
+    "call": "ctw_sqisign_curve_move_four_torsion(sq_curve, sq_p, sq_q, sq_r);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.805)",
+      "[checkct:info] 1 visited path covering 655 instructions",
+      "[checkct:info] 15394 / 15394 control flow checks pass",
+      "[checkct:info] 51358 / 51358 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "sqisign_isogeny_chain": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "ct",
+    "note": "The kernel is generated by the secret point K = P + [2 s] Q, computed by the wrapper with the constant-time three-point ladder from the secret scalar s; P and Q are public. Timecop only. Binsec: the path is longer than the maximal depth of the configuration, 1 000 000 instructions (unknown). Its steps (sqisign_xdbl, sqisign_isogeny4_codomain, sqisign_isogeny4_eval, sqisign_normalize_montgomery) are verified by Binsec separately; the strategy depends on the length only.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_scalar"
+    ],
+    "call": "ctw_sqisign_isogeny_chain(sq_a, sq_curve, sq_scalar);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.865)",
+     "[checkct:info] 0 visited path covering 1084 instructions",
+     "[checkct:info] 87316 / 87316 control flow checks pass",
+     "[checkct:info] 292738 / 292738 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "sqisign_isogeny_chain_not_constant_time": {
+   "claim": {
+    "module": "sqisign",
+    "expect": "leak",
+    "note": "The kernel is generated by the secret point K = P + [2 s] Q, computed by the wrapper with the constant-time three-point ladder from the secret scalar s; P and Q are public. ",
+    "reason": "early exits on the validity of the kernel; variable-time choice of the canonical coefficient",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sq_scalar"
+    ],
+    "call": "ctw_sqisign_isogeny_chain_not_constant_time(sq_a, sq_curve, sq_scalar);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 8 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_is_zero_not_constant_time (sqisign_fp.c:369)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:332)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:334)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_is_zero_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 369,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 332,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 334,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.779)",
+     "[checkct:info] 0 visited path covering 1084 instructions",
+     "[checkct:info] 87316 / 87316 control flow checks pass",
+     "[checkct:info] 292738 / 292738 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  }
+ }
+}

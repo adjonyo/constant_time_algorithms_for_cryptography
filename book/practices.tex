@@ -120,6 +120,30 @@ It ends with a table of the recurring patterns, and with a method for writing a 
 	      and the ones which the official test vectors cover least.
 \end{enumerate}
 
+\subsection{When the attacker measures power}
+
+Constant time is about one channel. On a device which the attacker can hold, the power consumption and the electromagnetic radiation
+are others, and a constant-time implementation tells the attacker where to look.
+The following points come from the study of the conditional move and swap of \autoref{sec:blinded_cswap}~\cite{santos2025sidechannel}.
+
+\begin{enumerate}
+	\setcounter{enumi}{26}
+	\item \textbf{Do not amplify a secret bit.} A mask of 32 zeros or 32 ones makes one secret bit change 32 bits of every value it touches.
+	      Let the bit change one bit: use it arithmetically, as a multiplier blinded by a value which changes at each call.
+	\item \textbf{Never write back the same value.} A conditional move which leaves its destination unchanged changes no bit of the memory,
+	      and this is visible. Write an intermediate, blinded value first.
+	\item \textbf{Protect the countermeasure from the compiler.} A blinding which cancels out is, for the optimiser, dead code.
+	      Force the intermediate write with \texttt{volatile}, forbid inlining, and avoid expressions which the compiler can recognise as a selection.
+	\item \textbf{Count the instructions in the binary}: the multiplications and the writes of the loop must all be there.
+	      A countermeasure which a compiler has removed gives no warning.
+	\item \textbf{Check the multiplier.} An arithmetic selection multiplies secret words: on a processor with a variable-time multiplication
+	      it creates a timing leak.
+	\item \textbf{Add randomisation at the level of the protocol} where random numbers are available, for example of the projective coordinates
+	      before a scalar multiplication. A blinding without randomness repeats itself on equal inputs.
+	\item \textbf{Do not claim more than was measured.} The tools of \autoref{sec:verification} measure time.
+	      Resistance to power analysis is established with traces, on the device.
+\end{enumerate}
+
 
 \section{Recurring patterns}
 \label{sec:patterns}

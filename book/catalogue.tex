@@ -9,7 +9,7 @@ The second column says what the variable-time version leaks: it is the comment w
 The list is generated from the source code by the script \texttt{make\_catalogue.py}.
 }
 
-In total, the library contains 169 such pairs.
+In total, the library contains 189 such pairs.
 
 \section{Basic utilities}
 
@@ -262,6 +262,43 @@ Functions of this module which exist only in a variable-time version (they act o
 \begin{itemize}
 \item \texttt{fndsa\_\allowbreak solve\_\allowbreak ntru\_\allowbreak not\_\allowbreak constant\_\allowbreak time}
 \item \texttt{fndsa\_\allowbreak keygen\_\allowbreak not\_\allowbreak constant\_\allowbreak time}
+\end{itemize}
+
+\section{SQIsign}
+
+{\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}}
+\toprule
+Constant-time function & What its variable-time counterpart leaks \\
+\midrule
+\endhead
+\texttt{sqisign\_\allowbreak curve\_\allowbreak is\_\allowbreak valid} & the two forbidden values are compared one after the other, with an early exit, and each comparison stops at the first word which differs. \\
+\texttt{sqisign\_\allowbreak point\_\allowbreak are\_\allowbreak equal} & branches on the points at infinity, then comparisons with an early exit. \\
+\texttt{sqisign\_\allowbreak ladder} & branch on each bit of the scalar. The two branches execute the same operations on different variables: the leak is in the branch predictor and in the memory accesses rather than in the total time. \\
+\texttt{sqisign\_\allowbreak ladder3pt} & branch on each bit of the scalar, which chooses the point which receives the addition. \\
+\texttt{sqisign\_\allowbreak biscalar\_\allowbreak mul} & Euclidean chain on the two scalars. Invariant: the result is [s0] x0 + [s1] x1, and xd = x0 - x1. The number of iterations, and in each of them the comparisons and the parities of s0 and s1 which choose the operation, depend on the scalars; the final ladder has the length of what remains of s1. \\
+\texttt{sqisign\_\allowbreak fp\_\allowbreak conditional\_\allowbreak copy} & branch on the secret bit. \\
+\texttt{sqisign\_\allowbreak fp\_\allowbreak conditional\_\allowbreak swap} & branch on the secret bit. \\
+\texttt{sqisign\_\allowbreak fp\_\allowbreak is\_\allowbreak zero} & the loop stops at the first word which is not zero. \\
+\texttt{sqisign\_\allowbreak fp\_\allowbreak are\_\allowbreak equal} & the loop stops at the first word which differs. \\
+\texttt{sqisign\_\allowbreak fp\_\allowbreak add} & branch on the comparison of the sum with p; the subtraction is executed or not. \\
+\texttt{sqisign\_\allowbreak fp\_\allowbreak sub} & branch on the borrow; the addition of p is executed or not. \\
+\texttt{sqisign\_\allowbreak fp\_\allowbreak neg} & branch on a = 0 (with an early exit of the test), since p - 0 is not a reduced value. \\
+\texttt{sqisign\_\allowbreak fp\_\allowbreak mul} & the final subtraction of p is executed only when the result is not smaller than p. \\
+\texttt{sqisign\_\allowbreak fp\_\allowbreak inv} & binary extended Euclidean algorithm. The number of iterations, and in each of them the branches on the parity of u and v and on the comparison of u with v, depend on the value to invert. \\
+\texttt{sqisign\_\allowbreak fp\_\allowbreak is\_\allowbreak square} & Jacobi symbol by the binary algorithm. The number of iterations, the branches on the parity and on the comparisons, and the changes of sign depend on the value. \\
+\texttt{sqisign\_\allowbreak fp2\_\allowbreak sqrt} & the two tests of the algorithm Fp2SQRT are branches. When the imaginary part is zero, the first square root is not computed: the execution time reveals that the operand is in GF(p). The second branch reveals which of the two forms of the root is the right one. \\
+\texttt{sqisign\_\allowbreak fp2\_\allowbreak is\_\allowbreak less\_\allowbreak than} & the comparison starts from the most significant word of the imaginary parts and stops at the first difference. \\
+\texttt{sqisign\_\allowbreak fp2\_\allowbreak dlog\_\allowbreak 2e} & branch on each bit of the logarithm: the multiplications which remove a bit from the pending values are executed only when the bit is 1. The execution time reveals the Hamming weight of the logarithm, and the sequence of operations reveals its bits. Early exit when the value is not a power of the generator. \\
+\texttt{sqisign\_\allowbreak normalize\_\allowbreak montgomery} & early exit when a denominator is zero, and the maximum of the six coefficients is found with comparisons which stop at the first difference and a branch on each result: the execution reveals which of the six models is the canonical one, and how close the coefficients are to each other. \\
+\texttt{sqisign\_\allowbreak isogeny\_\allowbreak chain} & early exits on the validity of the kernel, and variable-time choice of the canonical coefficient of the codomain (see sqisign\_normalize\_montgomery\_not\_constant\_time). \\
+\bottomrule
+\end{longtable}
+}
+
+Functions of this module which exist only in a variable-time version (they act on public data, or no constant-time version is provided):
+\begin{itemize}
+\item \texttt{sqisign\_\allowbreak fp\_\allowbreak words\_\allowbreak are\_\allowbreak less\_\allowbreak than\_\allowbreak not\_\allowbreak constant\_\allowbreak time}
 \end{itemize}
 
 \section{HQC}

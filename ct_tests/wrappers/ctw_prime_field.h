@@ -59,4 +59,7 @@ CTW_PF_UNARY(prime_field_p256_divsteps_inv_not_constant_time);
 CTW_PF_UNARY(prime_field_25519_divsteps_inv);
 CTW_PF_UNARY(prime_field_25519_divsteps_inv_not_constant_time);
 
+CTW_PF_COND(prime_field_conditional_copy_blinded);
+CTW_PF_COND(prime_field_conditional_swap_blinded);
+
 #endif //CT_ALGO_CTW_PRIME_FIELD_H

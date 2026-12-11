@@ -704,3 +704,68 @@ int8_t test_prime_field_divsteps_pair() {
     }
     return TEST_SUCCESS;
 }
+
+// Blinded conditional move and swap (Santos-Scott)
+
+// same results as the masked versions, for bit = 0, bit = 1 and other nonzero values of bit,
+// over many calls (the blinding value changes at each call), and when the two arguments are the same element
+int8_t test_prime_field_conditional_copy_swap_blinded() {
+    const uint32_t bits[6] = {0, 1, 2, 0x80000000u, 0xFFFFFFFFu, 0x00010000u};
+    prime_field_element_t a, b, a_expected, b_expected, a_initial, b_initial;
+
+    for (uint16_t i = 0; i < 2000; ++i) {
+        random_element_not_secure(&a);
+        random_element_not_secure(&b);
+        if (i == 0) a = zero;
+        if (i == 1) for (uint8_t j = 0; j < PRIME_FIELD_NUMBER_OF_WORDS; ++j) a.value[j] = b.value[j] = 0xFFFFFFFFu;
+        if (i == 2) b = a;
+        a_initial = a;
+        b_initial = b;
+
+        a_expected = a;
+        b_expected = b;
+        prime_field_conditional_copy(&b_expected, &a_expected, bits[i % 6]);
+        prime_field_conditional_copy_blinded(&b, &a, bits[i % 6]);
+        if (!prime_field_are_equal(&b, &b_expected) || !prime_field_are_equal(&a, &a_initial))
+            return TEST_FAILURE;
+
+        a = a_initial;
+        b = b_initial;
+        a_expected = a;
+        b_expected = b;
+        prime_field_conditional_swap(&a_expected, &b_expected, bits[i % 6]);
+        prime_field_conditional_swap_blinded(&a, &b, bits[i % 6]);
+        if (!prime_field_are_equal(&a, &a_expected) || !prime_field_are_equal(&b, &b_expected))
+            return TEST_FAILURE;
+
+        // the same element twice: it must not change
+        a = a_initial;
+        prime_field_conditional_swap_blinded(&a, &a, bits[i % 6]);
+        prime_field_conditional_copy_blinded(&a, &a, bits[i % 6]);
+        if (!prime_field_are_equal(&a, &a_initial))
+            return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}
+
+// X25519 with the blinded swap gives the same output as X25519
+int8_t test_prime_field_x25519_blinded() {
+    uint8_t scalar[PRIME_FIELD_ELEMENT_BYTE_SIZE], point[PRIME_FIELD_ELEMENT_BYTE_SIZE];
+    uint8_t expected[PRIME_FIELD_ELEMENT_BYTE_SIZE], output[PRIME_FIELD_ELEMENT_BYTE_SIZE];
+
+    for (uint16_t i = 0; i < 20; ++i) {
+        for (uint8_t j = 0; j < PRIME_FIELD_ELEMENT_BYTE_SIZE; ++j) {
+            scalar[j] = (uint8_t) rand();
+            point[j] = (uint8_t) rand();
+        }
+        if (i == 0)
+            for (uint8_t j = 0; j < PRIME_FIELD_ELEMENT_BYTE_SIZE; ++j)
+                point[j] = (uint8_t) (j == 0 ? 9 : 0); // the base point
+        prime_field_x25519(expected, scalar, point);
+        prime_field_x25519_blinded(output, scalar, point);
+        for (uint8_t j = 0; j < PRIME_FIELD_ELEMENT_BYTE_SIZE; ++j)
+            if (output[j] != expected[j])
+                return TEST_FAILURE;
+    }
+    return TEST_SUCCESS;
+}

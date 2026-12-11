@@ -97,6 +97,21 @@ uint8_t prime_field_x25519(uint8_t output[PRIME_FIELD_ELEMENT_BYTE_SIZE],
 // c = a^exponent mod 2^255 - 19, for a secret exponent of 256 bits
 uint8_t prime_field_25519_pow(prime_field_element_t *c, const prime_field_element_t *a, const prime_field_element_t *exponent);
 
+// Conditional move and swap hardened against power analysis (Santos and Scott, ePrint 2025/935).
+// Same results as prime_field_conditional_copy and prime_field_conditional_swap; not thread-safe in the sense
+// that they share a counter, which does not affect the result.
+
+// if bit != 0 then b = a
+uint8_t prime_field_conditional_copy_blinded(prime_field_element_t *b, const prime_field_element_t *a, uint32_t bit);
+
+// if bit != 0 then (a, b) = (b, a)
+uint8_t prime_field_conditional_swap_blinded(prime_field_element_t *a, prime_field_element_t *b, uint32_t bit);
+
+// the X25519 function, with the blinded conditional swap in the ladder
+uint8_t prime_field_x25519_blinded(uint8_t output[PRIME_FIELD_ELEMENT_BYTE_SIZE],
+                                   const uint8_t scalar[PRIME_FIELD_ELEMENT_BYTE_SIZE],
+                                   const uint8_t u_coordinate[PRIME_FIELD_ELEMENT_BYTE_SIZE]);
+
 // Constant-time gcd and modular inversion with division steps (Bernstein and Yang, TCHES 2019)
 
 // c = gcd(a, b), for an odd a

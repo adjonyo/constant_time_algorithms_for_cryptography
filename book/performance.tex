@@ -1,0 +1,168 @@
+\chapter{The cost of constant time}
+\label{sec:performance}
+
+{\itshape
+Every algorithm of this book exists in two versions.
+This chapter measures both, on a machine prepared for performance measurements, and compares them:
+what does the constant-time version cost?
+It describes the machine and the method first, since a figure without them cannot be reproduced,
+then the results, and gives the complete tables at the end.
+}
+
+\myminitoc
+
+
+\section{How to measure}
+\label{sec:performance_method}
+
+Measuring the speed of a piece of code on a modern processor is as delicate as writing it in constant time,
+and for related reasons: the processor and the operating system adapt to what is running.
+The clock frequency follows the load and the temperature; the caches and the branch predictor have to be warmed up;
+interrupts and other processes share the core; a sibling thread shares its resources;
+even the name of the executable moves the stack and can change the speed of a loop~\cite{mytkowicz2009producing}.
+The method used here follows an internal workshop on performance measurement given at the Technology Innovation Institute
+by D\'ecio Gazzoni; its rules are the following.
+\begin{itemize}
+	\item Count \emph{CPU cycles}, read from the performance monitoring unit of the processor, and not time.
+	      The instruction \texttt{RDTSC} is not a cycle counter: on current processors it is a clock with a fixed rate.
+	\item Fix the frequency: no turbo, no power saving. Disable hyper-threading.
+	\item Reserve a core: nothing else scheduled on it, no interrupts, no timer tick. Pin the benchmark to it.
+	\item Call the code before measuring it, so that the caches and the branch predictor are in their steady state.
+	\item Take many short samples, each long enough to amortise the reading of the counter,
+	      and report a low percentile and the median: not the mean, which includes the disturbed samples,
+	      and not the bare minimum, which rewards a lucky run.
+	\item Remove the sources of variation between runs: no address space randomisation, a fixed alignment of the stack.
+	\item Do not trust a single input when the running time depends on it.
+\end{itemize}
+
+
+\section{The machine}
+\label{sec:performance_machine}
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+    \toprule
+    Processor & Intel Core i9-10900T, 10 cores, base frequency 1.9~GHz \\
+    Caches & 32~KiB (L1 data), 32~KiB (L1 instructions) and 256~KiB (L2) per core; 20~MiB (L3) shared \\
+    Memory & 32~GB \\
+    System & Ubuntu 24.04, Linux 6.8, x86-64 \\
+    Compiler & GCC 13.3, \texttt{-O3 -DNDEBUG}, no vector or processor-specific option \\
+    \midrule
+    Hyper-threading & disabled in the firmware \\
+    Turbo & off; frequency pinned at the base clock, governor \texttt{performance} \\
+    Sleep states & limited to C1 \\
+    Isolated cores & 3 to 9: \texttt{isolcpus}, \texttt{nohz\_full}, \texttt{rcu\_nocbs}; interrupts and kernel work on cores 0 to 2 \\
+    Address randomisation & off \\
+    Transparent huge pages & off \\
+    \midrule
+    Benchmark & pinned to core 3 (\texttt{taskset}), stack aligned on a page \\
+    Counter & PMU cycles and instructions (\texttt{perf\_event}), this thread, user mode \\
+    Samples & 301 for each function, of about 1~ms each, after a warm-up of about 10~ms \\
+    Figure reported & 5th percentile of the samples \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+The complete description, with the kernel parameters and the value of each setting, is in the file
+\texttt{benchmarks/BENCHMARK\_MACHINE.md} of the library.
+The harness is \texttt{benchmarks/common/bench.c}; the benchmarks are generated from the descriptions of the
+constant-time tests (\autoref{sec:toolchain}), so that the functions measured here are exactly the ones
+tested by Timecop and Binsec.
+
+\paragraph{Two inputs.}
+Each function is measured on two sets of inputs:
+the \emph{test} input of the constant-time tests (secret arrays set to zero, or valid keys and ciphertexts;
+pseudo-random scalars), and a \emph{random} input, where the secret arrays are filled with pseudo-random bytes.
+A constant-time function must take the same number of cycles on both.
+A variable-time function does not, and its figures are a property of the input as much as of the code.
+
+\paragraph{Quality.}
+The measurements are stable: for the median function, the interquartile range of the samples is 0.02\% of their median,
+and it is below 0.22\% for nine functions out of ten.
+Of the 273 constant-time functions measured on both inputs, 265 take the same number of cycles within 2\%.
+Four of the others use rejection sampling, and their running time depends on the number of attempts by design
+(the sampler and the signatures of \autoref{sec:pqc_signatures}, the key generation of Classic McEliece);
+the four remaining ones differ by 2.1\% to 3.0\%.
+Over three runs made on the same day they were not the same functions, with one exception,
+the addition modulo $2^{255} - 19$, which took 38 cycles on one input and 39 on the other each time.
+For the others this points to an effect of the measurement or of the layout of the code more than to a leak;
+the addition deserves an examination of its machine code, which has not been done.
+This double measurement is a weak timing test, and a useful one:
+on another machine it revealed that a compiler had turned a masked copy into a branch
+(\autoref{sec:toolchain_results}).
+
+
+\section{Results}
+\label{sec:performance_results}
+
+\input{performance_summary}
+
+The library contains \perfFunctions{} implementations, and \perfPairs{} of the constant-time ones have a variable-time counterpart.
+\autoref{tab:performance_summary} gives, for each module, the ratio between the cycles of the constant-time version
+and of the variable-time one, on the random input.
+The constant-time version is slower in \perfSlower{} pairs, within 10\% in \perfSame{}, and \emph{faster} in \perfFaster{}.
+The median ratio is \perfMedianRatio{}, and \perfBelowTwo{} pairs have a ratio of at most 2;
+the geometric mean, \perfGeoRatio{}, is pulled up by \perfAboveTen{} pairs with a ratio above 10.
+
+\paragraph{Where constant time is free.}
+Selections, comparisons, modular reductions, compression and encoding of polynomials:
+replacing a branch by a mask costs a few cycles, and sometimes saves some.
+The complete operations of ML-KEM cost the same in both versions within 2\% (293\,000 cycles for a key generation,
+317\,000 for an encapsulation against 315\,000, 410\,000 for a decapsulation against 403\,000):
+its arithmetic is naturally constant time, and the protection is a handful of masked operations.
+The scalar multiplication X25519 costs 10\% more (715\,000 cycles against 653\,000).
+In SQIsign, the Montgomery ladder over $GF(p^2)$ and the chain of isogenies cost the same in both versions
+(7.8 and 36 million cycles): the branch of the variable-time ladder selects between two computations of the same cost.
+
+\paragraph{Where it is expensive.}
+The cost comes from three sources, in increasing order.
+\begin{itemize}
+	\item \emph{Doing the work for all the cases.} An exponentiation which always multiplies,
+	      a reduction which always subtracts: a factor between 1 and 2.
+	\item \emph{Replacing an indexed access by a scan} (\autoref{sec:lookuptable}).
+	      The cost is the size of the table for each access:
+	      building a vector from the secret positions of its support costs 450 times more in HQC,
+	      the fixed-weight sampling of Classic McEliece 130 times more, and Gaussian elimination about 30 times more.
+	      Sorting with a network instead of a comparison sort has the same nature (19 times more in Classic McEliece).
+	      This is the dominant cost of the code-based schemes of this library,
+	      whose constant-time operations are 1.6 to 48 times slower than the variable-time ones
+	      (a decapsulation of HQC: 143 million cycles against 41 million; an encapsulation: 25.7 million against 0.56 million).
+	      Optimised implementations reduce it with bit-sliced and vectorised scans, and with sorting networks.
+	\item \emph{Not stopping early.} A variable-time function which validates its input, or which meets a zero,
+	      returns at once, and the ratio is then as large as one wishes:
+	      the three largest ratios of the table (8\,300, 2\,500 and 830) are functions of FN-DSA which
+	      reject the random input after a few cycles.
+	      The inversion in the field of SQIsign is a milder case: the fixed exponentiation costs 197\,000 cycles,
+	      and the binary Euclidean algorithm 23\,000 on a random element. These ratios say nothing about valid inputs.
+\end{itemize}
+
+\paragraph{Where it is faster.}
+In \perfFaster{} pairs the constant-time version wins, and not by accident.
+A branch which depends on random data is mispredicted half of the time, at about fifteen cycles each:
+the branch-free reduction and squaring of the binary field are 6 to 12 times faster than the versions with branches.
+A constant-time algorithm also forces a regular structure, which can be exploited:
+the batched division steps of \autoref{sec:prime_field_divsteps} invert modulo a 256-bit prime in 25\,000 cycles,
+against 95\,000 for the variable-time loop and 122\,000 for the exponentiation.
+
+\paragraph{Reading the figures.}
+These figures compare the two versions of each function of \emph{this} library,
+written to be read, with 32-bit words and without vector instructions.
+They are not the performance of the schemes: optimised implementations are one to two orders of magnitude faster,
+and their constant-time overhead is smaller, because the scans are what they optimise first.
+The signatures and the key generations with rejection sampling were measured on two inputs only,
+where a faithful figure needs thousands of seeds.
+The measurements were made on one machine, with one compiler.
+
+
+\section{Complete tables}
+\label{sec:performance_tables}
+
+CPU cycles, 5th percentile.
+CT: constant-time implementation, on the random input.
+VT: its variable-time counterpart, on the test input and on the random input.
+CT/VT: ratio on the random input.
+A star marks the pairs whose variable-time source is compiled without a leak in the tested build
+(\autoref{sec:toolchain_results}).
+
+\input{performance_tables}

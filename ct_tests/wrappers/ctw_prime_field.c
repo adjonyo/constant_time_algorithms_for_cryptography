@@ -66,3 +66,7 @@ P256_UNARY(prime_field_p256_divsteps_inv)
 P256_UNARY(prime_field_p256_divsteps_inv_not_constant_time)
 ANY_UNARY(prime_field_25519_divsteps_inv)
 ANY_UNARY(prime_field_25519_divsteps_inv_not_constant_time)
+
+// blinded conditional move and swap (Santos-Scott)
+ANY_COND(prime_field_conditional_copy_blinded)
+ANY_COND(prime_field_conditional_swap_blinded)
