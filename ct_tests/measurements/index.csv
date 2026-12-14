@@ -1,0 +1,536 @@
+module,target,claim,batch_size,batches_requested,batches_collected,measurements,static,random,median_ticks,seconds,stopped_by_timeout,harness
+bike,bike_polynomial_from_bytes,ct,1000,101,101,100899,50239,50660,6539,1.4,0,ok
+bike,bike_polynomial_to_bytes,ct,1000,101,101,100899,50575,50324,5299,1.4,0,ok
+bike,bike_polynomial_add,ct,,,,0,,,,,,invalid: read outside the block of the measurement: pb
+bike,bike_word_multiply,ct,1000,101,101,100899,50507,50392,476,0.3,0,ok
+bike,bike_word_multiply_not_constant_time,leak,1000,101,101,100899,50452,50447,389,0.4,0,ok
+bike,bike_polynomial_multiply,ct,,,,0,,,,,,invalid: read outside the block of the measurement: pb
+bike,bike_polynomial_multiply_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: pb
+bike,bike_polynomial_k_square,ct,1000,101,101,100899,50402,50497,86215,5.7,0,ok
+bike,bike_polynomial_invert,ct,100,17,17,1683,867,816,47874448,43.1,0,ok
+bike,bike_polynomial_invert_not_constant_time,leak,100,51,51,5049,2513,2536,29805016,41.1,0,ok
+bike,bike_polynomial_weight,ct,1000,101,101,100899,50451,50448,1468,1.2,0,ok
+bike,bike_polynomial_weight_not_constant_time,leak,1000,101,101,100899,50279,50620,16758,1.6,0,ok
+bike,bike_sample_indices,ct,1000,101,101,100899,50358,50541,65702,3.9,0,ok
+bike,bike_sample_indices_not_constant_time,leak,1000,101,101,100899,50314,50585,38761,2.4,0,ok
+bike,bike_polynomial_set_bits,ct,1000,101,101,100899,50632,50267,72537,4.2,0,ok
+bike,bike_polynomial_set_bits_not_constant_time,leak,1000,101,101,100899,50576,50323,926,0.6,0,ok
+bike,bike_hash_h,ct,100,667,667,66033,33220,32813,1275484,45.3,0,ok
+bike,bike_hash_h_not_constant_time,leak,1000,101,101,100899,50544,50355,65329,3.8,0,ok
+bike,bike_hash_l,ct,,,,0,,,,,,invalid: read outside the block of the measurement: pb
+bike,bike_hash_k,ct,1000,101,101,100899,50461,50438,176673,9.8,0,ok
+bike,bike_decoder_threshold,ct,1000,101,101,100899,50575,50324,87,0.4,0,ok
+bike,bike_decoder_threshold_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50183,50716,69,0.3,0,ok
+bike,bike_decoder_counters_at_least,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sidx
+bike,bike_decoder_counters_at_least_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: sidx
+bike,bike_decode,ct,20,36,36,684,348,336,117904810,45.0,0,ok
+bike,bike_decode_not_constant_time,leak,20,48,48,912,453,459,93094534,45.3,0,ok
+bike,bike_keygen,ct,100,16,16,1584,790,794,51499621,43.6,0,ok
+bike,bike_keygen_not_constant_time,leak,100,28,28,2772,1391,1381,29584430,43.7,0,ok
+bike,bike_encapsulate,ct,100,181,181,17919,8948,8971,4702933,45.1,0,ok
+bike,bike_encapsulate_not_constant_time,leak,1000,101,101,100899,50493,50406,701415,37.8,0,ok
+bike,bike_decapsulate,ct,20,23,23,437,228,209,183398987,44.7,0,ok
+bike,bike_decapsulate_not_constant_time,leak,20,36,36,684,349,335,125652591,44.9,0,ok
+binary_field,binary_field_is_zero,ct,1000,101,101,100899,50435,50464,89,0.4,0,ok
+binary_field,binary_field_is_zero_not_constant_time,leak,1000,101,101,100899,50389,50510,84,0.4,0,ok
+binary_field,binary_field_are_equal,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+binary_field,binary_field_are_equal_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: b
+binary_field,binary_field_set_mask,ct,1000,101,101,100899,50222,50677,73,0.4,0,ok
+binary_field,binary_field_compute_mask,ct,1000,101,101,100899,50290,50609,75,0.4,0,ok
+binary_field,binary_field_compute_mask_inverse,ct,1000,101,101,100899,50444,50455,75,0.4,0,ok
+binary_field,binary_field_ith_coefficient,ct,1000,101,101,100899,50530,50369,69,0.4,0,ok
+binary_field,binary_field_conditional_assignment,ct,,,,0,,,,,,invalid: read outside the block of the measurement: a b
+binary_field,binary_field_conditional_assignment_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: a b
+binary_field,binary_field_and,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+binary_field,binary_field_add,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+binary_field,binary_field_carryless_multiplication_schoolbook,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+binary_field,binary_field_carryless_multiplication_schoolbook_not_constant_time,no-leak-in-this-build,,,,0,,,,,,invalid: read outside the block of the measurement: b
+binary_field,binary_field_carryless_multiplication_karatsuba,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+binary_field,binary_field_red,ct,1000,101,101,100899,50307,50592,85,0.4,0,ok
+binary_field,binary_field_red_not_constant_time,leak,1000,101,101,100899,50200,50699,296,0.4,0,ok
+binary_field,binary_field_mul,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+binary_field,binary_field_mul_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: b
+binary_field,binary_field_mul_generator,ct,1000,101,101,100899,50563,50336,288,0.4,0,ok
+binary_field,binary_field_carryless_squaring,ct,1000,101,101,100899,50115,50784,93,0.4,0,ok
+binary_field,binary_field_carryless_squaring_not_constant_time,leak,1000,101,101,100899,50220,50679,87,0.4,0,ok
+binary_field,binary_field_sqr,ct,1000,101,101,100899,50477,50422,111,0.3,0,ok
+binary_field,binary_field_sqr_not_constant_time,leak,1000,101,101,100899,50538,50361,241,0.4,0,ok
+binary_field,binary_field_square_multiply,ct,1000,101,101,100899,50387,50512,6411,0.6,0,ok
+binary_field,binary_field_square_multiply_not_constant_time,leak,1000,101,101,100899,50448,50451,1813,0.4,0,ok
+binary_field,binary_field_ac_inv,ct,1000,101,101,100899,50683,50216,2291,0.5,0,ok
+binary_field,binary_field_exponentiation_inv,ct,1000,101,101,100899,50570,50329,6412,0.7,0,ok
+binary_field,binary_field_exponentiation_inv_not_constant_time,ct,1000,101,101,100899,50218,50681,5686,0.6,0,ok
+binary_field,binary_field_gcd_inv,ct,1000,101,101,100899,50103,50796,793,0.4,0,ok
+binary_field,binary_field_gcd_inv_not_constant_time,leak,1000,101,101,100899,50681,50218,125,0.4,0,ok
+binary_field,binary_field_deg,ct,1000,101,101,100899,50894,50005,213,0.4,0,ok
+binary_field,binary_field_deg_not_constant_time,leak,1000,101,101,100899,50826,50073,193,0.3,0,ok
+binary_vector_space,binary_vector_space_to_row_echelon_form,ct,1000,101,101,100899,50276,50623,8011,0.8,0,ok
+binary_vector_space,binary_vector_space_to_row_echelon_form_not_constant_time,leak,1000,101,101,100899,50606,50293,532,0.4,0,ok
+binary_vector_space,binary_vector_space_to_reduced_row_echelon_form,ct,1000,101,101,100899,50323,50576,8127,0.8,0,ok
+binary_vector_space,binary_vector_space_to_reduced_row_echelon_form_not_constant_time,leak,1000,101,101,100899,50324,50575,669,0.3,0,ok
+binary_vector_space,binary_vector_space_to_systematic_form,ct,1000,101,101,100899,50502,50397,1651,0.4,0,ok
+binary_vector_space,binary_vector_space_to_systematic_form_not_constant_time,leak,1000,101,101,100899,50492,50407,156,0.4,0,ok
+binary_vector_space,binary_vector_space_rank,ct,1000,101,101,100899,50398,50501,8107,0.8,0,ok
+binary_vector_space,binary_vector_space_rank_not_constant_time,leak,1000,101,101,100899,50426,50473,519,0.4,0,ok
+binary_vector_space,binary_vector_space_to_row_echelon_form_uint8_t,ct,1000,101,101,100899,50708,50191,2921,0.5,0,ok
+binary_vector_space,binary_vector_space_to_reduced_row_echelon_form_uint8_t,ct,1000,101,101,100899,50452,50447,2993,0.5,0,ok
+binary_vector_space,binary_vector_space_to_systematic_form_uint8_t,ct,1000,101,101,100899,50645,50254,255,0.4,0,ok
+binary_vector_space,binary_vector_space_has_row_echelon_form_not_constant_time,leak,1000,101,101,100899,50408,50491,322,0.4,0,ok
+binary_vector_space,binary_vector_space_has_reduced_row_echelon_form_not_constant_time,leak,1000,101,101,100899,50752,50147,948,0.4,0,ok
+binary_vector_space,binary_vector_space_is_systematic_not_constant_time,leak,1000,101,101,100899,50495,50404,83,0.3,0,ok
+binary_vector_space,binary_vector_space_matrix_mul,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+binary_vector_space,binary_vector_space_matrix_mul_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: b
+binary_vector_space,binary_vector_space_zassenhaus,ct,,,,0,,,,,,invalid: read outside the block of the measurement: w
+binary_vector_space,binary_vector_space_zassenhaus_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: w
+binary_vector_space,binary_vector_space_fixed_weight_support,ct,1000,101,101,100899,50690,50209,549,0.4,0,ok
+binary_vector_space,binary_vector_space_fixed_weight_support_not_constant_time,leak,1000,101,101,100899,50421,50478,184,0.4,0,ok
+binary_vector_space,binary_vector_space_fixed_weight_support_by_rejection_not_constant_time,leak,1000,101,101,100899,50167,50732,384,0.4,0,ok
+binary_vector_space,binary_vector_space_support_to_vector,ct,1000,101,101,100899,50479,50420,1308,0.4,0,ok
+binary_vector_space,binary_vector_space_support_to_vector_not_constant_time,leak,1000,101,101,100899,50525,50374,612,0.3,0,ok
+binary_vector_space,binary_vector_space_hamming_weight,ct,1000,101,101,100899,50429,50470,107,0.4,0,ok
+binary_vector_space,binary_vector_space_hamming_weight_not_constant_time,leak,1000,101,101,100899,50548,50351,166,0.4,0,ok
+classic_mceliece,classic_mceliece_gf_multiply,ct,1000,101,101,100899,50432,50467,112,0.3,0,ok
+classic_mceliece,classic_mceliece_gf_multiply_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50353,50546,123,0.3,0,ok
+classic_mceliece,classic_mceliece_gf_square,ct,1000,101,101,100899,50352,50547,79,0.3,0,ok
+classic_mceliece,classic_mceliece_gf_inverse,ct,1000,101,101,100899,50404,50495,484,0.4,0,ok
+classic_mceliece,classic_mceliece_gf_inverse_not_constant_time,leak,1000,101,10,9990,4990,5000,141,60.2,1,ok
+classic_mceliece,classic_mceliece_extension_multiply,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+classic_mceliece,classic_mceliece_polynomial_evaluate,ct,1000,101,101,100899,50107,50792,3299,0.5,0,ok
+classic_mceliece,classic_mceliece_sort,ct,1000,101,101,100899,50098,50801,3911,0.8,0,ok
+classic_mceliece,classic_mceliece_sort_not_constant_time,leak,1000,101,101,100899,50280,50619,3209,0.7,0,ok
+classic_mceliece,classic_mceliece_control_bits,ct,20,32,32,608,319,289,131349097,44.6,0,ok
+classic_mceliece,classic_mceliece_control_bits_not_constant_time,leak,100,128,128,12672,6292,6380,6602972,45.7,0,ok
+classic_mceliece,classic_mceliece_apply_control_bits,ct,1000,101,101,100899,50654,50245,274234,21.7,0,ok
+classic_mceliece,classic_mceliece_apply_control_bits_not_constant_time,leak,1000,101,101,100899,50572,50327,138599,31.3,0,ok
+classic_mceliece,classic_mceliece_support,ct,1000,101,101,100899,50525,50374,462820,27.8,0,ok
+classic_mceliece,classic_mceliece_support_not_constant_time,leak,1000,101,101,100899,50055,50844,946035,37.1,0,ok
+classic_mceliece,classic_mceliece_irreducible,ct,100,41,41,4059,2034,2025,20542213,44.6,0,ok
+classic_mceliece,classic_mceliece_irreducible_not_constant_time,leak,100,51,51,5049,2522,2527,19873080,44.9,0,ok
+classic_mceliece,classic_mceliece_field_ordering,ct,100,790,790,78210,39101,39109,1081907,51.5,0,ok
+classic_mceliece,classic_mceliece_field_ordering_not_constant_time,leak,100,259,259,25641,12843,12798,26693,48.1,0,ok
+classic_mceliece,classic_mceliece_matrix_generation,ct,20,27,27,513,262,251,156573351,44.8,0,ok
+classic_mceliece,classic_mceliece_matrix_generation_not_constant_time,leak,20,56,56,1064,526,538,98403479,46.1,0,ok
+classic_mceliece,classic_mceliece_fixed_weight,ct,100,943,943,93357,46561,46796,907027,45.6,0,ok
+classic_mceliece,classic_mceliece_fixed_weight_not_constant_time,leak,,,,0,,,,,,none: no argument is filled with random data
+classic_mceliece,classic_mceliece_encode,ct,1000,101,101,100899,50318,50581,148698,8.5,0,ok
+classic_mceliece,classic_mceliece_encode_not_constant_time,leak,100,302,302,29898,15074,14824,31298,50.9,0,ok
+classic_mceliece,classic_mceliece_berlekamp_massey,ct,1000,101,101,100899,50404,50495,841674,45.3,0,ok
+classic_mceliece,classic_mceliece_berlekamp_massey_not_constant_time,leak,1000,101,101,100899,50788,50111,307399,28.8,0,ok
+classic_mceliece,classic_mceliece_decode,ct,,,,0,,,,,,none: no argument is filled with random data
+classic_mceliece,classic_mceliece_decode_not_constant_time,leak,,,,0,,,,,,none: no argument is filled with random data
+classic_mceliece,classic_mceliece_keygen,ct,20,3,3,57,28,29,1550678891,34.3,0,ok
+classic_mceliece,classic_mceliece_keygen_not_constant_time,leak,20,5,5,95,49,46,951662148,35.9,0,ok
+classic_mceliece,classic_mceliece_encapsulate,ct,100,777,777,76923,38363,38560,1109744,45.8,0,ok
+classic_mceliece,classic_mceliece_encapsulate_not_constant_time,leak,1000,101,101,100899,50530,50369,19758,5.8,0,ok
+classic_mceliece,classic_mceliece_decapsulate,ct,,,,0,,,,,,none: no argument is filled with random data
+classic_mceliece,classic_mceliece_decapsulate_not_constant_time,leak,,,,0,,,,,,none: no argument is filled with random data
+fndsa,fndsa_fpr_shift_right,ct,1000,101,101,100899,50472,50427,119,0.4,0,ok
+fndsa,fndsa_fpr_shift_right_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50478,50421,69,0.3,0,ok
+fndsa,fndsa_fpr_shift_left,ct,1000,101,101,100899,50793,50106,119,0.3,0,ok
+fndsa,fndsa_fpr_shift_left_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50190,50709,69,0.3,0,ok
+fndsa,fndsa_fpr_shift_right_sticky,ct,1000,101,101,100899,50205,50694,137,0.3,0,ok
+fndsa,fndsa_fpr_shift_right_sticky_not_constant_time,leak,1000,101,101,100899,50464,50435,71,0.4,0,ok
+fndsa,fndsa_fpr_normalize,ct,1000,101,101,100899,50260,50639,138,0.3,0,ok
+fndsa,fndsa_fpr_normalize_not_constant_time,leak,1000,101,101,100899,50520,50379,91,0.4,0,ok
+fndsa,fndsa_fpr_of,ct,1000,101,101,100899,50323,50576,156,0.4,0,ok
+fndsa,fndsa_fpr_of_not_constant_time,leak,1000,101,101,100899,50303,50596,93,0.4,0,ok
+fndsa,fndsa_fpr_scaled,ct,1000,101,101,100899,50447,50452,156,0.4,0,ok
+fndsa,fndsa_fpr_scaled_not_constant_time,leak,1000,101,101,100899,50614,50285,93,0.4,0,ok
+fndsa,fndsa_fpr_rint,ct,1000,101,101,100899,50380,50519,210,0.4,0,ok
+fndsa,fndsa_fpr_rint_not_constant_time,leak,1000,101,101,100899,50712,50187,85,0.4,0,ok
+fndsa,fndsa_fpr_floor,ct,1000,101,101,100899,50497,50402,146,0.3,0,ok
+fndsa,fndsa_fpr_floor_not_constant_time,leak,1000,101,101,100899,50516,50383,83,0.4,0,ok
+fndsa,fndsa_fpr_trunc,ct,1000,101,101,100899,50538,50361,144,0.4,0,ok
+fndsa,fndsa_fpr_trunc_not_constant_time,leak,1000,101,101,100899,50379,50520,85,0.4,0,ok
+fndsa,fndsa_fpr_neg,ct,1000,101,101,100899,50357,50542,65,0.3,0,ok
+fndsa,fndsa_fpr_half,ct,1000,101,101,100899,50174,50725,67,0.3,0,ok
+fndsa,fndsa_fpr_half_not_constant_time,leak,1000,101,101,100899,50593,50306,81,0.3,0,ok
+fndsa,fndsa_fpr_double,ct,1000,101,101,100899,50294,50605,65,0.3,0,ok
+fndsa,fndsa_fpr_double_not_constant_time,leak,1000,101,101,100899,50364,50535,83,0.4,0,ok
+fndsa,fndsa_fpr_add,ct,1000,101,101,100899,50358,50541,246,0.4,0,ok
+fndsa,fndsa_fpr_add_not_constant_time,leak,1000,101,101,100899,50476,50423,142,0.4,0,ok
+fndsa,fndsa_fpr_sub,ct,1000,101,101,100899,50226,50673,251,0.4,0,ok
+fndsa,fndsa_fpr_sub_not_constant_time,leak,1000,101,101,100899,50333,50566,166,0.4,0,ok
+fndsa,fndsa_fpr_mul,ct,1000,101,101,100899,50416,50483,106,0.3,0,ok
+fndsa,fndsa_fpr_mul_not_constant_time,leak,1000,101,101,100899,50288,50611,91,0.3,0,ok
+fndsa,fndsa_fpr_sqr,ct,1000,101,101,100899,50600,50299,107,0.3,0,ok
+fndsa,fndsa_fpr_sqr_not_constant_time,leak,1000,101,101,100899,50586,50313,89,0.3,0,ok
+fndsa,fndsa_fpr_div,ct,1000,101,101,100899,50366,50533,449,0.4,0,ok
+fndsa,fndsa_fpr_div_not_constant_time,leak,1000,101,101,100899,50607,50292,97,0.4,0,ok
+fndsa,fndsa_fpr_sqrt,ct,1000,101,101,100899,50468,50431,489,0.3,0,ok
+fndsa,fndsa_fpr_sqrt_not_constant_time,leak,1000,101,101,100899,50473,50426,109,0.4,0,ok
+fndsa,fndsa_fpr_is_less_than,ct,1000,101,101,100899,50202,50697,71,0.4,0,ok
+fndsa,fndsa_fpr_is_less_than_not_constant_time,leak,1000,101,101,100899,50563,50336,71,0.4,0,ok
+fndsa,fndsa_fft,ct,1000,101,101,100899,50460,50439,15881,1.3,0,ok
+fndsa,fndsa_inverse_fft,ct,1000,101,101,100899,50518,50381,16792,1.3,0,ok
+fndsa,fndsa_fft_neg,ct,1000,101,101,100899,50598,50301,150,0.4,0,ok
+fndsa,fndsa_fft_adjoint,ct,1000,101,101,100899,50403,50496,112,0.4,0,ok
+fndsa,fndsa_fft_add,ct,,,,0,,,,,,invalid: read outside the block of the measurement: fb
+fndsa,fndsa_fft_sub,ct,,,,0,,,,,,invalid: read outside the block of the measurement: fb
+fndsa,fndsa_fft_mul,ct,,,,0,,,,,,invalid: read outside the block of the measurement: fb
+fndsa,fndsa_fft_mul_adjoint,ct,,,,0,,,,,,invalid: read outside the block of the measurement: fb
+fndsa,fndsa_fft_div_self_adjoint,ct,,,,0,,,,,,invalid: read outside the block of the measurement: fb
+fndsa,fndsa_fft_mul_constant,ct,1000,101,101,100899,50533,50366,796,0.5,0,ok
+fndsa,fndsa_fft_ldl,ct,,,,0,,,,,,invalid: read outside the block of the measurement: fb fc
+fndsa,fndsa_fft_split,ct,1000,101,101,100899,50347,50552,5374,0.7,0,ok
+fndsa,fndsa_fft_merge,ct,,,,0,,,,,,invalid: read outside the block of the measurement: fh1
+fndsa,fndsa_mod_q_reduce,ct,1000,101,101,100899,50184,50715,77,0.4,0,ok
+fndsa,fndsa_mod_q_reduce_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50560,50339,69,0.4,0,ok
+fndsa,fndsa_mod_q_add,ct,1000,101,101,100899,50703,50196,102,0.3,0,ok
+fndsa,fndsa_mod_q_add_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50297,50602,95,0.3,0,ok
+fndsa,fndsa_mod_q_sub,ct,1000,101,101,100899,50399,50500,101,0.4,0,ok
+fndsa,fndsa_mod_q_sub_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50496,50403,94,0.3,0,ok
+fndsa,fndsa_mod_q_mul,ct,1000,101,101,100899,50515,50384,104,0.3,0,ok
+fndsa,fndsa_mod_q_mul_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50633,50266,95,0.3,0,ok
+fndsa,fndsa_mod_q_inverse,ct,1000,101,101,100899,50494,50405,674,0.4,0,ok
+fndsa,fndsa_mod_q_inverse_not_constant_time,leak,1000,101,101,100899,50504,50395,129,0.4,0,ok
+fndsa,fndsa_mod_q_center,ct,1000,101,101,100899,50477,50422,88,0.3,0,ok
+fndsa,fndsa_mod_q_center_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50650,50249,79,0.3,0,ok
+fndsa,fndsa_ntt,ct,1000,101,101,100899,50332,50567,133290,7.9,0,ok
+fndsa,fndsa_inverse_ntt,ct,1000,101,101,100899,50231,50668,141513,8.4,0,ok
+fndsa,fndsa_decode_secret_key,ct,1000,101,101,100899,50511,50388,22782,2.2,0,ok
+fndsa,fndsa_decode_secret_key_not_constant_time,leak,1000,101,101,100899,50611,50288,235,1.0,0,ok
+fndsa,fndsa_encode_secret_key,ct,1000,101,101,100899,50390,50509,15584,1.9,0,ok
+fndsa,fndsa_encode_secret_key_not_constant_time,leak,1000,101,101,100899,50726,50173,5474,1.2,0,ok
+fndsa,fndsa_complete_secret_key,ct,100,990,990,98010,49382,48628,862696,46.1,0,ok
+fndsa,fndsa_complete_secret_key_not_constant_time,leak,1000,101,101,100899,50610,50289,372390,27.9,0,ok
+fndsa,fndsa_sampler_init,ct,1000,101,101,100899,50642,50257,326,0.4,0,ok
+fndsa,fndsa_sampler_init_with_random_bytes,ct,1000,101,101,100899,50249,50650,111,0.4,0,ok
+fndsa,fndsa_sampler_base,ct,1000,101,101,100899,50583,50316,241,0.4,0,ok
+fndsa,fndsa_sampler_base_not_constant_time,leak,1000,101,101,100899,50761,50138,205,0.4,0,ok
+fndsa,fndsa_sampler_bernoulli_exp,ct,1000,101,101,100899,50259,50640,1445,0.4,0,ok
+fndsa,fndsa_sampler_bernoulli_exp_not_constant_time,leak,1000,101,101,100899,50201,50698,853,0.4,0,ok
+fndsa,fndsa_sampler_z,ct,1000,101,101,100899,50291,50608,2777,0.5,0,ok
+fndsa,fndsa_sampler_z_not_constant_time,leak,1000,101,101,100899,50529,50370,1521,0.5,0,ok
+fndsa,fndsa_round_and_check_norm,ct,,,,0,,,,,,invalid: read outside the block of the measurement: v0 v1
+fndsa,fndsa_round_and_check_norm_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: v0 v1
+fndsa,fndsa_sign,ct,100,25,25,2475,1270,1205,33135824,44.0,0,ok
+fndsa,fndsa_sign_not_constant_time,leak,100,28,28,2772,1403,1369,29999158,44.4,0,ok
+fndsa,fndsa_sign_with_sampler,ct,100,25,25,2475,1232,1243,33137917,44.0,0,ok
+fndsa,fndsa_sign_with_sampler_not_constant_time,leak,100,28,28,2772,1379,1393,30087739,44.6,0,ok
+fndsa,fndsa_solve_ntru_not_constant_time,leak,20,18,18,342,178,164,228472037,43.6,0,ok
+fndsa,fndsa_keygen_not_constant_time,leak,20,7,7,133,59,74,543478568,54.7,0,ok
+hqc,hqc_gf256_multiply,ct,1000,101,101,100899,50323,50576,173,0.3,0,ok
+hqc,hqc_gf256_multiply_not_constant_time,leak,1000,101,101,100899,50623,50276,83,0.3,0,ok
+hqc,hqc_gf256_inverse,ct,1000,101,101,100899,50456,50443,1302,0.4,0,ok
+hqc,hqc_gf256_inverse_not_constant_time,leak,1000,101,101,100899,50386,50513,83,0.4,0,ok
+hqc,hqc_carryless_multiply_word,ct,1000,101,101,100899,50451,50448,919,0.4,0,ok
+hqc,hqc_carryless_multiply_word_not_constant_time,leak,1000,101,101,100899,50733,50166,272,0.3,0,ok
+hqc,hqc_vector_add,ct,,,,0,,,,,,invalid: read outside the block of the measurement: hq_b
+hqc,hqc_vector_multiply,ct,,,,0,,,,,,invalid: read outside the block of the measurement: hq_b
+hqc,hqc_vector_multiply_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: hq_b
+hqc,hqc_vector_from_bytes,ct,1000,101,101,100899,50337,50562,9322,1.9,0,ok
+hqc,hqc_vector_to_bytes,ct,1000,101,101,100899,50493,50406,7465,1.8,0,ok
+hqc,hqc_reduce_modulo_n,ct,1000,101,101,100899,50453,50446,81,0.4,0,ok
+hqc,hqc_reduce_modulo_n_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50299,50600,65,0.4,0,ok
+hqc,hqc_vector_from_support,ct,1000,101,101,100899,50199,50700,476279,25.8,0,ok
+hqc,hqc_vector_from_support_not_constant_time,leak,1000,101,101,100899,50386,50513,770,0.5,0,ok
+hqc,hqc_sample_fixed_weight_with_rejection,ct,1000,101,101,100899,50590,50309,331405,18.0,0,ok
+hqc,hqc_sample_fixed_weight_with_rejection_not_constant_time,leak,1000,101,101,100899,50075,50824,13477,1.1,0,ok
+hqc,hqc_sample_fixed_weight,ct,1000,101,101,100899,50220,50679,284764,15.5,0,ok
+hqc,hqc_sample_fixed_weight_not_constant_time,leak,1000,101,101,100899,50467,50432,23919,1.6,0,ok
+hqc,hqc_reed_solomon_encode,ct,1000,101,101,100899,50689,50210,53015,3.2,0,ok
+hqc,hqc_reed_solomon_encode_not_constant_time,leak,1000,101,101,100899,50312,50587,4115,0.5,0,ok
+hqc,hqc_reed_solomon_syndromes,ct,1000,101,101,100899,50415,50484,151257,8.4,0,ok
+hqc,hqc_reed_solomon_syndromes_not_constant_time,leak,1000,101,101,100899,50367,50532,16886,1.1,0,ok
+hqc,hqc_reed_solomon_error_locator,ct,1000,101,101,100899,50476,50423,116687,6.6,0,ok
+hqc,hqc_reed_solomon_error_locator_not_constant_time,leak,1000,101,101,100899,50287,50612,6218,0.6,0,ok
+hqc,hqc_reed_solomon_decode,ct,1000,101,101,100899,50440,50459,365573,19.8,0,ok
+hqc,hqc_reed_solomon_decode_not_constant_time,leak,1000,101,101,100899,50443,50456,32001,1.5,0,ok
+hqc,hqc_reed_muller_encode,ct,1000,101,101,100899,50242,50657,4562,0.6,0,ok
+hqc,hqc_reed_muller_encode_not_constant_time,leak,1000,101,101,100899,50484,50415,1456,0.5,0,ok
+hqc,hqc_reed_muller_decode,ct,1000,101,101,100899,50471,50428,240954,14.2,0,ok
+hqc,hqc_reed_muller_decode_not_constant_time,leak,1000,101,101,100899,50254,50645,151048,9.4,0,ok
+hqc,hqc_code_encode,ct,1000,101,101,100899,50492,50407,57362,3.4,0,ok
+hqc,hqc_code_encode_not_constant_time,leak,1000,101,101,100899,50499,50400,1742,0.6,0,ok
+hqc,hqc_code_decode,ct,1000,101,101,100899,50347,50552,604121,33.6,0,ok
+hqc,hqc_code_decode_not_constant_time,leak,1000,101,101,100899,50551,50348,159157,10.5,0,ok
+hqc,hqc_pke_keygen,ct,100,47,47,4653,2336,2317,18061081,45.0,0,ok
+hqc,hqc_pke_keygen_not_constant_time,leak,1000,101,101,100899,50697,50202,402408,21.8,0,ok
+hqc,hqc_pke_encrypt,ct,100,24,24,2376,1202,1174,34890495,44.4,0,ok
+hqc,hqc_pke_encrypt_not_constant_time,leak,1000,101,101,100899,50428,50471,616139,33.2,0,ok
+hqc,hqc_pke_decrypt,ct,100,48,48,4752,2419,2333,17764209,45.2,0,ok
+hqc,hqc_pke_decrypt_not_constant_time,leak,1000,101,101,100899,50323,50576,372178,20.2,0,ok
+hqc,hqc_kem_keygen,ct,100,47,47,4653,2330,2323,17983703,44.8,0,ok
+hqc,hqc_kem_keygen_not_constant_time,leak,1000,101,101,100899,50180,50719,414096,22.4,0,ok
+hqc,hqc_kem_encapsulate,ct,100,24,24,2376,1193,1183,35106871,44.6,0,ok
+hqc,hqc_kem_encapsulate_not_constant_time,leak,1000,101,101,100899,50695,50204,832822,44.8,0,ok
+hqc,hqc_kem_decapsulate,ct,20,21,21,399,194,205,195577975,43.5,0,ok
+hqc,hqc_kem_decapsulate_not_constant_time,leak,100,15,15,1485,748,737,56683716,45.0,0,ok
+lattice,lattice_compress,ct,1000,101,101,100899,50591,50308,83,0.3,0,ok
+lattice,lattice_compress_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50434,50465,89,0.3,0,ok
+lattice,lattice_decompress,ct,1000,101,101,100899,50423,50476,69,0.3,0,ok
+lattice,lattice_message_to_polynomial,ct,1000,101,101,100899,50137,50762,3259,0.5,0,ok
+lattice,lattice_message_to_polynomial_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50312,50587,828,0.4,0,ok
+lattice,lattice_polynomial_to_message,ct,1000,101,101,100899,50658,50241,5415,0.9,0,ok
+lattice,lattice_polynomial_to_message_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50322,50577,5611,0.9,0,ok
+lattice,lattice_sample_centered_binomial,ct,1000,101,101,100899,50501,50398,1456,0.4,0,ok
+lattice,lattice_sample_centered_binomial_not_constant_time,leak,1000,101,101,100899,50625,50274,534,0.4,0,ok
+lattice,lattice_sample_centered_binomial_eta3,ct,1000,101,101,100899,50552,50347,1635,0.5,0,ok
+lattice,lattice_sample_centered_binomial_eta3_not_constant_time,leak,1000,101,101,100899,50449,50450,983,0.5,0,ok
+lattice,lattice_sample_gaussian,ct,1000,101,101,100899,50398,50501,87,0.4,0,ok
+lattice,lattice_sample_gaussian_not_constant_time,leak,1000,101,101,100899,50686,50213,87,0.3,0,ok
+lattice,lattice_implicit_rejection,ct,1000,101,101,100899,50435,50464,1724,1.2,0,ok
+lattice,lattice_implicit_rejection_not_constant_time,leak,1000,101,101,100899,50557,50342,1604,1.2,0,ok
+mldsa,mldsa_montgomery_reduce,ct,1000,101,101,100899,50427,50472,67,0.3,0,ok
+mldsa,mldsa_reduce,ct,1000,101,101,100899,50453,50446,65,0.4,0,ok
+mldsa,mldsa_freeze,ct,1000,101,101,100899,50491,50408,69,0.3,0,ok
+mldsa,mldsa_freeze_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50481,50418,70,0.3,0,ok
+mldsa,mldsa_center,ct,1000,101,101,100899,50395,50504,75,0.3,0,ok
+mldsa,mldsa_center_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50652,50247,73,0.4,0,ok
+mldsa,mldsa_ntt,ct,1000,101,101,100899,50487,50412,9119,1.3,0,ok
+mldsa,mldsa_inverse_ntt,ct,1000,101,101,100899,50276,50623,12196,1.5,0,ok
+mldsa,mldsa_pointwise_multiply,ct,,,,0,,,,,,invalid: read outside the block of the measurement: pb
+mldsa,mldsa_power2round,ct,1000,101,101,100899,50239,50660,71,0.3,0,ok
+mldsa,mldsa_power2round_not_constant_time,leak,1000,101,101,100899,50685,50214,73,0.4,0,ok
+mldsa,mldsa_decompose,ct,1000,101,101,100899,50582,50317,89,0.3,0,ok
+mldsa,mldsa_decompose_not_constant_time,leak,1000,101,101,100899,50500,50399,128,0.3,0,ok
+mldsa,mldsa_make_hint,ct,1000,101,101,100899,50422,50477,126,0.4,0,ok
+mldsa,mldsa_make_hint_not_constant_time,leak,1000,101,101,100899,50620,50279,177,0.4,0,ok
+mldsa,mldsa_check_norm,ct,1000,101,101,100899,50416,50483,276,0.9,0,ok
+mldsa,mldsa_check_norm_not_constant_time,leak,1000,101,101,100899,50411,50488,172,0.9,0,ok
+mldsa,mldsa_mod_5,ct,1000,101,101,100899,50375,50524,65,0.3,0,ok
+mldsa,mldsa_mod_5_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50497,50402,66,0.4,0,ok
+mldsa,mldsa_coefficient_from_half_byte,ct,1000,101,101,100899,50372,50527,79,0.4,0,ok
+mldsa,mldsa_coefficient_from_half_byte_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50496,50403,75,0.4,0,ok
+mldsa,mldsa_sample_in_ball,ct,1000,101,101,100899,50427,50472,132364,7.4,0,ok
+mldsa,mldsa_sample_in_ball_not_constant_time,leak,1000,101,101,100899,50553,50346,11931,1.0,0,ok
+mldsa,mldsa_keygen_internal,ct,100,332,332,32868,16382,16486,2574316,45.3,0,ok
+mldsa,mldsa_keygen_internal_not_constant_time,leak,100,329,329,32571,16323,16248,2591789,45.2,0,ok
+mldsa,mldsa_sign_internal,ct,100,133,133,13167,6625,6542,4355124,43.5,0,ok
+mldsa,mldsa_sign_internal_not_constant_time,leak,100,162,162,16038,7921,8117,3933937,45.6,0,ok
+mldsa,mldsa_sign,ct,100,91,91,9009,4518,4491,11122102,45.8,0,ok
+mldsa,mldsa_sign_not_constant_time,leak,100,111,111,10989,5430,5559,8605914,44.8,0,ok
+mlkem,mlkem_byte_encode,ct,1000,101,101,100899,50481,50418,1656,0.6,0,ok
+mlkem,mlkem_byte_decode,ct,1000,101,101,100899,50407,50492,1902,0.6,0,ok
+mlkem,mlkem_sample_noise,ct,1000,101,101,100899,50184,50715,13114,1.1,0,ok
+mlkem,mlkem_pke_keygen,ct,1000,101,101,100899,50446,50453,586571,31.6,0,ok
+mlkem,mlkem_pke_encrypt,ct,1000,101,101,100899,50464,50435,651191,35.0,0,ok
+mlkem,mlkem_pke_decrypt,ct,,,,0,,,,,,none: no argument is filled with random data
+mlkem,mlkem_keygen_internal,ct,1000,101,101,100899,50418,50481,688748,37.0,0,ok
+mlkem,mlkem_keygen_internal_not_constant_time,leak,1000,101,101,100899,50200,50699,684730,36.8,0,ok
+mlkem,mlkem_encaps_internal,ct,1000,101,101,100899,50739,50160,763221,41.0,0,ok
+mlkem,mlkem_encaps_internal_not_constant_time,leak,1000,101,101,100899,50435,50464,756046,40.6,0,ok
+mlkem,mlkem_decaps_internal,ct,100,876,876,86724,43385,43339,975561,45.4,0,ok
+mlkem,mlkem_decaps_internal_not_constant_time,leak,100,986,986,97614,48606,49008,865702,45.4,0,ok
+mlkem,mlkem_decaps_internal__invalid_ciphertext,ct,100,876,876,86724,43351,43373,975279,45.4,0,ok
+mlkem,mlkem_decaps_internal_not_constant_time__invalid_ciphertext,leak,100,885,885,87615,43569,44046,965718,45.4,0,ok
+polynomial_ring,polynomial_ring_montgomery_reduce,ct,1000,101,101,100899,50423,50476,67,0.4,0,ok
+polynomial_ring,polynomial_ring_montgomery_reduce_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50271,50628,73,0.3,0,ok
+polynomial_ring,polynomial_ring_barrett_reduce,ct,1000,101,101,100899,50327,50572,68,0.4,0,ok
+polynomial_ring,polynomial_ring_barrett_reduce_not_constant_time,leak,1000,101,101,100899,50539,50360,71,0.4,0,ok
+polynomial_ring,polynomial_ring_to_positive,ct,1000,101,101,100899,50724,50175,65,0.4,0,ok
+polynomial_ring,polynomial_ring_to_positive_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50553,50346,65,0.4,0,ok
+polynomial_ring,polynomial_ring_coefficient_mul,ct,1000,101,101,100899,50438,50461,73,0.4,0,ok
+polynomial_ring,polynomial_ring_coefficient_mul_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50586,50313,79,0.4,0,ok
+polynomial_ring,polynomial_ring_add,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+polynomial_ring,polynomial_ring_sub,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+polynomial_ring,polynomial_ring_reduce,ct,1000,101,101,100899,50612,50287,1606,0.7,0,ok
+polynomial_ring,polynomial_ring_to_canonical,ct,1000,101,101,100899,50364,50535,3145,0.8,0,ok
+polynomial_ring,polynomial_ring_ntt,ct,1000,101,101,100899,50394,50505,10910,1.2,0,ok
+polynomial_ring,polynomial_ring_inverse_ntt,ct,1000,101,101,100899,50298,50601,20218,1.7,0,ok
+polynomial_ring,polynomial_ring_mul_ntt_domain,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+polynomial_ring,polynomial_ring_mul,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+polynomial_ring,polynomial_ring_are_equal,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+polynomial_ring,polynomial_ring_are_equal_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: b
+polynomial_ring,polynomial_ring_mul_schoolbook,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+polynomial_ring,polynomial_ring_mul_schoolbook_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: b
+polynomial_ring,polynomial_ring_cyclic_mul,ct,1000,101,101,100899,50610,50289,298,0.3,0,ok
+polynomial_ring,polynomial_ring_cyclic_mul_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50344,50555,297,0.3,0,ok
+polynomial_ring,polynomial_ring_cyclic_mul_sparse_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50220,50679,95,0.3,0,ok
+prime_field,prime_field_add_words,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_sub_words,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_from_bytes,ct,1000,101,101,100899,50344,50555,96,0.4,0,ok
+prime_field,prime_field_to_bytes,ct,1000,101,101,100899,50348,50551,103,0.4,0,ok
+prime_field,prime_field_conditional_copy,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_conditional_copy_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_conditional_swap,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_conditional_swap_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_is_zero,ct,1000,101,101,100899,50824,50075,71,0.3,0,ok
+prime_field,prime_field_is_zero_not_constant_time,leak,1000,101,101,100899,50378,50521,83,0.4,0,ok
+prime_field,prime_field_are_equal,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_are_equal_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_is_less_than_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_p256_add,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_p256_add_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_p256_sub,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_p256_sub_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_p256_montgomery_mul,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_p256_montgomery_mul_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_p256_mul,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_p256_mul_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_p256_to_montgomery,ct,1000,101,101,100899,50376,50523,535,0.3,0,ok
+prime_field,prime_field_p256_from_montgomery,ct,1000,101,101,100899,50557,50342,539,0.4,0,ok
+prime_field,prime_field_p256_inv,ct,1000,101,101,100899,50359,50540,175386,9.7,0,ok
+prime_field,prime_field_25519_add,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_25519_add_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_25519_sub,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_25519_sub_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_25519_mul,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_25519_mul_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_25519_reduce,ct,1000,101,101,100899,50445,50454,164,0.4,0,ok
+prime_field,prime_field_25519_reduce_not_constant_time,leak,1000,101,101,100899,50414,50485,83,0.3,0,ok
+prime_field,prime_field_25519_inv,ct,1000,101,101,100899,50535,50364,136678,7.6,0,ok
+prime_field,prime_field_25519_pow,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_25519_pow_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_gcd,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_gcd_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_divsteps_inv,ct,1000,101,101,100899,50513,50386,220566,12.1,0,ok
+prime_field,prime_field_divsteps_inv_not_constant_time,leak,1000,101,101,100899,50378,50521,93823,3.0,0,ok
+prime_field,prime_field_jump_divsteps_inv,ct,1000,101,101,100899,50370,50529,31144,2.0,0,ok
+prime_field,prime_field_jump_divsteps_inv_not_constant_time,leak,1000,101,101,100899,50576,50323,156,3.0,0,ok
+prime_field,prime_field_p256_divsteps_inv,ct,1000,101,101,100899,50425,50474,31146,2.0,0,ok
+prime_field,prime_field_p256_divsteps_inv_not_constant_time,leak,1000,101,101,100899,50620,50279,150,3.0,0,ok
+prime_field,prime_field_25519_divsteps_inv,ct,1000,101,101,100899,50446,50453,31224,2.0,0,ok
+prime_field,prime_field_25519_divsteps_inv_not_constant_time,leak,1000,101,101,100899,50734,50165,176,3.0,0,ok
+prime_field,prime_field_x25519,ct,100,905,905,89595,44874,44721,943859,45.4,0,ok
+prime_field,prime_field_x25519_not_constant_time,leak,1000,101,101,100899,50204,50695,817216,43.9,0,ok
+prime_field,prime_field_conditional_copy_blinded,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_conditional_swap_blinded,ct,,,,0,,,,,,invalid: read outside the block of the measurement: b
+prime_field,prime_field_x25519_blinded,ct,100,887,887,87813,43748,44065,963364,45.4,0,ok
+sha3,sha3_keccak_f1600,ct,1000,101,101,100899,50580,50319,10408,0.9,0,ok
+sha3,sha3_256,ct,1000,101,101,100899,50689,50210,11072,1.0,0,ok
+sha3,sha3_384,ct,1000,101,101,100899,50686,50213,11151,1.0,0,ok
+sha3,sha3_512,ct,1000,101,101,100899,50227,50672,11253,1.0,0,ok
+sha3,sha3_shake128,ct,1000,101,101,100899,50471,50428,11250,1.0,0,ok
+sha3,sha3_shake256,ct,1000,101,101,100899,50480,50419,11248,1.0,0,ok
+slhdsa,slhdsa_prf,ct,1000,101,101,100899,50598,50301,11213,1.0,0,ok
+slhdsa,slhdsa_f,ct,1000,101,101,100899,50297,50602,11202,1.0,0,ok
+slhdsa,slhdsa_h,ct,1000,101,101,100899,50253,50646,11307,1.0,0,ok
+slhdsa,slhdsa_t,ct,1000,101,101,100899,50267,50632,56119,3.6,0,ok
+slhdsa,slhdsa_base_2b,ct,1000,101,101,100899,50649,50250,255,0.4,0,ok
+slhdsa,slhdsa_base_2b_reference,ct,1000,101,101,100899,50631,50268,917,0.4,0,ok
+slhdsa,slhdsa_wots_message_to_digits,ct,1000,101,101,100899,50210,50689,316,0.4,0,ok
+slhdsa,slhdsa_chain,ct,1000,101,101,100899,50394,50505,167000,9.2,0,ok
+slhdsa,slhdsa_wots_pk_gen,ct,100,135,135,13365,6647,6718,6290349,45.0,0,ok
+slhdsa,slhdsa_wots_sign,ct,100,264,264,26136,12966,13170,3229569,45.2,0,ok
+slhdsa,slhdsa_xmss_node,ct,100,16,16,1584,820,764,50431046,42.7,0,ok
+slhdsa,slhdsa_xmss_sign,ct,100,18,18,1782,901,881,47321459,45.1,0,ok
+slhdsa,slhdsa_fors_sk_gen,ct,1000,101,101,100899,50482,50417,11232,1.0,0,ok
+slhdsa,slhdsa_fors_node,ct,1000,101,101,100899,50242,50657,123321,6.9,0,ok
+slhdsa,slhdsa_fors_sign,ct,20,62,62,1178,597,581,68003462,44.7,0,ok
+slhdsa,slhdsa_keygen_internal,ct,100,16,16,1584,754,830,50429074,42.7,0,ok
+slhdsa,slhdsa_ht_sign,ct,20,3,3,57,26,31,1105852519,35.2,0,ok
+slhdsa,slhdsa_sign_internal,ct,20,3,3,57,27,30,1228048832,39.1,0,ok
+slhdsa,slhdsa_sign,ct,20,3,3,57,27,30,1227528802,39.0,0,ok
+sqisign,sqisign_fp_add,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp_add_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp_sub,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp_sub_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp_neg,ct,1000,101,101,100899,50565,50334,186,0.4,0,ok
+sqisign,sqisign_fp_neg_not_constant_time,leak,1000,101,101,100899,50404,50495,111,0.4,0,ok
+sqisign,sqisign_fp_mul,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp_mul_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp_sqr,ct,1000,101,101,100899,50381,50518,887,0.4,0,ok
+sqisign,sqisign_fp_to_montgomery,ct,1000,101,101,100899,50738,50161,887,0.4,0,ok
+sqisign,sqisign_fp_from_montgomery,ct,1000,101,101,100899,50376,50523,892,0.4,0,ok
+sqisign,sqisign_fp_set_small,ct,1000,101,101,100899,50335,50564,893,0.3,0,ok
+sqisign,sqisign_fp_encode,ct,1000,101,101,100899,50502,50397,1029,0.4,0,ok
+sqisign,sqisign_fp_decode,ct,1000,101,101,100899,50269,50630,1102,0.4,0,ok
+sqisign,sqisign_fp_is_zero,ct,1000,101,101,100899,50206,50693,75,0.4,0,ok
+sqisign,sqisign_fp_is_zero_not_constant_time,leak,1000,101,101,100899,50312,50587,85,0.4,0,ok
+sqisign,sqisign_fp_are_equal,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp_are_equal_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp_conditional_copy,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp_conditional_copy_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp_conditional_swap,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp_conditional_swap_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp_exp3div4,ct,1000,101,101,100899,50612,50287,272977,14.9,0,ok
+sqisign,sqisign_fp_inv,ct,1000,101,101,100899,50272,50627,275434,15.0,0,ok
+sqisign,sqisign_fp_inv_not_constant_time,leak,1000,101,101,100899,50282,50617,60791,2.1,0,ok
+sqisign,sqisign_fp_is_square,ct,1000,101,101,100899,50659,50240,274560,15.0,0,ok
+sqisign,sqisign_fp_is_square_not_constant_time,leak,1000,101,101,100899,50048,50851,33431,1.3,0,ok
+sqisign,sqisign_fp_sqrt,ct,1000,101,101,100899,50479,50420,273785,14.9,0,ok
+sqisign,sqisign_fp2_add,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp2_sub,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp2_mul,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp2_neg,ct,1000,101,101,100899,50391,50508,326,0.4,0,ok
+sqisign,sqisign_fp2_conjugate,ct,1000,101,101,100899,50411,50488,221,0.4,0,ok
+sqisign,sqisign_fp2_sqr,ct,1000,101,101,100899,50514,50385,2064,0.5,0,ok
+sqisign,sqisign_fp2_inv,ct,1000,101,101,100899,50658,50241,278844,15.2,0,ok
+sqisign,sqisign_fp2_set_small,ct,1000,101,101,100899,50586,50313,1738,0.4,0,ok
+sqisign,sqisign_fp2_is_zero,ct,1000,101,101,100899,50537,50362,89,0.4,0,ok
+sqisign,sqisign_fp2_are_equal,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp2_conditional_copy,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp2_conditional_swap,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp2_is_square,ct,1000,101,101,100899,50640,50259,276323,15.1,0,ok
+sqisign,sqisign_fp2_sqrt,ct,1000,101,101,100899,50429,50470,551580,29.7,0,ok
+sqisign,sqisign_fp2_sqrt_not_constant_time,leak,1000,101,101,100899,50555,50344,276407,22.4,0,ok
+sqisign,sqisign_fp2_is_less_than,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp2_is_less_than_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: sq_b
+sqisign,sqisign_fp2_encode,ct,1000,101,101,100899,50746,50153,1989,0.5,0,ok
+sqisign,sqisign_fp2_decode,ct,1000,101,101,100899,50335,50564,2154,0.5,0,ok
+sqisign,sqisign_fp2_dlog_2e,ct,100,59,59,5841,2946,2895,14431416,45.1,0,ok
+sqisign,sqisign_fp2_dlog_2e_not_constant_time,leak,100,75,75,7425,3687,3738,12081990,45.2,0,ok
+sqisign,sqisign_fp2_dlog_2e_6_bits,ct,1000,101,101,100899,50501,50398,118411,6.7,0,ok
+sqisign,sqisign_fp2_dlog_2e_6_bits_not_constant_time,leak,1000,101,101,100899,50389,50510,96247,5.8,0,ok
+sqisign,sqisign_curve_from_a,ct,1000,101,101,100899,50231,50668,3612,0.6,0,ok
+sqisign,sqisign_curve_to_a,ct,1000,101,101,100899,50545,50354,282638,15.5,0,ok
+sqisign,sqisign_curve_normalize,ct,1000,101,101,100899,50482,50417,283527,15.5,0,ok
+sqisign,sqisign_curve_is_valid,ct,1000,101,101,100899,50562,50337,3717,0.6,0,ok
+sqisign,sqisign_curve_is_valid_not_constant_time,leak,1000,101,101,100899,50474,50425,1962,0.5,0,ok
+sqisign,sqisign_curve_j_invariant,ct,1000,101,101,100899,50545,50354,299224,16.4,0,ok
+sqisign,sqisign_curve_has_point_with_x,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_a
+sqisign,sqisign_point_from_x,ct,1000,101,101,100899,50343,50556,1752,0.5,0,ok
+sqisign,sqisign_point_normalize,ct,1000,101,101,100899,50344,50555,284868,15.6,0,ok
+sqisign,sqisign_point_is_infinity,ct,1000,101,101,100899,50533,50366,93,0.4,0,ok
+sqisign,sqisign_point_are_equal,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_q
+sqisign,sqisign_point_are_equal_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: sq_q
+sqisign,sqisign_point_conditional_copy,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_p
+sqisign,sqisign_point_conditional_swap,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_q
+sqisign,sqisign_point_has_order_two,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_curve
+sqisign,sqisign_point_has_order_four,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_curve
+sqisign,sqisign_xdbl,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_curve
+sqisign,sqisign_xadd,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_q sq_d
+sqisign,sqisign_xdbladd,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_q sq_d sq_curve
+sqisign,sqisign_xdbl_iter,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_curve
+sqisign,sqisign_ladder,ct,100,77,77,7623,3791,3832,11026549,45.0,0,ok
+sqisign,sqisign_ladder_not_constant_time,leak,100,78,78,7722,3912,3810,10953553,45.3,0,ok
+sqisign,sqisign_ladder_4_bits,ct,1000,101,101,100899,50545,50354,156476,8.7,0,ok
+sqisign,sqisign_ladder_4_bits_not_constant_time,leak,1000,101,101,100899,50517,50382,155525,8.6,0,ok
+sqisign,sqisign_ladder3pt,ct,100,77,77,7623,3807,3816,11080771,45.2,0,ok
+sqisign,sqisign_ladder3pt_not_constant_time,leak,100,78,78,7722,3774,3948,10943116,45.2,0,ok
+sqisign,sqisign_ladder3pt_4_bits,ct,1000,101,101,100899,50425,50474,153716,8.6,0,ok
+sqisign,sqisign_ladder3pt_4_bits_not_constant_time,leak,1000,101,101,100899,50450,50449,152164,8.5,0,ok
+sqisign,sqisign_biscalar_mul,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_n
+sqisign,sqisign_biscalar_mul_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: sq_n
+sqisign,sqisign_biscalar_mul_2_bits,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_n
+sqisign,sqisign_biscalar_mul_2_bits_not_constant_time,leak,,,,0,,,,,,invalid: read outside the block of the measurement: sq_n
+sqisign,sqisign_isogeny2_codomain,ct,1000,101,101,100899,50362,50537,4256,0.7,0,ok
+sqisign,sqisign_isogeny2_eval,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_q
+sqisign,sqisign_isogeny4_codomain,ct,1000,101,101,100899,50405,50494,10444,1.0,0,ok
+sqisign,sqisign_isogeny4_eval,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_isogeny
+sqisign,sqisign_normalize_montgomery,ct,1000,101,101,100899,50461,50438,351240,19.1,0,ok
+sqisign,sqisign_normalize_montgomery_not_constant_time,leak,1000,101,101,100899,50119,50780,879971,24.8,0,ok
+sqisign,sqisign_curve_move_four_torsion,ct,,,,0,,,,,,invalid: read outside the block of the measurement: sq_q sq_r
+sqisign,sqisign_isogeny_chain,ct,100,16,16,1584,841,743,50770553,43.0,0,ok
+sqisign,sqisign_isogeny_chain_not_constant_time,leak,100,16,16,1584,787,797,51341676,43.5,0,ok
+utils,constant_time_memcmp,ct,1000,101,101,100899,50480,50419,144,0.4,0,ok
+utils,utils_memcmp_not_constant_time,leak,1000,101,101,100899,50611,50288,116,0.4,0,ok
+utils,utils_value_barrier_uint32_t,ct,1000,101,101,100899,50637,50262,65,0.4,0,ok
+utils,utils_mask_uint32_t,ct,1000,101,101,100899,50422,50477,69,0.4,0,ok
+utils,utils_mask_uint32_t_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50286,50613,65,0.4,0,ok
+utils,utils_select_uint32_t,ct,1000,101,101,100899,50336,50563,75,0.4,0,ok
+utils,utils_select_uint32_t_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50422,50477,65,0.4,0,ok
+utils,utils_is_zero_uint16_t,ct,1000,101,101,100899,50112,50787,86,0.4,0,ok
+utils,utils_is_zero_uint16_t_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50449,50450,65,0.4,0,ok
+utils,utils_is_zero_uint32_t,ct,1000,101,101,100899,50245,50654,65,0.4,0,ok
+utils,utils_is_zero_uint32_t_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50449,50450,65,0.4,0,ok
+utils,utils_are_equal_uint32_t,ct,1000,101,101,100899,50465,50434,69,0.4,0,ok
+utils,utils_are_equal_uint32_t_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50509,50390,65,0.4,0,ok
+utils,utils_is_less_than_uint32_t,ct,1000,101,101,100899,50619,50280,67,0.4,0,ok
+utils,utils_is_less_than_uint32_t_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50528,50371,65,0.4,0,ok
+utils,utils_is_greater_than_uint8_t,ct,1000,101,101,100899,50368,50531,67,0.4,0,ok
+utils,utils_is_greater_than_uint8_t_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50341,50558,67,0.4,0,ok
+utils,utils_is_greater_than_uint16_t,ct,1000,101,101,100899,50102,50797,67,0.4,0,ok
+utils,utils_is_greater_than_uint16_t_not_constant_time,no-leak-in-this-build,1000,101,101,100899,50454,50445,67,0.4,0,ok
+utils,utils_constant_time_conditional_assignment,ct,1000,101,101,100899,50492,50407,67,0.4,0,ok
+utils,utils_conditional_assignment,no-leak-in-this-build,1000,101,101,100899,50722,50177,69,0.4,0,ok
+utils,utils_conditional_copy,ct,1000,101,101,100899,50614,50285,145,0.4,0,ok
+utils,utils_conditional_copy_not_constant_time,leak,1000,101,101,100899,50510,50389,120,0.4,0,ok
+utils,utils_conditional_swap,ct,1000,101,101,100899,50374,50525,166,0.4,0,ok
+utils,utils_conditional_swap_not_constant_time,leak,1000,101,101,100899,50444,50455,142,0.3,0,ok
+utils,utils_lookup_uint8_t,ct,1000,101,101,100899,50321,50578,2879,0.6,0,ok
+utils,utils_lookup_uint8_t_not_constant_time,leak,1000,101,101,100899,50453,50446,73,0.5,0,ok
+utils,utils_secure_zero,ct,1000,101,101,100899,50296,50603,102,0.4,0,ok
+utils,utils_zero_not_secure,ct,1000,101,101,100899,50380,50519,75,0.3,0,ok

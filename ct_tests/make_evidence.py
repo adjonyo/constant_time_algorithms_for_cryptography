@@ -65,13 +65,45 @@ def mark(ok):
     return r'\textcolor{ctrule}{\ding{51}}' if ok else r'\textcolor{notctrule}{\ding{55}~\textbf{claim not confirmed}}'
 
 
+def number(value):
+    """a statistic of a tool: a number, or the text printed by the tool when it is not finite (Inf, NaN)"""
+    return '%.2f' % value if isinstance(value, (int, float)) else esc(value)
+
+
+def statistical_line(e):
+    """the verdicts of dudect and of RTLF on the saved measurements of a target (ct_tests/results_statistical/)"""
+    if e is None:
+        return []
+    if not e['measurements']:
+        return [r'\noindent\textbf{dudect, RTLF}: not measured (' + esc(e.get('not_measured', '')) + ').']
+    d, r = e['dudect'], e['rtlf']
+    t = d.get('max_t')
+    t = '' if t is None else ', $|t| = ' + esc(t if isinstance(t, str) else '%.2f' % t) + '$'
+    dudect = {'leak': 'leak reported' + t, 'no-evidence': 'no evidence of a leak' + t,
+              'not-enough': 'not enough measurements for a verdict'}.get(d['verdict'], esc(d['verdict']))
+    if r['verdict'] == 'error':
+        rtlf = 'the tool stops without a decision'
+    else:
+        rtlf = '%s (statistic %s, threshold %s)' % ('difference reported' if r['verdict'] == 'difference' else 'no difference reported',
+                                                     number(r['statistic']), number(r['threshold']))
+    return [r'\noindent\textbf{Statistical tools} (%s measurements, median %s cycles, \autoref{sec:statistical_results}): dudect: %s; RTLF: %s.'
+            % ('{:,}'.format(e['measurements']).replace(',', r'\,'), '{:,}'.format(e['median_ticks']).replace(',', r'\,'), dudect, rtlf)]
+
+
 def main():
+    statistical = {}
+    for module in MODULES:
+        path = os.path.join(HERE, 'results_statistical', module + '.json')
+        if os.path.isfile(path):
+            statistical.update(json.load(open(path))['targets'])
     out = [r'\chapter{Evidence: output of Timecop and Binsec}', r'\label{sec:evidence}', '',
            r'{\itshape',
            r'This appendix shows, for every implementation of the library, the claim made about it and a capture of the output',
            r'of the two tools with which the claim has been tested: Timecop and Binsec, run through the ct-fuzzing-toolchain',
            r'(\autoref{sec:toolchain}). The appendix is generated from the outputs of the tools by the script',
            r'\texttt{ct\_tests/make\_evidence.py}.',
+           r'For the targets which were measured, a last line gives the verdicts of dudect and of RTLF on the saved measurements',
+           r'(\autoref{sec:statistical_results}).',
            r'}', '']
     summary_rows = []
     body = []
@@ -146,6 +178,8 @@ def main():
                 for tool in ('timecop', 'binsec'):
                     if unopt.get(tool) and unopt[tool]['status'] == 'insecure':
                         body += verbatim(unopt[tool]['capture'])
+            line = statistical_line(statistical.get(name))
+            body += ([''] + line + ['']) if line else []
             if claim.get('note'):
                 body += [r'\noindent\emph{Note.} ' + esc(claim['note'])]
             body += ['']

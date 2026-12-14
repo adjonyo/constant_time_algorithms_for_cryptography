@@ -36,7 +36,7 @@ The variable-time versions are there to be read and compared, never to be used w
 The post-quantum modules are checked against official test vectors (`sqisign`, which is not a complete scheme,
 against an independent big-integer implementation), but the library is meant for study:
 it has no secure random generator (all randomness is passed as arguments),
-and no timing measurement has been made on real hardware.
+and the timing measurements made on real hardware cover one machine and a part of the functions only (see below).
 
 Every implementation is tested with Timecop and Binsec through the
 [ct-fuzzing-toolchain](https://gitlab.com/adjonyok-group/adjonyok-project) (see `ct_tests/README.md`):
@@ -44,6 +44,11 @@ the constant-time versions must be reported secure, and the variable-time ones m
 The results hold for the tested build (`gcc -g -O2`, x86-64); the output of the tools for each function is in the
 appendix "Evidence" of the book. The toolchain is described in
 [Systematic Timing Leakage Analysis of NIST PQDSS Candidates: Tooling and Lessons Learned](https://arxiv.org/abs/2509.04010).
+
+The statistical tools of the toolchain, dudect and RTLF, were also run, on execution times measured on a dedicated
+machine (`ct_tests/measurements/`, 419 of the 535 targets). They do not gate anything; their verdicts, including
+the constant-time functions on which they report a difference, are in `ct_tests/README.md` and in the book
+(section "Statistical measurements").
 
 Other folders (such as `venv`) are not relevant to understand and contribute to the project.
 

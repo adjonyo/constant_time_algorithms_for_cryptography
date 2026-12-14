@@ -1,0 +1,64 @@
+\newcommand{\stTargets}{535}
+\newcommand{\stMeasured}{419}
+\newcommand{\stNotMeasured}{116}
+\newcommand{\stFew}{45}
+\newcommand{\stRtlfError}{13}
+\newcommand{\stRtlfRan}{406}
+\newcommand{\stAlpha}{0.05}
+\newcommand{\stCt}{259}
+\newcommand{\stCtDudect}{7}
+\newcommand{\stCtRtlf}{64}
+\newcommand{\stCtAny}{65}
+\newcommand{\stCtNone}{194}
+\newcommand{\stLeak}{129}
+\newcommand{\stLeakDudect}{100}
+\newcommand{\stLeakRtlf}{120}
+\newcommand{\stLeakAny}{120}
+\newcommand{\stLeakNone}{9}
+\newcommand{\stNlb}{31}
+\newcommand{\stNlbDudect}{0}
+\newcommand{\stNlbRtlf}{4}
+\newcommand{\stNlbAny}{4}
+\newcommand{\stNlbNone}{27}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrr@{\hskip 10pt}rrr@{\hskip 10pt}rrr@{\hskip 10pt}rrr@{\hskip 10pt}r}
+\toprule
+ & & & & \multicolumn{3}{c}{Constant time} & \multicolumn{3}{c}{Leak} & \multicolumn{3}{c}{No leak in this build} & RTLF \\
+Module & Targets & Meas. & Few & n & dudect & RTLF & n & dudect & RTLF & n & dudect & RTLF & error \\
+\midrule
+\texttt{utils} & 29 & 29 & 0 & 16 & 0 & 4 & 4 & 3 & 3 & 9 & 0 & 1 & 6 \\
+\texttt{binary\_\allowbreak field} & 33 & 22 & 0 & 15 & 0 & 6 & 7 & 6 & 6 & 0 & 0 & 0 & 0 \\
+\texttt{prime\_\allowbreak field} & 50 & 21 & 0 & 14 & 0 & 1 & 7 & 7 & 7 & 0 & 0 & 0 & 1 \\
+\texttt{binary\_\allowbreak vector\_\allowbreak space} & 25 & 21 & 0 & 10 & 0 & 1 & 11 & 11 & 11 & 0 & 0 & 0 & 0 \\
+\texttt{polynomial\_\allowbreak ring} & 23 & 15 & 0 & 9 & 0 & 4 & 1 & 1 & 1 & 5 & 0 & 0 & 2 \\
+\texttt{sha3} & 6 & 6 & 0 & 6 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{lattice} & 15 & 15 & 0 & 8 & 0 & 2 & 4 & 2 & 3 & 3 & 0 & 1 & 1 \\
+\texttt{mlkem} & 14 & 13 & 0 & 9 & 2 & 4 & 4 & 1 & 1 & 0 & 0 & 0 & 0 \\
+\texttt{mldsa} & 29 & 28 & 1 & 16 & 2 & 4 & 8 & 7 & 8 & 4 & 0 & 1 & 1 \\
+\texttt{slhdsa} & 19 & 19 & 7 & 19 & 0 & 2 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{fndsa} & 86 & 77 & 6 & 43 & 1 & 11 & 27 & 23 & 26 & 7 & 0 & 1 & 2 \\
+\texttt{sqisign} & 92 & 54 & 8 & 40 & 0 & 7 & 14 & 9 & 12 & 0 & 0 & 0 & 0 \\
+\texttt{hqc} & 47 & 44 & 7 & 23 & 1 & 10 & 20 & 17 & 20 & 1 & 0 & 0 & 0 \\
+\texttt{bike} & 32 & 26 & 8 & 15 & 0 & 1 & 10 & 5 & 10 & 1 & 0 & 0 & 0 \\
+\texttt{classic\_\allowbreak mceliece} & 35 & 29 & 8 & 16 & 1 & 6 & 12 & 8 & 12 & 1 & 0 & 0 & 0 \\
+\midrule
+Total & 535 & 419 & 45 & 259 & 7 & 64 & 129 & 100 & 120 & 31 & 0 & 4 & 13 \\
+\bottomrule
+\end{tabular}
+\caption{Verdicts of dudect and of RTLF on the saved measurements. Meas.: targets which were measured. Few: measured targets with fewer than 10\,000 measurements, on which dudect draws no conclusion. For each kind of claim (\autoref{tab:evidence_summary}): n, the number of measured targets, then the number on which dudect reports a leak ($|t| > 10$) and the number on which RTLF reports a difference. RTLF error: targets on which the tool stops without a decision.}
+\label{tab:statistical_summary}
+\end{table}
+
+\newcommand{\stCtCases}{65}
+\newcommand{\stCtCasesPublic}{16}
+\newcommand{\stCtCasesSmall}{41}
+\newcommand{\stCtCasesOther}{8}
+\newcommand{\stSmallTicks}{4}
+\newcommand{\stLeakMissed}{9}
+\newcommand{\stCtRtlfDecided}{254}
+\newcommand{\stCtRtlfExpected}{13}
+\newcommand{\stCtFewNoReport}{18}

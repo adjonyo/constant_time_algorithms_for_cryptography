@@ -1,0 +1,711 @@
+{
+ "module": "binary_field",
+ "tools": [
+  "rtlf: SILENT.R, alpha=0.05, bootstrap samples B=10000, Delta=0.01, seed: ct_tests/rtlf_seed.R",
+  "rtlf scripts: tls-attacker/SILENT commit 129f13d61330ac598674ee197e5ff06dfc5351b1 (2025-07-22)",
+  "R: R version 4.6.2 (2026-10-29) -- \"Diversified Portfolio\"",
+  "gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "dudect: ct-tools/includes/dudect.h of the toolchain, DUDECT_STATISTICS_ONLY, thresholds |t| > 10 and |t| > 500, at least 10000 measurements"
+ ],
+ "targets": {
+  "binary_field_is_zero": {
+   "claim": "ct",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50435,
+   "random": 50464,
+   "median_ticks": 89,
+   "dudect": {
+    "batches_reported": 100,
+    "last_line": "meas:    0.06 M, max t:   +3.32, max tau: 1.41e-02, (5/tau)^2: 1.26e+05. For the moment, maybe constant time.",
+    "measurements_read": 100899,
+    "verdict": "no-evidence",
+    "max_t": 3.32,
+    "measurements_of_max_t": 60000,
+    "largest_t_over_the_batches": 3.65
+   },
+   "rtlf": {
+    "verdict": "difference",
+    "decision": "Rejected",
+    "degenerate": false,
+    "statistic": 14.847,
+    "threshold": 6.195,
+    "adjusted_statistic": 8.652,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 673
+   }
+  },
+  "binary_field_is_zero_not_constant_time": {
+   "claim": "leak",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50389,
+   "random": 50510,
+   "median_ticks": 84,
+   "dudect": {
+    "batches_reported": 38,
+    "last_line": "meas:    0.02 M, max t:  +11.84, max tau: 8.39e-02, (5/tau)^2: 3.55e+03. Probably not constant time.",
+    "measurements_read": 38961,
+    "verdict": "leak",
+    "strength": "probably",
+    "max_t": 11.84,
+    "measurements_of_max_t": 20000,
+    "largest_t_over_the_batches": 11.84
+   },
+   "rtlf": {
+    "verdict": "difference",
+    "decision": "Rejected",
+    "degenerate": false,
+    "statistic": 18.152,
+    "threshold": 4.605,
+    "adjusted_statistic": 13.546,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 583
+   }
+  },
+  "binary_field_are_equal": {
+   "claim": "ct",
+   "measurements": 0,
+   "not_measured": "invalid: read outside the block of the measurement: b"
+  },
+  "binary_field_are_equal_not_constant_time": {
+   "claim": "leak",
+   "measurements": 0,
+   "not_measured": "invalid: read outside the block of the measurement: b"
+  },
+  "binary_field_set_mask": {
+   "claim": "ct",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50222,
+   "random": 50677,
+   "median_ticks": 73,
+   "dudect": {
+    "batches_reported": 100,
+    "last_line": "meas:    0.07 M, max t:   +0.96, max tau: 3.55e-03, (5/tau)^2: 1.99e+06. For the moment, maybe constant time.",
+    "measurements_read": 100899,
+    "verdict": "no-evidence",
+    "max_t": 0.96,
+    "measurements_of_max_t": 70000,
+    "largest_t_over_the_batches": 2.45
+   },
+   "rtlf": {
+    "verdict": "difference",
+    "decision": "Rejected",
+    "degenerate": false,
+    "statistic": 8.368,
+    "threshold": 6.277,
+    "adjusted_statistic": 2.091,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 644
+   }
+  },
+  "binary_field_compute_mask": {
+   "claim": "ct",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50290,
+   "random": 50609,
+   "median_ticks": 75,
+   "dudect": {
+    "batches_reported": 100,
+    "last_line": "meas:    0.02 M, max t:   +0.88, max tau: 6.19e-03, (5/tau)^2: 6.52e+05. For the moment, maybe constant time.",
+    "measurements_read": 100899,
+    "verdict": "no-evidence",
+    "max_t": 0.88,
+    "measurements_of_max_t": 20000,
+    "largest_t_over_the_batches": 2.05
+   },
+   "rtlf": {
+    "verdict": "difference",
+    "decision": "Rejected",
+    "degenerate": false,
+    "statistic": 6.507,
+    "threshold": 4.51,
+    "adjusted_statistic": 1.998,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 16
+   }
+  },
+  "binary_field_compute_mask_inverse": {
+   "claim": "ct",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50444,
+   "random": 50455,
+   "median_ticks": 75,
+   "dudect": {
+    "batches_reported": 100,
+    "last_line": "meas:    0.08 M, max t:   +1.97, max tau: 7.04e-03, (5/tau)^2: 5.05e+05. For the moment, maybe constant time.",
+    "measurements_read": 100899,
+    "verdict": "no-evidence",
+    "max_t": 1.97,
+    "measurements_of_max_t": 80000,
+    "largest_t_over_the_batches": 2.55
+   },
+   "rtlf": {
+    "verdict": "no-difference",
+    "decision": "Failed to reject",
+    "degenerate": false,
+    "statistic": 1.624,
+    "threshold": 4.423,
+    "adjusted_statistic": -2.799,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 20
+   }
+  },
+  "binary_field_ith_coefficient": {
+   "claim": "ct",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50530,
+   "random": 50369,
+   "median_ticks": 69,
+   "dudect": {
+    "batches_reported": 100,
+    "last_line": "meas:    0.10 M, max t:   +2.34, max tau: 7.45e-03, (5/tau)^2: 4.50e+05. For the moment, maybe constant time.",
+    "measurements_read": 100899,
+    "verdict": "no-evidence",
+    "max_t": 2.34,
+    "measurements_of_max_t": 100000,
+    "largest_t_over_the_batches": 2.45
+   },
+   "rtlf": {
+    "verdict": "no-difference",
+    "decision": "Failed to reject",
+    "degenerate": false,
+    "statistic": 3.042,
+    "threshold": 4.143,
+    "adjusted_statistic": -1.101,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 13
+   }
+  },
+  "binary_field_conditional_assignment": {
+   "claim": "ct",
+   "measurements": 0,
+   "not_measured": "invalid: read outside the block of the measurement: a b"
+  },
+  "binary_field_conditional_assignment_not_constant_time": {
+   "claim": "leak",
+   "measurements": 0,
+   "not_measured": "invalid: read outside the block of the measurement: a b"
+  },
+  "binary_field_and": {
+   "claim": "ct",
+   "measurements": 0,
+   "not_measured": "invalid: read outside the block of the measurement: b"
+  },
+  "binary_field_add": {
+   "claim": "ct",
+   "measurements": 0,
+   "not_measured": "invalid: read outside the block of the measurement: b"
+  },
+  "binary_field_carryless_multiplication_schoolbook": {
+   "claim": "ct",
+   "measurements": 0,
+   "not_measured": "invalid: read outside the block of the measurement: b"
+  },
+  "binary_field_carryless_multiplication_schoolbook_not_constant_time": {
+   "claim": "no-leak-in-this-build",
+   "measurements": 0,
+   "not_measured": "invalid: read outside the block of the measurement: b"
+  },
+  "binary_field_carryless_multiplication_karatsuba": {
+   "claim": "ct",
+   "measurements": 0,
+   "not_measured": "invalid: read outside the block of the measurement: b"
+  },
+  "binary_field_red": {
+   "claim": "ct",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50307,
+   "random": 50592,
+   "median_ticks": 85,
+   "dudect": {
+    "batches_reported": 100,
+    "last_line": "meas:    0.08 M, max t:   +1.36, max tau: 4.85e-03, (5/tau)^2: 1.06e+06. For the moment, maybe constant time.",
+    "measurements_read": 100899,
+    "verdict": "no-evidence",
+    "max_t": 1.36,
+    "measurements_of_max_t": 80000,
+    "largest_t_over_the_batches": 2.81
+   },
+   "rtlf": {
+    "verdict": "no-difference",
+    "decision": "Failed to reject",
+    "degenerate": false,
+    "statistic": 0.665,
+    "threshold": 4.597,
+    "adjusted_statistic": -3.932,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 16
+   }
+  },
+  "binary_field_red_not_constant_time": {
+   "claim": "leak",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50200,
+   "random": 50699,
+   "median_ticks": 296,
+   "dudect": {
+    "batches_reported": 11,
+    "last_line": "meas:    0.01 M, max t: +328.91, max tau: 3.15e+00, (5/tau)^2: 2.51e+00. Probably not constant time.",
+    "measurements_read": 11988,
+    "verdict": "leak",
+    "strength": "probably",
+    "max_t": 328.91,
+    "measurements_of_max_t": 10000,
+    "largest_t_over_the_batches": 328.91
+   },
+   "rtlf": {
+    "verdict": "difference",
+    "decision": "Rejected",
+    "degenerate": false,
+    "statistic": 1043.463,
+    "threshold": 2.778,
+    "adjusted_statistic": 1040.685,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 9
+   }
+  },
+  "binary_field_mul": {
+   "claim": "ct",
+   "measurements": 0,
+   "not_measured": "invalid: read outside the block of the measurement: b"
+  },
+  "binary_field_mul_not_constant_time": {
+   "claim": "leak",
+   "measurements": 0,
+   "not_measured": "invalid: read outside the block of the measurement: b"
+  },
+  "binary_field_mul_generator": {
+   "claim": "ct",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50563,
+   "random": 50336,
+   "median_ticks": 288,
+   "dudect": {
+    "batches_reported": 100,
+    "last_line": "meas:    0.03 M, max t:   +2.30, max tau: 1.28e-02, (5/tau)^2: 1.52e+05. For the moment, maybe constant time.",
+    "measurements_read": 100899,
+    "verdict": "no-evidence",
+    "max_t": 2.3,
+    "measurements_of_max_t": 30000,
+    "largest_t_over_the_batches": 3.47
+   },
+   "rtlf": {
+    "verdict": "no-difference",
+    "decision": "Failed to reject",
+    "degenerate": false,
+    "statistic": 2.351,
+    "threshold": 4.167,
+    "adjusted_statistic": -1.815,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 79
+   }
+  },
+  "binary_field_carryless_squaring": {
+   "claim": "ct",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50115,
+   "random": 50784,
+   "median_ticks": 93,
+   "dudect": {
+    "batches_reported": 100,
+    "last_line": "meas:    0.10 M, max t:   +1.05, max tau: 3.35e-03, (5/tau)^2: 2.23e+06. For the moment, maybe constant time.",
+    "measurements_read": 100899,
+    "verdict": "no-evidence",
+    "max_t": 1.05,
+    "measurements_of_max_t": 100000,
+    "largest_t_over_the_batches": 2.26
+   },
+   "rtlf": {
+    "verdict": "no-difference",
+    "decision": "Failed to reject",
+    "degenerate": false,
+    "statistic": 1.078,
+    "threshold": 4.74,
+    "adjusted_statistic": -3.663,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 13
+   }
+  },
+  "binary_field_carryless_squaring_not_constant_time": {
+   "claim": "leak",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50220,
+   "random": 50679,
+   "median_ticks": 87,
+   "dudect": {
+    "batches_reported": 100,
+    "last_line": "meas:    0.10 M, max t:   +1.37, max tau: 4.36e-03, (5/tau)^2: 1.31e+06. For the moment, maybe constant time.",
+    "measurements_read": 100899,
+    "verdict": "no-evidence",
+    "max_t": 1.37,
+    "measurements_of_max_t": 100000,
+    "largest_t_over_the_batches": 2.19
+   },
+   "rtlf": {
+    "verdict": "no-difference",
+    "decision": "Failed to reject",
+    "degenerate": false,
+    "statistic": 1.245,
+    "threshold": 5.202,
+    "adjusted_statistic": -3.956,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 638
+   }
+  },
+  "binary_field_sqr": {
+   "claim": "ct",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50477,
+   "random": 50422,
+   "median_ticks": 111,
+   "dudect": {
+    "batches_reported": 100,
+    "last_line": "meas:    0.03 M, max t:   +2.59, max tau: 1.49e-02, (5/tau)^2: 1.13e+05. For the moment, maybe constant time.",
+    "measurements_read": 100899,
+    "verdict": "no-evidence",
+    "max_t": 2.59,
+    "measurements_of_max_t": 30000,
+    "largest_t_over_the_batches": 2.59
+   },
+   "rtlf": {
+    "verdict": "difference",
+    "decision": "Rejected",
+    "degenerate": false,
+    "statistic": 4.987,
+    "threshold": 4.477,
+    "adjusted_statistic": 0.51,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 332
+   }
+  },
+  "binary_field_sqr_not_constant_time": {
+   "claim": "leak",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50538,
+   "random": 50361,
+   "median_ticks": 241,
+   "dudect": {
+    "batches_reported": 11,
+    "last_line": "meas:    0.01 M, max t: +243.11, max tau: 2.33e+00, (5/tau)^2: 4.60e+00. Probably not constant time.",
+    "measurements_read": 11988,
+    "verdict": "leak",
+    "strength": "probably",
+    "max_t": 243.11,
+    "measurements_of_max_t": 10000,
+    "largest_t_over_the_batches": 243.11
+   },
+   "rtlf": {
+    "verdict": "difference",
+    "decision": "Rejected",
+    "degenerate": false,
+    "statistic": 4044.72,
+    "threshold": 23.811,
+    "adjusted_statistic": 4020.909,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 636
+   }
+  },
+  "binary_field_square_multiply": {
+   "claim": "ct",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50387,
+   "random": 50512,
+   "median_ticks": 6411,
+   "dudect": {
+    "batches_reported": 100,
+    "last_line": "meas:    0.03 M, max t:   +1.68, max tau: 9.18e-03, (5/tau)^2: 2.97e+05. For the moment, maybe constant time.",
+    "measurements_read": 100899,
+    "verdict": "no-evidence",
+    "max_t": 1.68,
+    "measurements_of_max_t": 30000,
+    "largest_t_over_the_batches": 2.2
+   },
+   "rtlf": {
+    "verdict": "no-difference",
+    "decision": "Failed to reject",
+    "degenerate": false,
+    "statistic": 1.81,
+    "threshold": 5.396,
+    "adjusted_statistic": -3.587,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 42
+   }
+  },
+  "binary_field_square_multiply_not_constant_time": {
+   "claim": "leak",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50448,
+   "random": 50451,
+   "median_ticks": 1813,
+   "dudect": {
+    "batches_reported": 11,
+    "last_line": "meas:    0.01 M, max t: +349.46, max tau: 3.35e+00, (5/tau)^2: 2.23e+00. Probably not constant time.",
+    "measurements_read": 11988,
+    "verdict": "leak",
+    "strength": "probably",
+    "max_t": 349.46,
+    "measurements_of_max_t": 10000,
+    "largest_t_over_the_batches": 349.46
+   },
+   "rtlf": {
+    "verdict": "difference",
+    "decision": "Rejected",
+    "degenerate": false,
+    "statistic": 1364.263,
+    "threshold": 3.797,
+    "adjusted_statistic": 1360.465,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 3
+   }
+  },
+  "binary_field_ac_inv": {
+   "claim": "ct",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50683,
+   "random": 50216,
+   "median_ticks": 2291,
+   "dudect": {
+    "batches_reported": 100,
+    "last_line": "meas:    0.09 M, max t:   +2.58, max tau: 8.46e-03, (5/tau)^2: 3.50e+05. For the moment, maybe constant time.",
+    "measurements_read": 100899,
+    "verdict": "no-evidence",
+    "max_t": 2.58,
+    "measurements_of_max_t": 90000,
+    "largest_t_over_the_batches": 3.12
+   },
+   "rtlf": {
+    "verdict": "difference",
+    "decision": "Rejected",
+    "degenerate": false,
+    "statistic": 4.826,
+    "threshold": 4.345,
+    "adjusted_statistic": 0.481,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 22
+   }
+  },
+  "binary_field_exponentiation_inv": {
+   "claim": "ct",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50570,
+   "random": 50329,
+   "median_ticks": 6412,
+   "dudect": {
+    "batches_reported": 100,
+    "last_line": "meas:    0.08 M, max t:   +2.70, max tau: 9.79e-03, (5/tau)^2: 2.61e+05. For the moment, maybe constant time.",
+    "measurements_read": 100899,
+    "verdict": "no-evidence",
+    "max_t": 2.7,
+    "measurements_of_max_t": 80000,
+    "largest_t_over_the_batches": 2.91
+   },
+   "rtlf": {
+    "verdict": "no-difference",
+    "decision": "Failed to reject",
+    "degenerate": false,
+    "statistic": 3.027,
+    "threshold": 4.632,
+    "adjusted_statistic": -1.605,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 19
+   }
+  },
+  "binary_field_exponentiation_inv_not_constant_time": {
+   "claim": "ct",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50218,
+   "random": 50681,
+   "median_ticks": 5686,
+   "dudect": {
+    "batches_reported": 100,
+    "last_line": "meas:    0.08 M, max t:   +1.13, max tau: 4.02e-03, (5/tau)^2: 1.55e+06. For the moment, maybe constant time.",
+    "measurements_read": 100899,
+    "verdict": "no-evidence",
+    "max_t": 1.13,
+    "measurements_of_max_t": 80000,
+    "largest_t_over_the_batches": 2.01
+   },
+   "rtlf": {
+    "verdict": "no-difference",
+    "decision": "Failed to reject",
+    "degenerate": false,
+    "statistic": 1.297,
+    "threshold": 4.649,
+    "adjusted_statistic": -3.352,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 56
+   }
+  },
+  "binary_field_gcd_inv": {
+   "claim": "ct",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50103,
+   "random": 50796,
+   "median_ticks": 793,
+   "dudect": {
+    "batches_reported": 100,
+    "last_line": "meas:    0.08 M, max t:   +1.31, max tau: 4.66e-03, (5/tau)^2: 1.15e+06. For the moment, maybe constant time.",
+    "measurements_read": 100899,
+    "verdict": "no-evidence",
+    "max_t": 1.31,
+    "measurements_of_max_t": 80000,
+    "largest_t_over_the_batches": 1.95
+   },
+   "rtlf": {
+    "verdict": "difference",
+    "decision": "Rejected",
+    "degenerate": false,
+    "statistic": 9.677,
+    "threshold": 8.938,
+    "adjusted_statistic": 0.739,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 677
+   }
+  },
+  "binary_field_gcd_inv_not_constant_time": {
+   "claim": "leak",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50681,
+   "random": 50218,
+   "median_ticks": 125,
+   "dudect": {
+    "batches_reported": 11,
+    "last_line": "meas:    0.01 M, max t: +519.78, max tau: 4.98e+00, (5/tau)^2: 1.01e+00. Definitely not constant time.",
+    "measurements_read": 11988,
+    "verdict": "leak",
+    "strength": "definitely",
+    "max_t": 519.78,
+    "measurements_of_max_t": 10000,
+    "largest_t_over_the_batches": 519.78
+   },
+   "rtlf": {
+    "verdict": "difference",
+    "decision": "Rejected",
+    "degenerate": false,
+    "statistic": 2013.536,
+    "threshold": 8.612,
+    "adjusted_statistic": 2004.924,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 207
+   }
+  },
+  "binary_field_deg": {
+   "claim": "ct",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50894,
+   "random": 50005,
+   "median_ticks": 213,
+   "dudect": {
+    "batches_reported": 100,
+    "last_line": "meas:    0.10 M, max t:   +2.01, max tau: 6.40e-03, (5/tau)^2: 6.11e+05. For the moment, maybe constant time.",
+    "measurements_read": 100899,
+    "verdict": "no-evidence",
+    "max_t": 2.01,
+    "measurements_of_max_t": 100000,
+    "largest_t_over_the_batches": 2.84
+   },
+   "rtlf": {
+    "verdict": "no-difference",
+    "decision": "Failed to reject",
+    "degenerate": false,
+    "statistic": 1.356,
+    "threshold": 10.927,
+    "adjusted_statistic": -9.571,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 677
+   }
+  },
+  "binary_field_deg_not_constant_time": {
+   "claim": "leak",
+   "measurements": 100899,
+   "batch_size": 1000,
+   "static": 50826,
+   "random": 50073,
+   "median_ticks": 193,
+   "dudect": {
+    "batches_reported": 11,
+    "last_line": "meas:    0.01 M, max t: +493.94, max tau: 4.74e+00, (5/tau)^2: 1.11e+00. Probably not constant time.",
+    "measurements_read": 11988,
+    "verdict": "leak",
+    "strength": "probably",
+    "max_t": 493.94,
+    "measurements_of_max_t": 10000,
+    "largest_t_over_the_batches": 493.94
+   },
+   "rtlf": {
+    "verdict": "difference",
+    "decision": "Rejected",
+    "degenerate": false,
+    "statistic": 12245.773,
+    "threshold": 0.843,
+    "adjusted_statistic": 12244.93,
+    "alpha": 0.05,
+    "bootstrap_samples": 10000,
+    "delta": 0.01,
+    "block_size": 654
+   }
+  }
+ }
+}
