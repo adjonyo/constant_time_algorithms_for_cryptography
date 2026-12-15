@@ -6,6 +6,8 @@ POLY = 'int16_t a[256] = {0}'
 SS = 'uint8_t shared_secret[32] = {0}'
 # the secret decryption key has to be a valid one: the wrapper XORs the valid key of ctw_mlkem_data.h with the secret
 # argument key_mask, which is not in `random` and therefore stays at zero (see ctw_mlkem.h)
+# (for the statistical tools, mlkem_pke_decrypt has key_mask in stat_random: the class 'static' is the valid key, the
+# class 'random' a random key; K-PKE.Decrypt is defined on any byte string of this length)
 DK = 'uint8_t key_mask[1152] = {0}'
 Z = 'uint8_t z[32] = {0}'
 RHO = 'the seed rho of the public matrix is derived from the secret seed d, and it is then published in the encapsulation key'
@@ -26,7 +28,7 @@ TARGETS = [
     w('mlkem_pke_encrypt', 'ct', 'message, randomness', ['uint8_t message[32] = {0}', 'uint8_t randomness[32] = {0}'],
       ['message', 'randomness'], tools=TIMECOP, note=DEPTH),
     w('mlkem_pke_decrypt', 'ct', 'message, key_mask', ['uint8_t message[32] = {0}', DK], ['key_mask'], random=[],
-      tools=TIMECOP, note=DEPTH),
+      stat_random=['key_mask'], tools=TIMECOP, note=DEPTH),
     # key generation: the two seeds are secret
     w('mlkem_keygen_internal', 'ct', 'd, z', ['uint8_t d[32] = {0}', Z], ['d', 'z'], tools=TIMECOP, note=DEPTH),
     w('mlkem_keygen_internal_not_constant_time', 'leak', 'd, z', ['uint8_t d[32] = {0}', Z], ['d', 'z'], tools=TIMECOP,

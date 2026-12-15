@@ -1,0 +1,791 @@
+{
+ "module": "fndsa",
+ "what": "Runs of RTLF (SILENT.R, through the toolchain: ct-tests --tools rtlf) on the saved measurements. The entry point of RTLF is the one of the measurements, shared with dudect: the harness generated from it produced the files. The analysis itself takes no entry point, only a file. Each file is analysed twice, with the two values of Delta.",
+ "entry_point": "ct_tests/entry_points/dudect/fndsa.json",
+ "harnesses": "ct_tests/entry_points/dudect/harness/fndsa/",
+ "alpha": 0.05,
+ "bootstrap_samples": 10000,
+ "seed_file": "ct_tests/rtlf_seed.R",
+ "delta_default": 0.01,
+ "delta_noise_floor_rule": {
+  "rule": "Delta = the percentile 95 of the largest quantile difference (percentiles 5 to 95 of the two classes) of the A/A control files, rounded up to a whole tick; the same value for every target",
+  "A_ticks": 6,
+  "B_per_tick_of_median": 0.0
+ },
+ "targets": {
+  "fndsa_fpr_shift_right": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_shift_right_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 119,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_shift_right_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_shift_right_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 69,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_shift_left": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_shift_left_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 119,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_shift_left_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_shift_left_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 69,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_shift_right_sticky": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_shift_right_sticky_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 137,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_shift_right_sticky_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_shift_right_sticky_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 84,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_normalize": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_normalize_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 138,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_normalize_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_normalize_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 91,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_of": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_of_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 156,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_of_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_of_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 93,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_scaled": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_scaled_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 156,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_scaled_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_scaled_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 93,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_rint": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_rint_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 207,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_rint_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_rint_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 85,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_floor": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_floor_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 146,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_floor_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_floor_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 84,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_trunc": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_trunc_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 142,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_trunc_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_trunc_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 85,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_neg": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_neg_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 65,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_half": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_half_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 67,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_half_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_half_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 83,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_double": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_double_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 65,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_double_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_double_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 84,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_add": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_add_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 246,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_add_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_add_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 112,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_sub": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_sub_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 251,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_sub_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_sub_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 114,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_mul": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_mul_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 106,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_mul_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_mul_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 89,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_sqr": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_sqr_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 107,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_sqr_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_sqr_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 89,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_div": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_div_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 446,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_div_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_div_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 512,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_sqrt": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_sqrt_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 489,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_sqrt_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_sqrt_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 103,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_is_less_than": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_is_less_than_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 71,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fpr_is_less_than_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fpr_is_less_than_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 89,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fft": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fft_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 16509,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_inverse_fft": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_inverse_fft_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 16792,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fft_neg": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fft_neg_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 150,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fft_adjoint": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fft_adjoint_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 112,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fft_add": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fft_add_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 3056,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fft_sub": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fft_sub_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 3136,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fft_mul": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fft_mul_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 4501,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fft_mul_adjoint": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fft_mul_adjoint_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 4513,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fft_div_self_adjoint": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fft_div_self_adjoint_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 3579,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fft_mul_constant": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fft_mul_constant_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 798,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fft_ldl": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fft_ldl_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 7209,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fft_split": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fft_split_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 5374,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_fft_merge": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_fft_merge_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 5318,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_mod_q_reduce": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_mod_q_reduce_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 77,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_mod_q_reduce_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_mod_q_reduce_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 69,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_mod_q_add": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_mod_q_add_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 101,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_mod_q_add_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_mod_q_add_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 95,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_mod_q_sub": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_mod_q_sub_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 101,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_mod_q_sub_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_mod_q_sub_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 94,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_mod_q_mul": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_mod_q_mul_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 105,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_mod_q_mul_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_mod_q_mul_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 95,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_mod_q_inverse": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_mod_q_inverse_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 674,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_mod_q_inverse_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_mod_q_inverse_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 191,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_mod_q_center": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_mod_q_center_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 88,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_mod_q_center_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_mod_q_center_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 79,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_ntt": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_ntt_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 133166,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_inverse_ntt": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_inverse_ntt_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 141507,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_decode_secret_key": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_decode_secret_key_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 22780,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_decode_secret_key_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_decode_secret_key_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 215,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_encode_secret_key": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_encode_secret_key_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 15551,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_encode_secret_key_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_encode_secret_key_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 247,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_complete_secret_key": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_complete_secret_key_measurements.csv.gz",
+   "measurements": 98010,
+   "median_ticks": 862680,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_complete_secret_key_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_complete_secret_key_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 372357,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_sampler_init": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_sampler_init_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 326,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_sampler_init_with_random_bytes": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_sampler_init_with_random_bytes_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 111,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_sampler_base": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_sampler_base_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 241,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_sampler_base_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_sampler_base_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 205,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_sampler_bernoulli_exp": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_sampler_bernoulli_exp_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1440,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_sampler_bernoulli_exp_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_sampler_bernoulli_exp_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 833,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_sampler_z": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_sampler_z_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 2778,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_sampler_z_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_sampler_z_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1483,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_round_and_check_norm": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_round_and_check_norm_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 152651,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_round_and_check_norm_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_round_and_check_norm_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 7817,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_sign": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_sign_measurements.csv.gz",
+   "measurements": 2475,
+   "median_ticks": 33217466,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_sign_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_sign_not_constant_time_measurements.csv.gz",
+   "measurements": 2772,
+   "median_ticks": 30058933,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_sign_with_sampler": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_sign_with_sampler_measurements.csv.gz",
+   "measurements": 2475,
+   "median_ticks": 33155879,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_sign_with_sampler_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_sign_with_sampler_not_constant_time_measurements.csv.gz",
+   "measurements": 2772,
+   "median_ticks": 30057169,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_solve_ntru_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_solve_ntru_not_constant_time_measurements.csv.gz",
+   "measurements": 342,
+   "median_ticks": 228471958,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "fndsa_keygen_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/fndsa/fndsa_keygen_not_constant_time_measurements.csv.gz",
+   "measurements": 114,
+   "median_ticks": 543596500,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  }
+ }
+}

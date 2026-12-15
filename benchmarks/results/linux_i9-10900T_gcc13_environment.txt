@@ -1,6 +1,6 @@
 Machine: Lenovo ThinkStation 30DF, Intel(R) Core(TM) i9-10900T CPU @ 1.90GHz (10 cores, hyper-threading disabled in the firmware), 32 GB
 System:  Ubuntu 24.04 LTS, Linux 6.8.0-149-generic, gcc 13.3.0, glibc 2.39
-Build:   commit 4c34dcb plus the sqisign module and the blinded conditional move, cmake Release (-O3 -DNDEBUG), run on 2026-12-11
+Build:   commit 236cc90 for the library (src/), with the wrappers and the generated benchmarks of the working tree of 2026-12-14, cmake Release (-O3 -DNDEBUG), run on 2026-12-14
 Run:     BENCH_CPU=3 BENCH_SAMPLE_US=1000 taskset -c 3 setarch -R ./main/ct-alg-executable benchmark-all
 Details: benchmarks/BENCHMARK_MACHINE.md
 # Measurement environment
@@ -17,4 +17,4 @@ Details: benchmarks/BENCHMARK_MACHINE.md
 #   wall clock                   CLOCK_MONOTONIC_RAW
 #   protocol                     301 samples, each of about 1000 microseconds, after a warm-up
 #   reported                     5th percentile (p5) and median of the samples
-#   cost of one measurement      2783 ns, 111 cycles (amortised over the calls of a sample)
+#   cost of one measurement      2781 ns, 111 cycles (amortised over the calls of a sample)

@@ -41,7 +41,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.284)",
+      "[checkct:result] Program status is : secure (0.494)",
       "[checkct:info] 1 visited path covering 46 instructions",
       "[checkct:info] 15 / 15 control flow checks pass",
       "[checkct:info] 9 / 9 memory access checks pass",
@@ -85,7 +85,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.244)",
+      "[checkct:result] Program status is : secure (0.315)",
       "[checkct:info] 1 visited path covering 32 instructions",
       "[checkct:info] 15 / 15 control flow checks pass",
       "[checkct:info] 9 / 9 memory access checks pass",
@@ -108,12 +108,12 @@
     "binsec": {
      "status": "insecure",
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f0ebd0 has control flow leak (0.120s)",
-      "[checkct:result] Instruction 0x7ffff7f0ebb5 has control flow leak (0.121s)",
-      "[checkct:result] Program status is : insecure (300.117)",
-      "[checkct:info] 125020 visited paths covering 49 instructions",
-      "[checkct:info] 479253 / 479255 control flow checks pass",
-      "[checkct:info] 2563005 / 2563005 memory access checks pass",
+      "[checkct:result] Instruction 0x7ffff7f01300 has control flow leak (0.136s)",
+      "[checkct:result] Instruction 0x7ffff7f012e5 has control flow leak (0.137s)",
+      "[checkct:result] Program status is : insecure (300.130)",
+      "[checkct:info] 121608 visited paths covering 49 instructions",
+      "[checkct:info] 466172 / 466174 control flow checks pass",
+      "[checkct:info] 2493044 / 2493044 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ]
@@ -153,7 +153,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.192)",
+      "[checkct:result] Program status is : secure (0.362)",
       "[checkct:info] 1 visited path covering 44 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -196,7 +196,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.359)",
+      "[checkct:result] Program status is : secure (0.567)",
       "[checkct:info] 1 visited path covering 129 instructions",
       "[checkct:info] 98 / 98 control flow checks pass",
       "[checkct:info] 62 / 62 memory access checks pass",
@@ -210,7 +210,7 @@
    "claim": {
     "module": "classic_mceliece",
     "expect": "leak",
-    "note": "",
+    "note": "The wrapper keeps the 12 low bits of the argument: the function is defined on the field elements, and its loop does not terminate on the 15 non-zero multiples of the field polynomial",
     "reason": "extended Euclidean algorithm: the loops and branches depend on the degrees of the remainders",
     "tools": [
      "timecop",
@@ -219,7 +219,7 @@
     "secret": [
      "a"
     ],
-    "call": "classic_mceliece_gf_inverse_not_constant_time(a);",
+    "call": "ctw_classic_mceliece_gf_inverse_not_constant_time(a);",
     "binsec_expect": null
    },
    "tools": {
@@ -279,19 +279,18 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 13 pending paths (-sse-timeout)",
-      "Exploration incomplete: 1 SMT solver queries remain unsolved (-fml-solver-timeout)"
+      "Exploration incomplete: timeout has left (at least) 12 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f158b7 has control flow leak (0.276s)",
-      "[checkct:result] Instruction 0x7ffff7f158d7 has control flow leak (0.279s)",
-      "[checkct:result] Instruction 0x7ffff7f15926 has control flow leak (0.286s)",
-      "[checkct:result] Instruction 0x7ffff7f15956 has control flow leak (0.293s)",
+      "[checkct:result] Instruction 0x7ffff7f0bfe7 has control flow leak (0.591s)",
+      "[checkct:result] Instruction 0x7ffff7f0c007 has control flow leak (0.594s)",
+      "[checkct:result] Instruction 0x7ffff7f0c086 has control flow leak (0.617s)",
+      "[checkct:result] Instruction 0x7ffff7f0c056 has control flow leak (0.643s)",
       "... 5 leaking instruction(s) reported in total",
-      "[checkct:result] Program status is : insecure (300.211)",
-      "[checkct:info] 335 visited paths covering 76 instructions",
-      "[checkct:info] 1538 / 1543 control flow checks pass",
-      "[checkct:info] 1010 / 1010 memory access checks pass",
+      "[checkct:result] Program status is : insecure (300.414)",
+      "[checkct:info] 451 visited paths covering 81 instructions",
+      "[checkct:info] 2015 / 2020 control flow checks pass",
+      "[checkct:info] 1359 / 1359 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -302,7 +301,7 @@
        "file": "/repo/src/classic_mceliece/classic_mceliece.c",
        "line": 939,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f158b7 has control flow leak"
+       "message": "Instruction 0x7ffff7f0bfe7 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -310,7 +309,7 @@
        "file": "/repo/src/classic_mceliece/classic_mceliece.c",
        "line": 941,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f158d7 has control flow leak"
+       "message": "Instruction 0x7ffff7f0c007 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -318,7 +317,7 @@
        "file": "/repo/src/classic_mceliece/classic_mceliece.c",
        "line": 943,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f15926 has control flow leak"
+       "message": "Instruction 0x7ffff7f0c056 has control flow leak"
       }
      ]
     }
@@ -358,7 +357,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (1.399)",
+      "[checkct:result] Program status is : secure (3.459)",
       "[checkct:info] 1 visited path covering 158 instructions",
       "[checkct:info] 62616 / 62616 control flow checks pass",
       "[checkct:info] 29665 / 29665 memory access checks pass",
@@ -402,7 +401,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.221)",
+      "[checkct:result] Program status is : secure (0.364)",
       "[checkct:info] 1 visited path covering 69 instructions",
       "[checkct:info] 963 / 963 control flow checks pass",
       "[checkct:info] 271 / 271 memory access checks pass",
@@ -445,7 +444,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.275)",
+      "[checkct:result] Program status is : secure (0.488)",
       "[checkct:info] 1 visited path covering 89 instructions",
       "[checkct:info] 2219 / 2219 control flow checks pass",
       "[checkct:info] 2190 / 2190 memory access checks pass",
@@ -501,11 +500,11 @@
       "Exploration incomplete: timeout has left (at least) 63 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f15ae6 has control flow leak (0.196s)",
-      "[checkct:result] Program status is : insecure (300.223)",
-      "[checkct:info] 727 visited paths covering 40 instructions",
-      "[checkct:info] 2983 / 2984 control flow checks pass",
-      "[checkct:info] 4577 / 4577 memory access checks pass",
+      "[checkct:result] Instruction 0x7ffff7f0c216 has control flow leak (0.245s)",
+      "[checkct:result] Program status is : insecure (300.280)",
+      "[checkct:info] 1002 visited paths covering 40 instructions",
+      "[checkct:info] 4087 / 4088 control flow checks pass",
+      "[checkct:info] 6235 / 6235 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -516,7 +515,7 @@
        "file": "/repo/src/classic_mceliece/classic_mceliece.c",
        "line": 974,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f15ae6 has control flow leak"
+       "message": "Instruction 0x7ffff7f0c216 has control flow leak"
       }
      ]
     }
@@ -553,7 +552,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (3.045)",
+     "[checkct:result] Program status is : unknown (6.359)",
      "[checkct:info] 0 visited path covering 296 instructions",
      "[checkct:info] 123517 / 123517 control flow checks pass",
      "[checkct:info] 142132 / 142132 memory access checks pass",
@@ -605,7 +604,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (3.675)",
+     "[checkct:result] Program status is : unknown (6.322)",
      "[checkct:info] 0 visited path covering 296 instructions",
      "[checkct:info] 123517 / 123517 control flow checks pass",
      "[checkct:info] 142132 / 142132 memory access checks pass",
@@ -649,7 +648,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (6.555)",
+      "[checkct:result] Program status is : secure (9.534)",
       "[checkct:info] 1 visited path covering 77 instructions",
       "[checkct:info] 55319 / 55319 control flow checks pass",
       "[checkct:info] 282643 / 282643 memory access checks pass",
@@ -703,15 +702,15 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 7189 pending paths (-sse-timeout)"
+      "Exploration incomplete: timeout has left (at least) 7384 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f15b73 has control flow leak (0.247s)",
-      "[checkct:result] Program status is : insecure (300.281)",
+      "[checkct:result] Instruction 0x7ffff7f0c2a3 has control flow leak (0.281s)",
+      "[checkct:result] Program status is : insecure (300.249)",
       "[checkct:info] 0 visited path covering 66 instructions",
-      "[checkct:info] 10906 / 10907 control flow checks pass",
-      "[checkct:info] 35950 / 35950 memory access checks pass",
-      "[checkct:info] 14378 / 14378 division checks pass",
+      "[checkct:info] 11125 / 11126 control flow checks pass",
+      "[checkct:info] 36925 / 36925 memory access checks pass",
+      "[checkct:info] 14768 / 14768 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
      "findings": [
@@ -721,7 +720,7 @@
        "file": "/repo/src/classic_mceliece/classic_mceliece.c",
        "line": 999,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f15b73 has control flow leak"
+       "message": "Instruction 0x7ffff7f0c2a3 has control flow leak"
       }
      ]
     }
@@ -758,7 +757,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.578)",
+     "[checkct:result] Program status is : unknown (4.167)",
      "[checkct:info] 0 visited path covering 114 instructions",
      "[checkct:info] 78284 / 78284 control flow checks pass",
      "[checkct:info] 129708 / 129708 memory access checks pass",
@@ -811,15 +810,15 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 8264 pending paths (-sse-timeout)"
+      "Exploration incomplete: timeout has left (at least) 7302 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f15b73 has control flow leak (0.940s)",
-      "[checkct:result] Program status is : insecure (300.169)",
+      "[checkct:result] Instruction 0x7ffff7f0c2a3 has control flow leak (1.166s)",
+      "[checkct:result] Program status is : insecure (300.224)",
       "[checkct:info] 0 visited path covering 107 instructions",
-      "[checkct:info] 65361 / 65362 control flow checks pass",
-      "[checkct:info] 45431 / 45431 memory access checks pass",
-      "[checkct:info] 16528 / 16528 division checks pass",
+      "[checkct:info] 64282 / 64283 control flow checks pass",
+      "[checkct:info] 40621 / 40621 memory access checks pass",
+      "[checkct:info] 14604 / 14604 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
      "findings": [
@@ -829,7 +828,7 @@
        "file": "/repo/src/classic_mceliece/classic_mceliece.c",
        "line": 999,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f15b73 has control flow leak"
+       "message": "Instruction 0x7ffff7f0c2a3 has control flow leak"
       }
      ]
     }
@@ -866,7 +865,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (1.398)",
+     "[checkct:result] Program status is : unknown (2.771)",
      "[checkct:info] 0 visited path covering 232 instructions",
      "[checkct:info] 92170 / 92170 control flow checks pass",
      "[checkct:info] 43543 / 43543 memory access checks pass",
@@ -965,7 +964,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (1.382)",
+     "[checkct:result] Program status is : unknown (2.838)",
      "[checkct:info] 0 visited path covering 263 instructions",
      "[checkct:info] 92170 / 92170 control flow checks pass",
      "[checkct:info] 43543 / 43543 memory access checks pass",
@@ -1006,7 +1005,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (3.685)",
+     "[checkct:result] Program status is : unknown (6.300)",
      "[checkct:info] 0 visited path covering 279 instructions",
      "[checkct:info] 123520 / 123520 control flow checks pass",
      "[checkct:info] 142122 / 142122 memory access checks pass",
@@ -1069,14 +1068,14 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 563 pending paths (-sse-timeout)"
+      "Exploration incomplete: timeout has left (at least) 570 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f15ae6 has control flow leak (1.926s)",
-      "[checkct:result] Program status is : insecure (300.402)",
+      "[checkct:result] Instruction 0x7ffff7f0c216 has control flow leak (3.604s)",
+      "[checkct:result] Program status is : insecure (300.306)",
       "[checkct:info] 0 visited path covering 225 instructions",
-      "[checkct:info] 829 / 830 control flow checks pass",
-      "[checkct:info] 19642 / 19642 memory access checks pass",
+      "[checkct:info] 836 / 837 control flow checks pass",
+      "[checkct:info] 19663 / 19663 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -1087,7 +1086,7 @@
        "file": "/repo/src/classic_mceliece/classic_mceliece.c",
        "line": 974,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f15ae6 has control flow leak"
+       "message": "Instruction 0x7ffff7f0c216 has control flow leak"
       }
      ]
     }
@@ -1125,7 +1124,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (1.736)",
+     "[checkct:result] Program status is : unknown (3.318)",
      "[checkct:info] 0 visited path covering 248 instructions",
      "[checkct:info] 92169 / 92169 control flow checks pass",
      "[checkct:info] 43554 / 43554 memory access checks pass",
@@ -1162,9 +1161,9 @@
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
       "    at classic_mceliece_matrix_generation_not_constant_time (classic_mceliece.c:1109)",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at classic_mceliece_matrix_generation_not_constant_time (classic_mceliece.c:1111)",
+      "    at classic_mceliece_matrix_generation_not_constant_time (classic_mceliece.c:1117)",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at classic_mceliece_matrix_generation_not_constant_time (classic_mceliece.c:1117)"
+      "    at classic_mceliece_matrix_generation_not_constant_time (classic_mceliece.c:1111)"
      ],
      "findings": [
       {
@@ -1179,7 +1178,7 @@
        "leak_class": "control-flow",
        "function": "classic_mceliece_matrix_generation_not_constant_time",
        "file": "repo/src/classic_mceliece/classic_mceliece.c",
-       "line": 1111,
+       "line": 1117,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       },
@@ -1187,7 +1186,7 @@
        "leak_class": "control-flow",
        "function": "classic_mceliece_matrix_generation_not_constant_time",
        "file": "repo/src/classic_mceliece/classic_mceliece.c",
-       "line": 1117,
+       "line": 1111,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -1198,7 +1197,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (1.807)",
+     "[checkct:result] Program status is : unknown (3.250)",
      "[checkct:info] 0 visited path covering 248 instructions",
      "[checkct:info] 92169 / 92169 control flow checks pass",
      "[checkct:info] 43554 / 43554 memory access checks pass",
@@ -1239,7 +1238,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.395)",
+     "[checkct:result] Program status is : unknown (5.093)",
      "[checkct:info] 0 visited path covering 168 instructions",
      "[checkct:info] 166541 / 166541 control flow checks pass",
      "[checkct:info] 278855 / 278855 memory access checks pass",
@@ -1315,13 +1314,13 @@
       "Exploration incomplete: timeout has left (at least) 65 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f1698e has control flow leak (0.345s)",
-      "[checkct:result] Instruction 0x7ffff7f169e4 has control flow leak (1.414s)",
-      "[checkct:result] Instruction 0x7ffff7f16a38 has memory access leak (231.310s)",
-      "[checkct:result] Program status is : insecure (300.256)",
-      "[checkct:info] 3138 visited paths covering 152 instructions",
-      "[checkct:info] 19132 / 19134 control flow checks pass",
-      "[checkct:info] 28747 / 28748 memory access checks pass",
+      "[checkct:result] Instruction 0x7ffff7f0d0be has control flow leak (0.446s)",
+      "[checkct:result] Instruction 0x7ffff7f0d114 has control flow leak (1.619s)",
+      "[checkct:result] Instruction 0x7ffff7f0d168 has memory access leak (274.675s)",
+      "[checkct:result] Program status is : insecure (300.269)",
+      "[checkct:info] 2576 visited paths covering 152 instructions",
+      "[checkct:info] 15746 / 15748 control flow checks pass",
+      "[checkct:info] 23675 / 23676 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -1332,7 +1331,7 @@
        "file": "/repo/src/classic_mceliece/classic_mceliece.c",
        "line": 1135,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f1698e has control flow leak"
+       "message": "Instruction 0x7ffff7f0d0be has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1340,7 +1339,7 @@
        "file": "/repo/src/classic_mceliece/classic_mceliece.c",
        "line": 1142,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f169e4 has control flow leak"
+       "message": "Instruction 0x7ffff7f0d114 has control flow leak"
       },
       {
        "leak_class": "memory-access",
@@ -1348,7 +1347,7 @@
        "file": "/repo/src/classic_mceliece/classic_mceliece.c",
        "line": 1145,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f16a38 has memory access leak"
+       "message": "Instruction 0x7ffff7f0d168 has memory access leak"
       }
      ]
     }
@@ -1387,7 +1386,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (1.409)",
+      "[checkct:result] Program status is : secure (1.773)",
       "[checkct:info] 1 visited path covering 87 instructions",
       "[checkct:info] 70333 / 70333 control flow checks pass",
       "[checkct:info] 136421 / 136421 memory access checks pass",
@@ -1440,19 +1439,19 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 852 pending paths (-sse-timeout)",
-      "Exploration incomplete: 19409 paths have reached the maximal depth and have been cut (-sse-depth)"
+      "Exploration incomplete: timeout has left (at least) 851 pending paths (-sse-timeout)",
+      "Exploration incomplete: 17585 paths have reached the maximal depth and have been cut (-sse-depth)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f16aa9 has control flow leak (0.250s)",
-      "              - 19409 paths have reached the maximal depth and have been cut (-sse-depth)",
-      "[checkct:result] Program status is : insecure (300.129)",
+      "[checkct:result] Instruction 0x7ffff7f0d1d9 has control flow leak (0.303s)",
+      "              - 17585 paths have reached the maximal depth and have been cut (-sse-depth)",
+      "[checkct:result] Program status is : insecure (300.142)",
       "[checkct:info] 0 visited path covering 90 instructions",
-      "[checkct:info] 4691580 / 4691581 control flow checks pass",
-      "[checkct:info] 13991867 / 13991867 memory access checks pass",
-      "[checkct:info] 40520 / 40520 division checks pass",
+      "[checkct:info] 4275223 / 4275224 control flow checks pass",
+      "[checkct:info] 12749738 / 12749738 memory access checks pass",
+      "[checkct:info] 36872 / 36872 division checks pass",
       "[checkct:warning] Exploration is incomplete:",
-      "                  - 19409 paths have reached the maximal depth and have been cut (-sse-depth)"
+      "                  - 17585 paths have reached the maximal depth and have been cut (-sse-depth)"
      ],
      "findings": [
       {
@@ -1461,7 +1460,7 @@
        "file": "/repo/src/classic_mceliece/classic_mceliece.c",
        "line": 1159,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f16aa9 has control flow leak"
+       "message": "Instruction 0x7ffff7f0d1d9 has control flow leak"
       }
      ]
     }
@@ -1498,7 +1497,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (1.760)",
+     "[checkct:result] Program status is : unknown (3.031)",
      "[checkct:info] 0 visited path covering 675 instructions",
      "[checkct:info] 90329 / 90329 control flow checks pass",
      "[checkct:info] 55806 / 55806 memory access checks pass",
@@ -1590,23 +1589,23 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 127 pending paths (-sse-timeout)",
-      "Exploration incomplete: 322 paths have reached the maximal depth and have been cut (-sse-depth)"
+      "Exploration incomplete: timeout has left (at least) 126 pending paths (-sse-timeout)",
+      "Exploration incomplete: 338 paths have reached the maximal depth and have been cut (-sse-depth)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f16c46 has control flow leak (0.162s)",
-      "[checkct:result] Instruction 0x7ffff7f158d7 has control flow leak (3.510s)",
-      "[checkct:result] Instruction 0x7ffff7f15956 has control flow leak (3.714s)",
-      "[checkct:result] Instruction 0x7ffff7f15926 has control flow leak (3.947s)",
+      "[checkct:result] Instruction 0x7ffff7f0d376 has control flow leak (0.249s)",
+      "[checkct:result] Instruction 0x7ffff7f0c007 has control flow leak (4.219s)",
+      "[checkct:result] Instruction 0x7ffff7f0c086 has control flow leak (4.480s)",
+      "[checkct:result] Instruction 0x7ffff7f0c056 has control flow leak (4.750s)",
       "... 5 leaking instruction(s) reported in total",
-      "              - 322 paths have reached the maximal depth and have been cut (-sse-depth)",
-      "[checkct:result] Program status is : insecure (300.126)",
+      "              - 338 paths have reached the maximal depth and have been cut (-sse-depth)",
+      "[checkct:result] Program status is : insecure (300.139)",
       "[checkct:info] 0 visited path covering 623 instructions",
-      "[checkct:info] 193448 / 193453 control flow checks pass",
-      "[checkct:info] 76740 / 76740 memory access checks pass",
+      "[checkct:info] 198583 / 198588 control flow checks pass",
+      "[checkct:info] 78780 / 78780 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:",
-      "                  - 322 paths have reached the maximal depth and have been cut (-sse-depth)"
+      "                  - 338 paths have reached the maximal depth and have been cut (-sse-depth)"
      ],
      "findings": [
       {
@@ -1615,7 +1614,7 @@
        "file": "/repo/src/classic_mceliece/classic_mceliece.c",
        "line": 1188,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f16c46 has control flow leak"
+       "message": "Instruction 0x7ffff7f0d376 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1623,7 +1622,7 @@
        "file": "/repo/src/classic_mceliece/classic_mceliece.c",
        "line": 941,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f158d7 has control flow leak"
+       "message": "Instruction 0x7ffff7f0c007 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1631,7 +1630,7 @@
        "file": "/repo/src/classic_mceliece/classic_mceliece.c",
        "line": 943,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f15926 has control flow leak"
+       "message": "Instruction 0x7ffff7f0c056 has control flow leak"
       }
      ]
     }
@@ -1668,7 +1667,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.128)",
+     "[checkct:result] Program status is : unknown (4.222)",
      "[checkct:info] 0 visited path covering 431 instructions",
      "[checkct:info] 61638 / 61638 control flow checks pass",
      "[checkct:info] 195909 / 195909 memory access checks pass",
@@ -1783,7 +1782,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.088)",
+     "[checkct:result] Program status is : unknown (4.204)",
      "[checkct:info] 0 visited path covering 431 instructions",
      "[checkct:info] 61638 / 61638 control flow checks pass",
      "[checkct:info] 195909 / 195909 memory access checks pass",
@@ -1835,7 +1834,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (11.377)",
+     "[checkct:result] Program status is : unknown (22.173)",
      "[checkct:info] 0 visited path covering 386 instructions",
      "[checkct:info] 61641 / 61641 control flow checks pass",
      "[checkct:info] 195898 / 195898 memory access checks pass",
@@ -1974,7 +1973,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (10.567)",
+     "[checkct:result] Program status is : unknown (22.155)",
      "[checkct:info] 0 visited path covering 386 instructions",
      "[checkct:info] 61641 / 61641 control flow checks pass",
      "[checkct:info] 195898 / 195898 memory access checks pass",
@@ -2015,7 +2014,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.675)",
+     "[checkct:result] Program status is : unknown (7.275)",
      "[checkct:info] 0 visited path covering 207 instructions",
      "[checkct:info] 165229 / 165229 control flow checks pass",
      "[checkct:info] 274008 / 274008 memory access checks pass",
@@ -2078,16 +2077,15 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 65 pending paths (-sse-timeout)",
-      "Exploration incomplete: 1 SMT solver queries remain unsolved (-fml-solver-timeout)"
+      "Exploration incomplete: timeout has left (at least) 65 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f1698e has control flow leak (0.260s)",
-      "[checkct:result] Instruction 0x7ffff7f169e4 has control flow leak (0.632s)",
-      "[checkct:result] Program status is : insecure (300.132)",
-      "[checkct:info] 3039 visited paths covering 139 instructions",
-      "[checkct:info] 25788 / 25790 control flow checks pass",
-      "[checkct:info] 44101 / 44101 memory access checks pass",
+      "[checkct:result] Instruction 0x7ffff7f0d0be has control flow leak (0.282s)",
+      "[checkct:result] Instruction 0x7ffff7f0d114 has control flow leak (0.678s)",
+      "[checkct:result] Program status is : insecure (300.121)",
+      "[checkct:info] 2014 visited paths covering 139 instructions",
+      "[checkct:info] 18563 / 18565 control flow checks pass",
+      "[checkct:info] 30725 / 30725 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -2098,7 +2096,7 @@
        "file": "/repo/src/classic_mceliece/classic_mceliece.c",
        "line": 1135,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f1698e has control flow leak"
+       "message": "Instruction 0x7ffff7f0d0be has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -2106,7 +2104,7 @@
        "file": "/repo/src/classic_mceliece/classic_mceliece.c",
        "line": 1142,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f169e4 has control flow leak"
+       "message": "Instruction 0x7ffff7f0d114 has control flow leak"
       }
      ]
     }
@@ -2143,7 +2141,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.083)",
+     "[checkct:result] Program status is : unknown (6.671)",
      "[checkct:info] 0 visited path covering 433 instructions",
      "[checkct:info] 61638 / 61638 control flow checks pass",
      "[checkct:info] 195908 / 195908 memory access checks pass",
@@ -2258,7 +2256,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.303)",
+     "[checkct:result] Program status is : unknown (7.081)",
      "[checkct:info] 0 visited path covering 433 instructions",
      "[checkct:info] 61638 / 61638 control flow checks pass",
      "[checkct:info] 195908 / 195908 memory access checks pass",

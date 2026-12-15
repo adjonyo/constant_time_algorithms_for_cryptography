@@ -40,7 +40,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.181)",
+      "[checkct:result] Program status is : secure (0.210)",
       "[checkct:info] 1 visited path covering 19 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -83,7 +83,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.170)",
+      "[checkct:result] Program status is : secure (0.231)",
       "[checkct:info] 1 visited path covering 28 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -102,7 +102,7 @@
     "binsec": {
      "status": "secure",
      "capture": [
-      "[checkct:result] Program status is : secure (0.138)",
+      "[checkct:result] Program status is : secure (0.241)",
       "[checkct:info] 1 visited path covering 37 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 12 / 12 memory access checks pass",
@@ -144,7 +144,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.181)",
+      "[checkct:result] Program status is : secure (0.228)",
       "[checkct:info] 1 visited path covering 21 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -198,8 +198,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa92a5 has control flow leak (0.186s)",
-      "[checkct:result] Program status is : insecure (0.208)",
+      "[checkct:result] Instruction 0x7ffff7f9f9d5 has control flow leak (0.225s)",
+      "[checkct:result] Program status is : insecure (0.258)",
       "[checkct:info] 2 visited paths covering 30 instructions",
       "[checkct:info] 5 / 6 control flow checks pass",
       "[checkct:info] 11 / 11 memory access checks pass",
@@ -212,7 +212,7 @@
        "file": "/repo/src/polynomial_ring/polynomial_ring.c",
        "line": 268,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa92a5 has control flow leak"
+       "message": "Instruction 0x7ffff7f9f9d5 has control flow leak"
       }
      ]
     }
@@ -251,7 +251,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.163)",
+      "[checkct:result] Program status is : secure (0.216)",
       "[checkct:info] 1 visited path covering 18 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -294,7 +294,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.155)",
+      "[checkct:result] Program status is : secure (0.220)",
       "[checkct:info] 1 visited path covering 17 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -315,8 +315,8 @@
     "binsec": {
      "status": "insecure",
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa945f has control flow leak (0.133s)",
-      "[checkct:result] Program status is : insecure (0.140)",
+      "[checkct:result] Instruction 0x7ffff7f9bb8f has control flow leak (0.187s)",
+      "[checkct:result] Program status is : insecure (0.196)",
       "[checkct:info] 2 visited paths covering 25 instructions",
       "[checkct:info] 5 / 6 control flow checks pass",
       "[checkct:info] 22 / 22 memory access checks pass",
@@ -359,7 +359,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.190)",
+      "[checkct:result] Program status is : secure (0.208)",
       "[checkct:info] 1 visited path covering 27 instructions",
       "[checkct:info] 4 / 4 control flow checks pass",
       "[checkct:info] 10 / 10 memory access checks pass",
@@ -403,7 +403,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.170)",
+      "[checkct:result] Program status is : secure (0.202)",
       "[checkct:info] 1 visited path covering 36 instructions",
       "[checkct:info] 4 / 4 control flow checks pass",
       "[checkct:info] 10 / 10 memory access checks pass",
@@ -422,7 +422,7 @@
     "binsec": {
      "status": "secure",
      "capture": [
-      "[checkct:result] Program status is : secure (0.163)",
+      "[checkct:result] Program status is : secure (0.288)",
       "[checkct:info] 1 visited path covering 58 instructions",
       "[checkct:info] 5 / 5 control flow checks pass",
       "[checkct:info] 22 / 22 memory access checks pass",
@@ -465,7 +465,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.223)",
+      "[checkct:result] Program status is : secure (0.265)",
       "[checkct:info] 1 visited path covering 77 instructions",
       "[checkct:info] 1576 / 1576 control flow checks pass",
       "[checkct:info] 2844 / 2844 memory access checks pass",
@@ -509,7 +509,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.214)",
+      "[checkct:result] Program status is : secure (0.264)",
       "[checkct:info] 1 visited path covering 77 instructions",
       "[checkct:info] 1576 / 1576 control flow checks pass",
       "[checkct:info] 2844 / 2844 memory access checks pass",
@@ -552,7 +552,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.196)",
+      "[checkct:result] Program status is : secure (0.227)",
       "[checkct:info] 1 visited path covering 45 instructions",
       "[checkct:info] 772 / 772 control flow checks pass",
       "[checkct:info] 1292 / 1292 memory access checks pass",
@@ -595,7 +595,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.222)",
+      "[checkct:result] Program status is : secure (0.271)",
       "[checkct:info] 1 visited path covering 55 instructions",
       "[checkct:info] 1284 / 1284 control flow checks pass",
       "[checkct:info] 2060 / 2060 memory access checks pass",
@@ -638,7 +638,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.346)",
+      "[checkct:result] Program status is : secure (0.425)",
       "[checkct:info] 1 visited path covering 130 instructions",
       "[checkct:info] 4492 / 4492 control flow checks pass",
       "[checkct:info] 9797 / 9797 memory access checks pass",
@@ -681,7 +681,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.450)",
+      "[checkct:result] Program status is : secure (0.542)",
       "[checkct:info] 1 visited path covering 149 instructions",
       "[checkct:info] 7435 / 7435 control flow checks pass",
       "[checkct:info] 15298 / 15298 memory access checks pass",
@@ -725,7 +725,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.326)",
+      "[checkct:result] Program status is : secure (0.372)",
       "[checkct:info] 1 visited path covering 161 instructions",
       "[checkct:info] 3656 / 3656 control flow checks pass",
       "[checkct:info] 8168 / 8168 memory access checks pass",
@@ -769,7 +769,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.962)",
+      "[checkct:result] Program status is : secure (1.175)",
       "[checkct:info] 1 visited path covering 384 instructions",
       "[checkct:info] 20714 / 20714 control flow checks pass",
       "[checkct:info] 44076 / 44076 memory access checks pass",
@@ -813,7 +813,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.178)",
+      "[checkct:result] Program status is : secure (0.220)",
       "[checkct:info] 1 visited path covering 44 instructions",
       "[checkct:info] 36 / 36 control flow checks pass",
       "[checkct:info] 136 / 136 memory access checks pass",
@@ -868,8 +868,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa9324 has control flow leak (0.175s)",
-      "[checkct:result] Program status is : insecure (3.720)",
+      "[checkct:result] Instruction 0x7ffff7f9fa54 has control flow leak (0.210s)",
+      "[checkct:result] Program status is : insecure (5.922)",
       "[checkct:info] 257 visited paths covering 30 instructions",
       "[checkct:info] 772 / 773 control flow checks pass",
       "[checkct:info] 1288 / 1288 memory access checks pass",
@@ -882,7 +882,7 @@
        "file": "/repo/src/polynomial_ring/polynomial_ring.c",
        "line": 292,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa9324 has control flow leak"
+       "message": "Instruction 0x7ffff7f9fa54 has control flow leak"
       }
      ]
     }
@@ -920,7 +920,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.480)",
+     "[checkct:result] Program status is : unknown (2.445)",
      "[checkct:info] 0 visited path covering 127 instructions",
      "[checkct:info] 160944 / 160944 control flow checks pass",
      "[checkct:info] 268063 / 268063 memory access checks pass",
@@ -984,15 +984,15 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 329 pending paths (-sse-timeout)"
+      "Exploration incomplete: timeout has left (at least) 325 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa939a has control flow leak (0.281s)",
-      "[checkct:result] Instruction 0x7ffff7fa93a8 has control flow leak (0.330s)",
-      "[checkct:result] Program status is : insecure (300.335)",
+      "[checkct:result] Instruction 0x7ffff7f9faca has control flow leak (0.336s)",
+      "[checkct:result] Instruction 0x7ffff7f9fad8 has control flow leak (0.389s)",
+      "[checkct:result] Program status is : insecure (300.330)",
       "[checkct:info] 0 visited path covering 235 instructions",
-      "[checkct:info] 20303 / 20305 control flow checks pass",
-      "[checkct:info] 58216 / 58216 memory access checks pass",
+      "[checkct:info] 19275 / 19277 control flow checks pass",
+      "[checkct:info] 55140 / 55140 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -1003,7 +1003,7 @@
        "file": "/repo/src/polynomial_ring/polynomial_ring.c",
        "line": 307,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa939a has control flow leak"
+       "message": "Instruction 0x7ffff7f9faca has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1011,7 +1011,7 @@
        "file": "/repo/src/polynomial_ring/polynomial_ring.c",
        "line": 310,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa93a8 has control flow leak"
+       "message": "Instruction 0x7ffff7f9fad8 has control flow leak"
       }
      ]
     }
@@ -1051,7 +1051,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.133)",
+      "[checkct:result] Program status is : secure (0.201)",
       "[checkct:info] 1 visited path covering 41 instructions",
       "[checkct:info] 65 / 65 control flow checks pass",
       "[checkct:info] 10 / 10 memory access checks pass",
@@ -1095,7 +1095,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.177)",
+      "[checkct:result] Program status is : secure (0.211)",
       "[checkct:info] 1 visited path covering 41 instructions",
       "[checkct:info] 65 / 65 control flow checks pass",
       "[checkct:info] 10 / 10 memory access checks pass",
@@ -1116,11 +1116,11 @@
     "binsec": {
      "status": "insecure",
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa976f has control flow leak (0.140s)",
-      "[checkct:result] Program status is : insecure (300.128)",
-      "[checkct:info] 269120 visited paths covering 63 instructions",
-      "[checkct:info] 1345652 / 1345653 control flow checks pass",
-      "[checkct:info] 6997678 / 6997678 memory access checks pass",
+      "[checkct:result] Instruction 0x7ffff7f9be9f has control flow leak (0.227s)",
+      "[checkct:result] Program status is : insecure (300.191)",
+      "[checkct:info] 272624 visited paths covering 63 instructions",
+      "[checkct:info] 1363176 / 1363177 control flow checks pass",
+      "[checkct:info] 7088826 / 7088826 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ]
@@ -1161,7 +1161,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.154)",
+      "[checkct:result] Program status is : secure (0.220)",
       "[checkct:info] 1 visited path covering 57 instructions",
       "[checkct:info] 12 / 12 control flow checks pass",
       "[checkct:info] 26 / 26 memory access checks pass",
@@ -1180,7 +1180,7 @@
     "binsec": {
      "status": "secure",
      "capture": [
-      "[checkct:result] Program status is : secure (0.181)",
+      "[checkct:result] Program status is : secure (0.289)",
       "[checkct:info] 1 visited path covering 85 instructions",
       "[checkct:info] 17 / 17 control flow checks pass",
       "[checkct:info] 144 / 144 memory access checks pass",

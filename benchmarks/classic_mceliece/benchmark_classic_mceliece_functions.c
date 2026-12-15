@@ -41,7 +41,7 @@ static void bench_classic_mceliece_3(void) {
 static void bench_classic_mceliece_4(void) {
     static uint16_t a;
     bench_fill(&a, (uint32_t) sizeof(a));
-    BENCH("classic_mceliece", "classic_mceliece_gf_inverse_not_constant_time", "leak", "test", (void) classic_mceliece_gf_inverse_not_constant_time(a));
+    BENCH("classic_mceliece", "classic_mceliece_gf_inverse_not_constant_time", "leak", "test", (void) ctw_classic_mceliece_gf_inverse_not_constant_time(a));
 }
 
 // classic_mceliece_extension_multiply

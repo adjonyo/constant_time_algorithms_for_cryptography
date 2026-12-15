@@ -40,7 +40,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.560)",
+      "[checkct:result] Program status is : secure (0.400)",
       "[checkct:info] 1 visited path covering 180 instructions",
       "[checkct:info] 2308 / 2308 control flow checks pass",
       "[checkct:info] 7513 / 7513 memory access checks pass",
@@ -83,7 +83,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.708)",
+      "[checkct:result] Program status is : secure (0.514)",
       "[checkct:info] 1 visited path covering 358 instructions",
       "[checkct:info] 2550 / 2550 control flow checks pass",
       "[checkct:info] 8159 / 8159 memory access checks pass",
@@ -126,7 +126,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.709)",
+      "[checkct:result] Program status is : secure (0.514)",
       "[checkct:info] 1 visited path covering 358 instructions",
       "[checkct:info] 2582 / 2582 control flow checks pass",
       "[checkct:info] 8239 / 8239 memory access checks pass",
@@ -169,7 +169,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.731)",
+      "[checkct:result] Program status is : secure (0.508)",
       "[checkct:info] 1 visited path covering 358 instructions",
       "[checkct:info] 2614 / 2614 control flow checks pass",
       "[checkct:info] 8319 / 8319 memory access checks pass",
@@ -212,7 +212,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.780)",
+      "[checkct:result] Program status is : secure (0.520)",
       "[checkct:info] 1 visited path covering 362 instructions",
       "[checkct:info] 2614 / 2614 control flow checks pass",
       "[checkct:info] 8322 / 8322 memory access checks pass",
@@ -255,7 +255,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.715)",
+      "[checkct:result] Program status is : secure (0.516)",
       "[checkct:info] 1 visited path covering 362 instructions",
       "[checkct:info] 2614 / 2614 control flow checks pass",
       "[checkct:info] 8322 / 8322 memory access checks pass",

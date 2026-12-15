@@ -1,0 +1,358 @@
+{
+ "version": 1,
+ "library": "constant_time_algorithms_for_cryptography",
+ "description": "Each constant-time function must be reported as secure; each variable-time counterpart is a negative control and must be reported as leaking.",
+ "declassification_policy": [
+  "Lengths, sizes, loop counters and parameter sets are public.",
+  "The single accept/reject bit of a rejection sampling on fresh randomness is public.",
+  "Values which are part of the output of a scheme (public keys, ciphertexts, signatures) are public."
+ ],
+ "targets": {
+  "hqc_gf256_multiply": {
+   "expect": "ct"
+  },
+  "hqc_gf256_multiply_not_constant_time": {
+   "expect": "leak",
+   "reason": "tables of logarithms read at secret addresses; branch on a zero operand",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ],
+    "binsec": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_gf256_inverse": {
+   "expect": "ct"
+  },
+  "hqc_gf256_inverse_not_constant_time": {
+   "expect": "leak",
+   "reason": "tables of logarithms read at secret addresses; branch on zero",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ],
+    "binsec": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_carryless_multiply_word": {
+   "expect": "ct"
+  },
+  "hqc_carryless_multiply_word_not_constant_time": {
+   "expect": "leak",
+   "reason": "one branch per bit of the first operand",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_vector_add": {
+   "expect": "ct"
+  },
+  "hqc_vector_multiply": {
+   "expect": "ct"
+  },
+  "hqc_vector_multiply_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on each coefficient of the secret operand: the additions, whose addresses and shift amounts are the position of the coefficient, are done or not (the tools see the branch; the addresses are functions of the loop counter)",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_vector_from_bytes": {
+   "expect": "ct"
+  },
+  "hqc_vector_to_bytes": {
+   "expect": "ct"
+  },
+  "hqc_reduce_modulo_n": {
+   "expect": "ct"
+  },
+  "hqc_reduce_modulo_n_not_constant_time": {
+   "expect": "ct"
+  },
+  "hqc_vector_from_support": {
+   "expect": "ct"
+  },
+  "hqc_vector_from_support_not_constant_time": {
+   "expect": "leak",
+   "reason": "secret positions used as addresses",
+   "expected_classes": {
+    "timecop": [
+     "memory-access"
+    ],
+    "binsec": [
+     "memory-access"
+    ]
+   }
+  },
+  "hqc_sample_fixed_weight_with_rejection": {
+   "expect": "ct"
+  },
+  "hqc_sample_fixed_weight_with_rejection_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exit of the search of a duplicate; positions used as addresses",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_sample_fixed_weight": {
+   "expect": "ct"
+  },
+  "hqc_sample_fixed_weight_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exit of the search of a collision; positions used as addresses",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_reed_solomon_encode": {
+   "expect": "ct"
+  },
+  "hqc_reed_solomon_encode_not_constant_time": {
+   "expect": "leak",
+   "reason": "tables of logarithms read at secret addresses; branch on a zero feedback",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ],
+    "binsec": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_reed_solomon_syndromes": {
+   "expect": "ct"
+  },
+  "hqc_reed_solomon_syndromes_not_constant_time": {
+   "expect": "leak",
+   "reason": "tables of logarithms read at secret addresses",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ],
+    "binsec": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_reed_solomon_error_locator": {
+   "expect": "ct"
+  },
+  "hqc_reed_solomon_error_locator_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the discrepancies; tables of logarithms read at secret addresses",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ],
+    "binsec": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_reed_solomon_decode": {
+   "expect": "ct"
+  },
+  "hqc_reed_solomon_decode_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exits and branches on the errors; tables of logarithms read at secret addresses",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ],
+    "binsec": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_reed_muller_encode": {
+   "expect": "ct"
+  },
+  "hqc_reed_muller_encode_not_constant_time": {
+   "expect": "leak",
+   "reason": "one branch per bit of the message",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_reed_muller_decode": {
+   "expect": "ct"
+  },
+  "hqc_reed_muller_decode_not_constant_time": {
+   "expect": "leak",
+   "reason": "search of the maximum with branches",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_code_encode": {
+   "expect": "ct"
+  },
+  "hqc_code_encode_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time encoders",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ],
+    "binsec": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_code_decode": {
+   "expect": "ct"
+  },
+  "hqc_code_decode_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time decoders",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_pke_keygen": {
+   "expect": "ct"
+  },
+  "hqc_pke_keygen_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time sampler and multiplication",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_pke_encrypt": {
+   "expect": "ct"
+  },
+  "hqc_pke_encrypt_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time sampler, multiplication and encoder",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_pke_decrypt": {
+   "expect": "ct"
+  },
+  "hqc_pke_decrypt_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time sampler, multiplication and decoders",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_kem_keygen": {
+   "expect": "ct"
+  },
+  "hqc_kem_keygen_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time sampler and multiplication",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_kem_encapsulate": {
+   "expect": "ct"
+  },
+  "hqc_kem_encapsulate_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time sampler, multiplication and encoder",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  },
+  "hqc_kem_decapsulate": {
+   "expect": "ct"
+  },
+  "hqc_kem_decapsulate_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time first part, then memcmp and branch on its result",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  }
+ },
+ "suppressions": [
+  {
+   "id": "S-hqc-1",
+   "tool": "timecop",
+   "target": "hqc_*",
+   "leak_class": "control-flow",
+   "function": "hqc_sample_fixed_weight_with_rejection",
+   "reason": "Rejection sampling of the secret vectors x and y, as specified by HQC: the condition of the loop is the accept bit of the current candidate. Each candidate is made of fresh output of SHAKE256, and a rejected candidate is discarded, so that the number of iterations is independent of the positions which are finally accepted. The candidate itself is reduced, compared and written without any branch or secret address.",
+   "reviewed_by": "library authors"
+  }
+ ],
+ "baseline": [],
+ "gate": {
+  "fail_on": "open",
+  "unknown_is_failure": true,
+  "error_is_failure": true
+ }
+}

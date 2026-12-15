@@ -1,0 +1,122 @@
+{
+ "version": 1,
+ "library": "constant_time_algorithms_for_cryptography",
+ "description": "Each constant-time function must be reported as secure; each variable-time counterpart is a negative control and must be reported as leaking.",
+ "declassification_policy": [
+  "Lengths, sizes, loop counters and parameter sets are public.",
+  "The single accept/reject bit of a rejection sampling on fresh randomness is public.",
+  "Values which are part of the output of a scheme (public keys, ciphertexts, signatures) are public."
+ ],
+ "targets": {
+  "slhdsa_prf": {
+   "expect": "ct"
+  },
+  "slhdsa_f": {
+   "expect": "ct"
+  },
+  "slhdsa_h": {
+   "expect": "ct"
+  },
+  "slhdsa_t": {
+   "expect": "ct"
+  },
+  "slhdsa_base_2b": {
+   "expect": "ct"
+  },
+  "slhdsa_base_2b_reference": {
+   "expect": "ct"
+  },
+  "slhdsa_wots_message_to_digits": {
+   "expect": "ct"
+  },
+  "slhdsa_chain": {
+   "expect": "ct"
+  },
+  "slhdsa_wots_pk_gen": {
+   "expect": "ct"
+  },
+  "slhdsa_wots_sign": {
+   "expect": "ct"
+  },
+  "slhdsa_xmss_node": {
+   "expect": "ct"
+  },
+  "slhdsa_xmss_sign": {
+   "expect": "ct"
+  },
+  "slhdsa_fors_sk_gen": {
+   "expect": "ct"
+  },
+  "slhdsa_fors_node": {
+   "expect": "ct"
+  },
+  "slhdsa_fors_sign": {
+   "expect": "ct"
+  },
+  "slhdsa_keygen_internal": {
+   "expect": "ct"
+  },
+  "slhdsa_ht_sign": {
+   "expect": "ct"
+  },
+  "slhdsa_sign_internal": {
+   "expect": "ct"
+  },
+  "slhdsa_sign": {
+   "expect": "ct"
+  }
+ },
+ "suppressions": [
+  {
+   "id": "slhdsa-ht-sign-chain-length",
+   "tool": "timecop",
+   "target": "slhdsa_ht_sign",
+   "function": "slhdsa_chain",
+   "leak_class": "control-flow",
+   "reason": "The number of steps of a WOTS+ chain is a base-16 digit of the message signed by this WOTS+ key. In the layers 1 to d-1 of the hypertree this message is the root of the XMSS tree of the layer below. The root is computed from SK.seed, hence poisoned, but it is a public value: the verifier recomputes it from the signature (slhdsa_xmss_pk_from_sig, algorithms 11 and 13 of FIPS 205), and the last one is PK.root. The secret value which is hashed along the chain never drives a branch: the targets slhdsa_chain (secret input, public number of steps) and slhdsa_wots_sign (secret seed, public message) are reported secure without any suppression.",
+   "reviewed_by": "library authors"
+  },
+  {
+   "id": "slhdsa-sign-internal-chain-length",
+   "tool": "timecop",
+   "target": "slhdsa_sign_internal",
+   "function": "slhdsa_chain",
+   "leak_class": "control-flow",
+   "reason": "In the layer 0 the message is the FORS public key, which the verifier recomputes from the signature (slhdsa_fors_pk_from_sig, algorithms 17 and 20 of FIPS 205). The number of steps of a WOTS+ chain is a base-16 digit of the message signed by this WOTS+ key. In the layers 1 to d-1 of the hypertree this message is the root of the XMSS tree of the layer below. The root is computed from SK.seed, hence poisoned, but it is a public value: the verifier recomputes it from the signature (slhdsa_xmss_pk_from_sig, algorithms 11 and 13 of FIPS 205), and the last one is PK.root. The secret value which is hashed along the chain never drives a branch: the targets slhdsa_chain (secret input, public number of steps) and slhdsa_wots_sign (secret seed, public message) are reported secure without any suppression.",
+   "reviewed_by": "library authors"
+  },
+  {
+   "id": "slhdsa-sign-internal-path-side",
+   "tool": "timecop",
+   "target": "slhdsa_sign_internal",
+   "function": "slhdsa_root_from_authentication_path",
+   "leak_class": "control-flow",
+   "reason": "This function recomputes a root from a node and its authentication path, exactly as the verifier does, on values which are all in the signature. Its branch (left or right child) is on a bit of a FORS index or of the leaf index, which are bits of the message digest H_msg(R, PK.seed, PK.root, M). The digest is poisoned because R = PRF_msg(SK.prf, opt_rand, M) and PK.root depend on the secret seeds, but R is the first n bytes of the signature and PK.root is in the public key: the verifier computes the same digest (algorithm 20 of FIPS 205).",
+   "reviewed_by": "library authors"
+  },
+  {
+   "id": "slhdsa-sign-chain-length",
+   "tool": "timecop",
+   "target": "slhdsa_sign",
+   "function": "slhdsa_chain",
+   "leak_class": "control-flow",
+   "reason": "In the layer 0 the message is the FORS public key, which the verifier recomputes from the signature (slhdsa_fors_pk_from_sig, algorithms 17 and 20 of FIPS 205). The number of steps of a WOTS+ chain is a base-16 digit of the message signed by this WOTS+ key. In the layers 1 to d-1 of the hypertree this message is the root of the XMSS tree of the layer below. The root is computed from SK.seed, hence poisoned, but it is a public value: the verifier recomputes it from the signature (slhdsa_xmss_pk_from_sig, algorithms 11 and 13 of FIPS 205), and the last one is PK.root. The secret value which is hashed along the chain never drives a branch: the targets slhdsa_chain (secret input, public number of steps) and slhdsa_wots_sign (secret seed, public message) are reported secure without any suppression.",
+   "reviewed_by": "library authors"
+  },
+  {
+   "id": "slhdsa-sign-path-side",
+   "tool": "timecop",
+   "target": "slhdsa_sign",
+   "function": "slhdsa_root_from_authentication_path",
+   "leak_class": "control-flow",
+   "reason": "This function recomputes a root from a node and its authentication path, exactly as the verifier does, on values which are all in the signature. Its branch (left or right child) is on a bit of a FORS index or of the leaf index, which are bits of the message digest H_msg(R, PK.seed, PK.root, M). The digest is poisoned because R = PRF_msg(SK.prf, opt_rand, M) and PK.root depend on the secret seeds, but R is the first n bytes of the signature and PK.root is in the public key: the verifier computes the same digest (algorithm 20 of FIPS 205).",
+   "reviewed_by": "library authors"
+  }
+ ],
+ "baseline": [],
+ "gate": {
+  "fail_on": "open",
+  "unknown_is_failure": true,
+  "error_is_failure": true
+ }
+}

@@ -1,0 +1,349 @@
+{
+ "version": 1,
+ "library": "constant_time_algorithms_for_cryptography",
+ "description": "Each constant-time function must be reported as secure; each variable-time counterpart is a negative control and must be reported as leaking.",
+ "declassification_policy": [
+  "Lengths, sizes, loop counters and parameter sets are public.",
+  "The single accept/reject bit of a rejection sampling on fresh randomness is public.",
+  "Values which are part of the output of a scheme (public keys, ciphertexts, signatures) are public."
+ ],
+ "targets": {
+  "prime_field_add_words": {
+   "expect": "ct"
+  },
+  "prime_field_sub_words": {
+   "expect": "ct"
+  },
+  "prime_field_from_bytes": {
+   "expect": "ct"
+  },
+  "prime_field_to_bytes": {
+   "expect": "ct"
+  },
+  "prime_field_conditional_copy": {
+   "expect": "ct"
+  },
+  "prime_field_conditional_copy_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on the secret bit",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_conditional_swap": {
+   "expect": "ct"
+  },
+  "prime_field_conditional_swap_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on the secret bit",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_is_zero": {
+   "expect": "ct"
+  },
+  "prime_field_is_zero_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exit at the first nonzero word",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_are_equal": {
+   "expect": "ct"
+  },
+  "prime_field_are_equal_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exit at the first difference",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_is_less_than_not_constant_time": {
+   "expect": "leak",
+   "reason": "comparison from the most significant word, with early exit",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_p256_add": {
+   "expect": "ct"
+  },
+  "prime_field_p256_add_not_constant_time": {
+   "expect": "leak",
+   "reason": "the subtraction of p is executed only if needed",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_p256_sub": {
+   "expect": "ct"
+  },
+  "prime_field_p256_sub_not_constant_time": {
+   "expect": "leak",
+   "reason": "the addition of p is executed only if needed",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_p256_montgomery_mul": {
+   "expect": "ct"
+  },
+  "prime_field_p256_montgomery_mul_not_constant_time": {
+   "expect": "leak",
+   "reason": "the final subtraction is executed only if needed",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_p256_mul": {
+   "expect": "ct"
+  },
+  "prime_field_p256_mul_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time Montgomery multiplication",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_p256_to_montgomery": {
+   "expect": "ct"
+  },
+  "prime_field_p256_from_montgomery": {
+   "expect": "ct"
+  },
+  "prime_field_p256_inv": {
+   "expect": "ct"
+  },
+  "prime_field_25519_add": {
+   "expect": "ct"
+  },
+  "prime_field_25519_add_not_constant_time": {
+   "expect": "leak",
+   "reason": "the carry is folded while there is one",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_25519_sub": {
+   "expect": "ct"
+  },
+  "prime_field_25519_sub_not_constant_time": {
+   "expect": "leak",
+   "reason": "the borrow is folded while there is one",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_25519_mul": {
+   "expect": "ct"
+  },
+  "prime_field_25519_mul_not_constant_time": {
+   "expect": "leak",
+   "reason": "the carry is folded while there is one",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_25519_reduce": {
+   "expect": "ct"
+  },
+  "prime_field_25519_reduce_not_constant_time": {
+   "expect": "leak",
+   "reason": "p is subtracted while the value is not smaller than p",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_25519_inv": {
+   "expect": "ct"
+  },
+  "prime_field_25519_pow": {
+   "expect": "ct"
+  },
+  "prime_field_25519_pow_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on each bit of the secret exponent",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_gcd": {
+   "expect": "ct"
+  },
+  "prime_field_gcd_not_constant_time": {
+   "expect": "leak",
+   "reason": "the division steps stop when g = 0, and each step branches on delta and on the parity of g",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_divsteps_inv": {
+   "expect": "ct"
+  },
+  "prime_field_divsteps_inv_not_constant_time": {
+   "expect": "leak",
+   "reason": "the division steps stop when g = 0, and each step branches on delta and on the parity of g",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_jump_divsteps_inv": {
+   "expect": "ct"
+  },
+  "prime_field_jump_divsteps_inv_not_constant_time": {
+   "expect": "leak",
+   "reason": "the division steps stop when g = 0, and each step branches on delta and on the parity of g",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_p256_divsteps_inv": {
+   "expect": "ct"
+  },
+  "prime_field_p256_divsteps_inv_not_constant_time": {
+   "expect": "leak",
+   "reason": "the division steps stop when g = 0, and each step branches on delta and on the parity of g",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_25519_divsteps_inv": {
+   "expect": "ct"
+  },
+  "prime_field_25519_divsteps_inv_not_constant_time": {
+   "expect": "leak",
+   "reason": "the division steps stop when g = 0, and each step branches on delta and on the parity of g",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_x25519": {
+   "expect": "ct"
+  },
+  "prime_field_x25519_not_constant_time": {
+   "expect": "leak",
+   "reason": "the swap is a branch on a bit of the scalar; variable-time field operations",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "prime_field_conditional_copy_blinded": {
+   "expect": "ct"
+  },
+  "prime_field_conditional_swap_blinded": {
+   "expect": "ct"
+  },
+  "prime_field_x25519_blinded": {
+   "expect": "ct"
+  }
+ },
+ "suppressions": [],
+ "baseline": [],
+ "gate": {
+  "fail_on": "open",
+  "unknown_is_failure": true,
+  "error_is_failure": true
+ }
+}

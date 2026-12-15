@@ -1,0 +1,1103 @@
+{
+ "targets": {
+  "prime_field_add_words": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_add_words(c, a, b);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_sub_words": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_sub_words(c, a, b);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_from_bytes": {
+   "initialization": [
+    "uint32_t a[8] = {0}",
+    "uint8_t bytes[32] = {0}"
+   ],
+   "function_call": "ctw_prime_field_from_bytes(a, bytes);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "bytes"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "bytes"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_to_bytes": {
+   "initialization": [
+    "uint8_t bytes[32] = {0}",
+    "uint32_t a[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_to_bytes(bytes, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_conditional_copy": {
+   "initialization": [
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}",
+    "uint32_t bit"
+   ],
+   "function_call": "ctw_prime_field_conditional_copy(a, b, bit);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_conditional_copy_not_constant_time": {
+   "initialization": [
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}",
+    "uint32_t bit"
+   ],
+   "function_call": "ctw_prime_field_conditional_copy_not_constant_time(a, b, bit);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_conditional_swap": {
+   "initialization": [
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}",
+    "uint32_t bit"
+   ],
+   "function_call": "ctw_prime_field_conditional_swap(a, b, bit);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_conditional_swap_not_constant_time": {
+   "initialization": [
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}",
+    "uint32_t bit"
+   ],
+   "function_call": "ctw_prime_field_conditional_swap_not_constant_time(a, b, bit);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_is_zero": {
+   "initialization": [
+    "uint32_t a[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_is_zero(a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_is_zero_not_constant_time": {
+   "initialization": [
+    "uint32_t a[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_is_zero_not_constant_time(a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_are_equal": {
+   "initialization": [
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_are_equal(a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_are_equal_not_constant_time": {
+   "initialization": [
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_are_equal_not_constant_time(a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_is_less_than_not_constant_time": {
+   "initialization": [
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_is_less_than_not_constant_time(a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_p256_add": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_p256_add(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_p256_add_not_constant_time": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_p256_add_not_constant_time(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_p256_sub": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_p256_sub(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_p256_sub_not_constant_time": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_p256_sub_not_constant_time(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_p256_montgomery_mul": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_p256_montgomery_mul(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_p256_montgomery_mul_not_constant_time": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_p256_montgomery_mul_not_constant_time(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_p256_mul": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_p256_mul(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_p256_mul_not_constant_time": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_p256_mul_not_constant_time(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_p256_to_montgomery": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_p256_to_montgomery(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_p256_from_montgomery": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_p256_from_montgomery(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_p256_inv": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_p256_inv(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_25519_add": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_25519_add(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_25519_add_not_constant_time": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_25519_add_not_constant_time(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_25519_sub": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_25519_sub(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_25519_sub_not_constant_time": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_25519_sub_not_constant_time(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_25519_mul": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_25519_mul(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_25519_mul_not_constant_time": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_25519_mul_not_constant_time(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_25519_reduce": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_25519_reduce(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_25519_reduce_not_constant_time": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_25519_reduce_not_constant_time(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_25519_inv": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_25519_inv(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_25519_pow": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_25519_pow(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_25519_pow_not_constant_time": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_25519_pow_not_constant_time(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_gcd": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_gcd(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_gcd_not_constant_time": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_gcd_not_constant_time(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_divsteps_inv": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_divsteps_inv(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_divsteps_inv_not_constant_time": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_divsteps_inv_not_constant_time(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_jump_divsteps_inv": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_jump_divsteps_inv(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_jump_divsteps_inv_not_constant_time": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_jump_divsteps_inv_not_constant_time(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_p256_divsteps_inv": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_p256_divsteps_inv(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_p256_divsteps_inv_not_constant_time": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_p256_divsteps_inv_not_constant_time(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_25519_divsteps_inv": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_25519_divsteps_inv(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_25519_divsteps_inv_not_constant_time": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}"
+   ],
+   "function_call": "ctw_prime_field_25519_divsteps_inv_not_constant_time(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_x25519": {
+   "initialization": [
+    "uint8_t output[32] = {0}",
+    "uint8_t scalar[32] = {0}",
+    "uint8_t point[32] = {9}"
+   ],
+   "function_call": "prime_field_x25519(output, scalar, point);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "scalar"
+   ],
+   "includes": [
+    "src/prime_field/prime_field.h"
+   ],
+   "random_data": [
+    "scalar"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_x25519_not_constant_time": {
+   "initialization": [
+    "uint8_t output[32] = {0}",
+    "uint8_t scalar[32] = {0}",
+    "uint8_t point[32] = {9}"
+   ],
+   "function_call": "prime_field_x25519_not_constant_time(output, scalar, point);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "scalar"
+   ],
+   "includes": [
+    "src/prime_field/prime_field.h"
+   ],
+   "random_data": [
+    "scalar"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_conditional_copy_blinded": {
+   "initialization": [
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}",
+    "uint32_t bit"
+   ],
+   "function_call": "ctw_prime_field_conditional_copy_blinded(a, b, bit);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_conditional_swap_blinded": {
+   "initialization": [
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}",
+    "uint32_t bit"
+   ],
+   "function_call": "ctw_prime_field_conditional_swap_blinded(a, b, bit);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "includes": [
+    "ctw_prime_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_x25519_blinded": {
+   "initialization": [
+    "uint8_t output[32] = {0}",
+    "uint8_t scalar[32] = {0}",
+    "uint8_t point[32] = {9}"
+   ],
+   "function_call": "prime_field_x25519_blinded(output, scalar, point);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "scalar"
+   ],
+   "includes": [
+    "src/prime_field/prime_field.h"
+   ],
+   "random_data": [
+    "scalar"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

@@ -4,8 +4,10 @@ This file describes the machine on which the reference performance figures of th
 is configured, and the exact procedure of a run. The results are in `results/linux_i9-10900T_gcc13.{csv,md,log}`.
 The reasons behind each setting are in `workshop_material/performance_measurement_notes.pdf`.
 
-All the values below were read from the machine on 2026-12-11, the day of the run. Nothing on the machine was
-changed for the run: it had been configured beforehand with the installer `install-bench.sh` of the workshop (an internal script, not distributed in this repository; the two sections below list everything it sets).
+All the values below were read from the machine on 2026-12-11, the day of the first reference run. The run was made
+again on 2026-12-14, on the same configuration, after the wrapper of one benchmark had changed; the results kept
+are the ones of 2026-12-14, and the measurement environment printed by the harness is at the top of their log.
+Nothing on the machine was changed for the runs: it had been configured beforehand with the installer `install-bench.sh` of the workshop (an internal script, not distributed in this repository; the two sections below list everything it sets).
 
 ## Hardware
 
@@ -26,7 +28,7 @@ changed for the run: it had been configured beforehand with the installer `insta
 | Operating system | Ubuntu 24.04 LTS, Linux 6.8.0-149-generic (x86-64) |
 | Compiler | gcc 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1); GNU ld 2.42; glibc 2.39 |
 | Build | CMake 3.28.3, `-DCMAKE_BUILD_TYPE=Release`, i.e. `-O3 -DNDEBUG`; no `-march` option, static libraries, no LTO |
-| Source | the working tree of this repository on 2026-12-11: commit `4c34dcb` plus the `sqisign` module and the blinded conditional move and swap of `prime_field` (not committed at the time of the run) |
+| Source | commit `236cc90` for the library (`src/`); the wrappers of `ct_tests/wrappers/` and the generated benchmarks are the ones of the working tree of 2026-12-14 (the commit which contains this file) |
 
 ## Boot configuration (kernel command line)
 
@@ -72,7 +74,7 @@ Cores 0 to 2 are the *system* cores (everything else runs there, including the S
 
 Not controlled: the data-independent timing mode of the processor (this processor generation predates the
 `DOITM` control), the alignment of the code, and the room temperature. The package temperature read before and
-after the run was between 47 and 58 degrees Celsius; the frequency being fixed at the base clock, far below the
+after the run of 2026-12-11 was between 47 and 58 degrees Celsius (it was not read on 2026-12-14); the frequency being fixed at the base clock, far below the
 thermal limit, there is no throttling.
 
 ## The run
@@ -93,7 +95,7 @@ BENCH_CPU=3 BENCH_SAMPLE_US=1000 BENCH_CSV=run.csv \
 | Core | logical CPU 3, an isolated core; the process is pinned with `taskset` and again by the harness (`BENCH_CPU`) |
 | Priority | normal scheduling class (`chrt` needs root, which the account used does not have); the core being isolated, nothing else is scheduled on it |
 | ASLR | off system-wide, and `setarch -R` in addition |
-| Machine state | idle (load average 0 before the build), one SSH session on a system core, no other user process |
+| Machine state | no other user process, one SSH session on a system core; on 2026-12-14 the run followed the collection of the timing measurements of `ct_tests/` (finished) and the build |
 | Duration | about 10 minutes for the 951 measurements (535 implementations, most of them on two inputs) |
 
 ## What is measured, and how
@@ -117,19 +119,26 @@ BENCH_CPU=3 BENCH_SAMPLE_US=1000 BENCH_CSV=run.csv \
 ## Quality of the measurements
 
 - The interquartile range of the samples, relative to the median, is 0.02 % for the median function, and below
-  0.22 % for 90 % of them. The largest values belong to functions of a few cycles and to the long operations
+  0.24 % for 90 % of them. The largest values belong to functions of a few cycles and to the long operations
   measured with 5 samples.
 - The median and the 5th percentile of the cycle counts differ by 0.03 % for the median function.
-- Of the 273 constant-time functions measured on both inputs, 265 take the same number of cycles within 2 %.
+- Of the 273 constant-time functions measured on both inputs, 264 take the same number of cycles within 2 %.
   Four of the others use rejection sampling, and their time depends on the number of attempts by design
-  (`fndsa_sampler_z`, `classic_mceliece_keygen`, `mldsa_sign`, `mldsa_sign_internal`). The four remaining ones
-  differ by 2.1 % to 3.0 % (`prime_field_25519_add`: 37.9 and 39.1 cycles; `lattice_sample_centered_binomial_eta3`:
-  794 and 772; `polynomial_ring_reduce`: 244 and 238; `binary_field_compute_mask_inverse`: 8.2 and 8.1).
-  Three runs were made on that day, on three successive builds; the functions in this list changed from one run
-  to the next, except `prime_field_25519_add`, which showed the same one-cycle difference each time. For the
-  others this points to the layout of the code or to the measurement rather than to a leak. For
-  `prime_field_25519_add` the machine code of this build should be examined; this has not been done. The
-  constant-time tests (Timecop and Binsec) were run on a `-O2` build and this one is `-O3`.
+  (`fndsa_sampler_z`, `classic_mceliece_keygen`, `mldsa_sign`, `mldsa_sign_internal`). The five remaining ones
+  differ by 2.5 % to 9.4 % (`polynomial_ring_are_equal`: 79.0 and 86.5 cycles; `sqisign_fp_are_equal`: 10.5 and
+  10.0; `binary_field_carryless_squaring`: 15.8 and 16.4; `polynomial_ring_reduce`: 243 and 236;
+  `prime_field_25519_add`: 38.0 and 38.9).
+  Four runs were made, three on 2026-12-11 on three successive builds and this one; the functions in this list
+  changed from one run to the next (on 2026-12-11 it was `prime_field_25519_add`,
+  `lattice_sample_centered_binomial_eta3`, `polynomial_ring_reduce` and `binary_field_compute_mask_inverse`),
+  except `prime_field_25519_add`, which showed the same one-cycle difference each time. For the
+  others this points to the layout of the code or to the measurement rather than to a leak.
+- `prime_field_25519_add` was examined on 2026-12-14 (`ct_tests/experiments/README.md`). Its machine code in this
+  build is a straight line of `mov`, `add`, `shr`, `neg` and `and`: no branch, no conditional move, no instruction
+  whose duration depends on its operands. The benchmark measures the two inputs in two loops, at two places of the
+  code. With the inputs exchanged between the two loops, the first loop still takes 37.9 cycles and the second
+  39.2: the difference belongs to the loop, not to the input. It is an effect of the placement of the code, which
+  this setup does not control (see "Not controlled" above).
 
 ## Limits
 

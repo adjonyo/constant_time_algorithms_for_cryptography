@@ -50,6 +50,14 @@ static void ctw_masked_secret_key(uint8_t secret_key[CLASSIC_MCELIECE_SECRET_KEY
         secret_key[i] = ctw_secret_key[i] ^ secret_mask[i];
 }
 
+// Inverse in GF(2^12), variable-time version: the harnesses fill the 16 bits of the argument, and only the values
+// below 2^12 are field elements. The extended Euclidean algorithm of this function does not terminate on the 15
+// non-zero multiples of the field polynomial (0x1009, 0x2012, ...): the argument is reduced to its 12 low bits,
+// as classic_mceliece_gf_load does for every field element read from a key.
+classic_mceliece_gf_t ctw_classic_mceliece_gf_inverse_not_constant_time(uint16_t a) {
+    return classic_mceliece_gf_inverse_not_constant_time((classic_mceliece_gf_t) (a & CLASSIC_MCELIECE_FIELD_MASK));
+}
+
 // Control bits: the secret permutation is built from the secret random bytes by the constant-time
 // FieldOrdering (whatever it returns, pi is a permutation)
 

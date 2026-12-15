@@ -81,12 +81,18 @@ def statistical_line(e):
     t = '' if t is None else ', $|t| = ' + esc(t if isinstance(t, str) else '%.2f' % t) + '$'
     dudect = {'leak': 'leak reported' + t, 'no-evidence': 'no evidence of a leak' + t,
               'not-enough': 'not enough measurements for a verdict'}.get(d['verdict'], esc(d['verdict']))
-    if r['verdict'] == 'error':
-        rtlf = 'the tool stops without a decision'
-    else:
-        rtlf = '%s (statistic %s, threshold %s)' % ('difference reported' if r['verdict'] == 'difference' else 'no difference reported',
-                                                     number(r['statistic']), number(r['threshold']))
-    return [r'\noindent\textbf{Statistical tools} (%s measurements, median %s cycles, \autoref{sec:statistical_results}): dudect: %s; RTLF: %s.'
+    def rtlf_verdict(r):
+        if r['verdict'] == 'error':
+            return 'the tool stops without a decision'
+        return '%s (statistic %s, threshold %s)' % ('difference reported' if r['verdict'] == 'difference' else 'no difference reported',
+                                                    number(r['statistic']), number(r['threshold']))
+
+    rtlf = '$\\Delta = 0.01$: ' + rtlf_verdict(r)
+    n = e.get('rtlf_noise_floor')
+    if n is not None:
+        delta = n.get('delta')
+        rtlf += '; noise floor' + ('' if delta is None else ' ($\\Delta = %g$)' % delta) + ': ' + rtlf_verdict(n)
+    return [r'\noindent\textbf{Statistical tools} (%s measurements, median %s cycles, \autoref{sec:statistical_results}): dudect: %s; RTLF, %s.'
             % ('{:,}'.format(e['measurements']).replace(',', r'\,'), '{:,}'.format(e['median_ticks']).replace(',', r'\,'), dudect, rtlf)]
 
 

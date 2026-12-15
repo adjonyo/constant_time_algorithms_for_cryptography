@@ -1,0 +1,343 @@
+{
+ "targets": {
+  "classic_mceliece_control_bits": {
+   "initialization": [
+    "uint8_t cbits[5888] = {0}",
+    "uint8_t rnd[16384] = {0}"
+   ],
+   "function_call": "ctw_classic_mceliece_control_bits(cbits, rnd);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "rnd"
+   ],
+   "includes": [
+    "ctw_classic_mceliece.h"
+   ],
+   "random_data": [
+    "rnd"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_control_bits_not_constant_time": {
+   "initialization": [
+    "uint8_t cbits[5888] = {0}",
+    "uint8_t rnd[16384] = {0}"
+   ],
+   "function_call": "ctw_classic_mceliece_control_bits_not_constant_time(cbits, rnd);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "rnd"
+   ],
+   "includes": [
+    "ctw_classic_mceliece.h"
+   ],
+   "random_data": [
+    "rnd"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_support": {
+   "initialization": [
+    "uint16_t alpha[3488] = {0}",
+    "uint8_t cbits[5888] = {0}"
+   ],
+   "function_call": "classic_mceliece_support(alpha, cbits);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "cbits"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "cbits"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_irreducible": {
+   "initialization": [
+    "uint16_t g[64] = {0}",
+    "uint8_t rnd[128] = {0}"
+   ],
+   "function_call": "classic_mceliece_irreducible(g, rnd);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "rnd"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "rnd"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_irreducible_not_constant_time": {
+   "initialization": [
+    "uint16_t g[64] = {0}",
+    "uint8_t rnd[128] = {0}"
+   ],
+   "function_call": "classic_mceliece_irreducible_not_constant_time(g, rnd);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "rnd"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "rnd"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_field_ordering": {
+   "initialization": [
+    "uint16_t pi[4096] = {0}",
+    "uint8_t rnd[16384] = {0}"
+   ],
+   "function_call": "classic_mceliece_field_ordering(pi, rnd);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "rnd"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "rnd"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_matrix_generation": {
+   "initialization": [
+    "uint8_t rndg[128] = {0}",
+    "uint8_t rndpi[16384] = {0}"
+   ],
+   "function_call": "ctw_classic_mceliece_matrix_generation(rndg, rndpi);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "rndg",
+    "rndpi"
+   ],
+   "includes": [
+    "ctw_classic_mceliece.h"
+   ],
+   "random_data": [
+    "rndg",
+    "rndpi"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_matrix_generation_not_constant_time": {
+   "initialization": [
+    "uint8_t rndg[128] = {0}",
+    "uint8_t rndpi[16384] = {0}"
+   ],
+   "function_call": "ctw_classic_mceliece_matrix_generation_not_constant_time(rndg, rndpi);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "rndg",
+    "rndpi"
+   ],
+   "includes": [
+    "ctw_classic_mceliece.h"
+   ],
+   "random_data": [
+    "rndg",
+    "rndpi"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_fixed_weight": {
+   "initialization": [
+    "uint8_t e[436] = {0}",
+    "uint8_t rnd[256] = {0}"
+   ],
+   "function_call": "classic_mceliece_fixed_weight(e, rnd);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "rnd"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "rnd"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_berlekamp_massey": {
+   "initialization": [
+    "uint16_t locator[65] = {0}",
+    "uint16_t syndromes[128] = {0}"
+   ],
+   "function_call": "classic_mceliece_berlekamp_massey(locator, syndromes);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "syndromes"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "syndromes"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_decode": {
+   "initialization": [
+    "uint8_t e[436] = {0}",
+    "uint8_t skmask[6492] = {0}"
+   ],
+   "function_call": "ctw_classic_mceliece_decode(e, skmask);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "skmask"
+   ],
+   "includes": [
+    "ctw_classic_mceliece.h"
+   ],
+   "random_data": [],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_decode_not_constant_time": {
+   "initialization": [
+    "uint8_t e[436] = {0}",
+    "uint8_t skmask[6492] = {0}"
+   ],
+   "function_call": "ctw_classic_mceliece_decode_not_constant_time(e, skmask);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "skmask"
+   ],
+   "includes": [
+    "ctw_classic_mceliece.h"
+   ],
+   "random_data": [],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_keygen": {
+   "initialization": [
+    "uint8_t sk[6492] = {0}",
+    "uint8_t seed[32] = {0}"
+   ],
+   "function_call": "ctw_classic_mceliece_keygen(sk, seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "seed"
+   ],
+   "includes": [
+    "ctw_classic_mceliece.h"
+   ],
+   "random_data": [
+    "seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_keygen_not_constant_time": {
+   "initialization": [
+    "uint8_t sk[6492] = {0}",
+    "uint8_t seed[32] = {0}"
+   ],
+   "function_call": "ctw_classic_mceliece_keygen_not_constant_time(sk, seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "seed"
+   ],
+   "includes": [
+    "ctw_classic_mceliece.h"
+   ],
+   "random_data": [
+    "seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_encapsulate": {
+   "initialization": [
+    "uint8_t ct[96] = {0}",
+    "uint8_t ss[32] = {0}",
+    "uint8_t rnd[256] = {0}"
+   ],
+   "function_call": "ctw_classic_mceliece_encapsulate(ct, ss, rnd);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "rnd"
+   ],
+   "includes": [
+    "ctw_classic_mceliece.h"
+   ],
+   "random_data": [
+    "rnd"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_decapsulate": {
+   "initialization": [
+    "uint8_t ss[64] = {0}",
+    "uint8_t skmask[6492] = {0}"
+   ],
+   "function_call": "ctw_classic_mceliece_decapsulate(ss, skmask);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "skmask"
+   ],
+   "includes": [
+    "ctw_classic_mceliece.h"
+   ],
+   "random_data": [],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_decapsulate_not_constant_time": {
+   "initialization": [
+    "uint8_t ss[64] = {0}",
+    "uint8_t skmask[6492] = {0}"
+   ],
+   "function_call": "ctw_classic_mceliece_decapsulate_not_constant_time(ss, skmask);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "skmask"
+   ],
+   "includes": [
+    "ctw_classic_mceliece.h"
+   ],
+   "random_data": [],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

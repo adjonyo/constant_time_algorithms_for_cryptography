@@ -1,0 +1,132 @@
+{
+ "targets": {
+  "sha3_keccak_f1600": {
+   "initialization": [
+    "uint64_t state[25] = {0}"
+   ],
+   "function_call": "sha3_keccak_f1600(state);",
+   "return_type": "void",
+   "secret_arguments": [
+    "state"
+   ],
+   "includes": [
+    "src/sha3/sha3.h"
+   ],
+   "random_data": [
+    "state"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sha3_256": {
+   "initialization": [
+    "uint8_t digest[32] = {0}",
+    "uint8_t message[64] = {0}",
+    "size_t msg_size = 64"
+   ],
+   "function_call": "sha3_256(digest, message, msg_size);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "message"
+   ],
+   "includes": [
+    "src/sha3/sha3.h"
+   ],
+   "random_data": [
+    "message"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sha3_384": {
+   "initialization": [
+    "uint8_t digest[48] = {0}",
+    "uint8_t message[64] = {0}",
+    "size_t msg_size = 64"
+   ],
+   "function_call": "sha3_384(digest, message, msg_size);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "message"
+   ],
+   "includes": [
+    "src/sha3/sha3.h"
+   ],
+   "random_data": [
+    "message"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sha3_512": {
+   "initialization": [
+    "uint8_t digest[64] = {0}",
+    "uint8_t message[64] = {0}",
+    "size_t msg_size = 64"
+   ],
+   "function_call": "sha3_512(digest, message, msg_size);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "message"
+   ],
+   "includes": [
+    "src/sha3/sha3.h"
+   ],
+   "random_data": [
+    "message"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sha3_shake128": {
+   "initialization": [
+    "uint8_t digest[64] = {0}",
+    "size_t dgst_size = 64",
+    "uint8_t message[64] = {0}",
+    "size_t msg_size = 64"
+   ],
+   "function_call": "sha3_shake128(digest, dgst_size, message, msg_size);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "message"
+   ],
+   "includes": [
+    "src/sha3/sha3.h"
+   ],
+   "random_data": [
+    "message"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sha3_shake256": {
+   "initialization": [
+    "uint8_t digest[64] = {0}",
+    "size_t dgst_size = 64",
+    "uint8_t message[64] = {0}",
+    "size_t msg_size = 64"
+   ],
+   "function_call": "sha3_shake256(digest, dgst_size, message, msg_size);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "message"
+   ],
+   "includes": [
+    "src/sha3/sha3.h"
+   ],
+   "random_data": [
+    "message"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

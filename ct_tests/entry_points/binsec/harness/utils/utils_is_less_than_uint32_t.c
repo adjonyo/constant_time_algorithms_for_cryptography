@@ -1,0 +1,23 @@
+
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#include <ctype.h>
+
+#include "src/utils/utils.h"
+
+
+
+
+                uint32_t a = 1;
+
+                uint32_t b = 1;
+
+
+int main(){
+	int8_t ct_result = utils_is_less_than_uint32_t(a, b);
+	exit(ct_result);
+}
+

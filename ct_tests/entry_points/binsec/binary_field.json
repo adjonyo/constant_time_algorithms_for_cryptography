@@ -1,0 +1,707 @@
+{
+ "targets": {
+  "binary_field_is_zero": {
+   "initialization": [
+    "uint16_t a[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_is_zero(a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_is_zero_not_constant_time": {
+   "initialization": [
+    "uint16_t a[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_is_zero_not_constant_time(a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_are_equal": {
+   "initialization": [
+    "uint16_t a[2] = {0}",
+    "uint16_t b[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_are_equal(a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_are_equal_not_constant_time": {
+   "initialization": [
+    "uint16_t a[2] = {0}",
+    "uint16_t b[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_are_equal_not_constant_time(a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_set_mask": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint8_t bit"
+   ],
+   "function_call": "ctw_binary_field_set_mask(c, bit);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "bit"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_compute_mask": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[2] = {0}",
+    "uint8_t bit_position = 9"
+   ],
+   "function_call": "ctw_binary_field_compute_mask(c, a, bit_position);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_compute_mask_inverse": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[2] = {0}",
+    "uint8_t bit_position = 9"
+   ],
+   "function_call": "ctw_binary_field_compute_mask_inverse(c, a, bit_position);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_ith_coefficient": {
+   "initialization": [
+    "uint16_t a[2] = {0}",
+    "uint8_t bit_position = 9"
+   ],
+   "function_call": "ctw_binary_field_ith_coefficient(a, bit_position);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_conditional_assignment": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[2] = {0}",
+    "uint16_t b[2] = {0}",
+    "uint8_t bit_position = 9"
+   ],
+   "function_call": "ctw_binary_field_conditional_assignment(c, a, b, bit_position);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "c",
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "c",
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_conditional_assignment_not_constant_time": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[2] = {0}",
+    "uint16_t b[2] = {0}",
+    "uint8_t bit_position = 9"
+   ],
+   "function_call": "ctw_binary_field_conditional_assignment_not_constant_time(c, a, b, bit_position);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "c",
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "c",
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_and": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[2] = {0}",
+    "uint16_t b[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_and(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_add": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[2] = {0}",
+    "uint16_t b[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_add(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_carryless_multiplication_schoolbook": {
+   "initialization": [
+    "uint16_t c[4] = {0}",
+    "uint16_t a[2] = {0}",
+    "uint16_t b[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_carryless_multiplication_schoolbook(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_carryless_multiplication_schoolbook_not_constant_time": {
+   "initialization": [
+    "uint16_t c[4] = {0}",
+    "uint16_t a[2] = {0}",
+    "uint16_t b[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_carryless_multiplication_schoolbook_not_constant_time(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_carryless_multiplication_karatsuba": {
+   "initialization": [
+    "uint16_t c[4] = {0}",
+    "uint16_t a[2] = {0}",
+    "uint16_t b[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_carryless_multiplication_karatsuba(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_red": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[4] = {0}"
+   ],
+   "function_call": "ctw_binary_field_red(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_red_not_constant_time": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[4] = {0}"
+   ],
+   "function_call": "ctw_binary_field_red_not_constant_time(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_mul": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[2] = {0}",
+    "uint16_t b[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_mul(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_mul_not_constant_time": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[2] = {0}",
+    "uint16_t b[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_mul_not_constant_time(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_mul_generator": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_mul_generator(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_carryless_squaring": {
+   "initialization": [
+    "uint16_t c[4] = {0}",
+    "uint16_t a[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_carryless_squaring(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_carryless_squaring_not_constant_time": {
+   "initialization": [
+    "uint16_t c[4] = {0}",
+    "uint16_t a[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_carryless_squaring_not_constant_time(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_sqr": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_sqr(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_sqr_not_constant_time": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_sqr_not_constant_time(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_square_multiply": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[2] = {0}",
+    "uint32_t d"
+   ],
+   "function_call": "ctw_binary_field_square_multiply(c, a, d);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "d"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a",
+    "d"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_square_multiply_not_constant_time": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[2] = {0}",
+    "uint32_t d"
+   ],
+   "function_call": "ctw_binary_field_square_multiply_not_constant_time(c, a, d);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "d"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a",
+    "d"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_ac_inv": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_ac_inv(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_exponentiation_inv": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_exponentiation_inv(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_exponentiation_inv_not_constant_time": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_exponentiation_inv_not_constant_time(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_gcd_inv": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_gcd_inv(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_gcd_inv_not_constant_time": {
+   "initialization": [
+    "uint16_t c[2] = {0}",
+    "uint16_t a[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_gcd_inv_not_constant_time(c, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_deg": {
+   "initialization": [
+    "uint16_t a[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_deg(a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_field_deg_not_constant_time": {
+   "initialization": [
+    "uint16_t a[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_deg_not_constant_time(a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

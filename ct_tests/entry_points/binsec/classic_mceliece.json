@@ -1,0 +1,375 @@
+{
+ "targets": {
+  "classic_mceliece_gf_multiply": {
+   "initialization": [
+    "uint16_t a",
+    "uint16_t b"
+   ],
+   "function_call": "classic_mceliece_gf_multiply(a, b);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_gf_multiply_not_constant_time": {
+   "initialization": [
+    "uint16_t a",
+    "uint16_t b"
+   ],
+   "function_call": "classic_mceliece_gf_multiply_not_constant_time(a, b);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_gf_square": {
+   "initialization": [
+    "uint16_t a"
+   ],
+   "function_call": "classic_mceliece_gf_square(a);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_gf_inverse": {
+   "initialization": [
+    "uint16_t a"
+   ],
+   "function_call": "classic_mceliece_gf_inverse(a);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_gf_inverse_not_constant_time": {
+   "initialization": [
+    "uint16_t a"
+   ],
+   "function_call": "ctw_classic_mceliece_gf_inverse_not_constant_time(a);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_classic_mceliece.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_extension_multiply": {
+   "initialization": [
+    "uint16_t out[64] = {0}",
+    "uint16_t a[64] = {0}",
+    "uint16_t b[64] = {0}"
+   ],
+   "function_call": "classic_mceliece_extension_multiply(out, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_polynomial_evaluate": {
+   "initialization": [
+    "uint16_t f[65] = {0}",
+    "uint16_t a"
+   ],
+   "function_call": "classic_mceliece_polynomial_evaluate(f, a);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "f",
+    "a"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "f",
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_sort": {
+   "initialization": [
+    "uint64_t values[64] = {0}",
+    "uint16_t len = 64"
+   ],
+   "function_call": "classic_mceliece_sort(values, len);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "values"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "values"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_sort_not_constant_time": {
+   "initialization": [
+    "uint64_t values[64] = {0}",
+    "uint16_t len = 64"
+   ],
+   "function_call": "classic_mceliece_sort_not_constant_time(values, len);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "values"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "values"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_apply_control_bits": {
+   "initialization": [
+    "uint16_t values[4096] = {0}",
+    "uint8_t cbits[5888] = {0}"
+   ],
+   "function_call": "classic_mceliece_apply_control_bits(values, cbits);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "values",
+    "cbits"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "values",
+    "cbits"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_apply_control_bits_not_constant_time": {
+   "initialization": [
+    "uint16_t values[4096] = {0}",
+    "uint8_t cbits[5888] = {0}"
+   ],
+   "function_call": "classic_mceliece_apply_control_bits_not_constant_time(values, cbits);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "values",
+    "cbits"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "values",
+    "cbits"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_support_not_constant_time": {
+   "initialization": [
+    "uint16_t alpha[3488] = {0}",
+    "uint8_t cbits[5888] = {0}"
+   ],
+   "function_call": "classic_mceliece_support_not_constant_time(alpha, cbits);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "cbits"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "cbits"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_field_ordering_not_constant_time": {
+   "initialization": [
+    "uint16_t pi[4096] = {0}",
+    "uint8_t rnd[16384] = {0}"
+   ],
+   "function_call": "classic_mceliece_field_ordering_not_constant_time(pi, rnd);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "rnd"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "rnd"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_fixed_weight_not_constant_time": {
+   "initialization": [
+    "uint8_t e[436] = {0}",
+    "uint8_t rnd[256] = {0}"
+   ],
+   "function_call": "ctw_classic_mceliece_fixed_weight_not_constant_time(e, rnd);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "rnd"
+   ],
+   "includes": [
+    "ctw_classic_mceliece.h"
+   ],
+   "random_data": [],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_encode": {
+   "initialization": [
+    "uint8_t syndrome[96] = {0}",
+    "uint8_t e[436] = {0}"
+   ],
+   "function_call": "ctw_classic_mceliece_encode(syndrome, e);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "e"
+   ],
+   "includes": [
+    "ctw_classic_mceliece.h"
+   ],
+   "random_data": [
+    "e"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_encode_not_constant_time": {
+   "initialization": [
+    "uint8_t syndrome[96] = {0}",
+    "uint8_t e[436] = {0}"
+   ],
+   "function_call": "ctw_classic_mceliece_encode_not_constant_time(syndrome, e);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "e"
+   ],
+   "includes": [
+    "ctw_classic_mceliece.h"
+   ],
+   "random_data": [
+    "e"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_berlekamp_massey_not_constant_time": {
+   "initialization": [
+    "uint16_t locator[65] = {0}",
+    "uint16_t syndromes[128] = {0}"
+   ],
+   "function_call": "classic_mceliece_berlekamp_massey_not_constant_time(locator, syndromes);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "syndromes"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "syndromes"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "classic_mceliece_encapsulate_not_constant_time": {
+   "initialization": [
+    "uint8_t ct[96] = {0}",
+    "uint8_t ss[32] = {0}",
+    "uint8_t rnd[256] = {0}"
+   ],
+   "function_call": "ctw_classic_mceliece_encapsulate_not_constant_time(ct, ss, rnd);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "rnd"
+   ],
+   "includes": [
+    "ctw_classic_mceliece.h"
+   ],
+   "random_data": [
+    "rnd"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

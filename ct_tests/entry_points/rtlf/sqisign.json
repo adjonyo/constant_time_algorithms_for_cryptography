@@ -1,0 +1,845 @@
+{
+ "module": "sqisign",
+ "what": "Runs of RTLF (SILENT.R, through the toolchain: ct-tests --tools rtlf) on the saved measurements. The entry point of RTLF is the one of the measurements, shared with dudect: the harness generated from it produced the files. The analysis itself takes no entry point, only a file. Each file is analysed twice, with the two values of Delta.",
+ "entry_point": "ct_tests/entry_points/dudect/sqisign.json",
+ "harnesses": "ct_tests/entry_points/dudect/harness/sqisign/",
+ "alpha": 0.05,
+ "bootstrap_samples": 10000,
+ "seed_file": "ct_tests/rtlf_seed.R",
+ "delta_default": 0.01,
+ "delta_noise_floor_rule": {
+  "rule": "Delta = the percentile 95 of the largest quantile difference (percentiles 5 to 95 of the two classes) of the A/A control files, rounded up to a whole tick; the same value for every target",
+  "A_ticks": 6,
+  "B_per_tick_of_median": 0.0
+ },
+ "targets": {
+  "sqisign_fp_add": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_add_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 179,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_add_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_add_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 99,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_sub": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_sub_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 178,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_sub_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_sub_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 101,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_neg": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_neg_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 184,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_neg_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_neg_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 111,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_mul": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_mul_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 885,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_mul_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_mul_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 821,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_sqr": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_sqr_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 887,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_to_montgomery": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_to_montgomery_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 896,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_from_montgomery": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_from_montgomery_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 890,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_set_small": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_set_small_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 893,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_encode": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_encode_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1029,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_decode": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_decode_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1104,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_is_zero": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_is_zero_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 75,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_is_zero_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_is_zero_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 85,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_are_equal": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_are_equal_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 83,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_are_equal_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_are_equal_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 87,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_conditional_copy": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_conditional_copy_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 101,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_conditional_copy_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_conditional_copy_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 87,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_conditional_swap": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_conditional_swap_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 110,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_conditional_swap_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_conditional_swap_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 89,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_exp3div4": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_exp3div4_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 272852,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_inv": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_inv_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 275169,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_inv_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_inv_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 60837,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_is_square": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_is_square_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 274525,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_is_square_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_is_square_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 32846,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp_sqrt": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp_sqrt_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 273662,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_add": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_add_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 318,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_sub": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_sub_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 316,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_mul": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_mul_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 3104,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_neg": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_neg_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 328,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_conjugate": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_conjugate_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 221,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_sqr": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_sqr_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 2062,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_inv": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_inv_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 278961,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_set_small": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_set_small_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1736,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_is_zero": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_is_zero_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 89,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_are_equal": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_are_equal_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 109,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_conditional_copy": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_conditional_copy_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 140,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_conditional_swap": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_conditional_swap_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 156,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_is_square": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_is_square_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 276317,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_sqrt": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_sqrt_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 551385,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_sqrt_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_sqrt_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 276315,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_is_less_than": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_is_less_than_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 3427,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_is_less_than_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_is_less_than_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 3405,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_encode": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_encode_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1987,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_decode": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_decode_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 2153,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_dlog_2e": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_dlog_2e_measurements.csv.gz",
+   "measurements": 5841,
+   "median_ticks": 14436407,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_dlog_2e_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_dlog_2e_not_constant_time_measurements.csv.gz",
+   "measurements": 7425,
+   "median_ticks": 10399276,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_dlog_2e_6_bits": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_dlog_2e_6_bits_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 118810,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_fp2_dlog_2e_6_bits_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_fp2_dlog_2e_6_bits_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 96274,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_curve_from_a": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_curve_from_a_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 3607,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_curve_to_a": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_curve_to_a_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 282541,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_curve_normalize": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_curve_normalize_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 283659,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_curve_is_valid": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_curve_is_valid_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 3715,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_curve_is_valid_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_curve_is_valid_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1962,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_curve_j_invariant": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_curve_j_invariant_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 299252,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_curve_has_point_with_x": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_curve_has_point_with_x_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 289511,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_point_from_x": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_point_from_x_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1756,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_point_normalize": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_point_normalize_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 285038,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_point_is_infinity": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_point_is_infinity_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 93,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_point_are_equal": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_point_are_equal_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 6196,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_point_are_equal_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_point_are_equal_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 238,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_point_conditional_copy": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_point_conditional_copy_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 224,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_point_conditional_swap": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_point_conditional_swap_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 255,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_point_has_order_two": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_point_has_order_two_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 17006,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_point_has_order_four": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_point_has_order_four_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 33875,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_xdbl": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_xdbl_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 16960,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_xadd": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_xadd_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 17418,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_xdbladd": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_xdbladd_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 33911,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_xdbl_iter": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_xdbl_iter_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 84468,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_ladder": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_ladder_measurements.csv.gz",
+   "measurements": 7623,
+   "median_ticks": 11034809,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_ladder_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_ladder_not_constant_time_measurements.csv.gz",
+   "measurements": 7623,
+   "median_ticks": 10955615,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_ladder_4_bits": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_ladder_4_bits_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 156536,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_ladder_4_bits_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_ladder_4_bits_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 155366,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_ladder3pt": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_ladder3pt_measurements.csv.gz",
+   "measurements": 7623,
+   "median_ticks": 11094278,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_ladder3pt_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_ladder3pt_not_constant_time_measurements.csv.gz",
+   "measurements": 7722,
+   "median_ticks": 10947972,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_ladder3pt_4_bits": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_ladder3pt_4_bits_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 153809,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_ladder3pt_4_bits_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_ladder3pt_4_bits_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 152175,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_biscalar_mul": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_biscalar_mul_measurements.csv.gz",
+   "measurements": 4851,
+   "median_ticks": 17097044,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_biscalar_mul_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_biscalar_mul_not_constant_time_measurements.csv.gz",
+   "measurements": 12078,
+   "median_ticks": 10633767,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_biscalar_mul_2_bits": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_biscalar_mul_2_bits_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 144657,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_biscalar_mul_2_bits_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_biscalar_mul_2_bits_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 38272,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_isogeny2_codomain": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_isogeny2_codomain_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 4256,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_isogeny2_eval": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_isogeny2_eval_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 13503,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_isogeny4_codomain": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_isogeny4_codomain_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 10443,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_isogeny4_eval": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_isogeny4_eval_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 23419,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_normalize_montgomery": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_normalize_montgomery_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 351376,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_normalize_montgomery_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_normalize_montgomery_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 881439,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_curve_move_four_torsion": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_curve_move_four_torsion_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 43622,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_isogeny_chain": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_isogeny_chain_measurements.csv.gz",
+   "measurements": 1584,
+   "median_ticks": 50778704,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sqisign_isogeny_chain_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/sqisign/sqisign_isogeny_chain_not_constant_time_measurements.csv.gz",
+   "measurements": 1584,
+   "median_ticks": 51628386,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  }
+ }
+}

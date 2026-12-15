@@ -1,0 +1,29 @@
+{
+ "targets": {
+  "binary_field_carryless_multiplication_schoolbook_not_constant_time": {
+   "initialization": [
+    "uint16_t c[4] = {0}",
+    "uint16_t a[2] = {0}",
+    "uint16_t b[2] = {0}"
+   ],
+   "function_call": "ctw_binary_field_carryless_multiplication_schoolbook_not_constant_time(c, a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_binary_field.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O0",
+ "compiler": "gcc"
+}

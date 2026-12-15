@@ -41,7 +41,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.402)",
+      "[checkct:result] Program status is : secure (0.395)",
       "[checkct:info] 1 visited path covering 32 instructions",
       "[checkct:info] 36 / 36 control flow checks pass",
       "[checkct:info] 72 / 72 memory access checks pass",
@@ -96,8 +96,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fafd05 has control flow leak (0.361s)",
-      "[checkct:result] Program status is : insecure (0.534)",
+      "[checkct:result] Instruction 0x7ffff7fadbc5 has control flow leak (0.212s)",
+      "[checkct:result] Program status is : insecure (0.321)",
       "[checkct:info] 33 visited paths covering 35 instructions",
       "[checkct:info] 100 / 101 control flow checks pass",
       "[checkct:info] 202 / 202 memory access checks pass",
@@ -110,7 +110,7 @@
        "file": "/repo/src/utils/utils.c",
        "line": 169,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fafd05 has control flow leak"
+       "message": "Instruction 0x7ffff7fadbc5 has control flow leak"
       }
      ]
     }
@@ -149,7 +149,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.346)",
+      "[checkct:result] Program status is : secure (0.367)",
       "[checkct:info] 1 visited path covering 16 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 9 / 9 memory access checks pass",
@@ -192,7 +192,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.352)",
+      "[checkct:result] Program status is : secure (0.219)",
       "[checkct:info] 1 visited path covering 28 instructions",
       "[checkct:info] 5 / 5 control flow checks pass",
       "[checkct:info] 12 / 12 memory access checks pass",
@@ -235,7 +235,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.343)",
+      "[checkct:result] Program status is : secure (0.368)",
       "[checkct:info] 1 visited path covering 16 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -256,8 +256,8 @@
     "binsec": {
      "status": "insecure",
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fb0491 has control flow leak (0.329s)",
-      "[checkct:result] Program status is : insecure (0.339)",
+      "[checkct:result] Instruction 0x7ffff7fae5dd has control flow leak (0.152s)",
+      "[checkct:result] Program status is : insecure (0.161)",
       "[checkct:info] 2 visited paths covering 22 instructions",
       "[checkct:info] 5 / 6 control flow checks pass",
       "[checkct:info] 18 / 18 memory access checks pass",
@@ -301,7 +301,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.391)",
+      "[checkct:result] Program status is : secure (0.238)",
       "[checkct:info] 1 visited path covering 48 instructions",
       "[checkct:info] 7 / 7 control flow checks pass",
       "[checkct:info] 21 / 21 memory access checks pass",
@@ -346,7 +346,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.364)",
+      "[checkct:result] Program status is : secure (0.425)",
       "[checkct:info] 1 visited path covering 19 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 10 / 10 memory access checks pass",
@@ -367,8 +367,8 @@
     "binsec": {
      "status": "insecure",
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fb04b6 has control flow leak (0.330s)",
-      "[checkct:result] Program status is : insecure (0.341)",
+      "[checkct:result] Instruction 0x7ffff7fae602 has control flow leak (0.160s)",
+      "[checkct:result] Program status is : insecure (0.175)",
       "[checkct:info] 2 visited paths covering 27 instructions",
       "[checkct:info] 5 / 6 control flow checks pass",
       "[checkct:info] 24 / 24 memory access checks pass",
@@ -410,7 +410,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.335)",
+      "[checkct:result] Program status is : secure (0.212)",
       "[checkct:info] 1 visited path covering 25 instructions",
       "[checkct:info] 19 / 19 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -453,7 +453,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.349)",
+      "[checkct:result] Program status is : secure (0.369)",
       "[checkct:info] 1 visited path covering 16 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -472,7 +472,7 @@
     "binsec": {
      "status": "secure",
      "capture": [
-      "[checkct:result] Program status is : secure (0.369)",
+      "[checkct:result] Program status is : secure (0.160)",
       "[checkct:info] 1 visited path covering 21 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 12 / 12 memory access checks pass",
@@ -514,7 +514,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.375)",
+      "[checkct:result] Program status is : secure (0.209)",
       "[checkct:info] 1 visited path covering 19 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -557,7 +557,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.357)",
+      "[checkct:result] Program status is : secure (0.365)",
       "[checkct:info] 1 visited path covering 16 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -576,7 +576,7 @@
     "binsec": {
      "status": "secure",
      "capture": [
-      "[checkct:result] Program status is : secure (0.339)",
+      "[checkct:result] Program status is : secure (0.152)",
       "[checkct:info] 1 visited path covering 19 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 12 / 12 memory access checks pass",
@@ -619,7 +619,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.374)",
+      "[checkct:result] Program status is : secure (0.218)",
       "[checkct:info] 1 visited path covering 25 instructions",
       "[checkct:info] 4 / 4 control flow checks pass",
       "[checkct:info] 10 / 10 memory access checks pass",
@@ -663,7 +663,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.384)",
+      "[checkct:result] Program status is : secure (0.215)",
       "[checkct:info] 1 visited path covering 17 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 9 / 9 memory access checks pass",
@@ -682,7 +682,7 @@
     "binsec": {
      "status": "secure",
      "capture": [
-      "[checkct:result] Program status is : secure (0.420)",
+      "[checkct:result] Program status is : secure (0.155)",
       "[checkct:info] 1 visited path covering 23 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 15 / 15 memory access checks pass",
@@ -725,7 +725,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.505)",
+      "[checkct:result] Program status is : secure (0.212)",
       "[checkct:info] 1 visited path covering 22 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 9 / 9 memory access checks pass",
@@ -769,7 +769,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.439)",
+      "[checkct:result] Program status is : secure (0.214)",
       "[checkct:info] 1 visited path covering 17 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 9 / 9 memory access checks pass",
@@ -788,7 +788,7 @@
     "binsec": {
      "status": "secure",
      "capture": [
-      "[checkct:result] Program status is : secure (0.384)",
+      "[checkct:result] Program status is : secure (0.162)",
       "[checkct:info] 1 visited path covering 23 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 15 / 15 memory access checks pass",
@@ -831,7 +831,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.323)",
+      "[checkct:result] Program status is : secure (0.228)",
       "[checkct:info] 1 visited path covering 21 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 9 / 9 memory access checks pass",
@@ -875,7 +875,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.325)",
+      "[checkct:result] Program status is : secure (0.221)",
       "[checkct:info] 1 visited path covering 17 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 9 / 9 memory access checks pass",
@@ -894,7 +894,7 @@
     "binsec": {
      "status": "secure",
      "capture": [
-      "[checkct:result] Program status is : secure (0.379)",
+      "[checkct:result] Program status is : secure (0.167)",
       "[checkct:info] 1 visited path covering 27 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 15 / 15 memory access checks pass",
@@ -937,7 +937,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.328)",
+      "[checkct:result] Program status is : secure (0.211)",
       "[checkct:info] 1 visited path covering 21 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 9 / 9 memory access checks pass",
@@ -981,7 +981,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.308)",
+      "[checkct:result] Program status is : secure (0.218)",
       "[checkct:info] 1 visited path covering 17 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 9 / 9 memory access checks pass",
@@ -1000,7 +1000,7 @@
     "binsec": {
      "status": "secure",
      "capture": [
-      "[checkct:result] Program status is : secure (0.337)",
+      "[checkct:result] Program status is : secure (0.167)",
       "[checkct:info] 1 visited path covering 27 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 15 / 15 memory access checks pass",
@@ -1044,7 +1044,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.350)",
+      "[checkct:result] Program status is : secure (0.219)",
       "[checkct:info] 1 visited path covering 23 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 11 / 11 memory access checks pass",
@@ -1089,7 +1089,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.355)",
+      "[checkct:result] Program status is : secure (0.241)",
       "[checkct:info] 1 visited path covering 23 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 11 / 11 memory access checks pass",
@@ -1110,8 +1110,8 @@
     "binsec": {
      "status": "insecure",
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fb0060 has control flow leak (0.492s)",
-      "[checkct:result] Program status is : insecure (0.504)",
+      "[checkct:result] Instruction 0x7ffff7fae1ac has control flow leak (0.165s)",
+      "[checkct:result] Program status is : insecure (0.170)",
       "[checkct:info] 2 visited paths covering 42 instructions",
       "[checkct:info] 5 / 6 control flow checks pass",
       "[checkct:info] 30 / 30 memory access checks pass",
@@ -1155,7 +1155,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.375)",
+      "[checkct:result] Program status is : secure (0.246)",
       "[checkct:info] 1 visited path covering 60 instructions",
       "[checkct:info] 40 / 40 control flow checks pass",
       "[checkct:info] 118 / 118 memory access checks pass",
@@ -1211,8 +1211,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fafdc6 has control flow leak (0.390s)",
-      "[checkct:result] Program status is : insecure (0.402)",
+      "[checkct:result] Instruction 0x7ffff7fadc86 has control flow leak (0.208s)",
+      "[checkct:result] Program status is : insecure (0.217)",
       "[checkct:info] 2 visited paths covering 29 instructions",
       "[checkct:info] 38 / 39 control flow checks pass",
       "[checkct:info] 76 / 76 memory access checks pass",
@@ -1225,7 +1225,7 @@
        "file": "/repo/src/utils/utils.c",
        "line": 221,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fafdc6 has control flow leak"
+       "message": "Instruction 0x7ffff7fadc86 has control flow leak"
       }
      ]
     }
@@ -1266,7 +1266,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.417)",
+      "[checkct:result] Program status is : secure (0.262)",
       "[checkct:info] 1 visited path covering 64 instructions",
       "[checkct:info] 40 / 40 control flow checks pass",
       "[checkct:info] 182 / 182 memory access checks pass",
@@ -1322,8 +1322,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fafdf6 has control flow leak (0.311s)",
-      "[checkct:result] Program status is : insecure (0.324)",
+      "[checkct:result] Instruction 0x7ffff7fadcb6 has control flow leak (0.389s)",
+      "[checkct:result] Program status is : insecure (0.411)",
       "[checkct:info] 2 visited paths covering 31 instructions",
       "[checkct:info] 38 / 39 control flow checks pass",
       "[checkct:info] 140 / 140 memory access checks pass",
@@ -1336,7 +1336,7 @@
        "file": "/repo/src/utils/utils.c",
        "line": 231,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fafdf6 has control flow leak"
+       "message": "Instruction 0x7ffff7fadcb6 has control flow leak"
       }
      ]
     }
@@ -1375,7 +1375,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.430)",
+      "[checkct:result] Program status is : secure (0.235)",
       "[checkct:info] 1 visited path covering 65 instructions",
       "[checkct:info] 1028 / 1028 control flow checks pass",
       "[checkct:info] 1299 / 1299 memory access checks pass",
@@ -1429,8 +1429,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fafe37 has memory access leak (0.323s)",
-      "[checkct:result] Program status is : insecure (0.334)",
+      "[checkct:result] Instruction 0x7ffff7fadcf7 has memory access leak (0.544s)",
+      "[checkct:result] Program status is : insecure (0.565)",
       "[checkct:info] 1 visited path covering 18 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 9 / 10 memory access checks pass",
@@ -1443,7 +1443,7 @@
        "file": "/repo/src/utils/utils.c",
        "line": 244,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fafe37 has memory access leak"
+       "message": "Instruction 0x7ffff7fadcf7 has memory access leak"
       }
      ]
     }
@@ -1482,7 +1482,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.326)",
+      "[checkct:result] Program status is : secure (0.190)",
       "[checkct:info] 1 visited path covering 32 instructions",
       "[checkct:info] 21 / 21 control flow checks pass",
       "[checkct:info] 40 / 40 memory access checks pass",
@@ -1525,7 +1525,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.390)",
+      "[checkct:result] Program status is : secure (0.650)",
       "[checkct:info] 1 visited path covering 98 instructions",
       "[checkct:info] 7 / 7 control flow checks pass",
       "[checkct:info] 17 / 17 memory access checks pass",

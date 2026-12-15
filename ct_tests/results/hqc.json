@@ -41,7 +41,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.340)",
+      "[checkct:result] Program status is : secure (0.229)",
       "[checkct:info] 1 visited path covering 81 instructions",
       "[checkct:info] 43 / 43 control flow checks pass",
       "[checkct:info] 75 / 75 memory access checks pass",
@@ -106,12 +106,12 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9f3a7 has control flow leak (0.285s)",
-      "[checkct:result] Instruction 0x7ffff7f9f3ac has control flow leak (0.297s)",
-      "[checkct:result] Instruction 0x7ffff7f9f3bd has memory access leak (0.298s)",
-      "[checkct:result] Instruction 0x7ffff7f9f3c1 has memory access leak (0.301s)",
+      "[checkct:result] Instruction 0x7ffff7f94ad7 has control flow leak (0.260s)",
+      "[checkct:result] Instruction 0x7ffff7f94adc has control flow leak (0.262s)",
+      "[checkct:result] Instruction 0x7ffff7f94aed has memory access leak (0.264s)",
+      "[checkct:result] Instruction 0x7ffff7f94af1 has memory access leak (0.265s)",
       "... 5 leaking instruction(s) reported in total",
-      "[checkct:result] Program status is : insecure (0.323)",
+      "[checkct:result] Program status is : insecure (0.272)",
       "[checkct:info] 3 visited paths covering 30 instructions",
       "[checkct:info] 7 / 9 control flow checks pass",
       "[checkct:info] 15 / 18 memory access checks pass",
@@ -124,7 +124,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 109,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9f3a7 has control flow leak"
+       "message": "Instruction 0x7ffff7f94ad7 has control flow leak"
       },
       {
        "leak_class": "memory-access",
@@ -132,7 +132,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 111,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9f3bd has memory access leak"
+       "message": "Instruction 0x7ffff7f94aed has memory access leak"
       }
      ]
     }
@@ -171,7 +171,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.371)",
+      "[checkct:result] Program status is : secure (0.255)",
       "[checkct:info] 1 visited path covering 124 instructions",
       "[checkct:info] 464 / 464 control flow checks pass",
       "[checkct:info] 769 / 769 memory access checks pass",
@@ -235,10 +235,9 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9f479 has control flow leak (0.283s)",
-      "[checkct:result] Instruction 0x7ffff7f9f486 has memory access leak (0.297s)",
-      "[checkct:result] Instruction 0x7ffff7f9f49a has memory access leak (0.301s)",
-      "[checkct:result] Program status is : insecure (0.321)",
+      "[checkct:result] Instruction 0x7ffff7f94ba9 has control flow leak (0.257s)",
+      "[checkct:result] Instruction 0x7ffff7f94bb6 has memory access leak (0.259s)",
+      "[checkct:result] Program status is : insecure (0.265)",
       "[checkct:info] 2 visited paths covering 25 instructions",
       "[checkct:info] 5 / 6 control flow checks pass",
       "[checkct:info] 11 / 13 memory access checks pass",
@@ -251,7 +250,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 136,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9f479 has control flow leak"
+       "message": "Instruction 0x7ffff7f94ba9 has control flow leak"
       },
       {
        "leak_class": "memory-access",
@@ -259,7 +258,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 138,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9f486 has memory access leak"
+       "message": "Instruction 0x7ffff7f94bb6 has memory access leak"
       }
      ]
     }
@@ -299,7 +298,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.340)",
+      "[checkct:result] Program status is : secure (0.209)",
       "[checkct:info] 1 visited path covering 89 instructions",
       "[checkct:info] 322 / 322 control flow checks pass",
       "[checkct:info] 473 / 473 memory access checks pass",
@@ -353,15 +352,15 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 58 pending paths (-sse-timeout)"
+      "Exploration incomplete: timeout has left (at least) 54 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9f852 has control flow leak (0.301s)",
-      "[checkct:result] Program status is : insecure (300.277)",
-      "[checkct:info] 166664 visited paths covering 42 instructions",
-      "[checkct:info] 833434 / 833435 control flow checks pass",
-      "[checkct:info] 833326 / 833326 memory access checks pass",
-      "[checkct:info] 333444 / 333444 division checks pass",
+      "[checkct:result] Instruction 0x7ffff7f94f82 has control flow leak (0.278s)",
+      "[checkct:result] Program status is : insecure (300.249)",
+      "[checkct:info] 224064 visited paths covering 42 instructions",
+      "[checkct:info] 1120425 / 1120426 control flow checks pass",
+      "[checkct:info] 1120326 / 1120326 memory access checks pass",
+      "[checkct:info] 448234 / 448234 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
      "findings": [
@@ -371,7 +370,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 169,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9f852 has control flow leak"
+       "message": "Instruction 0x7ffff7f94f82 has control flow leak"
       }
      ]
     }
@@ -411,7 +410,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.317)",
+      "[checkct:result] Program status is : secure (0.177)",
       "[checkct:info] 1 visited path covering 29 instructions",
       "[checkct:info] 281 / 281 control flow checks pass",
       "[checkct:info] 839 / 839 memory access checks pass",
@@ -452,7 +451,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (9.372)",
+     "[checkct:result] Program status is : unknown (5.623)",
      "[checkct:info] 0 visited path covering 335 instructions",
      "[checkct:info] 121870 / 121870 control flow checks pass",
      "[checkct:info] 182245 / 182245 memory access checks pass",
@@ -505,19 +504,19 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 257 pending paths (-sse-timeout)",
-      "Exploration incomplete: 6045 paths have reached the maximal depth and have been cut (-sse-depth)"
+      "Exploration incomplete: timeout has left (at least) 258 pending paths (-sse-timeout)",
+      "Exploration incomplete: 7609 paths have reached the maximal depth and have been cut (-sse-depth)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9fa00 has control flow leak (0.349s)",
-      "              - 6045 paths have reached the maximal depth and have been cut (-sse-depth)",
-      "[checkct:result] Program status is : insecure (300.290)",
+      "[checkct:result] Instruction 0x7ffff7f95130 has control flow leak (0.315s)",
+      "              - 7609 paths have reached the maximal depth and have been cut (-sse-depth)",
+      "[checkct:result] Program status is : insecure (300.260)",
       "[checkct:info] 0 visited path covering 107 instructions",
-      "[checkct:info] 1005623 / 1005624 control flow checks pass",
-      "[checkct:info] 2495610 / 2495610 memory access checks pass",
-      "[checkct:info] 12716 / 12716 division checks pass",
+      "[checkct:info] 1417544 / 1417545 control flow checks pass",
+      "[checkct:info] 3518767 / 3518767 memory access checks pass",
+      "[checkct:info] 15884 / 15884 division checks pass",
       "[checkct:warning] Exploration is incomplete:",
-      "                  - 6045 paths have reached the maximal depth and have been cut (-sse-depth)"
+      "                  - 7609 paths have reached the maximal depth and have been cut (-sse-depth)"
      ],
      "findings": [
       {
@@ -526,7 +525,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 293,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9fa00 has control flow leak"
+       "message": "Instruction 0x7ffff7f95130 has control flow leak"
       }
      ]
     }
@@ -565,7 +564,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.434)",
+      "[checkct:result] Program status is : secure (0.351)",
       "[checkct:info] 1 visited path covering 66 instructions",
       "[checkct:info] 2493 / 2493 control flow checks pass",
       "[checkct:info] 6915 / 6915 memory access checks pass",
@@ -608,7 +607,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.386)",
+      "[checkct:result] Program status is : secure (0.339)",
       "[checkct:info] 1 visited path covering 42 instructions",
       "[checkct:info] 2215 / 2215 control flow checks pass",
       "[checkct:info] 4426 / 4426 memory access checks pass",
@@ -651,7 +650,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.248)",
+      "[checkct:result] Program status is : secure (0.182)",
       "[checkct:info] 1 visited path covering 61 instructions",
       "[checkct:info] 9 / 9 control flow checks pass",
       "[checkct:info] 20 / 20 memory access checks pass",
@@ -694,7 +693,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.207)",
+      "[checkct:result] Program status is : secure (0.273)",
       "[checkct:info] 1 visited path covering 20 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -713,7 +712,7 @@
     "binsec": {
      "status": "secure",
      "capture": [
-      "[checkct:result] Program status is : secure (0.150)",
+      "[checkct:result] Program status is : secure (0.138)",
       "[checkct:info] 1 visited path covering 25 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 12 / 12 memory access checks pass",
@@ -755,7 +754,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (4.042)",
+      "[checkct:result] Program status is : secure (2.306)",
       "[checkct:info] 1 visited path covering 220 instructions",
       "[checkct:info] 171599 / 171599 control flow checks pass",
       "[checkct:info] 302512 / 302512 memory access checks pass",
@@ -809,8 +808,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9fcb1 has memory access leak (0.247s)",
-      "[checkct:result] Program status is : insecure (0.311)",
+      "[checkct:result] Instruction 0x7ffff7f953e1 has memory access leak (0.150s)",
+      "[checkct:result] Program status is : insecure (0.177)",
       "[checkct:info] 1 visited path covering 72 instructions",
       "[checkct:info] 437 / 437 control flow checks pass",
       "[checkct:info] 520 / 521 memory access checks pass",
@@ -823,7 +822,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 398,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9fcb1 has memory access leak"
+       "message": "Instruction 0x7ffff7f953e1 has memory access leak"
       }
      ]
     }
@@ -974,7 +973,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (3.215)",
+      "[checkct:result] Program status is : secure (1.848)",
       "[checkct:info] 1 visited path covering 677 instructions",
       "[checkct:info] 99492 / 99492 control flow checks pass",
       "[checkct:info] 182837 / 182837 memory access checks pass",
@@ -1073,7 +1072,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.726)",
+      "[checkct:result] Program status is : secure (0.431)",
       "[checkct:info] 1 visited path covering 145 instructions",
       "[checkct:info] 20659 / 20659 control flow checks pass",
       "[checkct:info] 34718 / 34718 memory access checks pass",
@@ -1146,16 +1145,16 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 16 pending paths (-sse-timeout)",
-      "Exploration incomplete: 3 SMT solver queries remain unsolved (-fml-solver-timeout)"
+      "Exploration incomplete: timeout has left (at least) 9 pending paths (-sse-timeout)",
+      "Exploration incomplete: 14 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa08a1 has control flow leak (0.537s)",
-      "[checkct:result] Instruction 0x7ffff7f9f3bd has memory access leak (0.553s)",
-      "[checkct:result] Program status is : insecure (300.231)",
+      "[checkct:result] Instruction 0x7ffff7f95fd1 has control flow leak (0.323s)",
+      "[checkct:result] Instruction 0x7ffff7f94aed has memory access leak (0.332s)",
+      "[checkct:result] Program status is : insecure (300.141)",
       "[checkct:info] 0 visited path covering 444 instructions",
-      "[checkct:info] 2666 / 2667 control flow checks pass",
-      "[checkct:info] 3943 / 3945 memory access checks pass",
+      "[checkct:info] 3451 / 3452 control flow checks pass",
+      "[checkct:info] 5177 / 5179 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -1166,7 +1165,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 591,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa08a1 has control flow leak"
+       "message": "Instruction 0x7ffff7f95fd1 has control flow leak"
       },
       {
        "leak_class": "memory-access",
@@ -1174,7 +1173,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 111,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9f3bd has memory access leak"
+       "message": "Instruction 0x7ffff7f94aed has memory access leak"
       }
      ]
     }
@@ -1213,7 +1212,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (1.353)",
+      "[checkct:result] Program status is : secure (0.989)",
       "[checkct:info] 1 visited path covering 125 instructions",
       "[checkct:info] 59343 / 59343 control flow checks pass",
       "[checkct:info] 96649 / 96649 memory access checks pass",
@@ -1276,17 +1275,17 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 42 pending paths (-sse-timeout)",
-      "Exploration incomplete: 39 SMT solver queries remain unsolved (-fml-solver-timeout)"
+      "Exploration incomplete: timeout has left (at least) 44 pending paths (-sse-timeout)",
+      "Exploration incomplete: 42 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9f3a7 has control flow leak (0.258s)",
-      "[checkct:result] Instruction 0x7ffff7f9f3bd has memory access leak (0.261s)",
-      "[checkct:result] Instruction 0x7ffff7f9f3d0 has memory access leak (0.262s)",
-      "[checkct:result] Program status is : insecure (300.249)",
+      "[checkct:result] Instruction 0x7ffff7f94ad7 has control flow leak (0.160s)",
+      "[checkct:result] Instruction 0x7ffff7f94aed has memory access leak (0.161s)",
+      "[checkct:result] Instruction 0x7ffff7f94b00 has memory access leak (0.162s)",
+      "[checkct:result] Program status is : insecure (300.148)",
       "[checkct:info] 0 visited path covering 70 instructions",
-      "[checkct:info] 645 / 646 control flow checks pass",
-      "[checkct:info] 830 / 832 memory access checks pass",
+      "[checkct:info] 674 / 675 control flow checks pass",
+      "[checkct:info] 867 / 869 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -1297,7 +1296,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 109,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9f3a7 has control flow leak"
+       "message": "Instruction 0x7ffff7f94ad7 has control flow leak"
       },
       {
        "leak_class": "memory-access",
@@ -1305,7 +1304,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 111,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9f3bd has memory access leak"
+       "message": "Instruction 0x7ffff7f94aed has memory access leak"
       }
      ]
     }
@@ -1344,7 +1343,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (1.567)",
+      "[checkct:result] Program status is : secure (1.126)",
       "[checkct:info] 1 visited path covering 338 instructions",
       "[checkct:info] 44923 / 44923 control flow checks pass",
       "[checkct:info] 76314 / 76314 memory access checks pass",
@@ -1436,19 +1435,19 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 28 pending paths (-sse-timeout)",
-      "Exploration incomplete: 47 SMT solver queries remain unsolved (-fml-solver-timeout)"
+      "Exploration incomplete: timeout has left (at least) 25 pending paths (-sse-timeout)",
+      "Exploration incomplete: 45 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa0d84 has control flow leak (0.227s)",
-      "[checkct:result] Instruction 0x7ffff7f9f3bd has memory access leak (0.690s)",
-      "[checkct:result] Instruction 0x7ffff7f9f3d0 has memory access leak (0.714s)",
-      "[checkct:result] Instruction 0x7ffff7f9f486 has memory access leak (20.559s)",
+      "[checkct:result] Instruction 0x7ffff7f964b4 has control flow leak (0.162s)",
+      "[checkct:result] Instruction 0x7ffff7f94aed has memory access leak (0.426s)",
+      "[checkct:result] Instruction 0x7ffff7f94b00 has memory access leak (0.435s)",
+      "[checkct:result] Instruction 0x7ffff7f94bb6 has memory access leak (26.938s)",
       "... 6 leaking instruction(s) reported in total",
-      "[checkct:result] Program status is : insecure (300.198)",
-      "[checkct:info] 7 visited paths covering 524 instructions",
-      "[checkct:info] 3567 / 3598 control flow checks pass",
-      "[checkct:info] 4888 / 4893 memory access checks pass",
+      "[checkct:result] Program status is : insecure (300.130)",
+      "[checkct:info] 5 visited paths covering 524 instructions",
+      "[checkct:info] 2933 / 2964 control flow checks pass",
+      "[checkct:info] 4043 / 4048 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -1459,7 +1458,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 727,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa0d84 has control flow leak"
+       "message": "Instruction 0x7ffff7f964b4 has control flow leak"
       },
       {
        "leak_class": "memory-access",
@@ -1467,7 +1466,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 111,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9f3bd has memory access leak"
+       "message": "Instruction 0x7ffff7f94aed has memory access leak"
       },
       {
        "leak_class": "memory-access",
@@ -1475,7 +1474,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 138,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9f486 has memory access leak"
+       "message": "Instruction 0x7ffff7f94bb6 has memory access leak"
       }
      ]
     }
@@ -1514,7 +1513,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (4.157)",
+      "[checkct:result] Program status is : secure (1.830)",
       "[checkct:info] 1 visited path covering 587 instructions",
       "[checkct:info] 140784 / 140784 control flow checks pass",
       "[checkct:info] 233236 / 233236 memory access checks pass",
@@ -1614,17 +1613,17 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 42 pending paths (-sse-timeout)",
-      "Exploration incomplete: 34 SMT solver queries remain unsolved (-fml-solver-timeout)"
+      "Exploration incomplete: timeout has left (at least) 46 pending paths (-sse-timeout)",
+      "Exploration incomplete: 36 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9f3a7 has control flow leak (0.356s)",
-      "[checkct:result] Instruction 0x7ffff7f9f3bd has memory access leak (0.368s)",
-      "[checkct:result] Instruction 0x7ffff7f9f3d0 has memory access leak (0.371s)",
-      "[checkct:result] Program status is : insecure (300.345)",
+      "[checkct:result] Instruction 0x7ffff7f94ad7 has control flow leak (0.158s)",
+      "[checkct:result] Instruction 0x7ffff7f94aed has memory access leak (0.160s)",
+      "[checkct:result] Instruction 0x7ffff7f94b00 has memory access leak (0.161s)",
+      "[checkct:result] Program status is : insecure (300.111)",
       "[checkct:info] 0 visited path covering 118 instructions",
-      "[checkct:info] 674 / 675 control flow checks pass",
-      "[checkct:info] 895 / 897 memory access checks pass",
+      "[checkct:info] 660 / 661 control flow checks pass",
+      "[checkct:info] 877 / 879 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -1635,7 +1634,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 109,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9f3a7 has control flow leak"
+       "message": "Instruction 0x7ffff7f94ad7 has control flow leak"
       },
       {
        "leak_class": "memory-access",
@@ -1643,7 +1642,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 111,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9f3bd has memory access leak"
+       "message": "Instruction 0x7ffff7f94aed has memory access leak"
       }
      ]
     }
@@ -1682,7 +1681,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.367)",
+      "[checkct:result] Program status is : secure (0.220)",
       "[checkct:info] 1 visited path covering 124 instructions",
       "[checkct:info] 1660 / 1660 control flow checks pass",
       "[checkct:info] 3239 / 3239 memory access checks pass",
@@ -1745,16 +1744,16 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 269 pending paths (-sse-timeout)"
+      "Exploration incomplete: timeout has left (at least) 267 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa16a3 has control flow leak (0.326s)",
-      "[checkct:result] Instruction 0x7ffff7fa16c4 has control flow leak (0.335s)",
-      "[checkct:result] Program status is : insecure (300.275)",
-      "[checkct:info] 88610 visited paths covering 68 instructions",
-      "[checkct:info] 624890 / 624892 control flow checks pass",
-      "[checkct:info] 940082 / 940082 memory access checks pass",
-      "[checkct:info] 87652 / 87652 division checks pass",
+      "[checkct:result] Instruction 0x7ffff7f96dd3 has control flow leak (0.217s)",
+      "[checkct:result] Instruction 0x7ffff7f96df4 has control flow leak (0.224s)",
+      "[checkct:result] Program status is : insecure (300.186)",
+      "[checkct:info] 150318 visited paths covering 68 instructions",
+      "[checkct:info] 1059781 / 1059783 control flow checks pass",
+      "[checkct:info] 1594377 / 1594377 memory access checks pass",
+      "[checkct:info] 148376 / 148376 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
      "findings": [
@@ -1764,7 +1763,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 923,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa16a3 has control flow leak"
+       "message": "Instruction 0x7ffff7f96dd3 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1772,7 +1771,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 932,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa16c4 has control flow leak"
+       "message": "Instruction 0x7ffff7f96df4 has control flow leak"
       }
      ]
     }
@@ -1811,7 +1810,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (38.202)",
+      "[checkct:result] Program status is : secure (22.688)",
       "[checkct:info] 1 visited path covering 230 instructions",
       "[checkct:info] 88365 / 88365 control flow checks pass",
       "[checkct:info] 244733 / 244733 memory access checks pass",
@@ -1864,14 +1863,14 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: 3 SMT solver queries remain unsolved (-fml-solver-timeout)"
+      "Exploration incomplete: 6 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa18c2 has control flow leak (5.567s)",
-      "[checkct:result] Program status is : insecure (25.341)",
+      "[checkct:result] Instruction 0x7ffff7f96ff2 has control flow leak (4.270s)",
+      "[checkct:result] Program status is : insecure (50.320)",
       "[checkct:info] 0 visited path covering 172 instructions",
-      "[checkct:info] 1027 / 1028 control flow checks pass",
-      "[checkct:info] 3788 / 3788 memory access checks pass",
+      "[checkct:info] 1033 / 1034 control flow checks pass",
+      "[checkct:info] 3794 / 3794 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -1882,7 +1881,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 1033,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa18c2 has control flow leak"
+       "message": "Instruction 0x7ffff7f96ff2 has control flow leak"
       }
      ]
     }
@@ -1921,7 +1920,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.904)",
+      "[checkct:result] Program status is : secure (0.634)",
       "[checkct:info] 1 visited path covering 289 instructions",
       "[checkct:info] 22348 / 22348 control flow checks pass",
       "[checkct:info] 38013 / 38013 memory access checks pass",
@@ -2014,17 +2013,17 @@
      "gate": "PASS",
      "notes": [
       "Exploration incomplete: timeout has left (at least) 16 pending paths (-sse-timeout)",
-      "Exploration incomplete: 3 SMT solver queries remain unsolved (-fml-solver-timeout)"
+      "Exploration incomplete: 16 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa08a1 has control flow leak (0.574s)",
-      "[checkct:result] Instruction 0x7ffff7f9f3bd has memory access leak (0.592s)",
-      "[checkct:result] Instruction 0x7ffff7f9f3d0 has memory access leak (0.593s)",
-      "[checkct:result] Program status is : insecure (300.220)",
-      "[checkct:info] 0 visited path covering 461 instructions",
-      "[checkct:info] 2693 / 2694 control flow checks pass",
-      "[checkct:info] 3985 / 3987 memory access checks pass",
-      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:result] Instruction 0x7ffff7f95fd1 has control flow leak (0.338s)",
+      "[checkct:result] Instruction 0x7ffff7f94aed has memory access leak (0.347s)",
+      "[checkct:result] Instruction 0x7ffff7f94b00 has memory access leak (0.355s)",
+      "[checkct:result] Program status is : insecure (300.578)",
+      "[checkct:info] 0 visited path covering 517 instructions",
+      "[checkct:info] 2684 / 2694 control flow checks pass",
+      "[checkct:info] 3996 / 3998 memory access checks pass",
+      "[checkct:info] 18 / 18 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
      "findings": [
@@ -2034,7 +2033,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 591,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa08a1 has control flow leak"
+       "message": "Instruction 0x7ffff7f95fd1 has control flow leak"
       },
       {
        "leak_class": "memory-access",
@@ -2042,7 +2041,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 111,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9f3bd has memory access leak"
+       "message": "Instruction 0x7ffff7f94aed has memory access leak"
       }
      ]
     }
@@ -2079,7 +2078,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (67.063)",
+     "[checkct:result] Program status is : unknown (50.525)",
      "[checkct:info] 0 visited path covering 410 instructions",
      "[checkct:info] 128634 / 128634 control flow checks pass",
      "[checkct:info] 310341 / 310341 memory access checks pass",
@@ -2112,7 +2111,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "valgrind (timecop): 15 error(s) reported on secret (poisoned) data",
+      "valgrind (timecop): 13 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
       "    at hqc_reed_muller_decode_not_constant_time (hqc.c:1033)",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
@@ -2187,14 +2186,14 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: 5 SMT solver queries remain unsolved (-fml-solver-timeout)"
+      "Exploration incomplete: 9 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa18c2 has control flow leak (7.549s)",
-      "[checkct:result] Program status is : insecure (35.316)",
+      "[checkct:result] Instruction 0x7ffff7f96ff2 has control flow leak (3.806s)",
+      "[checkct:result] Program status is : insecure (76.380)",
       "[checkct:info] 0 visited path covering 185 instructions",
-      "[checkct:info] 1030 / 1032 control flow checks pass",
-      "[checkct:info] 3796 / 3796 memory access checks pass",
+      "[checkct:info] 1040 / 1041 control flow checks pass",
+      "[checkct:info] 3806 / 3806 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -2205,7 +2204,7 @@
        "file": "/repo/src/hqc/hqc.c",
        "line": 1033,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa18c2 has control flow leak"
+       "message": "Instruction 0x7ffff7f96ff2 has control flow leak"
       }
      ]
     }
@@ -2365,7 +2364,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (4.594)",
+     "[checkct:result] Program status is : unknown (13.139)",
      "[checkct:info] 0 visited path covering 727 instructions",
      "[checkct:info] 75042 / 75042 control flow checks pass",
      "[checkct:info] 208669 / 208669 memory access checks pass",
@@ -2761,7 +2760,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (5.536)",
+     "[checkct:result] Program status is : unknown (4.362)",
      "[checkct:info] 0 visited path covering 514 instructions",
      "[checkct:info] 61671 / 61671 control flow checks pass",
      "[checkct:info] 197999 / 197999 memory access checks pass",
@@ -2877,7 +2876,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (5.630)",
+     "[checkct:result] Program status is : unknown (3.742)",
      "[checkct:info] 0 visited path covering 514 instructions",
      "[checkct:info] 61671 / 61671 control flow checks pass",
      "[checkct:info] 197999 / 197999 memory access checks pass",

@@ -1,0 +1,491 @@
+{
+ "targets": {
+  "bike_polynomial_multiply": {
+   "initialization": [
+    "uint64_t pc[WORDS] = {0}",
+    "uint64_t pa[WORDS] = {0}",
+    "uint64_t pb[WORDS] = {0}"
+   ],
+   "function_call": "ctw_bike_polynomial_multiply(pc, pa, pb);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "pa",
+    "pb"
+   ],
+   "includes": [
+    "src/bike/bike.h",
+    "ctw_bike.h"
+   ],
+   "random_data": [
+    "pa",
+    "pb"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "WORDS": "193",
+    "BLOCK_BYTES": "1541",
+    "D": "71",
+    "T": "134",
+    "PK_BYTES": "1541",
+    "SK_BYTES": "5223",
+    "CT_BYTES": "1573"
+   }
+  },
+  "bike_polynomial_invert": {
+   "initialization": [
+    "uint64_t pc[WORDS] = {0}",
+    "uint64_t pa[WORDS] = {0}"
+   ],
+   "function_call": "ctw_bike_polynomial_invert(pc, pa);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "pa"
+   ],
+   "includes": [
+    "src/bike/bike.h",
+    "ctw_bike.h"
+   ],
+   "random_data": [
+    "pa"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "WORDS": "193",
+    "BLOCK_BYTES": "1541",
+    "D": "71",
+    "T": "134",
+    "PK_BYTES": "1541",
+    "SK_BYTES": "5223",
+    "CT_BYTES": "1573"
+   }
+  },
+  "bike_sample_indices_not_constant_time": {
+   "initialization": [
+    "uint32_t sidx[D] = {0}",
+    "uint8_t sseed[32] = {0}"
+   ],
+   "function_call": "ctw_bike_sample_indices_not_constant_time(sidx, sseed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sseed"
+   ],
+   "includes": [
+    "src/bike/bike.h",
+    "ctw_bike.h"
+   ],
+   "random_data": [
+    "sseed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "WORDS": "193",
+    "BLOCK_BYTES": "1541",
+    "D": "71",
+    "T": "134",
+    "PK_BYTES": "1541",
+    "SK_BYTES": "5223",
+    "CT_BYTES": "1573"
+   }
+  },
+  "bike_hash_h": {
+   "initialization": [
+    "uint64_t pa[WORDS] = {0}",
+    "uint64_t pb[WORDS] = {0}",
+    "uint8_t kmsg[32] = {0}"
+   ],
+   "function_call": "ctw_bike_hash_h(pa, pb, kmsg);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "kmsg"
+   ],
+   "includes": [
+    "src/bike/bike.h",
+    "ctw_bike.h"
+   ],
+   "random_data": [
+    "kmsg"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "WORDS": "193",
+    "BLOCK_BYTES": "1541",
+    "D": "71",
+    "T": "134",
+    "PK_BYTES": "1541",
+    "SK_BYTES": "5223",
+    "CT_BYTES": "1573"
+   }
+  },
+  "bike_hash_h_not_constant_time": {
+   "initialization": [
+    "uint64_t pa[WORDS] = {0}",
+    "uint64_t pb[WORDS] = {0}",
+    "uint8_t kmsg[32] = {0}"
+   ],
+   "function_call": "ctw_bike_hash_h_not_constant_time(pa, pb, kmsg);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "kmsg"
+   ],
+   "includes": [
+    "src/bike/bike.h",
+    "ctw_bike.h"
+   ],
+   "random_data": [
+    "kmsg"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "WORDS": "193",
+    "BLOCK_BYTES": "1541",
+    "D": "71",
+    "T": "134",
+    "PK_BYTES": "1541",
+    "SK_BYTES": "5223",
+    "CT_BYTES": "1573"
+   }
+  },
+  "bike_hash_l": {
+   "initialization": [
+    "uint8_t hout[32] = {0}",
+    "uint64_t pa[WORDS] = {0}",
+    "uint64_t pb[WORDS] = {0}"
+   ],
+   "function_call": "ctw_bike_hash_l(hout, pa, pb);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "pa",
+    "pb"
+   ],
+   "includes": [
+    "src/bike/bike.h",
+    "ctw_bike.h"
+   ],
+   "random_data": [
+    "pa",
+    "pb"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "WORDS": "193",
+    "BLOCK_BYTES": "1541",
+    "D": "71",
+    "T": "134",
+    "PK_BYTES": "1541",
+    "SK_BYTES": "5223",
+    "CT_BYTES": "1573"
+   }
+  },
+  "bike_decoder_counters_at_least": {
+   "initialization": [
+    "uint64_t pc[WORDS] = {0}",
+    "uint64_t pa[WORDS] = {0}",
+    "uint32_t sidx[D] = {0}",
+    "uint32_t sthreshold"
+   ],
+   "function_call": "ctw_bike_decoder_counters_at_least(pc, pa, sidx, sthreshold);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "pa",
+    "sidx",
+    "sthreshold"
+   ],
+   "includes": [
+    "src/bike/bike.h",
+    "ctw_bike.h"
+   ],
+   "random_data": [
+    "pa",
+    "sidx",
+    "sthreshold"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "WORDS": "193",
+    "BLOCK_BYTES": "1541",
+    "D": "71",
+    "T": "134",
+    "PK_BYTES": "1541",
+    "SK_BYTES": "5223",
+    "CT_BYTES": "1573"
+   }
+  },
+  "bike_decode": {
+   "initialization": [
+    "uint64_t pa[WORDS] = {0}",
+    "uint64_t pb[WORDS] = {0}",
+    "uint8_t kseed[32] = {0}",
+    "uint8_t ksigma[32] = {0}",
+    "uint8_t kmsg[32] = {0}"
+   ],
+   "function_call": "ctw_bike_decode(pa, pb, kseed, ksigma, kmsg);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "kseed",
+    "ksigma",
+    "kmsg"
+   ],
+   "includes": [
+    "src/bike/bike.h",
+    "ctw_bike.h"
+   ],
+   "random_data": [
+    "kseed",
+    "ksigma",
+    "kmsg"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "WORDS": "193",
+    "BLOCK_BYTES": "1541",
+    "D": "71",
+    "T": "134",
+    "PK_BYTES": "1541",
+    "SK_BYTES": "5223",
+    "CT_BYTES": "1573"
+   }
+  },
+  "bike_decode_not_constant_time": {
+   "initialization": [
+    "uint64_t pa[WORDS] = {0}",
+    "uint64_t pb[WORDS] = {0}",
+    "uint8_t kseed[32] = {0}",
+    "uint8_t ksigma[32] = {0}",
+    "uint8_t kmsg[32] = {0}"
+   ],
+   "function_call": "ctw_bike_decode_not_constant_time(pa, pb, kseed, ksigma, kmsg);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "kseed",
+    "ksigma",
+    "kmsg"
+   ],
+   "includes": [
+    "src/bike/bike.h",
+    "ctw_bike.h"
+   ],
+   "random_data": [
+    "kseed",
+    "ksigma",
+    "kmsg"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "WORDS": "193",
+    "BLOCK_BYTES": "1541",
+    "D": "71",
+    "T": "134",
+    "PK_BYTES": "1541",
+    "SK_BYTES": "5223",
+    "CT_BYTES": "1573"
+   }
+  },
+  "bike_keygen": {
+   "initialization": [
+    "uint8_t kpk[PK_BYTES] = {0}",
+    "uint8_t ksk[SK_BYTES] = {0}",
+    "uint8_t kseed[32] = {0}",
+    "uint8_t ksigma[32] = {0}"
+   ],
+   "function_call": "bike_keygen(kpk, ksk, kseed, ksigma);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "kseed",
+    "ksigma"
+   ],
+   "includes": [
+    "src/bike/bike.h",
+    "ctw_bike.h"
+   ],
+   "random_data": [
+    "kseed",
+    "ksigma"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "WORDS": "193",
+    "BLOCK_BYTES": "1541",
+    "D": "71",
+    "T": "134",
+    "PK_BYTES": "1541",
+    "SK_BYTES": "5223",
+    "CT_BYTES": "1573"
+   }
+  },
+  "bike_keygen_not_constant_time": {
+   "initialization": [
+    "uint8_t kpk[PK_BYTES] = {0}",
+    "uint8_t ksk[SK_BYTES] = {0}",
+    "uint8_t kseed[32] = {0}",
+    "uint8_t ksigma[32] = {0}"
+   ],
+   "function_call": "bike_keygen_not_constant_time(kpk, ksk, kseed, ksigma);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "kseed",
+    "ksigma"
+   ],
+   "includes": [
+    "src/bike/bike.h",
+    "ctw_bike.h"
+   ],
+   "random_data": [
+    "kseed",
+    "ksigma"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "WORDS": "193",
+    "BLOCK_BYTES": "1541",
+    "D": "71",
+    "T": "134",
+    "PK_BYTES": "1541",
+    "SK_BYTES": "5223",
+    "CT_BYTES": "1573"
+   }
+  },
+  "bike_encapsulate": {
+   "initialization": [
+    "uint8_t kct[CT_BYTES] = {0}",
+    "uint8_t kss[32] = {0}",
+    "uint8_t kmsg[32] = {0}"
+   ],
+   "function_call": "ctw_bike_encapsulate(kct, kss, kmsg);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "kmsg"
+   ],
+   "includes": [
+    "src/bike/bike.h",
+    "ctw_bike.h"
+   ],
+   "random_data": [
+    "kmsg"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "WORDS": "193",
+    "BLOCK_BYTES": "1541",
+    "D": "71",
+    "T": "134",
+    "PK_BYTES": "1541",
+    "SK_BYTES": "5223",
+    "CT_BYTES": "1573"
+   }
+  },
+  "bike_encapsulate_not_constant_time": {
+   "initialization": [
+    "uint8_t kct[CT_BYTES] = {0}",
+    "uint8_t kss[32] = {0}",
+    "uint8_t kmsg[32] = {0}"
+   ],
+   "function_call": "ctw_bike_encapsulate_not_constant_time(kct, kss, kmsg);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "kmsg"
+   ],
+   "includes": [
+    "src/bike/bike.h",
+    "ctw_bike.h"
+   ],
+   "random_data": [
+    "kmsg"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "WORDS": "193",
+    "BLOCK_BYTES": "1541",
+    "D": "71",
+    "T": "134",
+    "PK_BYTES": "1541",
+    "SK_BYTES": "5223",
+    "CT_BYTES": "1573"
+   }
+  },
+  "bike_decapsulate": {
+   "initialization": [
+    "uint8_t kss2[64] = {0}",
+    "uint8_t kseed[32] = {0}",
+    "uint8_t ksigma[32] = {0}",
+    "uint8_t kmsg[32] = {0}"
+   ],
+   "function_call": "ctw_bike_decapsulate(kss2, kseed, ksigma, kmsg);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "kseed",
+    "ksigma",
+    "kmsg"
+   ],
+   "includes": [
+    "src/bike/bike.h",
+    "ctw_bike.h"
+   ],
+   "random_data": [
+    "kseed",
+    "ksigma",
+    "kmsg"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "WORDS": "193",
+    "BLOCK_BYTES": "1541",
+    "D": "71",
+    "T": "134",
+    "PK_BYTES": "1541",
+    "SK_BYTES": "5223",
+    "CT_BYTES": "1573"
+   }
+  },
+  "bike_decapsulate_not_constant_time": {
+   "initialization": [
+    "uint8_t kss2[64] = {0}",
+    "uint8_t kseed[32] = {0}",
+    "uint8_t ksigma[32] = {0}",
+    "uint8_t kmsg[32] = {0}"
+   ],
+   "function_call": "ctw_bike_decapsulate_not_constant_time(kss2, kseed, ksigma, kmsg);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "kseed",
+    "ksigma",
+    "kmsg"
+   ],
+   "includes": [
+    "src/bike/bike.h",
+    "ctw_bike.h"
+   ],
+   "random_data": [
+    "kseed",
+    "ksigma",
+    "kmsg"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "WORDS": "193",
+    "BLOCK_BYTES": "1541",
+    "D": "71",
+    "T": "134",
+    "PK_BYTES": "1541",
+    "SK_BYTES": "5223",
+    "CT_BYTES": "1573"
+   }
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

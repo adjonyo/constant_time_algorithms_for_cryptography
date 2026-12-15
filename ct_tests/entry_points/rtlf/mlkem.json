@@ -1,0 +1,143 @@
+{
+ "module": "mlkem",
+ "what": "Runs of RTLF (SILENT.R, through the toolchain: ct-tests --tools rtlf) on the saved measurements. The entry point of RTLF is the one of the measurements, shared with dudect: the harness generated from it produced the files. The analysis itself takes no entry point, only a file. Each file is analysed twice, with the two values of Delta.",
+ "entry_point": "ct_tests/entry_points/dudect/mlkem.json",
+ "harnesses": "ct_tests/entry_points/dudect/harness/mlkem/",
+ "alpha": 0.05,
+ "bootstrap_samples": 10000,
+ "seed_file": "ct_tests/rtlf_seed.R",
+ "delta_default": 0.01,
+ "delta_noise_floor_rule": {
+  "rule": "Delta = the percentile 95 of the largest quantile difference (percentiles 5 to 95 of the two classes) of the A/A control files, rounded up to a whole tick; the same value for every target",
+  "A_ticks": 6,
+  "B_per_tick_of_median": 0.0
+ },
+ "targets": {
+  "mlkem_byte_encode": {
+   "measurements_file": "ct_tests/measurements/mlkem/mlkem_byte_encode_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1656,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mlkem_byte_decode": {
+   "measurements_file": "ct_tests/measurements/mlkem/mlkem_byte_decode_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1910,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mlkem_sample_noise": {
+   "measurements_file": "ct_tests/measurements/mlkem/mlkem_sample_noise_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 13112,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mlkem_pke_keygen": {
+   "measurements_file": "ct_tests/measurements/mlkem/mlkem_pke_keygen_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 586583,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mlkem_pke_encrypt": {
+   "measurements_file": "ct_tests/measurements/mlkem/mlkem_pke_encrypt_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 651288,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mlkem_pke_decrypt": {
+   "measurements_file": "ct_tests/measurements/mlkem/mlkem_pke_decrypt_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 104302,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mlkem_keygen_internal": {
+   "measurements_file": "ct_tests/measurements/mlkem/mlkem_keygen_internal_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 688781,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mlkem_keygen_internal_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/mlkem/mlkem_keygen_internal_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 685053,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mlkem_encaps_internal": {
+   "measurements_file": "ct_tests/measurements/mlkem/mlkem_encaps_internal_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 763440,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mlkem_encaps_internal_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/mlkem/mlkem_encaps_internal_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 756121,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mlkem_decaps_internal": {
+   "measurements_file": "ct_tests/measurements/mlkem/mlkem_decaps_internal_measurements.csv.gz",
+   "measurements": 86724,
+   "median_ticks": 975393,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mlkem_decaps_internal_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/mlkem/mlkem_decaps_internal_not_constant_time_measurements.csv.gz",
+   "measurements": 97614,
+   "median_ticks": 866035,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mlkem_decaps_internal__invalid_ciphertext": {
+   "measurements_file": "ct_tests/measurements/mlkem/mlkem_decaps_internal__invalid_ciphertext_measurements.csv.gz",
+   "measurements": 86724,
+   "median_ticks": 975010,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mlkem_decaps_internal_not_constant_time__invalid_ciphertext": {
+   "measurements_file": "ct_tests/measurements/mlkem/mlkem_decaps_internal_not_constant_time__invalid_ciphertext_measurements.csv.gz",
+   "measurements": 87615,
+   "median_ticks": 965802,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  }
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "targets": {
+  "polynomial_ring_montgomery_reduce_not_constant_time": {
+   "initialization": [
+    "int32_t x"
+   ],
+   "function_call": "polynomial_ring_montgomery_reduce_not_constant_time(x);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/polynomial_ring/polynomial_ring.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "polynomial_ring_to_positive_not_constant_time": {
+   "initialization": [
+    "int16_t y"
+   ],
+   "function_call": "polynomial_ring_to_positive_not_constant_time(y);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "y"
+   ],
+   "includes": [
+    "src/polynomial_ring/polynomial_ring.h"
+   ],
+   "random_data": [
+    "y"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "polynomial_ring_coefficient_mul_not_constant_time": {
+   "initialization": [
+    "int16_t y",
+    "int16_t z"
+   ],
+   "function_call": "polynomial_ring_coefficient_mul_not_constant_time(y, z);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "y",
+    "z"
+   ],
+   "includes": [
+    "src/polynomial_ring/polynomial_ring.h"
+   ],
+   "random_data": [
+    "y",
+    "z"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "polynomial_ring_cyclic_mul_not_constant_time": {
+   "initialization": [
+    "uint64_t p",
+    "uint64_t q"
+   ],
+   "function_call": "ctw_polynomial_ring_cyclic_mul_not_constant_time(p, q);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "p",
+    "q"
+   ],
+   "includes": [
+    "ctw_polynomial_ring.h"
+   ],
+   "random_data": [
+    "p",
+    "q"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "polynomial_ring_cyclic_mul_sparse_not_constant_time": {
+   "initialization": [
+    "uint64_t p",
+    "uint8_t positions[5] = {0}"
+   ],
+   "function_call": "ctw_polynomial_ring_cyclic_mul_sparse_not_constant_time(p, positions);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "p",
+    "positions"
+   ],
+   "includes": [
+    "ctw_polynomial_ring.h"
+   ],
+   "random_data": [
+    "p",
+    "positions"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O0",
+ "compiler": "gcc"
+}

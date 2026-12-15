@@ -1,0 +1,224 @@
+{
+ "module": "polynomial_ring",
+ "what": "Runs of RTLF (SILENT.R, through the toolchain: ct-tests --tools rtlf) on the saved measurements. The entry point of RTLF is the one of the measurements, shared with dudect: the harness generated from it produced the files. The analysis itself takes no entry point, only a file. Each file is analysed twice, with the two values of Delta.",
+ "entry_point": "ct_tests/entry_points/dudect/polynomial_ring.json",
+ "harnesses": "ct_tests/entry_points/dudect/harness/polynomial_ring/",
+ "alpha": 0.05,
+ "bootstrap_samples": 10000,
+ "seed_file": "ct_tests/rtlf_seed.R",
+ "delta_default": 0.01,
+ "delta_noise_floor_rule": {
+  "rule": "Delta = the percentile 95 of the largest quantile difference (percentiles 5 to 95 of the two classes) of the A/A control files, rounded up to a whole tick; the same value for every target",
+  "A_ticks": 6,
+  "B_per_tick_of_median": 0.0
+ },
+ "targets": {
+  "polynomial_ring_montgomery_reduce": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_montgomery_reduce_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 67,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_montgomery_reduce_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_montgomery_reduce_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 73,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_barrett_reduce": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_barrett_reduce_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 68,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_barrett_reduce_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_barrett_reduce_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 71,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_to_positive": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_to_positive_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 65,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_to_positive_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_to_positive_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 65,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_coefficient_mul": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_coefficient_mul_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 73,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_coefficient_mul_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_coefficient_mul_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 77,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_add": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_add_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 3268,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_sub": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_sub_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 3265,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_reduce": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_reduce_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1606,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_to_canonical": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_to_canonical_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 3145,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_ntt": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_ntt_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 10910,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_inverse_ntt": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_inverse_ntt_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 20163,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_mul_ntt_domain": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_mul_ntt_domain_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 9897,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_mul": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_mul_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 53390,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_are_equal": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_are_equal_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 183,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_are_equal_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_are_equal_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 420,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_mul_schoolbook": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_mul_schoolbook_measurements.csv.gz",
+   "measurements": 36729,
+   "median_ticks": 2303602,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_mul_schoolbook_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_mul_schoolbook_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 5113,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_cyclic_mul": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_cyclic_mul_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 298,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_cyclic_mul_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_cyclic_mul_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 298,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "polynomial_ring_cyclic_mul_sparse_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/polynomial_ring/polynomial_ring_cyclic_mul_sparse_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 95,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  }
+ }
+}

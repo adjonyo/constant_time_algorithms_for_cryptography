@@ -1,0 +1,28 @@
+{
+ "targets": {
+  "classic_mceliece_gf_multiply_not_constant_time": {
+   "initialization": [
+    "uint16_t a",
+    "uint16_t b"
+   ],
+   "function_call": "classic_mceliece_gf_multiply_not_constant_time(a, b);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/classic_mceliece/classic_mceliece.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O0",
+ "compiler": "gcc"
+}

@@ -1,18 +1,18 @@
-{\footnotesize
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.52\textwidth}rll}
+{\scriptsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.50\textwidth}rlll}
 \toprule
-Variable-time target, leak found by Timecop or Binsec & Meas. & dudect ($|t|$) & RTLF \\
+Variable-time target, leak found by Timecop or Binsec & Meas. & dudect ($|t|$) & R$_{0.01}$ & R$_{\Delta}$ \\
 \midrule
 \endhead
-\texttt{utils\_\allowbreak conditional\_\allowbreak copy\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 100\,899 & none (9.89) & none (2.99 / 4.37) \\
-\texttt{binary\_\allowbreak field\_\allowbreak carryless\_\allowbreak squaring\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 100\,899 & none (1.37) & none (1.25 / 5.20) \\
-\texttt{lattice\_\allowbreak sample\_\allowbreak centered\_\allowbreak binomial\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 100\,899 & none (1.06) & none (2.87 / 4.76) \\
-\texttt{mlkem\_\allowbreak encaps\_\allowbreak internal\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 100\,899 & none (1.65) & none (2.13 / 4.87) \\
-\texttt{mlkem\_\allowbreak decaps\_\allowbreak internal\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 97\,614 & none (2.59) & none (2.69 / 3.89) \\
-\texttt{mlkem\_\allowbreak decaps\_\allowbreak internal\_\allowbreak not\_\allowbreak constant\_\allowbreak time\_\allowbreak \_\allowbreak invalid\_\allowbreak ciphertext} & 87\,615 & none (0.73) & none (1.62 / 4.46) \\
-\texttt{fndsa\_\allowbreak solve\_\allowbreak ntru\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 342 & not enough (-) & none (2.52 / 4.14) \\
-\texttt{sqisign\_\allowbreak curve\_\allowbreak is\_\allowbreak valid\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 100\,899 & none (4.31) & none (2.28 / 4.40) \\
-\texttt{sqisign\_\allowbreak isogeny\_\allowbreak chain\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 1\,584 & not enough (-) & none (2.09 / 4.12) \\
+\texttt{prime\_\allowbreak field\_\allowbreak p256\_\allowbreak add\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 100\,899 & none (1.78) & none & error \\
+\texttt{lattice\_\allowbreak sample\_\allowbreak centered\_\allowbreak binomial\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 100\,899 & none (3.09) & none & none \\
+\texttt{mlkem\_\allowbreak encaps\_\allowbreak internal\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 100\,899 & none (1.32) & none & none \\
+\texttt{mlkem\_\allowbreak decaps\_\allowbreak internal\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 97\,614 & none (1.28) & none & none \\
+\texttt{mlkem\_\allowbreak decaps\_\allowbreak internal\_\allowbreak not\_\allowbreak constant\_\allowbreak time\_\allowbreak \_\allowbreak invalid\_\allowbreak ciphertext} & 87\,615 & none (2.89) & none & none \\
+\texttt{fndsa\_\allowbreak solve\_\allowbreak ntru\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 342 & not enough (-) & none & none \\
+\texttt{sqisign\_\allowbreak curve\_\allowbreak is\_\allowbreak valid\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 100\,899 & none (5.23) & none & none \\
+\texttt{sqisign\_\allowbreak isogeny\_\allowbreak chain\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 1\,584 & not enough (-) & none & none \\
+\texttt{bike\_\allowbreak sample\_\allowbreak indices\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 100\,899 & none (3.81) & none & none \\
 \bottomrule
 \end{longtable}
 }

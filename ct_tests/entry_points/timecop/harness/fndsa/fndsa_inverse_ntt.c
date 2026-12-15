@@ -1,0 +1,56 @@
+
+
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    #include <stdint.h>
+    #include <ctype.h>
+
+    #define VALGRIND_ENABLE_TIMECOP_MODE
+    #include <poison.h>
+    #include "toolchain_randombytes.h"
+
+
+            #include "src/fndsa/fndsa.h"
+
+            #include "src/fndsa/fndsa_fft.h"
+
+            #include "ctw_fndsa.h"
+
+    #define N 512
+#define SK_LEN 1281
+#define SIG_LEN 666
+#define PK_LEN 897
+#define SEED_LEN 32
+
+
+    #ifndef TIMECOP_ITERATIONS
+    #define TIMECOP_ITERATIONS 1
+    #endif
+
+
+    int main(){
+    // The target is run TIMECOP_ITERATIONS times, with new random inputs each time
+    for (size_t timecop_iteration = 0; timecop_iteration < TIMECOP_ITERATIONS; timecop_iteration++) {
+
+                uint16_t pa[N] = {0};
+
+
+
+    uint8_t *ct_random_data_block = (uint8_t *)calloc(0 + N * sizeof(uint16_t), sizeof(uint8_t));
+    ct_randombytes(ct_random_data_block, 0 + N * sizeof(uint16_t));
+
+                    memcpy(pa, ct_random_data_block + 0, N * sizeof(uint16_t));
+
+
+
+            poison(pa, N * sizeof(uint16_t));
+    	uint8_t ct_result = ctw_fndsa_inverse_ntt(pa);
+
+            unpoison(pa, N * sizeof(uint16_t));
+    	(void)ct_result;
+    	free(ct_random_data_block);
+    }
+    	return 0;
+    }
+

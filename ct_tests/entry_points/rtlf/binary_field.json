@@ -1,0 +1,314 @@
+{
+ "module": "binary_field",
+ "what": "Runs of RTLF (SILENT.R, through the toolchain: ct-tests --tools rtlf) on the saved measurements. The entry point of RTLF is the one of the measurements, shared with dudect: the harness generated from it produced the files. The analysis itself takes no entry point, only a file. Each file is analysed twice, with the two values of Delta.",
+ "entry_point": "ct_tests/entry_points/dudect/binary_field.json",
+ "harnesses": "ct_tests/entry_points/dudect/harness/binary_field/",
+ "alpha": 0.05,
+ "bootstrap_samples": 10000,
+ "seed_file": "ct_tests/rtlf_seed.R",
+ "delta_default": 0.01,
+ "delta_noise_floor_rule": {
+  "rule": "Delta = the percentile 95 of the largest quantile difference (percentiles 5 to 95 of the two classes) of the A/A control files, rounded up to a whole tick; the same value for every target",
+  "A_ticks": 6,
+  "B_per_tick_of_median": 0.0
+ },
+ "targets": {
+  "binary_field_is_zero": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_is_zero_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 89,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_is_zero_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_is_zero_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 85,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_are_equal": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_are_equal_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 92,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_are_equal_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_are_equal_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 85,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_set_mask": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_set_mask_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 73,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_compute_mask": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_compute_mask_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 75,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_compute_mask_inverse": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_compute_mask_inverse_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 75,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_ith_coefficient": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_ith_coefficient_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 69,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_conditional_assignment": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_conditional_assignment_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 103,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_conditional_assignment_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_conditional_assignment_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 77,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_and": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_and_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 86,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_add": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_add_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 86,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_carryless_multiplication_schoolbook": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_carryless_multiplication_schoolbook_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 377,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_carryless_multiplication_schoolbook_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_carryless_multiplication_schoolbook_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 146,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_carryless_multiplication_karatsuba": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_carryless_multiplication_karatsuba_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 268,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_red": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_red_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 85,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_red_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_red_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 284,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_mul": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_mul_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 285,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_mul_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_mul_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 332,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_mul_generator": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_mul_generator_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 288,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_carryless_squaring": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_carryless_squaring_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 94,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_carryless_squaring_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_carryless_squaring_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 87,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_sqr": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_sqr_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 111,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_sqr_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_sqr_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 242,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_square_multiply": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_square_multiply_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 6411,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_square_multiply_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_square_multiply_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 2344,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_ac_inv": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_ac_inv_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 2291,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_exponentiation_inv": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_exponentiation_inv_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 6412,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_exponentiation_inv_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_exponentiation_inv_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 5686,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_gcd_inv": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_gcd_inv_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 796,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_gcd_inv_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_gcd_inv_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 922,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_deg": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_deg_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 213,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_field_deg_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_field/binary_field_deg_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 193,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  }
+ }
+}

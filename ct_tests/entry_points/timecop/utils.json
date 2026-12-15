@@ -1,0 +1,667 @@
+{
+ "targets": {
+  "constant_time_memcmp": {
+   "initialization": [
+    "uint8_t a[LEN] = {0}",
+    "uint8_t b[LEN] = {0}",
+    "uint16_t len = LEN"
+   ],
+   "function_call": "constant_time_memcmp(a, b, len);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": "32"
+   }
+  },
+  "utils_memcmp_not_constant_time": {
+   "initialization": [
+    "uint8_t a[LEN] = {0}",
+    "uint8_t b[LEN] = {0}",
+    "uint16_t len = LEN"
+   ],
+   "function_call": "utils_memcmp_not_constant_time(a, b, len);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": "32"
+   }
+  },
+  "utils_value_barrier_uint32_t": {
+   "initialization": [
+    "uint32_t a"
+   ],
+   "function_call": "utils_value_barrier_uint32_t(a);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_mask_uint32_t": {
+   "initialization": [
+    "uint32_t a"
+   ],
+   "function_call": "utils_mask_uint32_t(a);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_mask_uint32_t_not_constant_time": {
+   "initialization": [
+    "uint32_t a"
+   ],
+   "function_call": "utils_mask_uint32_t_not_constant_time(a);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_select_uint32_t": {
+   "initialization": [
+    "uint32_t a",
+    "uint32_t b",
+    "uint32_t bit"
+   ],
+   "function_call": "utils_select_uint32_t(a, b, bit);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_select_uint32_t_not_constant_time": {
+   "initialization": [
+    "uint32_t a",
+    "uint32_t b",
+    "uint32_t bit"
+   ],
+   "function_call": "utils_select_uint32_t_not_constant_time(a, b, bit);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_is_zero_uint16_t": {
+   "initialization": [
+    "uint16_t a"
+   ],
+   "function_call": "utils_is_zero_uint16_t(a);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_is_zero_uint16_t_not_constant_time": {
+   "initialization": [
+    "uint16_t a"
+   ],
+   "function_call": "utils_is_zero_uint16_t_not_constant_time(a);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_is_zero_uint32_t": {
+   "initialization": [
+    "uint32_t a"
+   ],
+   "function_call": "utils_is_zero_uint32_t(a);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_is_zero_uint32_t_not_constant_time": {
+   "initialization": [
+    "uint32_t a"
+   ],
+   "function_call": "utils_is_zero_uint32_t_not_constant_time(a);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_are_equal_uint32_t": {
+   "initialization": [
+    "uint32_t a",
+    "uint32_t b"
+   ],
+   "function_call": "utils_are_equal_uint32_t(a, b);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_are_equal_uint32_t_not_constant_time": {
+   "initialization": [
+    "uint32_t a",
+    "uint32_t b"
+   ],
+   "function_call": "utils_are_equal_uint32_t_not_constant_time(a, b);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_is_less_than_uint32_t": {
+   "initialization": [
+    "uint32_t a",
+    "uint32_t b"
+   ],
+   "function_call": "utils_is_less_than_uint32_t(a, b);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_is_less_than_uint32_t_not_constant_time": {
+   "initialization": [
+    "uint32_t a",
+    "uint32_t b"
+   ],
+   "function_call": "utils_is_less_than_uint32_t_not_constant_time(a, b);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_is_greater_than_uint8_t": {
+   "initialization": [
+    "uint8_t a",
+    "uint8_t b"
+   ],
+   "function_call": "utils_is_greater_than_uint8_t(a, b);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_is_greater_than_uint8_t_not_constant_time": {
+   "initialization": [
+    "uint8_t a",
+    "uint8_t b"
+   ],
+   "function_call": "utils_is_greater_than_uint8_t_not_constant_time(a, b);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_is_greater_than_uint16_t": {
+   "initialization": [
+    "uint16_t a",
+    "uint16_t b"
+   ],
+   "function_call": "utils_is_greater_than_uint16_t(a, b);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_is_greater_than_uint16_t_not_constant_time": {
+   "initialization": [
+    "uint16_t a",
+    "uint16_t b"
+   ],
+   "function_call": "utils_is_greater_than_uint16_t_not_constant_time(a, b);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_constant_time_conditional_assignment": {
+   "initialization": [
+    "uint8_t a",
+    "uint8_t b",
+    "uint8_t c",
+    "uint8_t j = 3"
+   ],
+   "function_call": "utils_constant_time_conditional_assignment(a, b, c, j);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b",
+    "c"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b",
+    "c"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_conditional_assignment": {
+   "initialization": [
+    "uint8_t a",
+    "uint8_t b",
+    "uint8_t c",
+    "uint8_t j = 3"
+   ],
+   "function_call": "utils_conditional_assignment(a, b, c, j);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b",
+    "c"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b",
+    "c"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_conditional_copy": {
+   "initialization": [
+    "uint8_t a[LEN] = {0}",
+    "uint8_t b[LEN] = {0}",
+    "uint16_t len = LEN",
+    "uint8_t bit"
+   ],
+   "function_call": "utils_conditional_copy(a, b, len, bit);",
+   "return_type": "void",
+   "secret_arguments": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": "32"
+   }
+  },
+  "utils_conditional_copy_not_constant_time": {
+   "initialization": [
+    "uint8_t a[LEN] = {0}",
+    "uint8_t b[LEN] = {0}",
+    "uint16_t len = LEN",
+    "uint8_t bit"
+   ],
+   "function_call": "utils_conditional_copy_not_constant_time(a, b, len, bit);",
+   "return_type": "void",
+   "secret_arguments": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": "32"
+   }
+  },
+  "utils_conditional_swap": {
+   "initialization": [
+    "uint8_t a[LEN] = {0}",
+    "uint8_t b[LEN] = {0}",
+    "uint16_t len = LEN",
+    "uint8_t bit"
+   ],
+   "function_call": "utils_conditional_swap(a, b, len, bit);",
+   "return_type": "void",
+   "secret_arguments": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": "32"
+   }
+  },
+  "utils_conditional_swap_not_constant_time": {
+   "initialization": [
+    "uint8_t a[LEN] = {0}",
+    "uint8_t b[LEN] = {0}",
+    "uint16_t len = LEN",
+    "uint8_t bit"
+   ],
+   "function_call": "utils_conditional_swap_not_constant_time(a, b, len, bit);",
+   "return_type": "void",
+   "secret_arguments": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": "32"
+   }
+  },
+  "utils_lookup_uint8_t": {
+   "initialization": [
+    "uint8_t table[256] = {0}",
+    "uint16_t table_len = 256",
+    "uint8_t idx"
+   ],
+   "function_call": "utils_lookup_uint8_t(table, table_len, idx);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "idx"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "table",
+    "idx"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_lookup_uint8_t_not_constant_time": {
+   "initialization": [
+    "uint8_t table[256] = {0}",
+    "uint16_t table_len = 256",
+    "uint8_t idx"
+   ],
+   "function_call": "utils_lookup_uint8_t_not_constant_time(table, table_len, idx);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "idx"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "table",
+    "idx"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_secure_zero": {
+   "initialization": [
+    "uint8_t a[LEN] = {0}",
+    "uint16_t len = LEN"
+   ],
+   "function_call": "utils_secure_zero(a, len);",
+   "return_type": "void",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": "32"
+   }
+  },
+  "utils_zero_not_secure": {
+   "initialization": [
+    "uint8_t a[LEN] = {0}",
+    "uint16_t len = LEN"
+   ],
+   "function_call": "utils_zero_not_secure(a, len);",
+   "return_type": "void",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": "32"
+   }
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

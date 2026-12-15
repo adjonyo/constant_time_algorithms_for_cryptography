@@ -40,7 +40,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.449)",
+      "[checkct:result] Program status is : secure (0.309)",
       "[checkct:info] 1 visited path covering 24 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -83,7 +83,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.761)",
+      "[checkct:result] Program status is : secure (0.296)",
       "[checkct:info] 1 visited path covering 18 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -126,7 +126,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.781)",
+      "[checkct:result] Program status is : secure (0.413)",
       "[checkct:info] 1 visited path covering 29 instructions",
       "[checkct:info] 5 / 5 control flow checks pass",
       "[checkct:info] 11 / 11 memory access checks pass",
@@ -169,7 +169,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.447)",
+      "[checkct:result] Program status is : secure (0.306)",
       "[checkct:info] 1 visited path covering 25 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -190,8 +190,8 @@
     "binsec": {
      "status": "insecure",
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa0e8d has control flow leak (0.212s)",
-      "[checkct:result] Program status is : insecure (0.240)",
+      "[checkct:result] Instruction 0x7ffff7f915bd has control flow leak (0.232s)",
+      "[checkct:result] Program status is : insecure (0.268)",
       "[checkct:info] 2 visited paths covering 32 instructions",
       "[checkct:info] 5 / 6 control flow checks pass",
       "[checkct:info] 24 / 24 memory access checks pass",
@@ -233,7 +233,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.858)",
+      "[checkct:result] Program status is : secure (0.402)",
       "[checkct:info] 1 visited path covering 41 instructions",
       "[checkct:info] 7 / 7 control flow checks pass",
       "[checkct:info] 14 / 14 memory access checks pass",
@@ -276,7 +276,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.791)",
+      "[checkct:result] Program status is : secure (0.330)",
       "[checkct:info] 1 visited path covering 35 instructions",
       "[checkct:info] 5 / 5 control flow checks pass",
       "[checkct:info] 11 / 11 memory access checks pass",
@@ -299,9 +299,9 @@
     "binsec": {
      "status": "insecure",
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa0e8d has control flow leak (0.239s)",
-      "[checkct:result] Instruction 0x7ffff7fa0ef2 has control flow leak (0.269s)",
-      "[checkct:result] Program status is : insecure (0.348)",
+      "[checkct:result] Instruction 0x7ffff7f915bd has control flow leak (0.237s)",
+      "[checkct:result] Instruction 0x7ffff7f91622 has control flow leak (0.400s)",
+      "[checkct:result] Program status is : insecure (0.472)",
       "[checkct:info] 4 visited paths covering 49 instructions",
       "[checkct:info] 12 / 14 control flow checks pass",
       "[checkct:info] 57 / 57 memory access checks pass",
@@ -343,7 +343,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (1.124)",
+      "[checkct:result] Program status is : secure (0.444)",
       "[checkct:info] 1 visited path covering 97 instructions",
       "[checkct:info] 3339 / 3339 control flow checks pass",
       "[checkct:info] 9553 / 9553 memory access checks pass",
@@ -386,7 +386,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (1.131)",
+      "[checkct:result] Program status is : secure (0.572)",
       "[checkct:info] 1 visited path covering 112 instructions",
       "[checkct:info] 4107 / 4107 control flow checks pass",
       "[checkct:info] 11831 / 11831 memory access checks pass",
@@ -430,7 +430,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.709)",
+      "[checkct:result] Program status is : secure (0.243)",
       "[checkct:info] 1 visited path covering 58 instructions",
       "[checkct:info] 772 / 772 control flow checks pass",
       "[checkct:info] 1552 / 1552 memory access checks pass",
@@ -473,7 +473,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.590)",
+      "[checkct:result] Program status is : secure (0.224)",
       "[checkct:info] 1 visited path covering 22 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 9 / 9 memory access checks pass",
@@ -527,8 +527,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa3cbd has control flow leak (0.582s)",
-      "[checkct:result] Program status is : insecure (0.605)",
+      "[checkct:result] Instruction 0x7ffff7f993ed has control flow leak (0.225s)",
+      "[checkct:result] Program status is : insecure (0.245)",
       "[checkct:info] 2 visited paths covering 31 instructions",
       "[checkct:info] 5 / 6 control flow checks pass",
       "[checkct:info] 13 / 13 memory access checks pass",
@@ -541,7 +541,7 @@
        "file": "/repo/src/mldsa/mldsa.c",
        "line": 241,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa3cbd has control flow leak"
+       "message": "Instruction 0x7ffff7f993ed has control flow leak"
       }
      ]
     }
@@ -580,7 +580,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.942)",
+      "[checkct:result] Program status is : secure (0.272)",
       "[checkct:info] 1 visited path covering 63 instructions",
       "[checkct:info] 9 / 9 control flow checks pass",
       "[checkct:info] 22 / 22 memory access checks pass",
@@ -664,11 +664,11 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa451d has dividend leak (0.459s)",
-      "[checkct:result] Instruction 0x7ffff7fa4525 has control flow leak (0.467s)",
-      "[checkct:result] Instruction 0x7ffff7fa4535 has control flow leak (0.511s)",
-      "[checkct:result] Instruction 0x7ffff7fa453b has dividend leak (0.525s)",
-      "[checkct:result] Program status is : insecure (1.188)",
+      "[checkct:result] Instruction 0x7ffff7f99c4d has dividend leak (0.194s)",
+      "[checkct:result] Instruction 0x7ffff7f99c55 has control flow leak (0.196s)",
+      "[checkct:result] Instruction 0x7ffff7f99c65 has control flow leak (0.220s)",
+      "[checkct:result] Instruction 0x7ffff7f99c6b has dividend leak (0.226s)",
+      "[checkct:result] Program status is : insecure (0.545)",
       "[checkct:info] 10 visited paths covering 56 instructions",
       "[checkct:info] 40 / 42 control flow checks pass",
       "[checkct:info] 106 / 106 memory access checks pass",
@@ -681,7 +681,7 @@
        "file": "/repo/src/mldsa/mldsa.c",
        "line": 277,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa451d has dividend leak"
+       "message": "Instruction 0x7ffff7f99c4d has dividend leak"
       },
       {
        "leak_class": "control-flow",
@@ -689,7 +689,7 @@
        "file": "/repo/src/mldsa/mldsa.c",
        "line": 278,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa4525 has control flow leak"
+       "message": "Instruction 0x7ffff7f99c55 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -697,7 +697,7 @@
        "file": "/repo/src/mldsa/mldsa.c",
        "line": 280,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa4535 has control flow leak"
+       "message": "Instruction 0x7ffff7f99c65 has control flow leak"
       },
       {
        "leak_class": "variable-latency",
@@ -705,7 +705,7 @@
        "file": "/repo/src/mldsa/mldsa.c",
        "line": 284,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa453b has dividend leak"
+       "message": "Instruction 0x7ffff7f99c6b has dividend leak"
       }
      ]
     }
@@ -745,7 +745,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.923)",
+      "[checkct:result] Program status is : secure (0.267)",
       "[checkct:info] 1 visited path covering 111 instructions",
       "[checkct:info] 27 / 27 control flow checks pass",
       "[checkct:info] 65 / 65 memory access checks pass",
@@ -830,11 +830,11 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa451d has dividend leak (0.771s)",
-      "[checkct:result] Instruction 0x7ffff7fa4525 has control flow leak (0.822s)",
-      "[checkct:result] Instruction 0x7ffff7fa4535 has control flow leak (0.875s)",
-      "[checkct:result] Instruction 0x7ffff7fa453b has dividend leak (0.983s)",
-      "[checkct:result] Program status is : insecure (13.518)",
+      "[checkct:result] Instruction 0x7ffff7f99c4d has dividend leak (0.208s)",
+      "[checkct:result] Instruction 0x7ffff7f99c55 has control flow leak (0.217s)",
+      "[checkct:result] Instruction 0x7ffff7f99c65 has control flow leak (0.236s)",
+      "[checkct:result] Instruction 0x7ffff7f99c6b has dividend leak (0.264s)",
+      "[checkct:result] Program status is : insecure (7.736)",
       "[checkct:info] 100 visited paths covering 88 instructions",
       "[checkct:info] 671 / 673 control flow checks pass",
       "[checkct:info] 1866 / 1866 memory access checks pass",
@@ -847,7 +847,7 @@
        "file": "/repo/src/mldsa/mldsa.c",
        "line": 277,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa451d has dividend leak"
+       "message": "Instruction 0x7ffff7f99c4d has dividend leak"
       },
       {
        "leak_class": "control-flow",
@@ -855,7 +855,7 @@
        "file": "/repo/src/mldsa/mldsa.c",
        "line": 278,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa4525 has control flow leak"
+       "message": "Instruction 0x7ffff7f99c55 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -863,7 +863,7 @@
        "file": "/repo/src/mldsa/mldsa.c",
        "line": 280,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa4535 has control flow leak"
+       "message": "Instruction 0x7ffff7f99c65 has control flow leak"
       },
       {
        "leak_class": "variable-latency",
@@ -871,7 +871,7 @@
        "file": "/repo/src/mldsa/mldsa.c",
        "line": 284,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa453b has dividend leak"
+       "message": "Instruction 0x7ffff7f99c6b has dividend leak"
       }
      ]
     }
@@ -910,7 +910,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.498)",
+      "[checkct:result] Program status is : secure (0.223)",
       "[checkct:info] 1 visited path covering 45 instructions",
       "[checkct:info] 68 / 68 control flow checks pass",
       "[checkct:info] 137 / 137 memory access checks pass",
@@ -964,8 +964,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa4754 has control flow leak (0.663s)",
-      "[checkct:result] Program status is : insecure (160.350)",
+      "[checkct:result] Instruction 0x7ffff7f99e84 has control flow leak (0.214s)",
+      "[checkct:result] Program status is : insecure (58.267)",
       "[checkct:info] 257 visited paths covering 33 instructions",
       "[checkct:info] 772 / 773 control flow checks pass",
       "[checkct:info] 1033 / 1033 memory access checks pass",
@@ -978,7 +978,7 @@
        "file": "/repo/src/mldsa/mldsa.c",
        "line": 354,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa4754 has control flow leak"
+       "message": "Instruction 0x7ffff7f99e84 has control flow leak"
       }
      ]
     }
@@ -1017,7 +1017,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.386)",
+      "[checkct:result] Program status is : secure (0.159)",
       "[checkct:info] 1 visited path covering 19 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -1060,7 +1060,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.443)",
+      "[checkct:result] Program status is : secure (0.170)",
       "[checkct:info] 1 visited path covering 21 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -1079,7 +1079,7 @@
     "binsec": {
      "status": "secure",
      "capture": [
-      "[checkct:result] Program status is : secure (0.366)",
+      "[checkct:result] Program status is : secure (0.240)",
       "[checkct:info] 1 visited path covering 30 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 12 / 12 memory access checks pass",
@@ -1121,7 +1121,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.667)",
+      "[checkct:result] Program status is : secure (0.222)",
       "[checkct:info] 1 visited path covering 52 instructions",
       "[checkct:info] 11 / 11 control flow checks pass",
       "[checkct:info] 21 / 21 memory access checks pass",
@@ -1164,7 +1164,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.503)",
+      "[checkct:result] Program status is : secure (0.409)",
       "[checkct:info] 1 visited path covering 44 instructions",
       "[checkct:info] 9 / 9 control flow checks pass",
       "[checkct:info] 18 / 18 memory access checks pass",
@@ -1183,7 +1183,7 @@
     "binsec": {
      "status": "secure",
      "capture": [
-      "[checkct:result] Program status is : secure (0.328)",
+      "[checkct:result] Program status is : secure (0.264)",
       "[checkct:info] 1 visited path covering 60 instructions",
       "[checkct:info] 9 / 9 control flow checks pass",
       "[checkct:info] 33 / 33 memory access checks pass",
@@ -1225,7 +1225,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (4.390)",
+      "[checkct:result] Program status is : secure (2.522)",
       "[checkct:info] 1 visited path covering 662 instructions",
       "[checkct:info] 43080 / 43080 control flow checks pass",
       "[checkct:info] 98926 / 98926 memory access checks pass",
@@ -1301,8 +1301,8 @@
       "Exploration incomplete: 1 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa5883 has control flow leak (1.204s)",
-      "[checkct:result] Program status is : insecure (32.568)",
+      "[checkct:result] Instruction 0x7ffff7f9afb3 has control flow leak (0.881s)",
+      "[checkct:result] Program status is : insecure (16.694)",
       "[checkct:info] 0 visited path covering 396 instructions",
       "[checkct:info] 2590 / 2591 control flow checks pass",
       "[checkct:info] 8058 / 8058 memory access checks pass",
@@ -1316,7 +1316,7 @@
        "file": "/repo/src/mldsa/mldsa.c",
        "line": 721,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa5883 has control flow leak"
+       "message": "Instruction 0x7ffff7f9afb3 has control flow leak"
       }
      ]
     }
@@ -1517,7 +1517,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (5.820)",
+     "[checkct:result] Program status is : unknown (4.449)",
      "[checkct:info] 0 visited path covering 802 instructions",
      "[checkct:info] 96248 / 96248 control flow checks pass",
      "[checkct:info] 258824 / 258824 memory access checks pass",
@@ -1657,7 +1657,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (4.681)",
+     "[checkct:result] Program status is : unknown (4.456)",
      "[checkct:info] 0 visited path covering 803 instructions",
      "[checkct:info] 96248 / 96248 control flow checks pass",
      "[checkct:info] 258824 / 258824 memory access checks pass",
@@ -1720,7 +1720,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (8.182)",
+     "[checkct:result] Program status is : unknown (4.669)",
      "[checkct:info] 0 visited path covering 1187 instructions",
      "[checkct:info] 96261 / 96261 control flow checks pass",
      "[checkct:info] 258850 / 258850 memory access checks pass",
@@ -1860,7 +1860,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (16.526)",
+     "[checkct:result] Program status is : unknown (4.653)",
      "[checkct:info] 0 visited path covering 1188 instructions",
      "[checkct:info] 96261 / 96261 control flow checks pass",
      "[checkct:info] 258849 / 258849 memory access checks pass",

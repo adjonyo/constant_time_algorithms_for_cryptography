@@ -1,0 +1,538 @@
+{
+ "targets": {
+  "slhdsa_prf": {
+   "initialization": [
+    "uint8_t out[N] = {0}",
+    "uint8_t sk_seed[N] = {0}"
+   ],
+   "function_call": "ctw_slhdsa_prf(out, sk_seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sk_seed"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "sk_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  },
+  "slhdsa_f": {
+   "initialization": [
+    "uint8_t out[N] = {0}",
+    "uint8_t secret_in[N] = {0}"
+   ],
+   "function_call": "ctw_slhdsa_f(out, secret_in);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "secret_in"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "secret_in"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  },
+  "slhdsa_h": {
+   "initialization": [
+    "uint8_t out[N] = {0}",
+    "uint8_t left[N] = {0}",
+    "uint8_t right[N] = {0}"
+   ],
+   "function_call": "ctw_slhdsa_h(out, left, right);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "left",
+    "right"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "left",
+    "right"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  },
+  "slhdsa_t": {
+   "initialization": [
+    "uint8_t out[N] = {0}",
+    "uint8_t secret_in[WOTS] = {0}"
+   ],
+   "function_call": "ctw_slhdsa_t(out, secret_in);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "secret_in"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "secret_in"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  },
+  "slhdsa_base_2b": {
+   "initialization": [
+    "uint16_t digits[33] = {0}",
+    "uint8_t secret_in[25] = {0}",
+    "uint8_t b = 6",
+    "uint16_t digits_len = 33"
+   ],
+   "function_call": "slhdsa_base_2b(digits, secret_in, b, digits_len);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "secret_in"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "secret_in"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  },
+  "slhdsa_base_2b_reference": {
+   "initialization": [
+    "uint16_t digits[33] = {0}",
+    "uint8_t secret_in[25] = {0}",
+    "uint8_t b = 6",
+    "uint16_t digits_len = 33"
+   ],
+   "function_call": "slhdsa_base_2b_reference(digits, secret_in, b, digits_len);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "secret_in"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "secret_in"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  },
+  "slhdsa_wots_message_to_digits": {
+   "initialization": [
+    "uint16_t digits[35] = {0}",
+    "uint8_t secret_in[N] = {0}"
+   ],
+   "function_call": "ctw_slhdsa_wots_message_to_digits(digits, secret_in);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "secret_in"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "secret_in"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  },
+  "slhdsa_chain": {
+   "initialization": [
+    "uint8_t out[N] = {0}",
+    "uint8_t secret_in[N] = {0}"
+   ],
+   "function_call": "ctw_slhdsa_chain(out, secret_in);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "secret_in"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "secret_in"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  },
+  "slhdsa_wots_pk_gen": {
+   "initialization": [
+    "uint8_t out[N] = {0}",
+    "uint8_t sk_seed[N] = {0}"
+   ],
+   "function_call": "ctw_slhdsa_wots_pk_gen(out, sk_seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sk_seed"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "sk_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  },
+  "slhdsa_wots_sign": {
+   "initialization": [
+    "uint8_t sig[WOTS] = {0}",
+    "uint8_t sk_seed[N] = {0}"
+   ],
+   "function_call": "ctw_slhdsa_wots_sign(sig, sk_seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sk_seed"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "sk_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  },
+  "slhdsa_xmss_node": {
+   "initialization": [
+    "uint8_t out[N] = {0}",
+    "uint8_t sk_seed[N] = {0}",
+    "uint32_t height = 3"
+   ],
+   "function_call": "ctw_slhdsa_xmss_node(out, sk_seed, height);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sk_seed"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "sk_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  },
+  "slhdsa_xmss_sign": {
+   "initialization": [
+    "uint8_t sig[XMSS] = {0}",
+    "uint8_t sk_seed[N] = {0}"
+   ],
+   "function_call": "ctw_slhdsa_xmss_sign(sig, sk_seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sk_seed"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "sk_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  },
+  "slhdsa_fors_sk_gen": {
+   "initialization": [
+    "uint8_t out[N] = {0}",
+    "uint8_t sk_seed[N] = {0}"
+   ],
+   "function_call": "ctw_slhdsa_fors_sk_gen(out, sk_seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sk_seed"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "sk_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  },
+  "slhdsa_fors_node": {
+   "initialization": [
+    "uint8_t out[N] = {0}",
+    "uint8_t sk_seed[N] = {0}",
+    "uint32_t height = 2"
+   ],
+   "function_call": "ctw_slhdsa_fors_node(out, sk_seed, height);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sk_seed"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "sk_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  },
+  "slhdsa_fors_sign": {
+   "initialization": [
+    "uint8_t sig[FORS] = {0}",
+    "uint8_t sk_seed[N] = {0}"
+   ],
+   "function_call": "ctw_slhdsa_fors_sign(sig, sk_seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sk_seed"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "sk_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  },
+  "slhdsa_keygen_internal": {
+   "initialization": [
+    "uint8_t pk[32] = {0}",
+    "uint8_t sk[64] = {0}",
+    "uint8_t sk_seed[N] = {0}",
+    "uint8_t sk_prf[N] = {0}"
+   ],
+   "function_call": "ctw_slhdsa_keygen_internal(pk, sk, sk_seed, sk_prf);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sk_seed",
+    "sk_prf"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "sk_seed",
+    "sk_prf"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  },
+  "slhdsa_ht_sign": {
+   "initialization": [
+    "uint8_t sig[HT] = {0}",
+    "uint8_t sk_seed[N] = {0}"
+   ],
+   "function_call": "ctw_slhdsa_ht_sign(sig, sk_seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sk_seed"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "sk_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  },
+  "slhdsa_sign_internal": {
+   "initialization": [
+    "uint8_t sig[SIG] = {0}",
+    "uint8_t sk_seed[N] = {0}",
+    "uint8_t sk_prf[N] = {0}"
+   ],
+   "function_call": "ctw_slhdsa_sign_internal(sig, sk_seed, sk_prf);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sk_seed",
+    "sk_prf"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "sk_seed",
+    "sk_prf"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  },
+  "slhdsa_sign": {
+   "initialization": [
+    "uint8_t sig[SIG] = {0}",
+    "uint8_t sk_seed[N] = {0}",
+    "uint8_t sk_prf[N] = {0}"
+   ],
+   "function_call": "ctw_slhdsa_sign(sig, sk_seed, sk_prf);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sk_seed",
+    "sk_prf"
+   ],
+   "includes": [
+    "ctw_slhdsa.h"
+   ],
+   "random_data": [
+    "sk_seed",
+    "sk_prf"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "16",
+    "WOTS": "560",
+    "XMSS": "608",
+    "HT": "13376",
+    "FORS": "3696",
+    "SIG": "17088"
+   }
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

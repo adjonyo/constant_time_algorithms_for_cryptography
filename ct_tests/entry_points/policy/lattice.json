@@ -1,0 +1,100 @@
+{
+ "version": 1,
+ "library": "constant_time_algorithms_for_cryptography",
+ "description": "Each constant-time function must be reported as secure; each variable-time counterpart is a negative control and must be reported as leaking.",
+ "declassification_policy": [
+  "Lengths, sizes, loop counters and parameter sets are public.",
+  "The single accept/reject bit of a rejection sampling on fresh randomness is public.",
+  "Values which are part of the output of a scheme (public keys, ciphertexts, signatures) are public."
+ ],
+ "targets": {
+  "lattice_compress": {
+   "expect": "ct"
+  },
+  "lattice_compress_not_constant_time": {
+   "expect": "ct"
+  },
+  "lattice_decompress": {
+   "expect": "ct"
+  },
+  "lattice_message_to_polynomial": {
+   "expect": "ct"
+  },
+  "lattice_message_to_polynomial_not_constant_time": {
+   "expect": "ct"
+  },
+  "lattice_polynomial_to_message": {
+   "expect": "ct"
+  },
+  "lattice_polynomial_to_message_not_constant_time": {
+   "expect": "ct"
+  },
+  "lattice_sample_centered_binomial": {
+   "expect": "ct"
+  },
+  "lattice_sample_centered_binomial_not_constant_time": {
+   "expect": "leak",
+   "reason": "table indexed by the secret random bits",
+   "expected_classes": {
+    "timecop": [
+     "memory-access"
+    ],
+    "binsec": [
+     "memory-access"
+    ]
+   }
+  },
+  "lattice_sample_centered_binomial_eta3": {
+   "expect": "ct"
+  },
+  "lattice_sample_centered_binomial_eta3_not_constant_time": {
+   "expect": "leak",
+   "reason": "table indexed by the secret random bits",
+   "expected_classes": {
+    "timecop": [
+     "memory-access"
+    ],
+    "binsec": [
+     "memory-access"
+    ]
+   }
+  },
+  "lattice_sample_gaussian": {
+   "expect": "ct"
+  },
+  "lattice_sample_gaussian_not_constant_time": {
+   "expect": "leak",
+   "reason": "the search of the table stops as soon as the entry is found",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "lattice_implicit_rejection": {
+   "expect": "ct"
+  },
+  "lattice_implicit_rejection_not_constant_time": {
+   "expect": "leak",
+   "reason": "early-exit comparison, and branch on its result",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  }
+ },
+ "suppressions": [],
+ "baseline": [],
+ "gate": {
+  "fail_on": "open",
+  "unknown_is_failure": true,
+  "error_is_failure": true
+ }
+}

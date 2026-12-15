@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "library": "constant_time_algorithms_for_cryptography",
+ "description": "Each constant-time function must be reported as secure; each variable-time counterpart is a negative control and must be reported as leaking.",
+ "declassification_policy": [
+  "Lengths, sizes, loop counters and parameter sets are public.",
+  "The single accept/reject bit of a rejection sampling on fresh randomness is public.",
+  "Values which are part of the output of a scheme (public keys, ciphertexts, signatures) are public."
+ ],
+ "targets": {
+  "mlkem_byte_encode": {
+   "expect": "ct"
+  },
+  "mlkem_byte_decode": {
+   "expect": "ct"
+  },
+  "mlkem_sample_noise": {
+   "expect": "ct"
+  },
+  "mlkem_pke_keygen": {
+   "expect": "ct"
+  },
+  "mlkem_pke_encrypt": {
+   "expect": "ct"
+  },
+  "mlkem_pke_decrypt": {
+   "expect": "ct"
+  },
+  "mlkem_keygen_internal": {
+   "expect": "ct"
+  },
+  "mlkem_keygen_internal_not_constant_time": {
+   "expect": "leak",
+   "reason": "noise sampled with a table indexed by the secret bits; branch on the sign of the coefficients",
+   "expected_classes": {
+    "timecop": [
+     "memory-access"
+    ]
+   }
+  },
+  "mlkem_encaps_internal": {
+   "expect": "ct"
+  },
+  "mlkem_encaps_internal_not_constant_time": {
+   "expect": "leak",
+   "reason": "message encoded with a branch on each bit; table-based sampler; compression with a division",
+   "expected_classes": {
+    "timecop": [
+     "memory-access"
+    ]
+   }
+  },
+  "mlkem_decaps_internal": {
+   "expect": "ct"
+  },
+  "mlkem_decaps_internal_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time decoding, re-encryption and comparison; rejection key computed only on failure",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  },
+  "mlkem_decaps_internal__invalid_ciphertext": {
+   "expect": "ct"
+  },
+  "mlkem_decaps_internal_not_constant_time__invalid_ciphertext": {
+   "expect": "leak",
+   "reason": "variable-time decoding, re-encryption and comparison; rejection key computed only on failure",
+   "expected_classes": {
+    "timecop": [
+     "memory-access"
+    ]
+   }
+  }
+ },
+ "suppressions": [
+  {
+   "id": "MLKEM-1",
+   "tool": "timecop",
+   "target": "mlkem_*keygen*",
+   "function": "mlkem_sample_ntt",
+   "leak_class": "control-flow",
+   "reason": "Rejection sampling of the public matrix A: the seed rho of the public matrix is derived from the secret seed d, and it is then published in the encapsulation key. In the key generation rho is computed from d, hence tainted, but it is a public value (FIPS 203, K-PKE.KeyGen).",
+   "reviewed_by": "library authors"
+  }
+ ],
+ "baseline": [],
+ "gate": {
+  "fail_on": "open",
+  "unknown_is_failure": true,
+  "error_is_failure": true
+ }
+}

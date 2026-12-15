@@ -1,0 +1,305 @@
+{
+ "module": "bike",
+ "what": "Runs of RTLF (SILENT.R, through the toolchain: ct-tests --tools rtlf) on the saved measurements. The entry point of RTLF is the one of the measurements, shared with dudect: the harness generated from it produced the files. The analysis itself takes no entry point, only a file. Each file is analysed twice, with the two values of Delta.",
+ "entry_point": "ct_tests/entry_points/dudect/bike.json",
+ "harnesses": "ct_tests/entry_points/dudect/harness/bike/",
+ "alpha": 0.05,
+ "bootstrap_samples": 10000,
+ "seed_file": "ct_tests/rtlf_seed.R",
+ "delta_default": 0.01,
+ "delta_noise_floor_rule": {
+  "rule": "Delta = the percentile 95 of the largest quantile difference (percentiles 5 to 95 of the two classes) of the A/A control files, rounded up to a whole tick; the same value for every target",
+  "A_ticks": 6,
+  "B_per_tick_of_median": 0.0
+ },
+ "targets": {
+  "bike_polynomial_from_bytes": {
+   "measurements_file": "ct_tests/measurements/bike/bike_polynomial_from_bytes_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 6537,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_polynomial_to_bytes": {
+   "measurements_file": "ct_tests/measurements/bike/bike_polynomial_to_bytes_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 5299,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_polynomial_add": {
+   "measurements_file": "ct_tests/measurements/bike/bike_polynomial_add_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 596,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_word_multiply": {
+   "measurements_file": "ct_tests/measurements/bike/bike_word_multiply_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 474,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_word_multiply_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/bike/bike_word_multiply_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 699,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_polynomial_multiply": {
+   "measurements_file": "ct_tests/measurements/bike/bike_polynomial_multiply_measurements.csv.gz",
+   "measurements": 29304,
+   "median_ticks": 2885186,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_polynomial_multiply_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/bike/bike_polynomial_multiply_not_constant_time_measurements.csv.gz",
+   "measurements": 25245,
+   "median_ticks": 40977,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_polynomial_k_square": {
+   "measurements_file": "ct_tests/measurements/bike/bike_polynomial_k_square_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 86208,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_polynomial_invert": {
+   "measurements_file": "ct_tests/measurements/bike/bike_polynomial_invert_measurements.csv.gz",
+   "measurements": 1683,
+   "median_ticks": 47815675,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_polynomial_invert_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/bike/bike_polynomial_invert_not_constant_time_measurements.csv.gz",
+   "measurements": 5346,
+   "median_ticks": 29825528,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_polynomial_weight": {
+   "measurements_file": "ct_tests/measurements/bike/bike_polynomial_weight_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1468,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_polynomial_weight_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/bike/bike_polynomial_weight_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 642,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_sample_indices": {
+   "measurements_file": "ct_tests/measurements/bike/bike_sample_indices_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 65639,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_sample_indices_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/bike/bike_sample_indices_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 38769,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_polynomial_set_bits": {
+   "measurements_file": "ct_tests/measurements/bike/bike_polynomial_set_bits_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 72530,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_polynomial_set_bits_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/bike/bike_polynomial_set_bits_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 946,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_hash_h": {
+   "measurements_file": "ct_tests/measurements/bike/bike_hash_h_measurements.csv.gz",
+   "measurements": 66231,
+   "median_ticks": 1275461,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_hash_h_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/bike/bike_hash_h_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 65321,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_hash_l": {
+   "measurements_file": "ct_tests/measurements/bike/bike_hash_l_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 342745,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_hash_k": {
+   "measurements_file": "ct_tests/measurements/bike/bike_hash_k_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 176688,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_decoder_threshold": {
+   "measurements_file": "ct_tests/measurements/bike/bike_decoder_threshold_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 87,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_decoder_threshold_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/bike/bike_decoder_threshold_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 69,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_decoder_counters_at_least": {
+   "measurements_file": "ct_tests/measurements/bike/bike_decoder_counters_at_least_measurements.csv.gz",
+   "measurements": 64053,
+   "median_ticks": 1320228,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_decoder_counters_at_least_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/bike/bike_decoder_counters_at_least_not_constant_time_measurements.csv.gz",
+   "measurements": 15048,
+   "median_ticks": 5600859,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_decode": {
+   "measurements_file": "ct_tests/measurements/bike/bike_decode_measurements.csv.gz",
+   "measurements": 684,
+   "median_ticks": 117931806,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_decode_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/bike/bike_decode_not_constant_time_measurements.csv.gz",
+   "measurements": 912,
+   "median_ticks": 93096965,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_keygen": {
+   "measurements_file": "ct_tests/measurements/bike/bike_keygen_measurements.csv.gz",
+   "measurements": 1584,
+   "median_ticks": 51475408,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_keygen_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/bike/bike_keygen_not_constant_time_measurements.csv.gz",
+   "measurements": 2871,
+   "median_ticks": 29584607,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_encapsulate": {
+   "measurements_file": "ct_tests/measurements/bike/bike_encapsulate_measurements.csv.gz",
+   "measurements": 17919,
+   "median_ticks": 4700117,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_encapsulate_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/bike/bike_encapsulate_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 701484,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_decapsulate": {
+   "measurements_file": "ct_tests/measurements/bike/bike_decapsulate_measurements.csv.gz",
+   "measurements": 437,
+   "median_ticks": 183299673,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "bike_decapsulate_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/bike/bike_decapsulate_not_constant_time_measurements.csv.gz",
+   "measurements": 684,
+   "median_ticks": 125663545,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  }
+ }
+}

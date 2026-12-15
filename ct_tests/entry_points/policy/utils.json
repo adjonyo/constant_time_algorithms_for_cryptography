@@ -1,0 +1,142 @@
+{
+ "version": 1,
+ "library": "constant_time_algorithms_for_cryptography",
+ "description": "Each constant-time function must be reported as secure; each variable-time counterpart is a negative control and must be reported as leaking.",
+ "declassification_policy": [
+  "Lengths, sizes, loop counters and parameter sets are public.",
+  "The single accept/reject bit of a rejection sampling on fresh randomness is public.",
+  "Values which are part of the output of a scheme (public keys, ciphertexts, signatures) are public."
+ ],
+ "targets": {
+  "constant_time_memcmp": {
+   "expect": "ct"
+  },
+  "utils_memcmp_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exit at the first difference",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "utils_value_barrier_uint32_t": {
+   "expect": "ct"
+  },
+  "utils_mask_uint32_t": {
+   "expect": "ct"
+  },
+  "utils_mask_uint32_t_not_constant_time": {
+   "expect": "ct"
+  },
+  "utils_select_uint32_t": {
+   "expect": "ct"
+  },
+  "utils_select_uint32_t_not_constant_time": {
+   "expect": "ct"
+  },
+  "utils_is_zero_uint16_t": {
+   "expect": "ct"
+  },
+  "utils_is_zero_uint16_t_not_constant_time": {
+   "expect": "ct"
+  },
+  "utils_is_zero_uint32_t": {
+   "expect": "ct"
+  },
+  "utils_is_zero_uint32_t_not_constant_time": {
+   "expect": "ct"
+  },
+  "utils_are_equal_uint32_t": {
+   "expect": "ct"
+  },
+  "utils_are_equal_uint32_t_not_constant_time": {
+   "expect": "ct"
+  },
+  "utils_is_less_than_uint32_t": {
+   "expect": "ct"
+  },
+  "utils_is_less_than_uint32_t_not_constant_time": {
+   "expect": "ct"
+  },
+  "utils_is_greater_than_uint8_t": {
+   "expect": "ct"
+  },
+  "utils_is_greater_than_uint8_t_not_constant_time": {
+   "expect": "ct"
+  },
+  "utils_is_greater_than_uint16_t": {
+   "expect": "ct"
+  },
+  "utils_is_greater_than_uint16_t_not_constant_time": {
+   "expect": "ct"
+  },
+  "utils_constant_time_conditional_assignment": {
+   "expect": "ct"
+  },
+  "utils_conditional_assignment": {
+   "expect": "ct"
+  },
+  "utils_conditional_copy": {
+   "expect": "ct"
+  },
+  "utils_conditional_copy_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on the secret bit",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "utils_conditional_swap": {
+   "expect": "ct"
+  },
+  "utils_conditional_swap_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on the secret bit",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "utils_lookup_uint8_t": {
+   "expect": "ct"
+  },
+  "utils_lookup_uint8_t_not_constant_time": {
+   "expect": "leak",
+   "reason": "secret index used as an address",
+   "expected_classes": {
+    "timecop": [
+     "memory-access"
+    ],
+    "binsec": [
+     "memory-access"
+    ]
+   }
+  },
+  "utils_secure_zero": {
+   "expect": "ct"
+  },
+  "utils_zero_not_secure": {
+   "expect": "ct"
+  }
+ },
+ "suppressions": [],
+ "baseline": [],
+ "gate": {
+  "fail_on": "open",
+  "unknown_is_failure": true,
+  "error_is_failure": true
+ }
+}

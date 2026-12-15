@@ -1,0 +1,27 @@
+{\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.36\textwidth}rllr}
+\toprule
+Target (A/A control) & Median & both classes zero & both classes random & $\Delta$ \\
+\midrule
+\endhead
+\texttt{fndsa\_\allowbreak fpr\_\allowbreak neg} & 65 & 1, 1, 0 & 1, 1, 1 & 6 \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak barrett\_\allowbreak reduce} & 68 & 1, 1, 1 & 1, 1, 1 & 6 \\
+\texttt{lattice\_\allowbreak compress} & 83 & 0, 1, 1 & 0, 1, 0 & 6 \\
+\texttt{utils\_\allowbreak secure\_\allowbreak zero} & 101 & 0, 0, 1 & 1, 0, 0 & 6 \\
+\texttt{fndsa\_\allowbreak fpr\_\allowbreak scaled} & 156 & 0, 1, 1 & 0, 1, 1 & 6 \\
+\texttt{binary\_\allowbreak field\_\allowbreak mul\_\allowbreak generator} & 286 & 1, 0, 0 & 0, 0, 1 & 6 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak gf\_\allowbreak inverse} & 487 & 1, 1, 1 & 1, 1, 1 & 6 \\
+\texttt{sqisign\_\allowbreak fp\_\allowbreak encode} & 1\,029 & 1, 2, 2 & 1, 0, 1 & 6 \\
+\texttt{mlkem\_\allowbreak byte\_\allowbreak decode} & 1\,911 & 2, 316, 203 & 1, 371, 1 & 6 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak sort} & 3\,911 & 1, 1, 1 & 1, 2, 1 & 6 \\
+\texttt{mldsa\_\allowbreak ntt} & 9\,168 & 2, 2, 2 & 2, 2, 2 & 6 \\
+\texttt{slhdsa\_\allowbreak f} & 11\,204 & 5, 5, 5 & 2, 2, 3 & 6 \\
+\texttt{prime\_\allowbreak field\_\allowbreak jump\_\allowbreak divsteps\_\allowbreak inv} & 31\,144 & 2, 2, 2 & 2, 2, 3 & 6 \\
+\texttt{bike\_\allowbreak polynomial\_\allowbreak set\_\allowbreak bits} & 72\,532 & 1221, 1, 2 & 1, 1, 1 & 6 \\
+\texttt{prime\_\allowbreak field\_\allowbreak 25519\_\allowbreak inv} & 136\,697 & 4, 3, 3 & 2, 2, 2 & 6 \\
+\texttt{sqisign\_\allowbreak fp\_\allowbreak is\_\allowbreak square} & 274\,543 & 4, 3, 2 & 2, 6, 3 & 6 \\
+\texttt{sqisign\_\allowbreak fp2\_\allowbreak sqrt} & 551\,614 & 5, 3, 14 & 4, 4, 6 & 6 \\
+\bottomrule
+\end{longtable}
+}
+

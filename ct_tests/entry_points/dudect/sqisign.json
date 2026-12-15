@@ -1,0 +1,1971 @@
+{
+ "targets": {
+  "sqisign_fp_add": {
+   "initialization": [
+    "uint32_t sq_c[11] = {0}",
+    "uint32_t sq_a[11] = {0}",
+    "uint32_t sq_b[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_add(sq_c, sq_a, sq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_add_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_c[11] = {0}",
+    "uint32_t sq_a[11] = {0}",
+    "uint32_t sq_b[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_add_not_constant_time(sq_c, sq_a, sq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_sub": {
+   "initialization": [
+    "uint32_t sq_c[11] = {0}",
+    "uint32_t sq_a[11] = {0}",
+    "uint32_t sq_b[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_sub(sq_c, sq_a, sq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_sub_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_c[11] = {0}",
+    "uint32_t sq_a[11] = {0}",
+    "uint32_t sq_b[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_sub_not_constant_time(sq_c, sq_a, sq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_neg": {
+   "initialization": [
+    "uint32_t sq_c[11] = {0}",
+    "uint32_t sq_a[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_neg(sq_c, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_neg_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_c[11] = {0}",
+    "uint32_t sq_a[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_neg_not_constant_time(sq_c, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_mul": {
+   "initialization": [
+    "uint32_t sq_c[11] = {0}",
+    "uint32_t sq_a[11] = {0}",
+    "uint32_t sq_b[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_mul(sq_c, sq_a, sq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_mul_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_c[11] = {0}",
+    "uint32_t sq_a[11] = {0}",
+    "uint32_t sq_b[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_mul_not_constant_time(sq_c, sq_a, sq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_sqr": {
+   "initialization": [
+    "uint32_t sq_c[11] = {0}",
+    "uint32_t sq_a[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_sqr(sq_c, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_to_montgomery": {
+   "initialization": [
+    "uint32_t sq_c[11] = {0}",
+    "uint32_t sq_a[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_to_montgomery(sq_c, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_from_montgomery": {
+   "initialization": [
+    "uint32_t sq_c[11] = {0}",
+    "uint32_t sq_a[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_from_montgomery(sq_c, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_set_small": {
+   "initialization": [
+    "uint32_t sq_c[11] = {0}",
+    "uint32_t sq_small"
+   ],
+   "function_call": "ctw_sqisign_fp_set_small(sq_c, sq_small);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_small"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_small"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_encode": {
+   "initialization": [
+    "uint8_t sq_bytes[41] = {0}",
+    "uint32_t sq_a[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_encode(sq_bytes, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_decode": {
+   "initialization": [
+    "uint32_t sq_a[11] = {0}",
+    "uint8_t sq_bytes[41] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_decode(sq_a, sq_bytes);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_bytes"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_bytes"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_is_zero": {
+   "initialization": [
+    "uint32_t sq_a[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_is_zero(sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_is_zero_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_a[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_is_zero_not_constant_time(sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_are_equal": {
+   "initialization": [
+    "uint32_t sq_a[11] = {0}",
+    "uint32_t sq_b[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_are_equal(sq_a, sq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_are_equal_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_a[11] = {0}",
+    "uint32_t sq_b[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_are_equal_not_constant_time(sq_a, sq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_conditional_copy": {
+   "initialization": [
+    "uint32_t sq_a[11] = {0}",
+    "uint32_t sq_b[11] = {0}",
+    "uint32_t sq_bit"
+   ],
+   "function_call": "ctw_sqisign_fp_conditional_copy(sq_a, sq_b, sq_bit);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b",
+    "sq_bit"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b",
+    "sq_bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_conditional_copy_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_a[11] = {0}",
+    "uint32_t sq_b[11] = {0}",
+    "uint32_t sq_bit"
+   ],
+   "function_call": "ctw_sqisign_fp_conditional_copy_not_constant_time(sq_a, sq_b, sq_bit);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b",
+    "sq_bit"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b",
+    "sq_bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_conditional_swap": {
+   "initialization": [
+    "uint32_t sq_a[11] = {0}",
+    "uint32_t sq_b[11] = {0}",
+    "uint32_t sq_bit"
+   ],
+   "function_call": "ctw_sqisign_fp_conditional_swap(sq_a, sq_b, sq_bit);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b",
+    "sq_bit"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b",
+    "sq_bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_conditional_swap_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_a[11] = {0}",
+    "uint32_t sq_b[11] = {0}",
+    "uint32_t sq_bit"
+   ],
+   "function_call": "ctw_sqisign_fp_conditional_swap_not_constant_time(sq_a, sq_b, sq_bit);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b",
+    "sq_bit"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b",
+    "sq_bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_exp3div4": {
+   "initialization": [
+    "uint32_t sq_c[11] = {0}",
+    "uint32_t sq_a[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_exp3div4(sq_c, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_inv": {
+   "initialization": [
+    "uint32_t sq_c[11] = {0}",
+    "uint32_t sq_a[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_inv(sq_c, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_inv_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_c[11] = {0}",
+    "uint32_t sq_a[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_inv_not_constant_time(sq_c, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_is_square": {
+   "initialization": [
+    "uint32_t sq_a[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_is_square(sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_is_square_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_a[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_is_square_not_constant_time(sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp_sqrt": {
+   "initialization": [
+    "uint32_t sq_c[11] = {0}",
+    "uint32_t sq_a[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp_sqrt(sq_c, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_add": {
+   "initialization": [
+    "uint32_t sq_c[22] = {0}",
+    "uint32_t sq_a[22] = {0}",
+    "uint32_t sq_b[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_add(sq_c, sq_a, sq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_sub": {
+   "initialization": [
+    "uint32_t sq_c[22] = {0}",
+    "uint32_t sq_a[22] = {0}",
+    "uint32_t sq_b[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_sub(sq_c, sq_a, sq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_mul": {
+   "initialization": [
+    "uint32_t sq_c[22] = {0}",
+    "uint32_t sq_a[22] = {0}",
+    "uint32_t sq_b[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_mul(sq_c, sq_a, sq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_neg": {
+   "initialization": [
+    "uint32_t sq_c[22] = {0}",
+    "uint32_t sq_a[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_neg(sq_c, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_conjugate": {
+   "initialization": [
+    "uint32_t sq_c[22] = {0}",
+    "uint32_t sq_a[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_conjugate(sq_c, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_sqr": {
+   "initialization": [
+    "uint32_t sq_c[22] = {0}",
+    "uint32_t sq_a[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_sqr(sq_c, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_inv": {
+   "initialization": [
+    "uint32_t sq_c[22] = {0}",
+    "uint32_t sq_a[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_inv(sq_c, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_set_small": {
+   "initialization": [
+    "uint32_t sq_c[22] = {0}",
+    "uint32_t sq_small"
+   ],
+   "function_call": "ctw_sqisign_fp2_set_small(sq_c, sq_small);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_small"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_small"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_is_zero": {
+   "initialization": [
+    "uint32_t sq_a[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_is_zero(sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_are_equal": {
+   "initialization": [
+    "uint32_t sq_a[22] = {0}",
+    "uint32_t sq_b[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_are_equal(sq_a, sq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_conditional_copy": {
+   "initialization": [
+    "uint32_t sq_a[22] = {0}",
+    "uint32_t sq_b[22] = {0}",
+    "uint32_t sq_bit"
+   ],
+   "function_call": "ctw_sqisign_fp2_conditional_copy(sq_a, sq_b, sq_bit);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b",
+    "sq_bit"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b",
+    "sq_bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_conditional_swap": {
+   "initialization": [
+    "uint32_t sq_a[22] = {0}",
+    "uint32_t sq_b[22] = {0}",
+    "uint32_t sq_bit"
+   ],
+   "function_call": "ctw_sqisign_fp2_conditional_swap(sq_a, sq_b, sq_bit);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b",
+    "sq_bit"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b",
+    "sq_bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_is_square": {
+   "initialization": [
+    "uint32_t sq_a[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_is_square(sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_sqrt": {
+   "initialization": [
+    "uint32_t sq_c[22] = {0}",
+    "uint32_t sq_a[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_sqrt(sq_c, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_sqrt_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_c[22] = {0}",
+    "uint32_t sq_a[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_sqrt_not_constant_time(sq_c, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_is_less_than": {
+   "initialization": [
+    "uint32_t sq_a[22] = {0}",
+    "uint32_t sq_b[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_is_less_than(sq_a, sq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_is_less_than_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_a[22] = {0}",
+    "uint32_t sq_b[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_is_less_than_not_constant_time(sq_a, sq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a",
+    "sq_b"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a",
+    "sq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_encode": {
+   "initialization": [
+    "uint8_t sq_bytes[82] = {0}",
+    "uint32_t sq_a[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_encode(sq_bytes, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_decode": {
+   "initialization": [
+    "uint32_t sq_a[22] = {0}",
+    "uint8_t sq_bytes[82] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_decode(sq_a, sq_bytes);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_bytes"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_bytes"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_dlog_2e": {
+   "initialization": [
+    "uint32_t sq_scalar[11] = {0}",
+    "uint32_t sq_secret[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_dlog_2e(sq_scalar, sq_secret);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_secret"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_secret"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_dlog_2e_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_scalar[11] = {0}",
+    "uint32_t sq_secret[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_dlog_2e_not_constant_time(sq_scalar, sq_secret);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_secret"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_secret"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_dlog_2e_6_bits": {
+   "initialization": [
+    "uint32_t sq_scalar[11] = {0}",
+    "uint32_t sq_secret[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_dlog_2e_6_bits(sq_scalar, sq_secret);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_secret"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_secret"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_fp2_dlog_2e_6_bits_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_scalar[11] = {0}",
+    "uint32_t sq_secret[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_fp2_dlog_2e_6_bits_not_constant_time(sq_scalar, sq_secret);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_secret"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_secret"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_curve_from_a": {
+   "initialization": [
+    "uint32_t sq_curve[44] = {0}",
+    "uint32_t sq_a[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_curve_from_a(sq_curve, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_curve_to_a": {
+   "initialization": [
+    "uint32_t sq_a[22] = {0}",
+    "uint32_t sq_curve[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_curve_to_a(sq_a, sq_curve);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_curve"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_curve"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_curve_normalize": {
+   "initialization": [
+    "uint32_t sq_curve[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_curve_normalize(sq_curve);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_curve"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_curve"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_curve_is_valid": {
+   "initialization": [
+    "uint32_t sq_a[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_curve_is_valid(sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_curve_is_valid_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_a[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_curve_is_valid_not_constant_time(sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_curve_j_invariant": {
+   "initialization": [
+    "uint32_t sq_c[22] = {0}",
+    "uint32_t sq_curve[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_curve_j_invariant(sq_c, sq_curve);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_curve"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_curve"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_curve_has_point_with_x": {
+   "initialization": [
+    "uint32_t sq_curve[44] = {0}",
+    "uint32_t sq_a[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_curve_has_point_with_x(sq_curve, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_curve",
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_curve",
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_point_from_x": {
+   "initialization": [
+    "uint32_t sq_p[44] = {0}",
+    "uint32_t sq_a[22] = {0}"
+   ],
+   "function_call": "ctw_sqisign_point_from_x(sq_p, sq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_a"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_point_normalize": {
+   "initialization": [
+    "uint32_t sq_p[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_point_normalize(sq_p);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_p"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_p"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_point_is_infinity": {
+   "initialization": [
+    "uint32_t sq_p[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_point_is_infinity(sq_p);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_p"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_p"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_point_are_equal": {
+   "initialization": [
+    "uint32_t sq_p[44] = {0}",
+    "uint32_t sq_q[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_point_are_equal(sq_p, sq_q);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_p",
+    "sq_q"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_p",
+    "sq_q"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_point_are_equal_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_p[44] = {0}",
+    "uint32_t sq_q[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_point_are_equal_not_constant_time(sq_p, sq_q);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_p",
+    "sq_q"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_p",
+    "sq_q"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_point_conditional_copy": {
+   "initialization": [
+    "uint32_t sq_q[44] = {0}",
+    "uint32_t sq_p[44] = {0}",
+    "uint32_t sq_bit"
+   ],
+   "function_call": "ctw_sqisign_point_conditional_copy(sq_q, sq_p, sq_bit);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_q",
+    "sq_p",
+    "sq_bit"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_q",
+    "sq_p",
+    "sq_bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_point_conditional_swap": {
+   "initialization": [
+    "uint32_t sq_p[44] = {0}",
+    "uint32_t sq_q[44] = {0}",
+    "uint32_t sq_bit"
+   ],
+   "function_call": "ctw_sqisign_point_conditional_swap(sq_p, sq_q, sq_bit);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_p",
+    "sq_q",
+    "sq_bit"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_p",
+    "sq_q",
+    "sq_bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_point_has_order_two": {
+   "initialization": [
+    "uint32_t sq_p[44] = {0}",
+    "uint32_t sq_curve[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_point_has_order_two(sq_p, sq_curve);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_p",
+    "sq_curve"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_p",
+    "sq_curve"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_point_has_order_four": {
+   "initialization": [
+    "uint32_t sq_p[44] = {0}",
+    "uint32_t sq_curve[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_point_has_order_four(sq_p, sq_curve);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_p",
+    "sq_curve"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_p",
+    "sq_curve"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_xdbl": {
+   "initialization": [
+    "uint32_t sq_q[44] = {0}",
+    "uint32_t sq_p[44] = {0}",
+    "uint32_t sq_curve[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_xdbl(sq_q, sq_p, sq_curve);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_p",
+    "sq_curve"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_p",
+    "sq_curve"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_xadd": {
+   "initialization": [
+    "uint32_t sq_r[44] = {0}",
+    "uint32_t sq_p[44] = {0}",
+    "uint32_t sq_q[44] = {0}",
+    "uint32_t sq_d[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_xadd(sq_r, sq_p, sq_q, sq_d);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_p",
+    "sq_q",
+    "sq_d"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_p",
+    "sq_q",
+    "sq_d"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_xdbladd": {
+   "initialization": [
+    "uint32_t sq_r[44] = {0}",
+    "uint32_t sq_s[44] = {0}",
+    "uint32_t sq_p[44] = {0}",
+    "uint32_t sq_q[44] = {0}",
+    "uint32_t sq_d[44] = {0}",
+    "uint32_t sq_curve[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_xdbladd(sq_r, sq_s, sq_p, sq_q, sq_d, sq_curve);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_p",
+    "sq_q",
+    "sq_d",
+    "sq_curve"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_p",
+    "sq_q",
+    "sq_d",
+    "sq_curve"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_xdbl_iter": {
+   "initialization": [
+    "uint32_t sq_q[44] = {0}",
+    "uint32_t sq_p[44] = {0}",
+    "uint32_t sq_curve[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_xdbl_iter(sq_q, sq_p, sq_curve);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_p",
+    "sq_curve"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_p",
+    "sq_curve"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_ladder": {
+   "initialization": [
+    "uint32_t sq_q[44] = {0}",
+    "uint32_t sq_scalar[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_ladder(sq_q, sq_scalar);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_scalar"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_scalar"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_ladder_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_q[44] = {0}",
+    "uint32_t sq_scalar[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_ladder_not_constant_time(sq_q, sq_scalar);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_scalar"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_scalar"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_ladder_4_bits": {
+   "initialization": [
+    "uint32_t sq_q[44] = {0}",
+    "uint32_t sq_scalar[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_ladder_4_bits(sq_q, sq_scalar);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_scalar"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_scalar"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_ladder_4_bits_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_q[44] = {0}",
+    "uint32_t sq_scalar[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_ladder_4_bits_not_constant_time(sq_q, sq_scalar);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_scalar"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_scalar"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_ladder3pt": {
+   "initialization": [
+    "uint32_t sq_r[44] = {0}",
+    "uint32_t sq_scalar[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_ladder3pt(sq_r, sq_scalar);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_scalar"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_scalar"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_ladder3pt_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_r[44] = {0}",
+    "uint32_t sq_scalar[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_ladder3pt_not_constant_time(sq_r, sq_scalar);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_scalar"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_scalar"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_ladder3pt_4_bits": {
+   "initialization": [
+    "uint32_t sq_r[44] = {0}",
+    "uint32_t sq_scalar[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_ladder3pt_4_bits(sq_r, sq_scalar);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_scalar"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_scalar"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_ladder3pt_4_bits_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_r[44] = {0}",
+    "uint32_t sq_scalar[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_ladder3pt_4_bits_not_constant_time(sq_r, sq_scalar);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_scalar"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_scalar"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_biscalar_mul": {
+   "initialization": [
+    "uint32_t sq_r[44] = {0}",
+    "uint32_t sq_m[11] = {0}",
+    "uint32_t sq_n[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_biscalar_mul(sq_r, sq_m, sq_n);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_m",
+    "sq_n"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_m",
+    "sq_n"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_biscalar_mul_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_r[44] = {0}",
+    "uint32_t sq_m[11] = {0}",
+    "uint32_t sq_n[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_biscalar_mul_not_constant_time(sq_r, sq_m, sq_n);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_m",
+    "sq_n"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_m",
+    "sq_n"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_biscalar_mul_2_bits": {
+   "initialization": [
+    "uint32_t sq_r[44] = {0}",
+    "uint32_t sq_m[11] = {0}",
+    "uint32_t sq_n[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_biscalar_mul_2_bits(sq_r, sq_m, sq_n);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_m",
+    "sq_n"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_m",
+    "sq_n"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_biscalar_mul_2_bits_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_r[44] = {0}",
+    "uint32_t sq_m[11] = {0}",
+    "uint32_t sq_n[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_biscalar_mul_2_bits_not_constant_time(sq_r, sq_m, sq_n);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_m",
+    "sq_n"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_m",
+    "sq_n"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_isogeny2_codomain": {
+   "initialization": [
+    "uint32_t sq_curve[44] = {0}",
+    "uint32_t sq_p[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_isogeny2_codomain(sq_curve, sq_p);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_p"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_p"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_isogeny2_eval": {
+   "initialization": [
+    "uint32_t sq_r[44] = {0}",
+    "uint32_t sq_p[44] = {0}",
+    "uint32_t sq_q[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_isogeny2_eval(sq_r, sq_p, sq_q);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_p",
+    "sq_q"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_p",
+    "sq_q"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_isogeny4_codomain": {
+   "initialization": [
+    "uint32_t sq_curve[44] = {0}",
+    "uint32_t sq_isogeny[66] = {0}",
+    "uint32_t sq_p[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_isogeny4_codomain(sq_curve, sq_isogeny, sq_p);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_p"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_p"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_isogeny4_eval": {
+   "initialization": [
+    "uint32_t sq_r[44] = {0}",
+    "uint32_t sq_p[44] = {0}",
+    "uint32_t sq_isogeny[66] = {0}"
+   ],
+   "function_call": "ctw_sqisign_isogeny4_eval(sq_r, sq_p, sq_isogeny);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_p",
+    "sq_isogeny"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_p",
+    "sq_isogeny"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_normalize_montgomery": {
+   "initialization": [
+    "uint32_t sq_a[22] = {0}",
+    "uint32_t sq_p[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_normalize_montgomery(sq_a, sq_p);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_p"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_p"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_normalize_montgomery_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_a[22] = {0}",
+    "uint32_t sq_p[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_normalize_montgomery_not_constant_time(sq_a, sq_p);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_p"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_p"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_curve_move_four_torsion": {
+   "initialization": [
+    "uint32_t sq_curve[44] = {0}",
+    "uint32_t sq_p[44] = {0}",
+    "uint32_t sq_q[44] = {0}",
+    "uint32_t sq_r[44] = {0}"
+   ],
+   "function_call": "ctw_sqisign_curve_move_four_torsion(sq_curve, sq_p, sq_q, sq_r);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_p",
+    "sq_q",
+    "sq_r"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_p",
+    "sq_q",
+    "sq_r"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_isogeny_chain": {
+   "initialization": [
+    "uint32_t sq_a[22] = {0}",
+    "uint32_t sq_curve[44] = {0}",
+    "uint32_t sq_scalar[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_isogeny_chain(sq_a, sq_curve, sq_scalar);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_scalar"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_scalar"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "sqisign_isogeny_chain_not_constant_time": {
+   "initialization": [
+    "uint32_t sq_a[22] = {0}",
+    "uint32_t sq_curve[44] = {0}",
+    "uint32_t sq_scalar[11] = {0}"
+   ],
+   "function_call": "ctw_sqisign_isogeny_chain_not_constant_time(sq_a, sq_curve, sq_scalar);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sq_scalar"
+   ],
+   "includes": [
+    "ctw_sqisign.h"
+   ],
+   "random_data": [
+    "sq_scalar"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

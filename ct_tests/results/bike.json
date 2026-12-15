@@ -40,7 +40,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (1.450)",
+      "[checkct:result] Program status is : secure (0.240)",
       "[checkct:info] 1 visited path covering 47 instructions",
       "[checkct:info] 1738 / 1738 control flow checks pass",
       "[checkct:info] 4827 / 4827 memory access checks pass",
@@ -83,7 +83,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (1.714)",
+      "[checkct:result] Program status is : secure (0.229)",
       "[checkct:info] 1 visited path covering 36 instructions",
       "[checkct:info] 1545 / 1545 control flow checks pass",
       "[checkct:info] 3092 / 3092 memory access checks pass",
@@ -127,7 +127,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (1.223)",
+      "[checkct:result] Program status is : secure (0.182)",
       "[checkct:info] 1 visited path covering 32 instructions",
       "[checkct:info] 197 / 197 control flow checks pass",
       "[checkct:info] 591 / 591 memory access checks pass",
@@ -171,7 +171,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.872)",
+      "[checkct:result] Program status is : secure (0.191)",
       "[checkct:info] 1 visited path covering 56 instructions",
       "[checkct:info] 67 / 67 control flow checks pass",
       "[checkct:info] 18 / 18 memory access checks pass",
@@ -222,13 +222,19 @@
     },
     "binsec": {
      "status": "insecure",
-     "raw_status": "unknown",
+     "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "No 'Program status' line: BINSEC did not finish (log starts with: [checkct:result] Instruction 0x7ffff7f8c212 has control flow leak (1.116s))"
+      "Exploration incomplete: timeout has left (at least) 54 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f8c212 has control flow leak (1.116s)"
+      "[checkct:result] Instruction 0x7ffff7f81942 has control flow leak (0.178s)",
+      "[checkct:result] Program status is : insecure (300.167)",
+      "[checkct:info] 260614 visited paths covering 42 instructions",
+      "[checkct:info] 1303176 / 1303177 control flow checks pass",
+      "[checkct:info] 1303076 / 1303076 memory access checks pass",
+      "[checkct:info] 521336 / 521336 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
      ],
      "findings": [
       {
@@ -237,7 +243,7 @@
        "file": "/repo/src/bike/bike.c",
        "line": 75,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f8c212 has control flow leak"
+       "message": "Instruction 0x7ffff7f81942 has control flow leak"
       }
      ]
     }
@@ -274,8 +280,14 @@
    "binsec_attempt": {
     "status": "unknown",
     "capture": [
-     "(Binsec did not report a status: timeout or error)",
-     ""
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (269.599)",
+     "[checkct:info] 0 visited path covering 222 instructions",
+     "[checkct:info] 52491 / 52491 control flow checks pass",
+     "[checkct:info] 45057 / 45057 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
     ]
    }
   },
@@ -320,14 +332,22 @@
     },
     "binsec": {
      "status": "insecure",
-     "raw_status": "unknown",
+     "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "No 'Program status' line: BINSEC did not finish (log starts with: [checkct:result] Instruction 0x7ffff7f8c3c5 has control flow leak (0.246s) | [sse:warning] Cut path 371 (max depth) @ 0x7ffff7f8c3ed | [sse:warning] Cut path 372 (max depth) @ 0x7ffff7f8c3f3)"
+      "Exploration incomplete: timeout has left (at least) 370 pending paths (-sse-timeout)",
+      "Exploration incomplete: 15875 paths have reached the maximal depth and have been cut (-sse-depth)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f8c3c5 has control flow leak (0.246s)",
-      "              - 313 paths have reached the maximal depth and have been cut (-sse-depth)"
+      "[checkct:result] Instruction 0x7ffff7f81af5 has control flow leak (0.206s)",
+      "              - 15875 paths have reached the maximal depth and have been cut (-sse-depth)",
+      "[checkct:result] Program status is : insecure (300.167)",
+      "[checkct:info] 0 visited path covering 87 instructions",
+      "[checkct:info] 1143185 / 1143186 control flow checks pass",
+      "[checkct:info] 2834334 / 2834334 memory access checks pass",
+      "[checkct:info] 33146 / 33146 division checks pass",
+      "[checkct:warning] Exploration is incomplete:",
+      "                  - 15875 paths have reached the maximal depth and have been cut (-sse-depth)"
      ],
      "findings": [
       {
@@ -336,7 +356,7 @@
        "file": "/repo/src/bike/bike.c",
        "line": 168,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f8c3c5 has control flow leak"
+       "message": "Instruction 0x7ffff7f81af5 has control flow leak"
       }
      ]
     }
@@ -375,7 +395,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (8.390)",
+      "[checkct:result] Program status is : secure (0.864)",
       "[checkct:info] 1 visited path covering 116 instructions",
       "[checkct:info] 13498 / 13498 control flow checks pass",
       "[checkct:info] 39111 / 39111 memory access checks pass",
@@ -415,8 +435,14 @@
    "binsec_attempt": {
     "status": "unknown",
     "capture": [
-     "(Binsec did not report a status: timeout or error)",
-     ""
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (250.478)",
+     "[checkct:info] 0 visited path covering 391 instructions",
+     "[checkct:info] 51710 / 51710 control flow checks pass",
+     "[checkct:info] 72926 / 72926 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
     ]
    }
   },
@@ -470,16 +496,22 @@
     },
     "binsec": {
      "status": "insecure",
-     "raw_status": "unknown",
+     "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "No 'Program status' line: BINSEC did not finish (log starts with: [checkct:result] Instruction 0x7ffff7f8c7d0 has control flow leak (1.533s) | [checkct:result] Instruction 0x7ffff7f8c800 has control flow leak (1.587s) | [checkct:result] Instruction 0x7ffff7f8c983 has control flow leak (1.918s))"
+      "Exploration incomplete: timeout has left (at least) 84 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f8c7d0 has control flow leak (1.533s)",
-      "[checkct:result] Instruction 0x7ffff7f8c800 has control flow leak (1.587s)",
-      "[checkct:result] Instruction 0x7ffff7f8c983 has control flow leak (1.918s)",
-      "[checkct:result] Instruction 0x7ffff7f8c9a0 has control flow leak (2.103s)"
+      "[checkct:result] Instruction 0x7ffff7f81f00 has control flow leak (0.269s)",
+      "[checkct:result] Instruction 0x7ffff7f81f30 has control flow leak (0.277s)",
+      "[checkct:result] Instruction 0x7ffff7f820b3 has control flow leak (0.325s)",
+      "[checkct:result] Instruction 0x7ffff7f820d0 has control flow leak (0.358s)",
+      "[checkct:result] Program status is : insecure (300.734)",
+      "[checkct:info] 0 visited path covering 215 instructions",
+      "[checkct:info] 57070 / 57074 control flow checks pass",
+      "[checkct:info] 73476 / 73476 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
      ],
      "findings": [
       {
@@ -488,7 +520,7 @@
        "file": "/repo/src/bike/bike.c",
        "line": 246,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f8c7d0 has control flow leak"
+       "message": "Instruction 0x7ffff7f81f00 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -496,7 +528,7 @@
        "file": "/repo/src/bike/bike.c",
        "line": 248,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f8c800 has control flow leak"
+       "message": "Instruction 0x7ffff7f81f30 has control flow leak"
       }
      ]
     }
@@ -535,7 +567,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.212)",
+      "[checkct:result] Program status is : secure (0.195)",
       "[checkct:info] 1 visited path covering 57 instructions",
       "[checkct:info] 197 / 197 control flow checks pass",
       "[checkct:info] 203 / 203 memory access checks pass",
@@ -585,14 +617,20 @@
     },
     "binsec": {
      "status": "insecure",
-     "raw_status": "unknown",
+     "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "No 'Program status' line: BINSEC did not finish (log starts with: [checkct:result] Instruction 0x7ffff7f8cb46 has control flow leak (0.202s) | [checkct:result] Instruction 0x7ffff7f8cb5a has control flow leak (0.211s))"
+      "Exploration incomplete: timeout has left (at least) 386 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f8cb46 has control flow leak (0.202s)",
-      "[checkct:result] Instruction 0x7ffff7f8cb5a has control flow leak (0.211s)"
+      "[checkct:result] Instruction 0x7ffff7f82276 has control flow leak (0.157s)",
+      "[checkct:result] Instruction 0x7ffff7f8228a has control flow leak (0.164s)",
+      "[checkct:result] Program status is : insecure (300.208)",
+      "[checkct:info] 930 visited paths covering 35 instructions",
+      "[checkct:info] 3009 / 3011 control flow checks pass",
+      "[checkct:info] 3015 / 3015 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
      ],
      "findings": [
       {
@@ -601,7 +639,7 @@
        "file": "/repo/src/bike/bike.c",
        "line": 329,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f8cb46 has control flow leak"
+       "message": "Instruction 0x7ffff7f82276 has control flow leak"
       }
      ]
     }
@@ -640,7 +678,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (1.286)",
+      "[checkct:result] Program status is : secure (1.305)",
       "[checkct:info] 1 visited path covering 509 instructions",
       "[checkct:info] 18320 / 18320 control flow checks pass",
       "[checkct:info] 39080 / 39080 memory access checks pass",
@@ -729,7 +767,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.921)",
+      "[checkct:result] Program status is : secure (0.682)",
       "[checkct:info] 1 visited path covering 246 instructions",
       "[checkct:info] 26315 / 26315 control flow checks pass",
       "[checkct:info] 47015 / 47015 memory access checks pass",
@@ -793,8 +831,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f8ce93 has memory access leak (0.213s)",
-      "[checkct:result] Program status is : insecure (4.600)",
+      "[checkct:result] Instruction 0x7ffff7f825c3 has memory access leak (0.457s)",
+      "[checkct:result] Program status is : insecure (7.041)",
       "[checkct:info] 1 visited path covering 80 instructions",
       "[checkct:info] 670 / 670 control flow checks pass",
       "[checkct:info] 477 / 478 memory access checks pass",
@@ -807,7 +845,7 @@
        "file": "/repo/src/bike/bike.c",
        "line": 452,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f8ce93 has memory access leak"
+       "message": "Instruction 0x7ffff7f825c3 has memory access leak"
       }
      ]
     }
@@ -844,7 +882,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (3.760)",
+     "[checkct:result] Program status is : unknown (5.560)",
      "[checkct:info] 0 visited path covering 650 instructions",
      "[checkct:info] 154417 / 154417 control flow checks pass",
      "[checkct:info] 268822 / 268822 memory access checks pass",
@@ -952,7 +990,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (5.439)",
+     "[checkct:result] Program status is : unknown (6.980)",
      "[checkct:info] 0 visited path covering 299 instructions",
      "[checkct:info] 61715 / 61715 control flow checks pass",
      "[checkct:info] 195710 / 195710 memory access checks pass",
@@ -995,7 +1033,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (19.779)",
+      "[checkct:result] Program status is : secure (13.975)",
       "[checkct:info] 1 visited path covering 389 instructions",
       "[checkct:info] 40396 / 40396 control flow checks pass",
       "[checkct:info] 130392 / 130392 memory access checks pass",
@@ -1038,7 +1076,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.166)",
+      "[checkct:result] Program status is : secure (0.406)",
       "[checkct:info] 1 visited path covering 80 instructions",
       "[checkct:info] 11 / 11 control flow checks pass",
       "[checkct:info] 26 / 26 memory access checks pass",
@@ -1081,7 +1119,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.161)",
+      "[checkct:result] Program status is : secure (0.175)",
       "[checkct:info] 1 visited path covering 28 instructions",
       "[checkct:info] 4 / 4 control flow checks pass",
       "[checkct:info] 9 / 9 memory access checks pass",
@@ -1102,8 +1140,8 @@
     "binsec": {
      "status": "insecure",
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f824d4 has control flow leak (0.601s)",
-      "[checkct:result] Program status is : insecure (0.751)",
+      "[checkct:result] Instruction 0x7ffff7f74c04 has control flow leak (0.174s)",
+      "[checkct:result] Program status is : insecure (0.213)",
       "[checkct:info] 2 visited paths covering 43 instructions",
       "[checkct:info] 8 / 9 control flow checks pass",
       "[checkct:info] 30 / 30 memory access checks pass",
@@ -1145,7 +1183,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (5.215)",
+     "[checkct:result] Program status is : unknown (6.758)",
      "[checkct:info] 0 visited path covering 345 instructions",
      "[checkct:info] 136710 / 136710 control flow checks pass",
      "[checkct:info] 270982 / 270982 memory access checks pass",
@@ -1213,9 +1251,9 @@
       "Exploration incomplete: 2 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f8d454 has memory access leak (0.198s)",
-      "[checkct:result] Instruction 0x7ffff7f8d468 has control flow leak (0.209s)",
-      "[checkct:result] Program status is : insecure (17.879)",
+      "[checkct:result] Instruction 0x7ffff7f82b84 has memory access leak (0.230s)",
+      "[checkct:result] Instruction 0x7ffff7f82b98 has control flow leak (0.241s)",
+      "[checkct:result] Program status is : insecure (14.594)",
       "[checkct:info] 0 visited path covering 96 instructions",
       "[checkct:info] 481 / 482 control flow checks pass",
       "[checkct:info] 565 / 566 memory access checks pass",
@@ -1229,7 +1267,7 @@
        "file": "/repo/src/bike/bike.c",
        "line": 724,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f8d454 has memory access leak"
+       "message": "Instruction 0x7ffff7f82b84 has memory access leak"
       },
       {
        "leak_class": "control-flow",
@@ -1237,7 +1275,7 @@
        "file": "/repo/src/bike/bike.c",
        "line": 738,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f8d468 has control flow leak"
+       "message": "Instruction 0x7ffff7f82b98 has control flow leak"
       }
      ]
     }
@@ -1276,7 +1314,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.652)",
+     "[checkct:result] Program status is : unknown (5.944)",
      "[checkct:info] 0 visited path covering 706 instructions",
      "[checkct:info] 149266 / 149266 control flow checks pass",
      "[checkct:info] 272073 / 272073 memory access checks pass",
@@ -1377,7 +1415,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.652)",
+     "[checkct:result] Program status is : unknown (4.797)",
      "[checkct:info] 0 visited path covering 706 instructions",
      "[checkct:info] 149266 / 149266 control flow checks pass",
      "[checkct:info] 272073 / 272073 memory access checks pass",
@@ -1418,8 +1456,14 @@
    "binsec_attempt": {
     "status": "unknown",
     "capture": [
-     "(Binsec did not report a status: timeout or error)",
-     ""
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (4.732)",
+     "[checkct:info] 0 visited path covering 684 instructions",
+     "[checkct:info] 149270 / 149270 control flow checks pass",
+     "[checkct:info] 272070 / 272070 memory access checks pass",
+     "[checkct:info] 6000 / 6000 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
     ]
    }
   },
@@ -1548,7 +1592,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (4.948)",
+     "[checkct:result] Program status is : unknown (4.143)",
      "[checkct:info] 0 visited path covering 713 instructions",
      "[checkct:info] 152899 / 152899 control flow checks pass",
      "[checkct:info] 267948 / 267948 memory access checks pass",
@@ -1629,8 +1673,12 @@
    "binsec_attempt": {
     "status": "unknown",
     "capture": [
-     "(Binsec did not report a status: timeout or error)",
-     ""
+     "[checkct:result] Program status is : unknown (51.725)",
+     "[checkct:info] 0 visited path covering 475 instructions",
+     "[checkct:info] 4169 / 4170 control flow checks pass",
+     "[checkct:info] 12684 / 12684 memory access checks pass",
+     "[checkct:info] 1200 / 1200 division checks pass",
+     "[checkct:warning] Exploration is incomplete:"
     ]
    }
   },
@@ -1667,7 +1715,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (4.177)",
+     "[checkct:result] Program status is : unknown (4.448)",
      "[checkct:info] 0 visited path covering 702 instructions",
      "[checkct:info] 149267 / 149267 control flow checks pass",
      "[checkct:info] 272071 / 272071 memory access checks pass",
@@ -1701,7 +1749,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "valgrind (timecop): 36 error(s) reported on secret (poisoned) data",
+      "valgrind (timecop): 39 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
       "    at bike_polynomial_multiply_not_constant_time (bike.c:168)",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
@@ -1710,7 +1758,7 @@
       "    at bike_decoder_counter_not_constant_time (bike.c:724)",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
       "    at bike_decode_not_constant_time (bike.c:875)",
-      "  ... and 7 more distinct report(s)"
+      "  ... and 8 more distinct report(s)"
      ],
      "findings": [
       {
@@ -1808,7 +1856,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.993)",
+     "[checkct:result] Program status is : unknown (4.654)",
      "[checkct:info] 0 visited path covering 702 instructions",
      "[checkct:info] 149267 / 149267 control flow checks pass",
      "[checkct:info] 272071 / 272071 memory access checks pass",

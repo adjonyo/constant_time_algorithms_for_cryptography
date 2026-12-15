@@ -41,7 +41,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.325)",
+      "[checkct:result] Program status is : secure (0.194)",
       "[checkct:info] 1 visited path covering 61 instructions",
       "[checkct:info] 22 / 22 control flow checks pass",
       "[checkct:info] 44 / 44 memory access checks pass",
@@ -85,7 +85,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.321)",
+      "[checkct:result] Program status is : secure (0.219)",
       "[checkct:info] 1 visited path covering 23 instructions",
       "[checkct:info] 4 / 4 control flow checks pass",
       "[checkct:info] 10 / 10 memory access checks pass",
@@ -104,7 +104,7 @@
     "binsec": {
      "status": "secure",
      "capture": [
-      "[checkct:result] Program status is : secure (0.185)",
+      "[checkct:result] Program status is : secure (0.191)",
       "[checkct:info] 1 visited path covering 42 instructions",
       "[checkct:info] 5 / 5 control flow checks pass",
       "[checkct:info] 24 / 24 memory access checks pass",
@@ -147,7 +147,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.346)",
+      "[checkct:result] Program status is : secure (0.228)",
       "[checkct:info] 1 visited path covering 61 instructions",
       "[checkct:info] 22 / 22 control flow checks pass",
       "[checkct:info] 44 / 44 memory access checks pass",
@@ -191,7 +191,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.263)",
+      "[checkct:result] Program status is : secure (0.194)",
       "[checkct:info] 1 visited path covering 23 instructions",
       "[checkct:info] 4 / 4 control flow checks pass",
       "[checkct:info] 10 / 10 memory access checks pass",
@@ -210,7 +210,7 @@
     "binsec": {
      "status": "secure",
      "capture": [
-      "[checkct:result] Program status is : secure (0.232)",
+      "[checkct:result] Program status is : secure (0.212)",
       "[checkct:info] 1 visited path covering 42 instructions",
       "[checkct:info] 5 / 5 control flow checks pass",
       "[checkct:info] 24 / 24 memory access checks pass",
@@ -253,7 +253,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.243)",
+      "[checkct:result] Program status is : secure (0.189)",
       "[checkct:info] 1 visited path covering 70 instructions",
       "[checkct:info] 22 / 22 control flow checks pass",
       "[checkct:info] 44 / 44 memory access checks pass",
@@ -308,8 +308,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9ad9b has control flow leak (0.214s)",
-      "[checkct:result] Program status is : insecure (0.221)",
+      "[checkct:result] Instruction 0x7ffff7f904cb has control flow leak (0.202s)",
+      "[checkct:result] Program status is : insecure (0.223)",
       "[checkct:info] 2 visited paths covering 32 instructions",
       "[checkct:info] 6 / 7 control flow checks pass",
       "[checkct:info] 13 / 13 memory access checks pass",
@@ -322,7 +322,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 357,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9ad9b has control flow leak"
+       "message": "Instruction 0x7ffff7f904cb has control flow leak"
       }
      ]
     }
@@ -361,7 +361,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.315)",
+      "[checkct:result] Program status is : secure (0.230)",
       "[checkct:info] 1 visited path covering 80 instructions",
       "[checkct:info] 24 / 24 control flow checks pass",
       "[checkct:info] 63 / 63 memory access checks pass",
@@ -394,7 +394,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "valgrind (timecop): 3 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
       "    at fndsa_fpr_normalize_not_constant_time (fndsa_fpr.c:370)",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
@@ -425,10 +425,10 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9adc7 has control flow leak (0.261s)",
-      "[checkct:result] Instruction 0x7ffff7f9adce has control flow leak (0.263s)",
-      "[checkct:result] Instruction 0x7ffff7f9add8 has control flow leak (0.264s)",
-      "[checkct:result] Program status is : insecure (0.554)",
+      "[checkct:result] Instruction 0x7ffff7f904f7 has control flow leak (0.183s)",
+      "[checkct:result] Instruction 0x7ffff7f904fe has control flow leak (0.186s)",
+      "[checkct:result] Instruction 0x7ffff7f90508 has control flow leak (0.190s)",
+      "[checkct:result] Program status is : insecure (0.444)",
       "[checkct:info] 65 visited paths covering 48 instructions",
       "[checkct:info] 262 / 265 control flow checks pass",
       "[checkct:info] 529 / 529 memory access checks pass",
@@ -441,7 +441,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 370,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9adc7 has control flow leak"
+       "message": "Instruction 0x7ffff7f904f7 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -449,7 +449,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 374,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9adce has control flow leak"
+       "message": "Instruction 0x7ffff7f904fe has control flow leak"
       }
      ]
     }
@@ -488,7 +488,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.391)",
+      "[checkct:result] Program status is : secure (0.229)",
       "[checkct:info] 1 visited path covering 143 instructions",
       "[checkct:info] 30 / 30 control flow checks pass",
       "[checkct:info] 86 / 86 memory access checks pass",
@@ -581,11 +581,11 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9ae1d has control flow leak (0.191s)",
-      "[checkct:result] Instruction 0x7ffff7f9ae26 has control flow leak (0.192s)",
-      "[checkct:result] Instruction 0x7ffff7f9add8 has control flow leak (0.207s)",
-      "[checkct:result] Instruction 0x7ffff7f9adce has control flow leak (1.207s)",
-      "[checkct:result] Program status is : insecure (2.356)",
+      "[checkct:result] Instruction 0x7ffff7f9054d has control flow leak (0.207s)",
+      "[checkct:result] Instruction 0x7ffff7f90556 has control flow leak (0.217s)",
+      "[checkct:result] Instruction 0x7ffff7f90508 has control flow leak (0.232s)",
+      "[checkct:result] Instruction 0x7ffff7f904fe has control flow leak (1.147s)",
+      "[checkct:result] Program status is : insecure (2.192)",
       "[checkct:info] 128 visited paths covering 101 instructions",
       "[checkct:info] 772 / 776 control flow checks pass",
       "[checkct:info] 1291 / 1291 memory access checks pass",
@@ -598,7 +598,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 403,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9ae1d has control flow leak"
+       "message": "Instruction 0x7ffff7f9054d has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -606,7 +606,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 405,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9ae26 has control flow leak"
+       "message": "Instruction 0x7ffff7f90556 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -614,7 +614,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 374,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9add8 has control flow leak"
+       "message": "Instruction 0x7ffff7f90508 has control flow leak"
       }
      ]
     }
@@ -653,7 +653,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.407)",
+      "[checkct:result] Program status is : secure (0.309)",
       "[checkct:info] 1 visited path covering 139 instructions",
       "[checkct:info] 29 / 29 control flow checks pass",
       "[checkct:info] 86 / 86 memory access checks pass",
@@ -746,11 +746,11 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9ae1d has control flow leak (0.326s)",
-      "[checkct:result] Instruction 0x7ffff7f9ae26 has control flow leak (0.331s)",
-      "[checkct:result] Instruction 0x7ffff7f9add8 has control flow leak (0.349s)",
-      "[checkct:result] Instruction 0x7ffff7f9adce has control flow leak (1.705s)",
-      "[checkct:result] Program status is : insecure (2.853)",
+      "[checkct:result] Instruction 0x7ffff7f9054d has control flow leak (0.184s)",
+      "[checkct:result] Instruction 0x7ffff7f90556 has control flow leak (0.185s)",
+      "[checkct:result] Instruction 0x7ffff7f90508 has control flow leak (0.197s)",
+      "[checkct:result] Instruction 0x7ffff7f904fe has control flow leak (1.009s)",
+      "[checkct:result] Program status is : insecure (1.809)",
       "[checkct:info] 128 visited paths covering 97 instructions",
       "[checkct:info] 771 / 775 control flow checks pass",
       "[checkct:info] 1291 / 1291 memory access checks pass",
@@ -763,7 +763,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 403,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9ae1d has control flow leak"
+       "message": "Instruction 0x7ffff7f9054d has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -771,7 +771,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 405,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9ae26 has control flow leak"
+       "message": "Instruction 0x7ffff7f90556 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -779,7 +779,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 374,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9add8 has control flow leak"
+       "message": "Instruction 0x7ffff7f90508 has control flow leak"
       }
      ]
     }
@@ -818,7 +818,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.377)",
+      "[checkct:result] Program status is : secure (0.256)",
       "[checkct:info] 1 visited path covering 195 instructions",
       "[checkct:info] 51 / 51 control flow checks pass",
       "[checkct:info] 118 / 118 memory access checks pass",
@@ -872,12 +872,12 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9aecc has control flow leak (0.289s)",
-      "[checkct:result] Instruction 0x7ffff7f9aed1 has control flow leak (0.295s)",
-      "[checkct:result] Instruction 0x7ffff7f9af08 has control flow leak (0.304s)",
-      "[checkct:result] Instruction 0x7ffff7f9af17 has control flow leak (0.315s)",
+      "[checkct:result] Instruction 0x7ffff7f905fc has control flow leak (0.219s)",
+      "[checkct:result] Instruction 0x7ffff7f90601 has control flow leak (0.223s)",
+      "[checkct:result] Instruction 0x7ffff7f90638 has control flow leak (0.231s)",
+      "[checkct:result] Instruction 0x7ffff7f90647 has control flow leak (0.240s)",
       "... 5 leaking instruction(s) reported in total",
-      "[checkct:result] Program status is : insecure (0.335)",
+      "[checkct:result] Program status is : insecure (0.274)",
       "[checkct:info] 6 visited paths covering 50 instructions",
       "[checkct:info] 13 / 18 control flow checks pass",
       "[checkct:info] 23 / 23 memory access checks pass",
@@ -890,7 +890,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 427,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9aecc has control flow leak"
+       "message": "Instruction 0x7ffff7f905fc has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -898,7 +898,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 432,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9af08 has control flow leak"
+       "message": "Instruction 0x7ffff7f90638 has control flow leak"
       }
      ]
     }
@@ -937,7 +937,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.363)",
+      "[checkct:result] Program status is : secure (0.275)",
       "[checkct:info] 1 visited path covering 126 instructions",
       "[checkct:info] 29 / 29 control flow checks pass",
       "[checkct:info] 71 / 71 memory access checks pass",
@@ -1001,10 +1001,10 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9af53 has control flow leak (0.259s)",
-      "[checkct:result] Instruction 0x7ffff7f9af5f has control flow leak (0.263s)",
-      "[checkct:result] Instruction 0x7ffff7f9af92 has control flow leak (0.270s)",
-      "[checkct:result] Program status is : insecure (0.278)",
+      "[checkct:result] Instruction 0x7ffff7f90683 has control flow leak (0.196s)",
+      "[checkct:result] Instruction 0x7ffff7f9068f has control flow leak (0.202s)",
+      "[checkct:result] Instruction 0x7ffff7f906c2 has control flow leak (0.216s)",
+      "[checkct:result] Program status is : insecure (0.223)",
       "[checkct:info] 4 visited paths covering 43 instructions",
       "[checkct:info] 9 / 12 control flow checks pass",
       "[checkct:info] 17 / 17 memory access checks pass",
@@ -1017,7 +1017,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 445,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9af53 has control flow leak"
+       "message": "Instruction 0x7ffff7f90683 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1025,7 +1025,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 447,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9af5f has control flow leak"
+       "message": "Instruction 0x7ffff7f9068f has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1033,7 +1033,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 450,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9af92 has control flow leak"
+       "message": "Instruction 0x7ffff7f906c2 has control flow leak"
       }
      ]
     }
@@ -1072,7 +1072,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.255)",
+      "[checkct:result] Program status is : secure (0.238)",
       "[checkct:info] 1 visited path covering 123 instructions",
       "[checkct:info] 29 / 29 control flow checks pass",
       "[checkct:info] 71 / 71 memory access checks pass",
@@ -1126,8 +1126,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9afd3 has control flow leak (0.237s)",
-      "[checkct:result] Program status is : insecure (0.246)",
+      "[checkct:result] Instruction 0x7ffff7f90703 has control flow leak (0.199s)",
+      "[checkct:result] Program status is : insecure (0.221)",
       "[checkct:info] 2 visited paths covering 34 instructions",
       "[checkct:info] 5 / 6 control flow checks pass",
       "[checkct:info] 11 / 11 memory access checks pass",
@@ -1140,7 +1140,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 464,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9afd3 has control flow leak"
+       "message": "Instruction 0x7ffff7f90703 has control flow leak"
       }
      ]
     }
@@ -1179,7 +1179,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.348)",
+      "[checkct:result] Program status is : secure (0.179)",
       "[checkct:info] 1 visited path covering 16 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -1222,7 +1222,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.261)",
+      "[checkct:result] Program status is : secure (0.177)",
       "[checkct:info] 1 visited path covering 22 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -1276,8 +1276,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9b024 has control flow leak (0.265s)",
-      "[checkct:result] Program status is : insecure (0.274)",
+      "[checkct:result] Instruction 0x7ffff7f90754 has control flow leak (0.157s)",
+      "[checkct:result] Program status is : insecure (0.165)",
       "[checkct:info] 2 visited paths covering 21 instructions",
       "[checkct:info] 5 / 6 control flow checks pass",
       "[checkct:info] 11 / 11 memory access checks pass",
@@ -1290,7 +1290,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 476,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b024 has control flow leak"
+       "message": "Instruction 0x7ffff7f90754 has control flow leak"
       }
      ]
     }
@@ -1329,7 +1329,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.223)",
+      "[checkct:result] Program status is : secure (0.175)",
       "[checkct:info] 1 visited path covering 21 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 8 / 8 memory access checks pass",
@@ -1383,8 +1383,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9b054 has control flow leak (0.197s)",
-      "[checkct:result] Program status is : insecure (0.211)",
+      "[checkct:result] Instruction 0x7ffff7f90784 has control flow leak (0.159s)",
+      "[checkct:result] Program status is : insecure (0.166)",
       "[checkct:info] 2 visited paths covering 21 instructions",
       "[checkct:info] 5 / 6 control flow checks pass",
       "[checkct:info] 11 / 11 memory access checks pass",
@@ -1397,7 +1397,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 483,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b054 has control flow leak"
+       "message": "Instruction 0x7ffff7f90784 has control flow leak"
       }
      ]
     }
@@ -1437,7 +1437,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.511)",
+      "[checkct:result] Program status is : secure (0.391)",
       "[checkct:info] 1 visited path covering 255 instructions",
       "[checkct:info] 53 / 53 control flow checks pass",
       "[checkct:info] 139 / 139 memory access checks pass",
@@ -1547,12 +1547,12 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9b0a8 has control flow leak (0.312s)",
-      "[checkct:result] Instruction 0x7ffff7f9b0aa has control flow leak (0.326s)",
-      "[checkct:result] Instruction 0x7ffff7f9b0b3 has control flow leak (0.331s)",
-      "[checkct:result] Instruction 0x7ffff7f9b0f3 has control flow leak (0.345s)",
+      "[checkct:result] Instruction 0x7ffff7f907d8 has control flow leak (0.211s)",
+      "[checkct:result] Instruction 0x7ffff7f907da has control flow leak (0.222s)",
+      "[checkct:result] Instruction 0x7ffff7f907e3 has control flow leak (0.226s)",
+      "[checkct:result] Instruction 0x7ffff7f90823 has control flow leak (0.240s)",
       "... 8 leaking instruction(s) reported in total",
-      "[checkct:result] Program status is : insecure (26.209)",
+      "[checkct:result] Program status is : insecure (34.676)",
       "[checkct:info] 642 visited paths covering 156 instructions",
       "[checkct:info] 2747 / 2755 control flow checks pass",
       "[checkct:info] 5860 / 5860 memory access checks pass",
@@ -1565,7 +1565,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 496,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b0a8 has control flow leak"
+       "message": "Instruction 0x7ffff7f907d8 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1573,7 +1573,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 505,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b0f3 has control flow leak"
+       "message": "Instruction 0x7ffff7f90823 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1581,7 +1581,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 519,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b131 has control flow leak"
+       "message": "Instruction 0x7ffff7f90861 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1589,7 +1589,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 374,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9add8 has control flow leak"
+       "message": "Instruction 0x7ffff7f90508 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1597,7 +1597,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 357,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9ad9b has control flow leak"
+       "message": "Instruction 0x7ffff7f904cb has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1605,7 +1605,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 387,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9a237 has control flow leak"
+       "message": "Instruction 0x7ffff7f8f967 has control flow leak"
       }
      ]
     }
@@ -1645,7 +1645,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.417)",
+      "[checkct:result] Program status is : secure (0.490)",
       "[checkct:info] 1 visited path covering 272 instructions",
       "[checkct:info] 56 / 56 control flow checks pass",
       "[checkct:info] 145 / 145 memory access checks pass",
@@ -1679,7 +1679,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "valgrind (timecop): 10 error(s) reported on secret (poisoned) data",
+      "valgrind (timecop): 9 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
       "    at fndsa_fpr_add_not_constant_time (fndsa_fpr.c:496)",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
@@ -1755,12 +1755,12 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9b0a8 has control flow leak (0.185s)",
-      "[checkct:result] Instruction 0x7ffff7f9b0aa has control flow leak (0.189s)",
-      "[checkct:result] Instruction 0x7ffff7f9b0b3 has control flow leak (0.192s)",
-      "[checkct:result] Instruction 0x7ffff7f9b0f3 has control flow leak (0.203s)",
+      "[checkct:result] Instruction 0x7ffff7f907d8 has control flow leak (0.272s)",
+      "[checkct:result] Instruction 0x7ffff7f907da has control flow leak (0.276s)",
+      "[checkct:result] Instruction 0x7ffff7f907e3 has control flow leak (0.280s)",
+      "[checkct:result] Instruction 0x7ffff7f90823 has control flow leak (0.292s)",
       "... 8 leaking instruction(s) reported in total",
-      "[checkct:result] Program status is : insecure (28.532)",
+      "[checkct:result] Program status is : insecure (24.520)",
       "[checkct:info] 642 visited paths covering 173 instructions",
       "[checkct:info] 2750 / 2758 control flow checks pass",
       "[checkct:info] 5866 / 5866 memory access checks pass",
@@ -1773,7 +1773,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 496,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b0a8 has control flow leak"
+       "message": "Instruction 0x7ffff7f907d8 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1781,7 +1781,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 505,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b0f3 has control flow leak"
+       "message": "Instruction 0x7ffff7f90823 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1789,7 +1789,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 519,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b131 has control flow leak"
+       "message": "Instruction 0x7ffff7f90861 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1797,7 +1797,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 374,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9add8 has control flow leak"
+       "message": "Instruction 0x7ffff7f90508 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1805,7 +1805,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 357,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9ad9b has control flow leak"
+       "message": "Instruction 0x7ffff7f904cb has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1813,7 +1813,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 387,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9a237 has control flow leak"
+       "message": "Instruction 0x7ffff7f8f967 has control flow leak"
       }
      ]
     }
@@ -1853,7 +1853,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.310)",
+      "[checkct:result] Program status is : secure (0.198)",
       "[checkct:info] 1 visited path covering 142 instructions",
       "[checkct:info] 11 / 11 control flow checks pass",
       "[checkct:info] 49 / 49 memory access checks pass",
@@ -1928,11 +1928,11 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9b215 has control flow leak (0.302s)",
-      "[checkct:result] Instruction 0x7ffff7f9b21e has control flow leak (0.304s)",
-      "[checkct:result] Instruction 0x7ffff7f9b297 has control flow leak (0.493s)",
-      "[checkct:result] Instruction 0x7ffff7f9a237 has control flow leak (0.758s)",
-      "[checkct:result] Program status is : insecure (0.918)",
+      "[checkct:result] Instruction 0x7ffff7f90945 has control flow leak (0.267s)",
+      "[checkct:result] Instruction 0x7ffff7f9094e has control flow leak (0.271s)",
+      "[checkct:result] Instruction 0x7ffff7f909c7 has control flow leak (0.422s)",
+      "[checkct:result] Instruction 0x7ffff7f8f967 has control flow leak (0.618s)",
+      "[checkct:result] Program status is : insecure (0.743)",
       "[checkct:info] 6 visited paths covering 91 instructions",
       "[checkct:info] 15 / 19 control flow checks pass",
       "[checkct:info] 24 / 24 memory access checks pass",
@@ -1945,7 +1945,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 543,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b215 has control flow leak"
+       "message": "Instruction 0x7ffff7f90945 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1953,7 +1953,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 552,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b297 has control flow leak"
+       "message": "Instruction 0x7ffff7f909c7 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1961,7 +1961,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 387,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9a237 has control flow leak"
+       "message": "Instruction 0x7ffff7f8f967 has control flow leak"
       }
      ]
     }
@@ -2000,7 +2000,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.407)",
+      "[checkct:result] Program status is : secure (0.243)",
       "[checkct:info] 1 visited path covering 146 instructions",
       "[checkct:info] 12 / 12 control flow checks pass",
       "[checkct:info] 49 / 49 memory access checks pass",
@@ -2074,10 +2074,10 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9b215 has control flow leak (0.279s)",
-      "[checkct:result] Instruction 0x7ffff7f9b297 has control flow leak (0.581s)",
-      "[checkct:result] Instruction 0x7ffff7f9a237 has control flow leak (0.813s)",
-      "[checkct:result] Program status is : insecure (0.932)",
+      "[checkct:result] Instruction 0x7ffff7f90945 has control flow leak (0.173s)",
+      "[checkct:result] Instruction 0x7ffff7f909c7 has control flow leak (0.177s)",
+      "[checkct:result] Instruction 0x7ffff7f8f967 has control flow leak (0.324s)",
+      "[checkct:result] Program status is : insecure (0.416)",
       "[checkct:info] 5 visited paths covering 95 instructions",
       "[checkct:info] 15 / 18 control flow checks pass",
       "[checkct:info] 21 / 21 memory access checks pass",
@@ -2090,7 +2090,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 543,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b215 has control flow leak"
+       "message": "Instruction 0x7ffff7f90945 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -2098,7 +2098,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 552,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b297 has control flow leak"
+       "message": "Instruction 0x7ffff7f909c7 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -2106,7 +2106,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 387,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9a237 has control flow leak"
+       "message": "Instruction 0x7ffff7f8f967 has control flow leak"
       }
      ]
     }
@@ -2146,7 +2146,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.300)",
+      "[checkct:result] Program status is : secure (0.377)",
       "[checkct:info] 1 visited path covering 132 instructions",
       "[checkct:info] 66 / 66 control flow checks pass",
       "[checkct:info] 47 / 47 memory access checks pass",
@@ -2239,18 +2239,18 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 51 pending paths (-sse-timeout)"
+      "Exploration incomplete: timeout has left (at least) 49 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9b316 has control flow leak (0.367s)",
-      "[checkct:result] Instruction 0x7ffff7f9b34b has control flow leak (0.379s)",
-      "[checkct:result] Instruction 0x7ffff7f9b37e has control flow leak (0.388s)",
-      "[checkct:result] Instruction 0x7ffff7f9a237 has control flow leak (0.402s)",
+      "[checkct:result] Instruction 0x7ffff7f90a46 has control flow leak (0.252s)",
+      "[checkct:result] Instruction 0x7ffff7f90a7b has control flow leak (0.260s)",
+      "[checkct:result] Instruction 0x7ffff7f90aae has control flow leak (0.265s)",
+      "[checkct:result] Instruction 0x7ffff7f8f967 has control flow leak (0.276s)",
       "... 5 leaking instruction(s) reported in total",
-      "[checkct:result] Program status is : insecure (300.358)",
-      "[checkct:info] 910 visited paths covering 81 instructions",
-      "[checkct:info] 3139 / 3144 control flow checks pass",
-      "[checkct:info] 2736 / 2736 memory access checks pass",
+      "[checkct:result] Program status is : insecure (300.194)",
+      "[checkct:info] 1526 visited paths covering 81 instructions",
+      "[checkct:info] 5295 / 5300 control flow checks pass",
+      "[checkct:info] 4584 / 4584 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -2261,7 +2261,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 574,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b316 has control flow leak"
+       "message": "Instruction 0x7ffff7f90a46 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -2269,7 +2269,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 576,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b34b has control flow leak"
+       "message": "Instruction 0x7ffff7f90a7b has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -2277,7 +2277,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 588,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b37e has control flow leak"
+       "message": "Instruction 0x7ffff7f90aae has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -2285,7 +2285,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 387,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9a237 has control flow leak"
+       "message": "Instruction 0x7ffff7f8f967 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -2293,7 +2293,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 582,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b372 has control flow leak"
+       "message": "Instruction 0x7ffff7f90aa2 has control flow leak"
       }
      ]
     }
@@ -2332,7 +2332,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.322)",
+      "[checkct:result] Program status is : secure (0.213)",
       "[checkct:info] 1 visited path covering 143 instructions",
       "[checkct:info] 94 / 94 control flow checks pass",
       "[checkct:info] 40 / 40 memory access checks pass",
@@ -2408,14 +2408,14 @@
       "Exploration incomplete: timeout has left (at least) 33 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9b3d7 has control flow leak (0.232s)",
-      "[checkct:result] Instruction 0x7ffff7f9b3f4 has control flow leak (0.235s)",
-      "[checkct:result] Instruction 0x7ffff7f9b434 has control flow leak (0.243s)",
-      "[checkct:result] Instruction 0x7ffff7f9b45f has control flow leak (0.520s)",
-      "[checkct:result] Program status is : insecure (307.305)",
-      "[checkct:info] 5696 visited paths covering 86 instructions",
-      "[checkct:info] 38983 / 38987 control flow checks pass",
-      "[checkct:info] 17093 / 17093 memory access checks pass",
+      "[checkct:result] Instruction 0x7ffff7f90b07 has control flow leak (0.166s)",
+      "[checkct:result] Instruction 0x7ffff7f90b24 has control flow leak (0.168s)",
+      "[checkct:result] Instruction 0x7ffff7f90b64 has control flow leak (0.173s)",
+      "[checkct:result] Instruction 0x7ffff7f90b8f has control flow leak (0.352s)",
+      "[checkct:result] Program status is : insecure (300.142)",
+      "[checkct:info] 10220 visited paths covering 86 instructions",
+      "[checkct:info] 69875 / 69879 control flow checks pass",
+      "[checkct:info] 30665 / 30665 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -2426,7 +2426,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 605,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b3d7 has control flow leak"
+       "message": "Instruction 0x7ffff7f90b07 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -2434,7 +2434,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 608,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b3f4 has control flow leak"
+       "message": "Instruction 0x7ffff7f90b24 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -2442,7 +2442,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 618,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b434 has control flow leak"
+       "message": "Instruction 0x7ffff7f90b64 has control flow leak"
       }
      ]
     }
@@ -2482,7 +2482,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.249)",
+      "[checkct:result] Program status is : secure (0.132)",
       "[checkct:info] 1 visited path covering 37 instructions",
       "[checkct:info] 3 / 3 control flow checks pass",
       "[checkct:info] 9 / 9 memory access checks pass",
@@ -2547,10 +2547,10 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9b4f9 has control flow leak (0.226s)",
-      "[checkct:result] Instruction 0x7ffff7f9b50c has control flow leak (0.230s)",
-      "[checkct:result] Instruction 0x7ffff7f9b527 has control flow leak (0.233s)",
-      "[checkct:result] Program status is : insecure (0.246)",
+      "[checkct:result] Instruction 0x7ffff7f90c29 has control flow leak (0.204s)",
+      "[checkct:result] Instruction 0x7ffff7f90c3c has control flow leak (0.211s)",
+      "[checkct:result] Instruction 0x7ffff7f90c57 has control flow leak (0.215s)",
+      "[checkct:result] Program status is : insecure (0.226)",
       "[checkct:info] 4 visited paths covering 38 instructions",
       "[checkct:info] 9 / 12 control flow checks pass",
       "[checkct:info] 18 / 18 memory access checks pass",
@@ -2563,7 +2563,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 634,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b4f9 has control flow leak"
+       "message": "Instruction 0x7ffff7f90c29 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -2571,7 +2571,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 636,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b50c has control flow leak"
+       "message": "Instruction 0x7ffff7f90c3c has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -2579,7 +2579,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 638,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b527 has control flow leak"
+       "message": "Instruction 0x7ffff7f90c57 has control flow leak"
       }
      ]
     }
@@ -2618,7 +2618,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.818)",
+      "[checkct:result] Program status is : secure (0.505)",
       "[checkct:info] 1 visited path covering 544 instructions",
       "[checkct:info] 4381 / 4381 control flow checks pass",
       "[checkct:info] 12513 / 12513 memory access checks pass",
@@ -2661,7 +2661,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.876)",
+      "[checkct:result] Program status is : secure (1.766)",
       "[checkct:info] 1 visited path covering 610 instructions",
       "[checkct:info] 4599 / 4599 control flow checks pass",
       "[checkct:info] 13375 / 13375 memory access checks pass",
@@ -2704,7 +2704,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.297)",
+      "[checkct:result] Program status is : secure (0.786)",
       "[checkct:info] 1 visited path covering 47 instructions",
       "[checkct:info] 51 / 51 control flow checks pass",
       "[checkct:info] 96 / 96 memory access checks pass",
@@ -2747,7 +2747,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.292)",
+      "[checkct:result] Program status is : secure (0.184)",
       "[checkct:info] 1 visited path covering 56 instructions",
       "[checkct:info] 29 / 29 control flow checks pass",
       "[checkct:info] 56 / 56 memory access checks pass",
@@ -2791,7 +2791,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.545)",
+      "[checkct:result] Program status is : secure (0.308)",
       "[checkct:info] 1 visited path covering 288 instructions",
       "[checkct:info] 851 / 851 control flow checks pass",
       "[checkct:info] 2194 / 2194 memory access checks pass",
@@ -2835,7 +2835,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.803)",
+      "[checkct:result] Program status is : secure (0.313)",
       "[checkct:info] 1 visited path covering 305 instructions",
       "[checkct:info] 899 / 899 control flow checks pass",
       "[checkct:info] 2290 / 2290 memory access checks pass",
@@ -2879,7 +2879,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.718)",
+      "[checkct:result] Program status is : secure (0.973)",
       "[checkct:info] 1 visited path covering 450 instructions",
       "[checkct:info] 1197 / 1197 control flow checks pass",
       "[checkct:info] 3746 / 3746 memory access checks pass",
@@ -2923,7 +2923,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.616)",
+      "[checkct:result] Program status is : secure (1.063)",
       "[checkct:info] 1 visited path covering 452 instructions",
       "[checkct:info] 1213 / 1213 control flow checks pass",
       "[checkct:info] 3770 / 3770 memory access checks pass",
@@ -2967,7 +2967,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.507)",
+      "[checkct:result] Program status is : secure (1.080)",
       "[checkct:info] 1 visited path covering 278 instructions",
       "[checkct:info] 693 / 693 control flow checks pass",
       "[checkct:info] 1076 / 1076 memory access checks pass",
@@ -3011,7 +3011,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.315)",
+      "[checkct:result] Program status is : secure (0.450)",
       "[checkct:info] 1 visited path covering 175 instructions",
       "[checkct:info] 179 / 179 control flow checks pass",
       "[checkct:info] 739 / 739 memory access checks pass",
@@ -3056,7 +3056,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.691)",
+      "[checkct:result] Program status is : secure (0.701)",
       "[checkct:info] 1 visited path covering 509 instructions",
       "[checkct:info] 1724 / 1724 control flow checks pass",
       "[checkct:info] 4045 / 4045 memory access checks pass",
@@ -3099,7 +3099,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.745)",
+      "[checkct:result] Program status is : secure (0.813)",
       "[checkct:info] 1 visited path covering 530 instructions",
       "[checkct:info] 1498 / 1498 control flow checks pass",
       "[checkct:info] 4241 / 4241 memory access checks pass",
@@ -3143,7 +3143,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.806)",
+      "[checkct:result] Program status is : secure (0.931)",
       "[checkct:info] 1 visited path covering 506 instructions",
       "[checkct:info] 1458 / 1458 control flow checks pass",
       "[checkct:info] 4153 / 4153 memory access checks pass",
@@ -3186,7 +3186,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.243)",
+      "[checkct:result] Program status is : secure (0.214)",
       "[checkct:info] 1 visited path covering 50 instructions",
       "[checkct:info] 8 / 8 control flow checks pass",
       "[checkct:info] 18 / 18 memory access checks pass",
@@ -3229,7 +3229,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.219)",
+      "[checkct:result] Program status is : secure (0.224)",
       "[checkct:info] 1 visited path covering 26 instructions",
       "[checkct:info] 4 / 4 control flow checks pass",
       "[checkct:info] 9 / 9 memory access checks pass",
@@ -3248,7 +3248,7 @@
     "binsec": {
      "status": "secure",
      "capture": [
-      "[checkct:result] Program status is : secure (0.163)",
+      "[checkct:result] Program status is : secure (0.198)",
       "[checkct:info] 1 visited path covering 39 instructions",
       "[checkct:info] 5 / 5 control flow checks pass",
       "[checkct:info] 19 / 19 memory access checks pass",
@@ -3291,7 +3291,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.356)",
+      "[checkct:result] Program status is : secure (0.438)",
       "[checkct:info] 1 visited path covering 78 instructions",
       "[checkct:info] 20 / 20 control flow checks pass",
       "[checkct:info] 47 / 47 memory access checks pass",
@@ -3335,7 +3335,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.349)",
+      "[checkct:result] Program status is : secure (0.299)",
       "[checkct:info] 1 visited path covering 74 instructions",
       "[checkct:info] 16 / 16 control flow checks pass",
       "[checkct:info] 38 / 38 memory access checks pass",
@@ -3356,8 +3356,8 @@
     "binsec": {
      "status": "insecure",
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9195d has control flow leak (0.207s)",
-      "[checkct:result] Program status is : insecure (0.265)",
+      "[checkct:result] Instruction 0x7ffff7f8408d has control flow leak (0.261s)",
+      "[checkct:result] Program status is : insecure (0.322)",
       "[checkct:info] 2 visited paths covering 111 instructions",
       "[checkct:info] 20 / 21 control flow checks pass",
       "[checkct:info] 111 / 111 memory access checks pass",
@@ -3400,7 +3400,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.323)",
+      "[checkct:result] Program status is : secure (0.272)",
       "[checkct:info] 1 visited path covering 78 instructions",
       "[checkct:info] 20 / 20 control flow checks pass",
       "[checkct:info] 47 / 47 memory access checks pass",
@@ -3444,7 +3444,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.317)",
+      "[checkct:result] Program status is : secure (0.242)",
       "[checkct:info] 1 visited path covering 73 instructions",
       "[checkct:info] 16 / 16 control flow checks pass",
       "[checkct:info] 38 / 38 memory access checks pass",
@@ -3465,8 +3465,8 @@
     "binsec": {
      "status": "insecure",
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f91987 has control flow leak (0.188s)",
-      "[checkct:result] Program status is : insecure (0.215)",
+      "[checkct:result] Instruction 0x7ffff7f840b7 has control flow leak (0.247s)",
+      "[checkct:result] Program status is : insecure (0.295)",
       "[checkct:info] 2 visited paths covering 112 instructions",
       "[checkct:info] 20 / 21 control flow checks pass",
       "[checkct:info] 109 / 109 memory access checks pass",
@@ -3509,7 +3509,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.325)",
+      "[checkct:result] Program status is : secure (0.349)",
       "[checkct:info] 1 visited path covering 71 instructions",
       "[checkct:info] 21 / 21 control flow checks pass",
       "[checkct:info] 48 / 48 memory access checks pass",
@@ -3553,7 +3553,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.359)",
+      "[checkct:result] Program status is : secure (0.240)",
       "[checkct:info] 1 visited path covering 77 instructions",
       "[checkct:info] 16 / 16 control flow checks pass",
       "[checkct:info] 38 / 38 memory access checks pass",
@@ -3572,7 +3572,7 @@
     "binsec": {
      "status": "secure",
      "capture": [
-      "[checkct:result] Program status is : secure (0.213)",
+      "[checkct:result] Program status is : secure (0.227)",
       "[checkct:info] 1 visited path covering 115 instructions",
       "[checkct:info] 17 / 17 control flow checks pass",
       "[checkct:info] 96 / 96 memory access checks pass",
@@ -3614,7 +3614,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.323)",
+      "[checkct:result] Program status is : secure (0.225)",
       "[checkct:info] 1 visited path covering 88 instructions",
       "[checkct:info] 227 / 227 control flow checks pass",
       "[checkct:info] 378 / 378 memory access checks pass",
@@ -3692,10 +3692,10 @@
       "Exploration incomplete: 1 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f988a9 has control flow leak (0.282s)",
-      "[checkct:result] Instruction 0x7ffff7f988c3 has divisor leak (0.290s)",
-      "[checkct:result] Instruction 0x7ffff7f988d8 has control flow leak (0.296s)",
-      "[checkct:result] Program status is : insecure (6.510)",
+      "[checkct:result] Instruction 0x7ffff7f8dfd9 has control flow leak (0.734s)",
+      "[checkct:result] Instruction 0x7ffff7f8dff3 has divisor leak (0.749s)",
+      "[checkct:result] Instruction 0x7ffff7f8e008 has control flow leak (0.758s)",
+      "[checkct:result] Program status is : insecure (7.543)",
       "[checkct:info] 3 visited paths covering 81 instructions",
       "[checkct:info] 14 / 16 control flow checks pass",
       "[checkct:info] 27 / 27 memory access checks pass",
@@ -3709,7 +3709,7 @@
        "file": "/repo/src/fndsa/fndsa.c",
        "line": 100,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f988a9 has control flow leak"
+       "message": "Instruction 0x7ffff7f8dfd9 has control flow leak"
       },
       {
        "leak_class": "variable-latency",
@@ -3717,7 +3717,7 @@
        "file": "/repo/src/fndsa/fndsa.c",
        "line": 103,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f988c3 has divisor leak"
+       "message": "Instruction 0x7ffff7f8dff3 has divisor leak"
       },
       {
        "leak_class": "control-flow",
@@ -3725,7 +3725,7 @@
        "file": "/repo/src/fndsa/fndsa.c",
        "line": 102,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f988d8 has control flow leak"
+       "message": "Instruction 0x7ffff7f8e008 has control flow leak"
       }
      ]
     }
@@ -3764,7 +3764,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.277)",
+      "[checkct:result] Program status is : secure (0.736)",
       "[checkct:info] 1 visited path covering 70 instructions",
       "[checkct:info] 14 / 14 control flow checks pass",
       "[checkct:info] 30 / 30 memory access checks pass",
@@ -3807,7 +3807,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.270)",
+      "[checkct:result] Program status is : secure (0.265)",
       "[checkct:info] 1 visited path covering 61 instructions",
       "[checkct:info] 10 / 10 control flow checks pass",
       "[checkct:info] 21 / 21 memory access checks pass",
@@ -3828,8 +3828,8 @@
     "binsec": {
      "status": "insecure",
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f91a84 has control flow leak (0.165s)",
-      "[checkct:result] Program status is : insecure (0.179)",
+      "[checkct:result] Instruction 0x7ffff7f841b4 has control flow leak (0.199s)",
+      "[checkct:result] Program status is : insecure (0.232)",
       "[checkct:info] 2 visited paths covering 95 instructions",
       "[checkct:info] 14 / 15 control flow checks pass",
       "[checkct:info] 64 / 64 memory access checks pass",
@@ -3871,7 +3871,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (1.400)",
+      "[checkct:result] Program status is : secure (2.135)",
       "[checkct:info] 1 visited path covering 189 instructions",
       "[checkct:info] 50708 / 50708 control flow checks pass",
       "[checkct:info] 113260 / 113260 memory access checks pass",
@@ -3914,7 +3914,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (1.758)",
+      "[checkct:result] Program status is : secure (1.838)",
       "[checkct:info] 1 visited path covering 202 instructions",
       "[checkct:info] 54804 / 54804 control flow checks pass",
       "[checkct:info] 120931 / 120931 memory access checks pass",
@@ -3957,7 +3957,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (1.065)",
+      "[checkct:result] Program status is : secure (1.564)",
       "[checkct:info] 1 visited path covering 136 instructions",
       "[checkct:info] 7687 / 7687 control flow checks pass",
       "[checkct:info] 19785 / 19785 memory access checks pass",
@@ -4010,16 +4010,16 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 854 pending paths (-sse-timeout)"
+      "Exploration incomplete: timeout has left (at least) 1101 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f98df7 has control flow leak (0.334s)",
-      "[checkct:result] Instruction 0x7ffff7f98513 has control flow leak (0.361s)",
-      "[checkct:result] Instruction 0x7ffff7f9851a has control flow leak (0.383s)",
-      "[checkct:result] Program status is : insecure (300.402)",
-      "[checkct:info] 853 visited paths covering 100 instructions",
-      "[checkct:info] 5118 / 5121 control flow checks pass",
-      "[checkct:info] 10035 / 10035 memory access checks pass",
+      "[checkct:result] Instruction 0x7ffff7f8e527 has control flow leak (0.272s)",
+      "[checkct:result] Instruction 0x7ffff7f8dc43 has control flow leak (0.299s)",
+      "[checkct:result] Instruction 0x7ffff7f8dc4a has control flow leak (0.320s)",
+      "[checkct:result] Program status is : insecure (300.213)",
+      "[checkct:info] 1100 visited paths covering 103 instructions",
+      "[checkct:info] 6527 / 6530 control flow checks pass",
+      "[checkct:info] 12964 / 12964 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -4030,7 +4030,7 @@
        "file": "/repo/src/fndsa/fndsa.c",
        "line": 403,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f98df7 has control flow leak"
+       "message": "Instruction 0x7ffff7f8e527 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -4038,7 +4038,7 @@
        "file": "/repo/src/fndsa/fndsa.c",
        "line": 389,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f98513 has control flow leak"
+       "message": "Instruction 0x7ffff7f8dc43 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -4046,7 +4046,7 @@
        "file": "/repo/src/fndsa/fndsa.c",
        "line": 391,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9851a has control flow leak"
+       "message": "Instruction 0x7ffff7f8dc4a has control flow leak"
       }
      ]
     }
@@ -4087,7 +4087,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.801)",
+      "[checkct:result] Program status is : secure (0.451)",
       "[checkct:info] 1 visited path covering 129 instructions",
       "[checkct:info] 6151 / 6151 control flow checks pass",
       "[checkct:info] 16714 / 16714 memory access checks pass",
@@ -4143,10 +4143,10 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f98ebb has control flow leak (0.205s)",
-      "[checkct:result] Instruction 0x7ffff7f98f1b has control flow leak (28.297s)",
-      "[checkct:result] Instruction 0x7ffff7f98f61 has control flow leak (123.054s)",
-      "[checkct:result] Program status is : insecure (275.869)",
+      "[checkct:result] Instruction 0x7ffff7f8e5eb has control flow leak (0.167s)",
+      "[checkct:result] Instruction 0x7ffff7f8e64b has control flow leak (17.490s)",
+      "[checkct:result] Instruction 0x7ffff7f8e691 has control flow leak (68.370s)",
+      "[checkct:result] Program status is : insecure (136.633)",
       "[checkct:info] 1537 visited paths covering 94 instructions",
       "[checkct:info] 5635 / 5638 control flow checks pass",
       "[checkct:info] 8970 / 8970 memory access checks pass",
@@ -4159,7 +4159,7 @@
        "file": "/repo/src/fndsa/fndsa.c",
        "line": 421,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f98ebb has control flow leak"
+       "message": "Instruction 0x7ffff7f8e5eb has control flow leak"
       }
      ]
     }
@@ -4198,7 +4198,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (3.146)",
+     "[checkct:result] Program status is : unknown (2.429)",
      "[checkct:info] 0 visited path covering 285 instructions",
      "[checkct:info] 155786 / 155786 control flow checks pass",
      "[checkct:info] 346062 / 346062 memory access checks pass",
@@ -4295,8 +4295,8 @@
       "Exploration incomplete: 1 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9f17c has control flow leak (4.496s)",
-      "[checkct:result] Program status is : insecure (19.503)",
+      "[checkct:result] Instruction 0x7ffff7f948ac has control flow leak (5.570s)",
+      "[checkct:result] Program status is : insecure (18.733)",
       "[checkct:info] 0 visited path covering 291 instructions",
       "[checkct:info] 141399 / 141400 control flow checks pass",
       "[checkct:info] 319218 / 319218 memory access checks pass",
@@ -4310,7 +4310,7 @@
        "file": "/repo/src/fndsa/fndsa_sign.c",
        "line": 378,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9f17c has control flow leak"
+       "message": "Instruction 0x7ffff7f948ac has control flow leak"
       }
      ]
     }
@@ -4349,7 +4349,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.322)",
+      "[checkct:result] Program status is : secure (0.226)",
       "[checkct:info] 1 visited path covering 137 instructions",
       "[checkct:info] 102 / 102 control flow checks pass",
       "[checkct:info] 267 / 267 memory access checks pass",
@@ -4392,7 +4392,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.350)",
+      "[checkct:result] Program status is : secure (0.212)",
       "[checkct:info] 1 visited path covering 62 instructions",
       "[checkct:info] 34 / 34 control flow checks pass",
       "[checkct:info] 48 / 48 memory access checks pass",
@@ -4435,7 +4435,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.351)",
+      "[checkct:result] Program status is : secure (0.373)",
       "[checkct:info] 1 visited path covering 191 instructions",
       "[checkct:info] 75 / 75 control flow checks pass",
       "[checkct:info] 175 / 175 memory access checks pass",
@@ -4499,11 +4499,11 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9e602 has control flow leak (0.286s)",
-      "[checkct:result] Instruction 0x7ffff7f9e604 has control flow leak (0.288s)",
-      "[checkct:result] Instruction 0x7ffff7f9e633 has control flow leak (0.380s)",
-      "[checkct:result] Instruction 0x7ffff7f9e638 has control flow leak (0.396s)",
-      "[checkct:result] Program status is : insecure (0.675)",
+      "[checkct:result] Instruction 0x7ffff7f93d32 has control flow leak (0.328s)",
+      "[checkct:result] Instruction 0x7ffff7f93d34 has control flow leak (0.330s)",
+      "[checkct:result] Instruction 0x7ffff7f93d63 has control flow leak (0.454s)",
+      "[checkct:result] Instruction 0x7ffff7f93d68 has control flow leak (0.469s)",
+      "[checkct:result] Program status is : insecure (0.738)",
       "[checkct:info] 68 visited paths covering 139 instructions",
       "[checkct:info] 434 / 438 control flow checks pass",
       "[checkct:info] 817 / 817 memory access checks pass",
@@ -4516,7 +4516,7 @@
        "file": "/repo/src/fndsa/fndsa_sign.c",
        "line": 241,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9e602 has control flow leak"
+       "message": "Instruction 0x7ffff7f93d32 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -4524,7 +4524,7 @@
        "file": "/repo/src/fndsa/fndsa_sign.c",
        "line": 245,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9e604 has control flow leak"
+       "message": "Instruction 0x7ffff7f93d34 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -4532,7 +4532,7 @@
        "file": "/repo/src/fndsa/fndsa_sign.c",
        "line": 244,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9e633 has control flow leak"
+       "message": "Instruction 0x7ffff7f93d63 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -4540,7 +4540,7 @@
        "file": "/repo/src/fndsa/fndsa_sign.c",
        "line": 247,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9e638 has control flow leak"
+       "message": "Instruction 0x7ffff7f93d68 has control flow leak"
       }
      ]
     }
@@ -4581,7 +4581,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (1.152)",
+      "[checkct:result] Program status is : secure (0.619)",
       "[checkct:info] 1 visited path covering 862 instructions",
       "[checkct:info] 429 / 429 control flow checks pass",
       "[checkct:info] 1096 / 1096 memory access checks pass",
@@ -4763,19 +4763,19 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 8 pending paths (-sse-timeout)",
+      "Exploration incomplete: timeout has left (at least) 11 pending paths (-sse-timeout)",
       "Exploration incomplete: 2 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9b215 has control flow leak (0.677s)",
-      "[checkct:result] Instruction 0x7ffff7f9b297 has control flow leak (0.689s)",
-      "[checkct:result] Instruction 0x7ffff7f9ae1d has control flow leak (0.945s)",
-      "[checkct:result] Instruction 0x7ffff7f9add8 has control flow leak (8.818s)",
+      "[checkct:result] Instruction 0x7ffff7f90945 has control flow leak (0.427s)",
+      "[checkct:result] Instruction 0x7ffff7f909c7 has control flow leak (0.436s)",
+      "[checkct:result] Instruction 0x7ffff7f9054d has control flow leak (1.921s)",
+      "[checkct:result] Instruction 0x7ffff7f90508 has control flow leak (9.318s)",
       "... 5 leaking instruction(s) reported in total",
-      "[checkct:result] Program status is : insecure (300.615)",
-      "[checkct:info] 135 visited paths covering 843 instructions",
-      "[checkct:info] 2165 / 2172 control flow checks pass",
-      "[checkct:info] 4520 / 4520 memory access checks pass",
+      "[checkct:result] Program status is : insecure (300.132)",
+      "[checkct:info] 207 visited paths covering 843 instructions",
+      "[checkct:info] 3196 / 3203 control flow checks pass",
+      "[checkct:info] 6735 / 6735 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -4786,7 +4786,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 543,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b215 has control flow leak"
+       "message": "Instruction 0x7ffff7f90945 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -4794,7 +4794,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 552,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b297 has control flow leak"
+       "message": "Instruction 0x7ffff7f909c7 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -4802,7 +4802,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 403,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9ae1d has control flow leak"
+       "message": "Instruction 0x7ffff7f9054d has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -4810,7 +4810,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 374,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9add8 has control flow leak"
+       "message": "Instruction 0x7ffff7f90508 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -4818,7 +4818,7 @@
        "file": "/repo/src/fndsa/fndsa_sign.c",
        "line": 291,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9e7ff has control flow leak"
+       "message": "Instruction 0x7ffff7f93f2f has control flow leak"
       }
      ]
     }
@@ -4872,8 +4872,8 @@
       "Exploration incomplete: 1 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9e549 has control flow leak (0.610s)",
-      "[checkct:result] Program status is : insecure (8.557)",
+      "[checkct:result] Instruction 0x7ffff7f93c79 has control flow leak (0.783s)",
+      "[checkct:result] Program status is : insecure (8.501)",
       "[checkct:info] 1 visited path covering 1082 instructions",
       "[checkct:info] 1342 / 1343 control flow checks pass",
       "[checkct:info] 3658 / 3658 memory access checks pass",
@@ -4887,7 +4887,7 @@
        "file": "/repo/src/fndsa/fndsa_sign.c",
        "line": 217,
        "status": "suppressed",
-       "message": "Instruction 0x7ffff7f9e549 has control flow leak"
+       "message": "Instruction 0x7ffff7f93c79 has control flow leak"
       }
      ]
     }
@@ -4918,7 +4918,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "valgrind (timecop): 105 error(s) reported on secret (poisoned) data",
+      "valgrind (timecop): 91 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
       "    at fndsa_fpr_floor_not_constant_time (fndsa_fpr.c:445)",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
@@ -5121,19 +5121,19 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 37 pending paths (-sse-timeout)",
-      "Exploration incomplete: 25 SMT solver queries remain unsolved (-fml-solver-timeout)"
+      "Exploration incomplete: timeout has left (at least) 27 pending paths (-sse-timeout)",
+      "Exploration incomplete: 34 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9af53 has control flow leak (0.304s)",
-      "[checkct:result] Instruction 0x7ffff7f9af5f has control flow leak (0.311s)",
-      "[checkct:result] Instruction 0x7ffff7f9ae1d has control flow leak (0.330s)",
-      "[checkct:result] Instruction 0x7ffff7f9e602 has control flow leak (3.785s)",
-      "... 10 leaking instruction(s) reported in total",
-      "[checkct:result] Program status is : insecure (300.150)",
-      "[checkct:info] 0 visited path covering 1021 instructions",
-      "[checkct:info] 1201 / 1231 control flow checks pass",
-      "[checkct:info] 1155 / 1155 memory access checks pass",
+      "[checkct:result] Instruction 0x7ffff7f90683 has control flow leak (0.432s)",
+      "[checkct:result] Instruction 0x7ffff7f9068f has control flow leak (0.440s)",
+      "[checkct:result] Instruction 0x7ffff7f9054d has control flow leak (0.465s)",
+      "[checkct:result] Instruction 0x7ffff7f93d32 has control flow leak (6.859s)",
+      "... 9 leaking instruction(s) reported in total",
+      "[checkct:result] Program status is : insecure (300.163)",
+      "[checkct:info] 0 visited path covering 867 instructions",
+      "[checkct:info] 808 / 848 control flow checks pass",
+      "[checkct:info] 778 / 778 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -5144,7 +5144,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 445,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9af53 has control flow leak"
+       "message": "Instruction 0x7ffff7f90683 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -5152,7 +5152,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 447,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9af5f has control flow leak"
+       "message": "Instruction 0x7ffff7f9068f has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -5160,7 +5160,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 403,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9ae1d has control flow leak"
+       "message": "Instruction 0x7ffff7f9054d has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -5168,7 +5168,7 @@
        "file": "/repo/src/fndsa/fndsa_sign.c",
        "line": 241,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9e602 has control flow leak"
+       "message": "Instruction 0x7ffff7f93d32 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -5176,7 +5176,7 @@
        "file": "/repo/src/fndsa/fndsa_sign.c",
        "line": 245,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9e604 has control flow leak"
+       "message": "Instruction 0x7ffff7f93d34 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -5184,7 +5184,7 @@
        "file": "/repo/src/fndsa/fndsa_sign.c",
        "line": 244,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9e633 has control flow leak"
+       "message": "Instruction 0x7ffff7f93d63 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -5192,7 +5192,7 @@
        "file": "/repo/src/fndsa/fndsa_sign.c",
        "line": 247,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9e638 has control flow leak"
+       "message": "Instruction 0x7ffff7f93d68 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -5200,7 +5200,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 405,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9ae26 has control flow leak"
+       "message": "Instruction 0x7ffff7f90556 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -5208,15 +5208,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 552,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9b297 has control flow leak"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_normalize_not_constant_time",
-       "file": "/repo/src/fndsa/fndsa_fpr.c",
-       "line": 374,
-       "status": "expected",
-       "message": "Instruction 0x7ffff7f9add8 has control flow leak"
+       "message": "Instruction 0x7ffff7f909c7 has control flow leak"
       }
      ]
     }
@@ -5256,7 +5248,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (1.141)",
+      "[checkct:result] Program status is : secure (0.917)",
       "[checkct:info] 1 visited path covering 258 instructions",
       "[checkct:info] 51715 / 51715 control flow checks pass",
       "[checkct:info] 118805 / 118805 memory access checks pass",
@@ -5310,19 +5302,19 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 83 pending paths (-sse-timeout)",
-      "Exploration incomplete: 30 SMT solver queries remain unsolved (-fml-solver-timeout)"
+      "Exploration incomplete: timeout has left (at least) 86 pending paths (-sse-timeout)",
+      "Exploration incomplete: 31 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f9aecc has control flow leak (0.186s)",
-      "[checkct:result] Instruction 0x7ffff7f9aed1 has control flow leak (0.245s)",
-      "[checkct:result] Instruction 0x7ffff7f9af08 has control flow leak (0.312s)",
-      "[checkct:result] Instruction 0x7ffff7f9af17 has control flow leak (0.374s)",
+      "[checkct:result] Instruction 0x7ffff7f905fc has control flow leak (0.146s)",
+      "[checkct:result] Instruction 0x7ffff7f90601 has control flow leak (0.199s)",
+      "[checkct:result] Instruction 0x7ffff7f90638 has control flow leak (0.270s)",
+      "[checkct:result] Instruction 0x7ffff7f90647 has control flow leak (0.336s)",
       "... 7 leaking instruction(s) reported in total",
-      "[checkct:result] Program status is : insecure (300.370)",
+      "[checkct:result] Program status is : insecure (300.446)",
       "[checkct:info] 53 visited paths covering 114 instructions",
-      "[checkct:info] 187 / 202 control flow checks pass",
-      "[checkct:info] 681 / 681 memory access checks pass",
+      "[checkct:info] 190 / 205 control flow checks pass",
+      "[checkct:info] 686 / 686 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -5333,7 +5325,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 427,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9aecc has control flow leak"
+       "message": "Instruction 0x7ffff7f905fc has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -5341,7 +5333,7 @@
        "file": "/repo/src/fndsa/fndsa_fpr.c",
        "line": 432,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9af08 has control flow leak"
+       "message": "Instruction 0x7ffff7f90638 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -5349,7 +5341,7 @@
        "file": "/repo/src/fndsa/fndsa_sign.c",
        "line": 515,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9f35e has control flow leak"
+       "message": "Instruction 0x7ffff7f94a8e has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -5357,7 +5349,7 @@
        "file": "/repo/src/fndsa/fndsa_sign.c",
        "line": 519,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9f320 has control flow leak"
+       "message": "Instruction 0x7ffff7f94a50 has control flow leak"
       }
      ]
     }
@@ -5453,7 +5445,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.640)",
+     "[checkct:result] Program status is : unknown (2.078)",
      "[checkct:info] 0 visited path covering 582 instructions",
      "[checkct:info] 152129 / 152129 control flow checks pass",
      "[checkct:info] 344201 / 344201 memory access checks pass",
@@ -5477,462 +5469,6 @@
      "seed"
     ],
     "call": "ctw_fndsa_sign_not_constant_time(sig, keymask, seed);",
-    "binsec_expect": null
-   },
-   "tools": {
-    "timecop": {
-     "status": "insecure",
-     "raw_status": "insecure",
-     "gate": "PASS",
-     "notes": [],
-     "capture": [
-      "valgrind (timecop): 345 error(s) reported on secret (poisoned) data",
-      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at fndsa_decode_secret_key_not_constant_time (fndsa.c:403)",
-      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at fndsa_decode_small_not_constant_time (fndsa.c:389)",
-      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at fndsa_decode_small_not_constant_time (fndsa.c:391)",
-      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at fndsa_complete_secret_key_not_constant_time (fndsa_sign.c:378)",
-      "  ... and 35 more distinct report(s)"
-     ],
-     "findings": [
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_decode_secret_key_not_constant_time",
-       "file": "repo/src/fndsa/fndsa.c",
-       "line": 403,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_decode_small_not_constant_time",
-       "file": "repo/src/fndsa/fndsa.c",
-       "line": 389,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_decode_small_not_constant_time",
-       "file": "repo/src/fndsa/fndsa.c",
-       "line": 391,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_complete_secret_key_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_sign.c",
-       "line": 378,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_mod_q_inverse_not_constant_time",
-       "file": "repo/src/fndsa/fndsa.c",
-       "line": 100,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "variable-latency",
-       "function": "fndsa_mod_q_inverse_not_constant_time",
-       "file": "repo/src/fndsa/fndsa.c",
-       "line": 98,
-       "status": "expected",
-       "message": "UninitValue: Variable-latency instruction operand of size 4 is secret/uninitialised"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_mod_q_inverse_not_constant_time",
-       "file": "repo/src/fndsa/fndsa.c",
-       "line": 102,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_complete_secret_key_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_sign.c",
-       "line": 386,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_floor_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 445,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_floor_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 447,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_floor_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 450,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_scaled_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 403,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_scaled_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 405,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_normalize_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 370,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_normalize_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 374,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_build_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 387,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_add_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 496,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_add_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 505,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_shift_right_sticky_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 357,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_add_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 519,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_mul_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 543,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_mul_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 552,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_half_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 476,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_sampler_base_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_sign.c",
-       "line": 241,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_sampler_base_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_sign.c",
-       "line": 245,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_trunc_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 464,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_is_less_than_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 636,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_is_less_than_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 638,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_sampler_approx_exp_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_sign.c",
-       "line": 262,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_sampler_bernoulli_exp_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_sign.c",
-       "line": 291,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_sampler_z_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_sign.c",
-       "line": 319,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_rint_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 427,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_fpr_rint_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_fpr.c",
-       "line": 432,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_round_and_check_norm_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_sign.c",
-       "line": 515,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_round_and_check_norm_not_constant_time",
-       "file": "repo/src/fndsa/fndsa_sign.c",
-       "line": 519,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_compress",
-       "file": "repo/src/fndsa/fndsa.c",
-       "line": 463,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_compress",
-       "file": "repo/src/fndsa/fndsa.c",
-       "line": 473,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_compress",
-       "file": "repo/src/fndsa/fndsa.c",
-       "line": 481,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      }
-     ]
-    }
-   },
-   "binsec_attempt": {
-    "status": "unknown",
-    "capture": [
-     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.810)",
-     "[checkct:info] 0 visited path covering 689 instructions",
-     "[checkct:info] 156417 / 156417 control flow checks pass",
-     "[checkct:info] 334281 / 334281 memory access checks pass",
-     "[checkct:info] 7396 / 7396 division checks pass",
-     "[checkct:warning] Exploration is incomplete:",
-     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
-    ]
-   }
-  },
-  "fndsa_sign_with_sampler": {
-   "claim": {
-    "module": "fndsa",
-    "expect": "ct",
-    "note": "Binsec is not run: a signature is about 10^9 instructions on symbolic data (emulated floating point, SHAKE256 of a symbolic seed), far beyond what the symbolic execution completes; its components are verified separately.",
-    "reason": "",
-    "tools": [
-     "timecop"
-    ],
-    "secret": [
-     "keymask",
-     "seed"
-    ],
-    "call": "ctw_fndsa_sign_with_sampler(sig, keymask, seed);",
-    "binsec_expect": null
-   },
-   "tools": {
-    "timecop": {
-     "status": "insecure",
-     "raw_status": "insecure",
-     "gate": "PASS",
-     "notes": [],
-     "capture": [
-      "valgrind (timecop): 13 error(s) reported on secret (poisoned) data",
-      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at fndsa_sign_core (fndsa_sign.c:550)",
-      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at fndsa_sampler_z (fndsa_sign.c:217)",
-      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at fndsa_sign_core (fndsa_sign.c:620)",
-      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at fndsa_compress (fndsa.c:463)",
-      "  ... and 2 more distinct report(s)"
-     ],
-     "findings": [
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_sign_core",
-       "file": "repo/src/fndsa/fndsa_sign.c",
-       "line": 550,
-       "status": "suppressed",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_sampler_z",
-       "file": "repo/src/fndsa/fndsa_sign.c",
-       "line": 217,
-       "status": "suppressed",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_sign_core",
-       "file": "repo/src/fndsa/fndsa_sign.c",
-       "line": 620,
-       "status": "suppressed",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_compress",
-       "file": "repo/src/fndsa/fndsa.c",
-       "line": 463,
-       "status": "suppressed",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_compress",
-       "file": "repo/src/fndsa/fndsa.c",
-       "line": 473,
-       "status": "suppressed",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "fndsa_compress",
-       "file": "repo/src/fndsa/fndsa.c",
-       "line": 481,
-       "status": "suppressed",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      }
-     ]
-    }
-   },
-   "binsec_attempt": {
-    "status": "unknown",
-    "capture": [
-     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.865)",
-     "[checkct:info] 0 visited path covering 559 instructions",
-     "[checkct:info] 152131 / 152131 control flow checks pass",
-     "[checkct:info] 344197 / 344197 memory access checks pass",
-     "[checkct:info] 0 / 0 division checks pass",
-     "[checkct:warning] Exploration is incomplete:",
-     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
-    ]
-   }
-  },
-  "fndsa_sign_with_sampler_not_constant_time": {
-   "claim": {
-    "module": "fndsa",
-    "expect": "leak",
-    "note": "Binsec is not run: a signature is about 10^9 instructions on symbolic data (emulated floating point, SHAKE256 of a symbolic seed), far beyond what the symbolic execution completes; its components are verified separately.",
-    "reason": "variable-time key decoding, completion of G, sampler over the integers, rounding and norm test",
-    "tools": [
-     "timecop"
-    ],
-    "secret": [
-     "keymask",
-     "seed"
-    ],
-    "call": "ctw_fndsa_sign_with_sampler_not_constant_time(sig, keymask, seed);",
     "binsec_expect": null
    },
    "tools": {
@@ -6265,7 +5801,463 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.075)",
+     "[checkct:result] Program status is : unknown (2.091)",
+     "[checkct:info] 0 visited path covering 689 instructions",
+     "[checkct:info] 156417 / 156417 control flow checks pass",
+     "[checkct:info] 334281 / 334281 memory access checks pass",
+     "[checkct:info] 7396 / 7396 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "fndsa_sign_with_sampler": {
+   "claim": {
+    "module": "fndsa",
+    "expect": "ct",
+    "note": "Binsec is not run: a signature is about 10^9 instructions on symbolic data (emulated floating point, SHAKE256 of a symbolic seed), far beyond what the symbolic execution completes; its components are verified separately.",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "keymask",
+     "seed"
+    ],
+    "call": "ctw_fndsa_sign_with_sampler(sig, keymask, seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 13 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at fndsa_sign_core (fndsa_sign.c:550)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at fndsa_sampler_z (fndsa_sign.c:217)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at fndsa_sign_core (fndsa_sign.c:620)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at fndsa_compress (fndsa.c:463)",
+      "  ... and 2 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_sign_core",
+       "file": "repo/src/fndsa/fndsa_sign.c",
+       "line": 550,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_sampler_z",
+       "file": "repo/src/fndsa/fndsa_sign.c",
+       "line": 217,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_sign_core",
+       "file": "repo/src/fndsa/fndsa_sign.c",
+       "line": 620,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_compress",
+       "file": "repo/src/fndsa/fndsa.c",
+       "line": 463,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_compress",
+       "file": "repo/src/fndsa/fndsa.c",
+       "line": 473,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_compress",
+       "file": "repo/src/fndsa/fndsa.c",
+       "line": 481,
+       "status": "suppressed",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.034)",
+     "[checkct:info] 0 visited path covering 559 instructions",
+     "[checkct:info] 152131 / 152131 control flow checks pass",
+     "[checkct:info] 344197 / 344197 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "fndsa_sign_with_sampler_not_constant_time": {
+   "claim": {
+    "module": "fndsa",
+    "expect": "leak",
+    "note": "Binsec is not run: a signature is about 10^9 instructions on symbolic data (emulated floating point, SHAKE256 of a symbolic seed), far beyond what the symbolic execution completes; its components are verified separately.",
+    "reason": "variable-time key decoding, completion of G, sampler over the integers, rounding and norm test",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "keymask",
+     "seed"
+    ],
+    "call": "ctw_fndsa_sign_with_sampler_not_constant_time(sig, keymask, seed);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 347 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at fndsa_decode_secret_key_not_constant_time (fndsa.c:403)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at fndsa_decode_small_not_constant_time (fndsa.c:389)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at fndsa_decode_small_not_constant_time (fndsa.c:391)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at fndsa_complete_secret_key_not_constant_time (fndsa_sign.c:378)",
+      "  ... and 35 more distinct report(s)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_decode_secret_key_not_constant_time",
+       "file": "repo/src/fndsa/fndsa.c",
+       "line": 403,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_decode_small_not_constant_time",
+       "file": "repo/src/fndsa/fndsa.c",
+       "line": 389,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_decode_small_not_constant_time",
+       "file": "repo/src/fndsa/fndsa.c",
+       "line": 391,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_complete_secret_key_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_sign.c",
+       "line": 378,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_mod_q_inverse_not_constant_time",
+       "file": "repo/src/fndsa/fndsa.c",
+       "line": 100,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "variable-latency",
+       "function": "fndsa_mod_q_inverse_not_constant_time",
+       "file": "repo/src/fndsa/fndsa.c",
+       "line": 98,
+       "status": "expected",
+       "message": "UninitValue: Variable-latency instruction operand of size 4 is secret/uninitialised"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_mod_q_inverse_not_constant_time",
+       "file": "repo/src/fndsa/fndsa.c",
+       "line": 102,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_complete_secret_key_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_sign.c",
+       "line": 386,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_floor_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 445,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_floor_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 447,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_floor_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 450,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_scaled_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 403,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_scaled_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 405,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_normalize_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 370,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_normalize_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 374,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_build_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 387,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_add_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 496,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_add_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 505,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_shift_right_sticky_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 357,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_add_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 519,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_mul_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 543,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_mul_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 552,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_half_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 476,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_sampler_base_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_sign.c",
+       "line": 241,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_sampler_base_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_sign.c",
+       "line": 245,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_trunc_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 464,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_is_less_than_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 636,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_is_less_than_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 638,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_sampler_approx_exp_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_sign.c",
+       "line": 262,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_sampler_bernoulli_exp_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_sign.c",
+       "line": 291,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_sampler_z_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_sign.c",
+       "line": 319,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_rint_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 427,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_fpr_rint_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_fpr.c",
+       "line": 432,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_round_and_check_norm_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_sign.c",
+       "line": 515,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_round_and_check_norm_not_constant_time",
+       "file": "repo/src/fndsa/fndsa_sign.c",
+       "line": 519,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_compress",
+       "file": "repo/src/fndsa/fndsa.c",
+       "line": 463,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_compress",
+       "file": "repo/src/fndsa/fndsa.c",
+       "line": 473,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "fndsa_compress",
+       "file": "repo/src/fndsa/fndsa.c",
+       "line": 481,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (2.100)",
      "[checkct:info] 0 visited path covering 666 instructions",
      "[checkct:info] 156423 / 156423 control flow checks pass",
      "[checkct:info] 334276 / 334276 memory access checks pass",
@@ -6956,7 +6948,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.416)",
+     "[checkct:result] Program status is : unknown (2.589)",
      "[checkct:info] 0 visited path covering 752 instructions",
      "[checkct:info] 127976 / 127976 control flow checks pass",
      "[checkct:info] 303548 / 303548 memory access checks pass",
@@ -7726,8 +7718,8 @@
    "binsec_attempt": {
     "status": "insecure",
     "capture": [
-     "[checkct:result] Instruction 0x7ffff7f9e549 has control flow leak (0.952s)",
-     "[checkct:result] Program status is : insecure (15.462)",
+     "[checkct:result] Instruction 0x7ffff7f93c79 has control flow leak (1.071s)",
+     "[checkct:result] Program status is : insecure (15.921)",
      "[checkct:info] 0 visited path covering 1392 instructions",
      "[checkct:info] 3083 / 3084 control flow checks pass",
      "[checkct:info] 9639 / 9639 memory access checks pass",

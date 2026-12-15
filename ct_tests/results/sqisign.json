@@ -41,7 +41,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.219)",
+      "[checkct:result] Program status is : secure (0.224)",
       "[checkct:info] 1 visited path covering 136 instructions",
       "[checkct:info] 48 / 48 control flow checks pass",
       "[checkct:info] 160 / 160 memory access checks pass",
@@ -75,9 +75,11 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:332)"
+      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:332)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:334)"
      ],
      "findings": [
       {
@@ -85,6 +87,14 @@
        "function": "sqisign_fp_words_are_less_than_not_constant_time",
        "file": "repo/src/sqisign/sqisign_fp.c",
        "line": 332,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "file": "repo/src/sqisign/sqisign_fp.c",
+       "line": 334,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -96,9 +106,9 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa79c8 has control flow leak (0.157s)",
-      "[checkct:result] Instruction 0x7ffff7fa79cc has control flow leak (0.192s)",
-      "[checkct:result] Program status is : insecure (0.376)",
+      "[checkct:result] Instruction 0x7ffff7fa7b68 has control flow leak (0.244s)",
+      "[checkct:result] Instruction 0x7ffff7fa7b6c has control flow leak (0.274s)",
+      "[checkct:result] Program status is : insecure (0.501)",
       "[checkct:info] 13 visited paths covering 91 instructions",
       "[checkct:info] 105 / 107 control flow checks pass",
       "[checkct:info] 210 / 210 memory access checks pass",
@@ -111,7 +121,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 332,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa79c8 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7b68 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -119,7 +129,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 334,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa79cc has control flow leak"
+       "message": "Instruction 0x7ffff7fa7b6c has control flow leak"
       }
      ]
     }
@@ -159,7 +169,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.211)",
+      "[checkct:result] Program status is : secure (0.222)",
       "[checkct:info] 1 visited path covering 138 instructions",
       "[checkct:info] 48 / 48 control flow checks pass",
       "[checkct:info] 162 / 162 memory access checks pass",
@@ -214,8 +224,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa7b7f has control flow leak (0.170s)",
-      "[checkct:result] Program status is : insecure (0.213)",
+      "[checkct:result] Instruction 0x7ffff7fa7d1f has control flow leak (0.158s)",
+      "[checkct:result] Program status is : insecure (0.200)",
       "[checkct:info] 2 visited paths covering 70 instructions",
       "[checkct:info] 32 / 33 control flow checks pass",
       "[checkct:info] 91 / 91 memory access checks pass",
@@ -228,7 +238,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 398,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa7b7f has control flow leak"
+       "message": "Instruction 0x7ffff7fa7d1f has control flow leak"
       }
      ]
     }
@@ -267,7 +277,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.218)",
+      "[checkct:result] Program status is : secure (0.276)",
       "[checkct:info] 1 visited path covering 156 instructions",
       "[checkct:info] 51 / 51 control flow checks pass",
       "[checkct:info] 179 / 179 memory access checks pass",
@@ -321,8 +331,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.157s)",
-      "[checkct:result] Program status is : insecure (0.201)",
+      "[checkct:result] Instruction 0x7ffff7fa7c64 has control flow leak (0.145s)",
+      "[checkct:result] Program status is : insecure (0.187)",
       "[checkct:info] 12 visited paths covering 81 instructions",
       "[checkct:info] 205 / 206 control flow checks pass",
       "[checkct:info] 519 / 519 memory access checks pass",
@@ -335,7 +345,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 369,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa7ac4 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7c64 has control flow leak"
       }
      ]
     }
@@ -375,7 +385,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.274)",
+      "[checkct:result] Program status is : secure (0.238)",
       "[checkct:info] 1 visited path covering 199 instructions",
       "[checkct:info] 277 / 277 control flow checks pass",
       "[checkct:info] 923 / 923 memory access checks pass",
@@ -442,8 +452,8 @@
       "Exploration incomplete: 2 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa79c8 has control flow leak (0.237s)",
-      "[checkct:result] Program status is : insecure (16.494)",
+      "[checkct:result] Instruction 0x7ffff7fa7b68 has control flow leak (0.293s)",
+      "[checkct:result] Program status is : insecure (20.909)",
       "[checkct:info] 1 visited path covering 155 instructions",
       "[checkct:info] 251 / 253 control flow checks pass",
       "[checkct:info] 845 / 845 memory access checks pass",
@@ -457,7 +467,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 332,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa79c8 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7b68 has control flow leak"
       }
      ]
     }
@@ -496,7 +506,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.238)",
+      "[checkct:result] Program status is : secure (0.444)",
       "[checkct:info] 1 visited path covering 202 instructions",
       "[checkct:info] 278 / 278 control flow checks pass",
       "[checkct:info] 922 / 922 memory access checks pass",
@@ -539,7 +549,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.299)",
+      "[checkct:result] Program status is : secure (0.234)",
       "[checkct:info] 1 visited path covering 202 instructions",
       "[checkct:info] 278 / 278 control flow checks pass",
       "[checkct:info] 922 / 922 memory access checks pass",
@@ -582,7 +592,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.270)",
+      "[checkct:result] Program status is : secure (0.350)",
       "[checkct:info] 1 visited path covering 217 instructions",
       "[checkct:info] 280 / 280 control flow checks pass",
       "[checkct:info] 938 / 938 memory access checks pass",
@@ -625,7 +635,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.245)",
+      "[checkct:result] Program status is : secure (0.299)",
       "[checkct:info] 1 visited path covering 221 instructions",
       "[checkct:info] 281 / 281 control flow checks pass",
       "[checkct:info] 938 / 938 memory access checks pass",
@@ -668,7 +678,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.315)",
+      "[checkct:result] Program status is : secure (0.277)",
       "[checkct:info] 1 visited path covering 250 instructions",
       "[checkct:info] 324 / 324 control flow checks pass",
       "[checkct:info] 1029 / 1029 memory access checks pass",
@@ -711,7 +721,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.298)",
+      "[checkct:result] Program status is : secure (0.363)",
       "[checkct:info] 1 visited path covering 262 instructions",
       "[checkct:info] 343 / 343 control flow checks pass",
       "[checkct:info] 1133 / 1133 memory access checks pass",
@@ -754,7 +764,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.172)",
+      "[checkct:result] Program status is : secure (0.171)",
       "[checkct:info] 1 visited path covering 33 instructions",
       "[checkct:info] 9 / 9 control flow checks pass",
       "[checkct:info] 21 / 21 memory access checks pass",
@@ -808,8 +818,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.154s)",
-      "[checkct:result] Program status is : insecure (0.174)",
+      "[checkct:result] Instruction 0x7ffff7fa7c64 has control flow leak (0.153s)",
+      "[checkct:result] Program status is : insecure (0.188)",
       "[checkct:info] 12 visited paths covering 30 instructions",
       "[checkct:info] 37 / 38 control flow checks pass",
       "[checkct:info] 54 / 54 memory access checks pass",
@@ -822,7 +832,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 369,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa7ac4 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7c64 has control flow leak"
       }
      ]
     }
@@ -862,7 +872,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.203)",
+      "[checkct:result] Program status is : secure (0.201)",
       "[checkct:info] 1 visited path covering 35 instructions",
       "[checkct:info] 15 / 15 control flow checks pass",
       "[checkct:info] 34 / 34 memory access checks pass",
@@ -917,8 +927,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa7af6 has control flow leak (0.162s)",
-      "[checkct:result] Program status is : insecure (0.199)",
+      "[checkct:result] Instruction 0x7ffff7fa7c96 has control flow leak (0.166s)",
+      "[checkct:result] Program status is : insecure (0.198)",
       "[checkct:info] 12 visited paths covering 32 instructions",
       "[checkct:info] 37 / 38 control flow checks pass",
       "[checkct:info] 67 / 67 memory access checks pass",
@@ -931,7 +941,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 378,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa7af6 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7c96 has control flow leak"
       }
      ]
     }
@@ -972,7 +982,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.191)",
+      "[checkct:result] Program status is : secure (0.207)",
       "[checkct:info] 1 visited path covering 62 instructions",
       "[checkct:info] 19 / 19 control flow checks pass",
       "[checkct:info] 57 / 57 memory access checks pass",
@@ -1028,8 +1038,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa7a36 has control flow leak (0.156s)",
-      "[checkct:result] Program status is : insecure (0.174)",
+      "[checkct:result] Instruction 0x7ffff7fa7bd6 has control flow leak (0.228s)",
+      "[checkct:result] Program status is : insecure (0.237)",
       "[checkct:info] 2 visited paths covering 31 instructions",
       "[checkct:info] 6 / 7 control flow checks pass",
       "[checkct:info] 34 / 34 memory access checks pass",
@@ -1042,7 +1052,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 349,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa7a36 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7bd6 has control flow leak"
       }
      ]
     }
@@ -1083,7 +1093,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.181)",
+      "[checkct:result] Program status is : secure (0.234)",
       "[checkct:info] 1 visited path covering 63 instructions",
       "[checkct:info] 19 / 19 control flow checks pass",
       "[checkct:info] 79 / 79 memory access checks pass",
@@ -1139,8 +1149,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa7a66 has control flow leak (0.144s)",
-      "[checkct:result] Program status is : insecure (0.152)",
+      "[checkct:result] Instruction 0x7ffff7fa7c06 has control flow leak (0.157s)",
+      "[checkct:result] Program status is : insecure (0.179)",
       "[checkct:info] 2 visited paths covering 39 instructions",
       "[checkct:info] 6 / 7 control flow checks pass",
       "[checkct:info] 50 / 50 memory access checks pass",
@@ -1153,7 +1163,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 358,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa7a66 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7c06 has control flow leak"
       }
      ]
     }
@@ -1190,7 +1200,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (3.082)",
+     "[checkct:result] Program status is : unknown (3.710)",
      "[checkct:info] 0 visited path covering 269 instructions",
      "[checkct:info] 81488 / 81488 control flow checks pass",
      "[checkct:info] 269345 / 269345 memory access checks pass",
@@ -1231,7 +1241,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.829)",
+     "[checkct:result] Program status is : unknown (3.726)",
      "[checkct:info] 0 visited path covering 284 instructions",
      "[checkct:info] 81487 / 81487 control flow checks pass",
      "[checkct:info] 269349 / 269349 memory access checks pass",
@@ -1334,9 +1344,9 @@
       "Exploration incomplete: 2 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.322s)",
-      "[checkct:result] Instruction 0x7ffff7fa7af6 has control flow leak (5.830s)",
-      "[checkct:result] Program status is : insecure (11.104)",
+      "[checkct:result] Instruction 0x7ffff7fa7c64 has control flow leak (0.369s)",
+      "[checkct:result] Instruction 0x7ffff7fa7c96 has control flow leak (6.925s)",
+      "[checkct:result] Program status is : insecure (12.922)",
       "[checkct:info] 0 visited path covering 311 instructions",
       "[checkct:info] 285 / 287 control flow checks pass",
       "[checkct:info] 1008 / 1008 memory access checks pass",
@@ -1350,7 +1360,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 369,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa7ac4 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7c64 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1358,7 +1368,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 378,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa7af6 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7c96 has control flow leak"
       }
      ]
     }
@@ -1395,7 +1405,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (3.071)",
+     "[checkct:result] Program status is : unknown (3.719)",
      "[checkct:info] 0 visited path covering 282 instructions",
      "[checkct:info] 81488 / 81488 control flow checks pass",
      "[checkct:info] 269348 / 269348 memory access checks pass",
@@ -1436,7 +1446,7 @@
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
       "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:332)",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at sqisign_fp_is_square_not_constant_time (sqisign_fp.c:524)",
+      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:334)",
       "  ... and 1 more distinct report(s)"
      ],
      "findings": [
@@ -1466,17 +1476,17 @@
       },
       {
        "leak_class": "control-flow",
-       "function": "sqisign_fp_is_square_not_constant_time",
+       "function": "sqisign_fp_words_are_less_than_not_constant_time",
        "file": "repo/src/sqisign/sqisign_fp.c",
-       "line": 524,
+       "line": 334,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       },
       {
        "leak_class": "control-flow",
-       "function": "sqisign_fp_words_are_less_than_not_constant_time",
+       "function": "sqisign_fp_is_square_not_constant_time",
        "file": "repo/src/sqisign/sqisign_fp.c",
-       "line": 334,
+       "line": 524,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -1490,10 +1500,10 @@
       "Exploration incomplete: 3 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.259s)",
-      "[checkct:result] Instruction 0x7ffff7fa8156 has control flow leak (5.761s)",
-      "[checkct:result] Instruction 0x7ffff7fa79c8 has control flow leak (6.032s)",
-      "[checkct:result] Program status is : insecure (20.907)",
+      "[checkct:result] Instruction 0x7ffff7fa7c64 has control flow leak (0.315s)",
+      "[checkct:result] Instruction 0x7ffff7fa82f6 has control flow leak (6.069s)",
+      "[checkct:result] Instruction 0x7ffff7fa7b68 has control flow leak (6.521s)",
+      "[checkct:result] Program status is : insecure (16.838)",
       "[checkct:info] 0 visited path covering 321 instructions",
       "[checkct:info] 295 / 298 control flow checks pass",
       "[checkct:info] 992 / 992 memory access checks pass",
@@ -1507,7 +1517,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 369,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa7ac4 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7c64 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1515,7 +1525,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 513,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa8156 has control flow leak"
+       "message": "Instruction 0x7ffff7fa82f6 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1523,7 +1533,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 332,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa79c8 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7b68 has control flow leak"
       }
      ]
     }
@@ -1560,7 +1570,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.827)",
+     "[checkct:result] Program status is : unknown (3.762)",
      "[checkct:info] 0 visited path covering 284 instructions",
      "[checkct:info] 81487 / 81487 control flow checks pass",
      "[checkct:info] 269349 / 269349 memory access checks pass",
@@ -1604,7 +1614,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.231)",
+      "[checkct:result] Program status is : secure (0.340)",
       "[checkct:info] 1 visited path covering 157 instructions",
       "[checkct:info] 96 / 96 control flow checks pass",
       "[checkct:info] 324 / 324 memory access checks pass",
@@ -1648,7 +1658,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.198)",
+      "[checkct:result] Program status is : secure (0.287)",
       "[checkct:info] 1 visited path covering 159 instructions",
       "[checkct:info] 96 / 96 control flow checks pass",
       "[checkct:info] 328 / 328 memory access checks pass",
@@ -1692,7 +1702,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.346)",
+      "[checkct:result] Program status is : secure (0.426)",
       "[checkct:info] 1 visited path covering 365 instructions",
       "[checkct:info] 1060 / 1060 control flow checks pass",
       "[checkct:info] 3537 / 3537 memory access checks pass",
@@ -1735,7 +1745,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.196)",
+      "[checkct:result] Program status is : secure (0.288)",
       "[checkct:info] 1 visited path covering 174 instructions",
       "[checkct:info] 102 / 102 control flow checks pass",
       "[checkct:info] 360 / 360 memory access checks pass",
@@ -1778,7 +1788,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.284)",
+      "[checkct:result] Program status is : secure (0.295)",
       "[checkct:info] 1 visited path covering 173 instructions",
       "[checkct:info] 53 / 53 control flow checks pass",
       "[checkct:info] 202 / 202 memory access checks pass",
@@ -1821,7 +1831,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.282)",
+      "[checkct:result] Program status is : secure (0.473)",
       "[checkct:info] 1 visited path covering 347 instructions",
       "[checkct:info] 693 / 693 control flow checks pass",
       "[checkct:info] 2311 / 2311 memory access checks pass",
@@ -1862,7 +1872,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (3.122)",
+     "[checkct:result] Program status is : unknown (3.778)",
      "[checkct:info] 0 visited path covering 370 instructions",
      "[checkct:info] 81499 / 81499 control flow checks pass",
      "[checkct:info] 269405 / 269405 memory access checks pass",
@@ -1905,7 +1915,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.257)",
+      "[checkct:result] Program status is : secure (0.350)",
       "[checkct:info] 1 visited path covering 233 instructions",
       "[checkct:info] 562 / 562 control flow checks pass",
       "[checkct:info] 1875 / 1875 memory access checks pass",
@@ -1948,7 +1958,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.155)",
+      "[checkct:result] Program status is : secure (0.217)",
       "[checkct:info] 1 visited path covering 50 instructions",
       "[checkct:info] 18 / 18 control flow checks pass",
       "[checkct:info] 44 / 44 memory access checks pass",
@@ -1992,7 +2002,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.161)",
+      "[checkct:result] Program status is : secure (0.212)",
       "[checkct:info] 1 visited path covering 55 instructions",
       "[checkct:info] 30 / 30 control flow checks pass",
       "[checkct:info] 72 / 72 memory access checks pass",
@@ -2037,7 +2047,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.181)",
+      "[checkct:result] Program status is : secure (0.230)",
       "[checkct:info] 1 visited path covering 83 instructions",
       "[checkct:info] 38 / 38 control flow checks pass",
       "[checkct:info] 117 / 117 memory access checks pass",
@@ -2082,7 +2092,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.182)",
+      "[checkct:result] Program status is : secure (0.416)",
       "[checkct:info] 1 visited path covering 84 instructions",
       "[checkct:info] 38 / 38 control flow checks pass",
       "[checkct:info] 161 / 161 memory access checks pass",
@@ -2123,7 +2133,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.869)",
+     "[checkct:result] Program status is : unknown (3.748)",
      "[checkct:info] 0 visited path covering 363 instructions",
      "[checkct:info] 81500 / 81500 control flow checks pass",
      "[checkct:info] 269403 / 269403 memory access checks pass",
@@ -2164,7 +2174,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (3.212)",
+     "[checkct:result] Program status is : unknown (3.557)",
      "[checkct:info] 0 visited path covering 372 instructions",
      "[checkct:info] 81499 / 81499 control flow checks pass",
      "[checkct:info] 269406 / 269406 memory access checks pass",
@@ -2230,9 +2240,9 @@
       "Exploration incomplete: 12 paths have reached the maximal depth and have been cut (-sse-depth)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.147s)",
+      "[checkct:result] Instruction 0x7ffff7fa7c64 has control flow leak (0.663s)",
       "              - 12 paths have reached the maximal depth and have been cut (-sse-depth)",
-      "[checkct:result] Program status is : insecure (41.257)",
+      "[checkct:result] Program status is : insecure (51.176)",
       "[checkct:info] 0 visited path covering 412 instructions",
       "[checkct:info] 977961 / 977962 control flow checks pass",
       "[checkct:info] 3232562 / 3232562 memory access checks pass",
@@ -2247,7 +2257,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 369,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa7ac4 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7c64 has control flow leak"
       }
      ]
     }
@@ -2287,7 +2297,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.280)",
+      "[checkct:result] Program status is : secure (1.367)",
       "[checkct:info] 1 visited path covering 298 instructions",
       "[checkct:info] 1156 / 1156 control flow checks pass",
       "[checkct:info] 3853 / 3853 memory access checks pass",
@@ -2337,10 +2347,9 @@
     }
    },
    "binsec_attempt": {
-    "status": "insecure",
+    "status": "unknown",
     "capture": [
-     "[checkct:result] Instruction 0x7ffff7fa79c8 has control flow leak (0.235s)",
-     "[checkct:result] Program status is : insecure (5.418)",
+     "[checkct:result] Program status is : unknown (13.236)",
      "[checkct:info] 0 visited path covering 260 instructions",
      "[checkct:info] 559 / 560 control flow checks pass",
      "[checkct:info] 1886 / 1886 memory access checks pass",
@@ -2382,7 +2391,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.253)",
+      "[checkct:result] Program status is : secure (0.634)",
       "[checkct:info] 1 visited path covering 268 instructions",
       "[checkct:info] 648 / 648 control flow checks pass",
       "[checkct:info] 2060 / 2060 memory access checks pass",
@@ -2425,7 +2434,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.259)",
+      "[checkct:result] Program status is : secure (0.391)",
       "[checkct:info] 1 visited path covering 280 instructions",
       "[checkct:info] 686 / 686 control flow checks pass",
       "[checkct:info] 2270 / 2270 memory access checks pass",
@@ -2466,7 +2475,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.417)",
+     "[checkct:result] Program status is : unknown (3.001)",
      "[checkct:info] 0 visited path covering 640 instructions",
      "[checkct:info] 86478 / 86478 control flow checks pass",
      "[checkct:info] 287163 / 287163 memory access checks pass",
@@ -2498,7 +2507,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "valgrind (timecop): 7 error(s) reported on secret (poisoned) data",
+      "valgrind (timecop): 8 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
       "    at sqisign_fp2_dlog_2e_recursive_not_constant_time (sqisign_fp2.c:316)",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
@@ -2528,7 +2537,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.451)",
+     "[checkct:result] Program status is : unknown (3.060)",
      "[checkct:info] 0 visited path covering 640 instructions",
      "[checkct:info] 86478 / 86478 control flow checks pass",
      "[checkct:info] 287163 / 287163 memory access checks pass",
@@ -2571,7 +2580,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (1.346)",
+      "[checkct:result] Program status is : secure (4.236)",
       "[checkct:info] 1 visited path covering 911 instructions",
       "[checkct:info] 41349 / 41349 control flow checks pass",
       "[checkct:info] 137606 / 137606 memory access checks pass",
@@ -2634,10 +2643,10 @@
      "raw_status": "unknown",
      "gate": "PASS",
      "notes": [
-      "No 'Program status' line: BINSEC did not finish (log starts with: [checkct:result] Instruction 0x7ffff7fa8822 has control flow leak (0.933s))"
+      "No 'Program status' line: BINSEC did not finish (log starts with: [checkct:result] Instruction 0x7ffff7fa89c2 has control flow leak (1.927s))"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa8822 has control flow leak (0.933s)"
+      "[checkct:result] Instruction 0x7ffff7fa89c2 has control flow leak (1.927s)"
      ],
      "findings": [
       {
@@ -2646,7 +2655,7 @@
        "file": "/repo/src/sqisign/sqisign_fp2.c",
        "line": 316,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa8822 has control flow leak"
+       "message": "Instruction 0x7ffff7fa89c2 has control flow leak"
       }
      ]
     }
@@ -2685,7 +2694,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.346)",
+      "[checkct:result] Program status is : secure (0.417)",
       "[checkct:info] 1 visited path covering 343 instructions",
       "[checkct:info] 1219 / 1219 control flow checks pass",
       "[checkct:info] 4071 / 4071 memory access checks pass",
@@ -2726,7 +2735,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.747)",
+     "[checkct:result] Program status is : unknown (4.280)",
      "[checkct:info] 0 visited path covering 492 instructions",
      "[checkct:info] 81573 / 81573 control flow checks pass",
      "[checkct:info] 269682 / 269682 memory access checks pass",
@@ -2767,7 +2776,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.676)",
+     "[checkct:result] Program status is : unknown (3.502)",
      "[checkct:info] 0 visited path covering 387 instructions",
      "[checkct:info] 81499 / 81499 control flow checks pass",
      "[checkct:info] 269412 / 269412 memory access checks pass",
@@ -2810,7 +2819,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.387)",
+      "[checkct:result] Program status is : secure (0.890)",
       "[checkct:info] 1 visited path covering 448 instructions",
       "[checkct:info] 1284 / 1284 control flow checks pass",
       "[checkct:info] 4250 / 4250 memory access checks pass",
@@ -2864,9 +2873,9 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa7af6 has control flow leak (0.315s)",
-      "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.432s)",
-      "[checkct:result] Program status is : insecure (0.479)",
+      "[checkct:result] Instruction 0x7ffff7fa7c96 has control flow leak (0.804s)",
+      "[checkct:result] Instruction 0x7ffff7fa7c64 has control flow leak (1.029s)",
+      "[checkct:result] Program status is : insecure (1.081)",
       "[checkct:info] 33 visited paths covering 405 instructions",
       "[checkct:info] 1884 / 1886 control flow checks pass",
       "[checkct:info] 6154 / 6154 memory access checks pass",
@@ -2879,7 +2888,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 378,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa7af6 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7c96 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -2887,7 +2896,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 369,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa7ac4 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7c64 has control flow leak"
       }
      ]
     }
@@ -2924,7 +2933,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.828)",
+     "[checkct:result] Program status is : unknown (7.776)",
      "[checkct:info] 0 visited path covering 659 instructions",
      "[checkct:info] 82138 / 82138 control flow checks pass",
      "[checkct:info] 271671 / 271671 memory access checks pass",
@@ -2966,7 +2975,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.731)",
+     "[checkct:result] Program status is : unknown (7.530)",
      "[checkct:info] 0 visited path covering 580 instructions",
      "[checkct:info] 81855 / 81855 control flow checks pass",
      "[checkct:info] 270730 / 270730 memory access checks pass",
@@ -3009,7 +3018,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.275)",
+      "[checkct:result] Program status is : secure (0.459)",
       "[checkct:info] 1 visited path covering 257 instructions",
       "[checkct:info] 564 / 564 control flow checks pass",
       "[checkct:info] 1913 / 1913 memory access checks pass",
@@ -3050,7 +3059,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.595)",
+     "[checkct:result] Program status is : unknown (7.381)",
      "[checkct:info] 0 visited path covering 387 instructions",
      "[checkct:info] 81499 / 81499 control flow checks pass",
      "[checkct:info] 269412 / 269412 memory access checks pass",
@@ -3093,7 +3102,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.163)",
+      "[checkct:result] Program status is : secure (0.341)",
       "[checkct:info] 1 visited path covering 57 instructions",
       "[checkct:info] 19 / 19 control flow checks pass",
       "[checkct:info] 49 / 49 memory access checks pass",
@@ -3137,7 +3146,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.403)",
+      "[checkct:result] Program status is : secure (0.582)",
       "[checkct:info] 1 visited path covering 496 instructions",
       "[checkct:info] 2183 / 2183 control flow checks pass",
       "[checkct:info] 7219 / 7219 memory access checks pass",
@@ -3201,15 +3210,15 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 31 pending paths (-sse-timeout)",
-      "Exploration incomplete: 24 SMT solver queries remain unsolved (-fml-solver-timeout)"
+      "Exploration incomplete: timeout has left (at least) 32 pending paths (-sse-timeout)",
+      "Exploration incomplete: 23 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.143s)",
-      "[checkct:result] Program status is : insecure (301.021)",
+      "[checkct:result] Instruction 0x7ffff7fa7c64 has control flow leak (0.340s)",
+      "[checkct:result] Program status is : insecure (306.388)",
       "[checkct:info] 24 visited paths covering 465 instructions",
-      "[checkct:info] 27739 / 27752 control flow checks pass",
-      "[checkct:info] 92064 / 92064 memory access checks pass",
+      "[checkct:info] 25620 / 25633 control flow checks pass",
+      "[checkct:info] 85011 / 85011 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -3220,7 +3229,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 369,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa7ac4 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7c64 has control flow leak"
       }
      ]
     }
@@ -3261,7 +3270,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.167)",
+      "[checkct:result] Program status is : secure (0.335)",
       "[checkct:info] 1 visited path covering 106 instructions",
       "[checkct:info] 76 / 76 control flow checks pass",
       "[checkct:info] 237 / 237 memory access checks pass",
@@ -3306,7 +3315,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.148)",
+      "[checkct:result] Program status is : secure (0.404)",
       "[checkct:info] 1 visited path covering 107 instructions",
       "[checkct:info] 76 / 76 control flow checks pass",
       "[checkct:info] 325 / 325 memory access checks pass",
@@ -3350,7 +3359,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.680)",
+      "[checkct:result] Program status is : secure (1.824)",
       "[checkct:info] 1 visited path covering 597 instructions",
       "[checkct:info] 6032 / 6032 control flow checks pass",
       "[checkct:info] 20075 / 20075 memory access checks pass",
@@ -3394,7 +3403,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.846)",
+      "[checkct:result] Program status is : secure (1.496)",
       "[checkct:info] 1 visited path covering 623 instructions",
       "[checkct:info] 12028 / 12028 control flow checks pass",
       "[checkct:info] 40057 / 40057 memory access checks pass",
@@ -3438,7 +3447,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.709)",
+      "[checkct:result] Program status is : secure (0.786)",
       "[checkct:info] 1 visited path covering 528 instructions",
       "[checkct:info] 5995 / 5995 control flow checks pass",
       "[checkct:info] 19992 / 19992 memory access checks pass",
@@ -3483,7 +3492,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.595)",
+      "[checkct:result] Program status is : secure (0.779)",
       "[checkct:info] 1 visited path covering 557 instructions",
       "[checkct:info] 6183 / 6183 control flow checks pass",
       "[checkct:info] 20662 / 20662 memory access checks pass",
@@ -3529,7 +3538,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.789)",
+      "[checkct:result] Program status is : secure (1.102)",
       "[checkct:info] 1 visited path covering 639 instructions",
       "[checkct:info] 11985 / 11985 control flow checks pass",
       "[checkct:info] 40099 / 40099 memory access checks pass",
@@ -3573,7 +3582,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (1.574)",
+      "[checkct:result] Program status is : secure (2.123)",
       "[checkct:info] 1 visited path covering 582 instructions",
       "[checkct:info] 29975 / 29975 control flow checks pass",
       "[checkct:info] 99953 / 99953 memory access checks pass",
@@ -3614,7 +3623,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (3.032)",
+     "[checkct:result] Program status is : unknown (7.727)",
      "[checkct:info] 0 visited path covering 1002 instructions",
      "[checkct:info] 87137 / 87137 control flow checks pass",
      "[checkct:info] 291679 / 291679 memory access checks pass",
@@ -3665,9 +3674,9 @@
    "binsec_attempt": {
     "status": "insecure",
     "capture": [
-     "[checkct:result] Instruction 0x7ffff7fa6102 has control flow leak (0.491s)",
+     "[checkct:result] Instruction 0x7ffff7fa62a2 has control flow leak (1.778s)",
      "              - 128 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : insecure (51.331)",
+     "[checkct:result] Program status is : insecure (61.724)",
      "[checkct:info] 0 visited path covering 967 instructions",
      "[checkct:info] 2580814 / 2580815 control flow checks pass",
      "[checkct:info] 8616340 / 8616340 memory access checks pass",
@@ -3710,7 +3719,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (2.145)",
+      "[checkct:result] Program status is : secure (2.160)",
       "[checkct:info] 1 visited path covering 1051 instructions",
       "[checkct:info] 55077 / 55077 control flow checks pass",
       "[checkct:info] 184534 / 184534 memory access checks pass",
@@ -3764,8 +3773,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa6102 has control flow leak (0.526s)",
-      "[checkct:result] Program status is : insecure (7.514)",
+      "[checkct:result] Instruction 0x7ffff7fa62a2 has control flow leak (0.778s)",
+      "[checkct:result] Program status is : insecure (10.441)",
       "[checkct:info] 16 visited paths covering 981 instructions",
       "[checkct:info] 366366 / 366367 control flow checks pass",
       "[checkct:info] 1225908 / 1225908 memory access checks pass",
@@ -3778,7 +3787,7 @@
        "file": "/repo/src/sqisign/sqisign_ec.c",
        "line": 479,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa6102 has control flow leak"
+       "message": "Instruction 0x7ffff7fa62a2 has control flow leak"
       }
      ]
     }
@@ -3815,7 +3824,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.419)",
+     "[checkct:result] Program status is : unknown (6.062)",
      "[checkct:info] 0 visited path covering 1071 instructions",
      "[checkct:info] 87315 / 87315 control flow checks pass",
      "[checkct:info] 292732 / 292732 memory access checks pass",
@@ -3866,9 +3875,9 @@
    "binsec_attempt": {
     "status": "insecure",
     "capture": [
-     "[checkct:result] Instruction 0x7ffff7fa642f has control flow leak (0.456s)",
+     "[checkct:result] Instruction 0x7ffff7fa65cf has control flow leak (1.328s)",
      "              - 128 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : insecure (55.827)",
+     "[checkct:result] Program status is : insecure (58.839)",
      "[checkct:info] 0 visited path covering 1003 instructions",
      "[checkct:info] 2734316 / 2734317 control flow checks pass",
      "[checkct:info] 9128058 / 9128058 memory access checks pass",
@@ -3911,7 +3920,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (2.087)",
+      "[checkct:result] Program status is : secure (2.264)",
       "[checkct:info] 1 visited path covering 1086 instructions",
       "[checkct:info] 54177 / 54177 control flow checks pass",
       "[checkct:info] 181839 / 181839 memory access checks pass",
@@ -3965,8 +3974,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa642f has control flow leak (0.436s)",
-      "[checkct:result] Program status is : insecure (8.083)",
+      "[checkct:result] Instruction 0x7ffff7fa65cf has control flow leak (0.774s)",
+      "[checkct:result] Program status is : insecure (12.120)",
       "[checkct:info] 16 visited paths covering 1018 instructions",
       "[checkct:info] 365244 / 365245 control flow checks pass",
       "[checkct:info] 1222330 / 1222330 memory access checks pass",
@@ -3979,7 +3988,7 @@
        "file": "/repo/src/sqisign/sqisign_ec.c",
        "line": 495,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa642f has control flow leak"
+       "message": "Instruction 0x7ffff7fa65cf has control flow leak"
       }
      ]
     }
@@ -4017,7 +4026,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (4.371)",
+     "[checkct:result] Program status is : unknown (8.566)",
      "[checkct:info] 0 visited path covering 1673 instructions",
      "[checkct:info] 89191 / 89191 control flow checks pass",
      "[checkct:info] 298080 / 298080 memory access checks pass",
@@ -4124,19 +4133,19 @@
    "binsec_attempt": {
     "status": "insecure",
     "capture": [
-     "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.665s)",
-     "[checkct:result] Instruction 0x7ffff7fa6dc8 has control flow leak (18.342s)",
-     "[checkct:result] Instruction 0x7ffff7fa6dee has control flow leak (18.479s)",
-     "[checkct:result] Instruction 0x7ffff7fa7af6 has control flow leak (18.493s)",
+     "[checkct:result] Instruction 0x7ffff7fa7c64 has control flow leak (2.075s)",
+     "[checkct:result] Instruction 0x7ffff7fa6f68 has control flow leak (21.044s)",
+     "[checkct:result] Instruction 0x7ffff7fa6f8e has control flow leak (21.163s)",
+     "[checkct:result] Instruction 0x7ffff7fa7c96 has control flow leak (21.178s)",
      "... 5 leaking instruction(s) reported in total",
-     "              - 783 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : insecure (300.138)",
-     "[checkct:info] 14 visited paths covering 1478 instructions",
-     "[checkct:info] 15814788 / 15814793 control flow checks pass",
-     "[checkct:info] 52838510 / 52838510 memory access checks pass",
-     "[checkct:info] 2048 / 2048 division checks pass",
+     "              - 553 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : insecure (300.272)",
+     "[checkct:info] 5 visited paths covering 1478 instructions",
+     "[checkct:info] 11157821 / 11157826 control flow checks pass",
+     "[checkct:info] 37270946 / 37270946 memory access checks pass",
+     "[checkct:info] 1244 / 1244 division checks pass",
      "[checkct:warning] Exploration is incomplete:",
-     "                  - 783 paths have reached the maximal depth and have been cut (-sse-depth)"
+     "                  - 553 paths have reached the maximal depth and have been cut (-sse-depth)"
     ]
    }
   },
@@ -4174,7 +4183,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (2.359)",
+      "[checkct:result] Program status is : secure (2.922)",
       "[checkct:info] 1 visited path covering 1708 instructions",
       "[checkct:info] 51221 / 51221 control flow checks pass",
       "[checkct:info] 171524 / 171524 memory access checks pass",
@@ -4208,16 +4217,9 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "valgrind (timecop): 10 error(s) reported on secret (poisoned) data",
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
       "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at sqisign_fp_is_zero_not_constant_time (sqisign_fp.c:369)",
-      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:332)",
-      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at sqisign_fp_words_are_less_than_not_constant_time (sqisign_fp.c:334)",
-      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
-      "    at sqisign_biscalar_mul_not_constant_time (sqisign_ec.c:542)",
-      "  ... and 3 more distinct report(s)"
+      "    at sqisign_fp_is_zero_not_constant_time (sqisign_fp.c:369)"
      ],
      "findings": [
       {
@@ -4225,54 +4227,6 @@
        "function": "sqisign_fp_is_zero_not_constant_time",
        "file": "repo/src/sqisign/sqisign_fp.c",
        "line": 369,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "sqisign_fp_words_are_less_than_not_constant_time",
-       "file": "repo/src/sqisign/sqisign_fp.c",
-       "line": 332,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "sqisign_fp_words_are_less_than_not_constant_time",
-       "file": "repo/src/sqisign/sqisign_fp.c",
-       "line": 334,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "sqisign_biscalar_mul_not_constant_time",
-       "file": "repo/src/sqisign/sqisign_ec.c",
-       "line": 542,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "sqisign_biscalar_mul_not_constant_time",
-       "file": "repo/src/sqisign/sqisign_ec.c",
-       "line": 548,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "sqisign_biscalar_mul_not_constant_time",
-       "file": "repo/src/sqisign/sqisign_ec.c",
-       "line": 566,
-       "status": "expected",
-       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
-      },
-      {
-       "leak_class": "control-flow",
-       "function": "sqisign_fp_are_equal_not_constant_time",
-       "file": "repo/src/sqisign/sqisign_fp.c",
-       "line": 378,
        "status": "expected",
        "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
       }
@@ -4284,12 +4238,12 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.724s)",
-      "[checkct:result] Instruction 0x7ffff7fa6dc8 has control flow leak (0.765s)",
-      "[checkct:result] Instruction 0x7ffff7fa7af6 has control flow leak (0.938s)",
-      "[checkct:result] Instruction 0x7ffff7fa79c8 has control flow leak (1.529s)",
+      "[checkct:result] Instruction 0x7ffff7fa7c64 has control flow leak (1.142s)",
+      "[checkct:result] Instruction 0x7ffff7fa6f68 has control flow leak (1.223s)",
+      "[checkct:result] Instruction 0x7ffff7fa7c96 has control flow leak (1.460s)",
+      "[checkct:result] Instruction 0x7ffff7fa7b68 has control flow leak (2.408s)",
       "... 6 leaking instruction(s) reported in total",
-      "[checkct:result] Program status is : insecure (11.030)",
+      "[checkct:result] Program status is : insecure (14.852)",
       "[checkct:info] 16 visited paths covering 1679 instructions",
       "[checkct:info] 298078 / 298084 control flow checks pass",
       "[checkct:info] 998647 / 998647 memory access checks pass",
@@ -4302,7 +4256,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 369,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa7ac4 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7c64 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -4310,7 +4264,7 @@
        "file": "/repo/src/sqisign/sqisign_ec.c",
        "line": 566,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa6dc8 has control flow leak"
+       "message": "Instruction 0x7ffff7fa6f68 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -4318,7 +4272,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 378,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa7af6 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7c96 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -4326,7 +4280,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 332,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa79c8 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7b68 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -4334,7 +4288,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 334,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa79cc has control flow leak"
+       "message": "Instruction 0x7ffff7fa7b6c has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -4342,7 +4296,7 @@
        "file": "/repo/src/sqisign/sqisign_ec.c",
        "line": 542,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa6860 has control flow leak"
+       "message": "Instruction 0x7ffff7fa6a00 has control flow leak"
       }
      ]
     }
@@ -4381,7 +4335,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.292)",
+      "[checkct:result] Program status is : secure (0.474)",
       "[checkct:info] 1 visited path covering 403 instructions",
       "[checkct:info] 1481 / 1481 control flow checks pass",
       "[checkct:info] 4947 / 4947 memory access checks pass",
@@ -4425,7 +4379,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.480)",
+      "[checkct:result] Program status is : secure (0.570)",
       "[checkct:info] 1 visited path covering 484 instructions",
       "[checkct:info] 4801 / 4801 control flow checks pass",
       "[checkct:info] 16016 / 16016 memory access checks pass",
@@ -4468,7 +4422,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.508)",
+      "[checkct:result] Program status is : secure (0.504)",
       "[checkct:info] 1 visited path covering 525 instructions",
       "[checkct:info] 3700 / 3700 control flow checks pass",
       "[checkct:info] 12336 / 12336 memory access checks pass",
@@ -4512,7 +4466,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.536)",
+      "[checkct:result] Program status is : secure (0.819)",
       "[checkct:info] 1 visited path covering 548 instructions",
       "[checkct:info] 8302 / 8302 control flow checks pass",
       "[checkct:info] 27670 / 27670 memory access checks pass",
@@ -4553,7 +4507,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.707)",
+     "[checkct:result] Program status is : unknown (6.212)",
      "[checkct:info] 0 visited path covering 803 instructions",
      "[checkct:info] 82431 / 82431 control flow checks pass",
      "[checkct:info] 272865 / 272865 memory access checks pass",
@@ -4629,8 +4583,8 @@
       "Exploration incomplete: 1 SMT solver queries remain unsolved (-fml-solver-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7fa7ac4 has control flow leak (0.590s)",
-      "[checkct:result] Program status is : insecure (16.514)",
+      "[checkct:result] Instruction 0x7ffff7fa7c64 has control flow leak (1.163s)",
+      "[checkct:result] Program status is : insecure (21.542)",
       "[checkct:info] 0 visited path covering 579 instructions",
       "[checkct:info] 9762 / 9763 control flow checks pass",
       "[checkct:info] 32605 / 32605 memory access checks pass",
@@ -4644,7 +4598,7 @@
        "file": "/repo/src/sqisign/sqisign_fp.c",
        "line": 369,
        "status": "expected",
-       "message": "Instruction 0x7ffff7fa7ac4 has control flow leak"
+       "message": "Instruction 0x7ffff7fa7c64 has control flow leak"
       }
      ]
     }
@@ -4685,7 +4639,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.805)",
+      "[checkct:result] Program status is : secure (0.851)",
       "[checkct:info] 1 visited path covering 655 instructions",
       "[checkct:info] 15394 / 15394 control flow checks pass",
       "[checkct:info] 51358 / 51358 memory access checks pass",
@@ -4726,7 +4680,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.865)",
+     "[checkct:result] Program status is : unknown (3.071)",
      "[checkct:info] 0 visited path covering 1084 instructions",
      "[checkct:info] 87316 / 87316 control flow checks pass",
      "[checkct:info] 292738 / 292738 memory access checks pass",
@@ -4798,7 +4752,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (2.779)",
+     "[checkct:result] Program status is : unknown (2.808)",
      "[checkct:info] 0 visited path covering 1084 instructions",
      "[checkct:info] 87316 / 87316 control flow checks pass",
      "[checkct:info] 292738 / 292738 memory access checks pass",

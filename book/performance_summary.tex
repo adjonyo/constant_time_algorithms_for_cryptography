@@ -1,13 +1,13 @@
 \newcommand{\perfFunctions}{535}
 \newcommand{\perfMeasurements}{951}
 \newcommand{\perfPairs}{190}
-\newcommand{\perfSlower}{127}
-\newcommand{\perfSame}{36}
-\newcommand{\perfFaster}{27}
-\newcommand{\perfMedianRatio}{1.64}
+\newcommand{\perfSlower}{129}
+\newcommand{\perfSame}{35}
+\newcommand{\perfFaster}{26}
+\newcommand{\perfMedianRatio}{1.55}
 \newcommand{\perfGeoRatio}{2.64}
 \newcommand{\perfBelowTwo}{111}
-\newcommand{\perfAboveTen}{35}
+\newcommand{\perfAboveTen}{36}
 
 \begin{table}[h]
 \centering
@@ -17,21 +17,21 @@
 Module & Pairs & CT slower & Same & CT faster & Median & Geometric & Largest \\
  & & ($> 1.1$) & & ($< 0.9$) & ratio & mean & ratio \\
 \midrule
-\texttt{utils} & 13 & 8 & 3 & 2 & 1.40 & 1.93 & 50.03 \\
-\texttt{binary\_\allowbreak field} & 11 & 8 & 0 & 3 & 1.79 & 1.33 & 8.61 \\
-\texttt{prime\_\allowbreak field} & 19 & 12 & 4 & 3 & 1.33 & 1.25 & 4.33 \\
-\texttt{binary\_\allowbreak vector\_\allowbreak space} & 9 & 8 & 1 & 0 & 18.14 & 7.66 & 36.81 \\
-\texttt{polynomial\_\allowbreak ring} & 7 & 2 & 4 & 1 & 1.00 & 1.35 & 11.86 \\
-\texttt{lattice} & 7 & 4 & 1 & 2 & 1.17 & 2.36 & 121 \\
-\texttt{mlkem} & 4 & 0 & 4 & 0 & 1.02 & 1.01 & 1.02 \\
-\texttt{mldsa} & 12 & 4 & 4 & 4 & 1.00 & 1.51 & 24.76 \\
-\texttt{fndsa} & 33 & 28 & 5 & 0 & 2.84 & 5.52 & 8280 \\
-\texttt{hqc} & 22 & 21 & 1 & 0 & 14.23 & 13.71 & 575 \\
-\texttt{bike} & 13 & 10 & 0 & 3 & 1.66 & 1.79 & 46.47 \\
-\texttt{classic\_\allowbreak mceliece} & 16 & 9 & 0 & 7 & 1.69 & 1.41 & 123 \\
-\texttt{sqisign} & 24 & 13 & 9 & 2 & 1.15 & 1.53 & 16.68 \\
+\texttt{utils} & 13 & 7 & 6 & 0 & 1.25 & 1.92 & 50.01 \\
+\texttt{binary\_\allowbreak field} & 11 & 8 & 0 & 3 & 1.81 & 1.34 & 8.61 \\
+\texttt{prime\_\allowbreak field} & 19 & 13 & 3 & 3 & 1.29 & 1.25 & 4.33 \\
+\texttt{binary\_\allowbreak vector\_\allowbreak space} & 9 & 8 & 1 & 0 & 18.43 & 7.51 & 36.38 \\
+\texttt{polynomial\_\allowbreak ring} & 7 & 3 & 3 & 1 & 1.01 & 1.46 & 14.42 \\
+\texttt{lattice} & 7 & 4 & 2 & 1 & 1.15 & 2.37 & 121 \\
+\texttt{mlkem} & 4 & 0 & 4 & 0 & 1.01 & 1.00 & 1.01 \\
+\texttt{mldsa} & 12 & 5 & 2 & 5 & 1.00 & 1.49 & 24.76 \\
+\texttt{fndsa} & 33 & 29 & 3 & 1 & 2.82 & 5.45 & 6576 \\
+\texttt{hqc} & 22 & 21 & 1 & 0 & 16.01 & 13.35 & 449 \\
+\texttt{bike} & 13 & 10 & 0 & 3 & 1.66 & 1.76 & 49.36 \\
+\texttt{classic\_\allowbreak mceliece} & 16 & 9 & 0 & 7 & 1.72 & 1.51 & 148 \\
+\texttt{sqisign} & 24 & 12 & 10 & 2 & 1.15 & 1.51 & 16.68 \\
 \midrule
-All & 190 & 127 & 36 & 27 & 1.64 & 2.64 & 8280 \\
+All & 190 & 129 & 35 & 26 & 1.55 & 2.64 & 6576 \\
 \bottomrule
 \end{tabular}
 \caption{Cost of constant time by module: ratio between the cycles of the constant-time implementation and of its variable-time counterpart, both on the random input.}

@@ -2,6 +2,11 @@
 """Describe the saved measurements of some targets: quantiles of the two classes, and their differences.
 
 usage: describe_measurements.py <target> [<target> ...]
+       describe_measurements.py --collection <directory> [<target> ...]
+
+The second form describes the files of a collection made with variants or repetitions (measurements_controls,
+measurements_investigation): one line per file, with the difference of the medians and the largest difference
+between the percentiles 5 to 95 of the two classes.
 
 This is a reading aid, to look at a case reported by dudect or by RTLF. It is not a test and it gives no verdict:
 the verdicts are the ones of the tools (ct_tests/results_statistical/).
@@ -40,7 +45,27 @@ def describe(module, target):
     print('  distinct values: %d static, %d random' % (len(set(s)), len(set(r))))
 
 
+def describe_collection(directory, targets):
+    print('%-40s %-15s %3s %9s %10s %10s %8s %8s' % ('target', 'variant', 'run', 'n', 'median s.', 'median r.', 'medians', 'largest'))
+    for r in csv.DictReader(open(os.path.join(directory, 'index.csv'))):
+        if (targets and r['target'] not in targets) or not int(r['measurements'] or 0):
+            continue
+        classes = {'static': [], 'random': []}
+        path = os.path.join(directory, r['variant'], r['module'], '%s_run%s_measurements.csv.gz' % (r['target'], r['run']))
+        with gzip.open(path, 'rt') as f:
+            for line in f:
+                name, _, value = line.strip().partition(',')
+                classes[name].append(int(value))
+        s, t = sorted(classes['static']), sorted(classes['random'])
+        largest = max(abs(quantile(s, q / 100) - quantile(t, q / 100)) for q in range(5, 96))
+        print('%-40s %-15s %3s %9d %10d %10d %8d %8d' % (r['target'], r['variant'], r['run'], len(s) + len(t), quantile(s, 0.5), quantile(t, 0.5),
+                                                       quantile(s, 0.5) - quantile(t, 0.5), largest))
+
+
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == '--collection':
+        describe_collection(sys.argv[2], sys.argv[3:])
+        return
     index = {r['target']: r for r in csv.DictReader(open(os.path.join(HERE, 'measurements', 'index.csv')))}
     for target in sys.argv[1:]:
         row = index.get(target)

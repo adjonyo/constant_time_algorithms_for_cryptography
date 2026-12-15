@@ -1,0 +1,508 @@
+{
+ "targets": {
+  "binary_vector_space_to_row_echelon_form": {
+   "initialization": [
+    "uint16_t matrix[12] = {0}"
+   ],
+   "function_call": "ctw_binary_vector_space_to_row_echelon_form(matrix);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "matrix"
+   ],
+   "includes": [
+    "ctw_binary_vector_space.h"
+   ],
+   "random_data": [
+    "matrix"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_to_row_echelon_form_not_constant_time": {
+   "initialization": [
+    "uint16_t matrix[12] = {0}"
+   ],
+   "function_call": "ctw_binary_vector_space_to_row_echelon_form_not_constant_time(matrix);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "matrix"
+   ],
+   "includes": [
+    "ctw_binary_vector_space.h"
+   ],
+   "random_data": [
+    "matrix"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_to_reduced_row_echelon_form": {
+   "initialization": [
+    "uint16_t matrix[12] = {0}"
+   ],
+   "function_call": "ctw_binary_vector_space_to_reduced_row_echelon_form(matrix);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "matrix"
+   ],
+   "includes": [
+    "ctw_binary_vector_space.h"
+   ],
+   "random_data": [
+    "matrix"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_to_reduced_row_echelon_form_not_constant_time": {
+   "initialization": [
+    "uint16_t matrix[12] = {0}"
+   ],
+   "function_call": "ctw_binary_vector_space_to_reduced_row_echelon_form_not_constant_time(matrix);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "matrix"
+   ],
+   "includes": [
+    "ctw_binary_vector_space.h"
+   ],
+   "random_data": [
+    "matrix"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_to_systematic_form": {
+   "initialization": [
+    "uint16_t matrix[12] = {0}"
+   ],
+   "function_call": "ctw_binary_vector_space_to_systematic_form(matrix);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "matrix"
+   ],
+   "includes": [
+    "ctw_binary_vector_space.h"
+   ],
+   "random_data": [
+    "matrix"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_to_systematic_form_not_constant_time": {
+   "initialization": [
+    "uint16_t matrix[12] = {0}"
+   ],
+   "function_call": "ctw_binary_vector_space_to_systematic_form_not_constant_time(matrix);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "matrix"
+   ],
+   "includes": [
+    "ctw_binary_vector_space.h"
+   ],
+   "random_data": [
+    "matrix"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_rank": {
+   "initialization": [
+    "uint16_t matrix[12] = {0}"
+   ],
+   "function_call": "ctw_binary_vector_space_rank(matrix);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "matrix"
+   ],
+   "includes": [
+    "ctw_binary_vector_space.h"
+   ],
+   "random_data": [
+    "matrix"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_rank_not_constant_time": {
+   "initialization": [
+    "uint16_t matrix[12] = {0}"
+   ],
+   "function_call": "ctw_binary_vector_space_rank_not_constant_time(matrix);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "matrix"
+   ],
+   "includes": [
+    "ctw_binary_vector_space.h"
+   ],
+   "random_data": [
+    "matrix"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_to_row_echelon_form_uint8_t": {
+   "initialization": [
+    "uint8_t matrix8[6] = {0}",
+    "uint8_t number_of_rows = 6"
+   ],
+   "function_call": "binary_vector_space_to_row_echelon_form_uint8_t(matrix8, number_of_rows);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "matrix8"
+   ],
+   "includes": [
+    "src/binary_vector_space/binary_vector_space.h"
+   ],
+   "random_data": [
+    "matrix8"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_to_reduced_row_echelon_form_uint8_t": {
+   "initialization": [
+    "uint8_t matrix8[6] = {0}",
+    "uint8_t number_of_rows = 6"
+   ],
+   "function_call": "binary_vector_space_to_reduced_row_echelon_form_uint8_t(matrix8, number_of_rows);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "matrix8"
+   ],
+   "includes": [
+    "src/binary_vector_space/binary_vector_space.h"
+   ],
+   "random_data": [
+    "matrix8"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_to_systematic_form_uint8_t": {
+   "initialization": [
+    "uint8_t matrix8[6] = {0}",
+    "uint8_t number_of_rows = 6"
+   ],
+   "function_call": "binary_vector_space_to_systematic_form_uint8_t(matrix8, number_of_rows);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "matrix8"
+   ],
+   "includes": [
+    "src/binary_vector_space/binary_vector_space.h"
+   ],
+   "random_data": [
+    "matrix8"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_has_row_echelon_form_not_constant_time": {
+   "initialization": [
+    "uint16_t matrix[12] = {0}"
+   ],
+   "function_call": "ctw_binary_vector_space_has_row_echelon_form_not_constant_time(matrix);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "matrix"
+   ],
+   "includes": [
+    "ctw_binary_vector_space.h"
+   ],
+   "random_data": [
+    "matrix"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_has_reduced_row_echelon_form_not_constant_time": {
+   "initialization": [
+    "uint16_t matrix[12] = {0}"
+   ],
+   "function_call": "ctw_binary_vector_space_has_reduced_row_echelon_form_not_constant_time(matrix);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "matrix"
+   ],
+   "includes": [
+    "ctw_binary_vector_space.h"
+   ],
+   "random_data": [
+    "matrix"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_is_systematic_not_constant_time": {
+   "initialization": [
+    "uint16_t matrix[12] = {0}"
+   ],
+   "function_call": "ctw_binary_vector_space_is_systematic_not_constant_time(matrix);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "matrix"
+   ],
+   "includes": [
+    "ctw_binary_vector_space.h"
+   ],
+   "random_data": [
+    "matrix"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_matrix_mul": {
+   "initialization": [
+    "uint16_t matrix[12] = {0}",
+    "uint16_t a[12] = {0}",
+    "uint16_t b[12] = {0}"
+   ],
+   "function_call": "ctw_binary_vector_space_matrix_mul(matrix, a, b);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_binary_vector_space.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_matrix_mul_not_constant_time": {
+   "initialization": [
+    "uint16_t matrix[12] = {0}",
+    "uint16_t a[12] = {0}",
+    "uint16_t b[12] = {0}"
+   ],
+   "function_call": "ctw_binary_vector_space_matrix_mul_not_constant_time(matrix, a, b);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "ctw_binary_vector_space.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_zassenhaus": {
+   "initialization": [
+    "uint16_t u[3] = {0}",
+    "uint16_t w[3] = {0}"
+   ],
+   "function_call": "ctw_binary_vector_space_zassenhaus(u, w);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "u",
+    "w"
+   ],
+   "includes": [
+    "ctw_binary_vector_space.h"
+   ],
+   "random_data": [
+    "u",
+    "w"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_zassenhaus_not_constant_time": {
+   "initialization": [
+    "uint16_t u[3] = {0}",
+    "uint16_t w[3] = {0}"
+   ],
+   "function_call": "ctw_binary_vector_space_zassenhaus_not_constant_time(u, w);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "u",
+    "w"
+   ],
+   "includes": [
+    "ctw_binary_vector_space.h"
+   ],
+   "random_data": [
+    "u",
+    "w"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_fixed_weight_support": {
+   "initialization": [
+    "uint32_t support[8] = {0}",
+    "uint16_t weight = 8",
+    "uint32_t length = 64",
+    "uint32_t random_words[8] = {0}"
+   ],
+   "function_call": "binary_vector_space_fixed_weight_support(support, weight, length, random_words);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "random_words"
+   ],
+   "includes": [
+    "src/binary_vector_space/binary_vector_space.h"
+   ],
+   "random_data": [
+    "random_words"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_fixed_weight_support_not_constant_time": {
+   "initialization": [
+    "uint32_t support[8] = {0}",
+    "uint16_t weight = 8",
+    "uint32_t length = 64",
+    "uint32_t random_words[8] = {0}"
+   ],
+   "function_call": "binary_vector_space_fixed_weight_support_not_constant_time(support, weight, length, random_words);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "random_words"
+   ],
+   "includes": [
+    "src/binary_vector_space/binary_vector_space.h"
+   ],
+   "random_data": [
+    "random_words"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_fixed_weight_support_by_rejection_not_constant_time": {
+   "initialization": [
+    "uint32_t rejection_words[32] = {0}"
+   ],
+   "function_call": "ctw_binary_vector_space_fixed_weight_support_by_rejection_not_constant_time(rejection_words);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "rejection_words"
+   ],
+   "includes": [
+    "ctw_binary_vector_space.h"
+   ],
+   "random_data": [
+    "rejection_words"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_support_to_vector": {
+   "initialization": [
+    "uint8_t vector[8] = {0}",
+    "uint32_t random_words[8] = {0}"
+   ],
+   "function_call": "ctw_binary_vector_space_support_to_vector(vector, random_words);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "random_words"
+   ],
+   "includes": [
+    "ctw_binary_vector_space.h"
+   ],
+   "random_data": [
+    "random_words"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_support_to_vector_not_constant_time": {
+   "initialization": [
+    "uint8_t vector[8] = {0}",
+    "uint32_t random_words[8] = {0}"
+   ],
+   "function_call": "ctw_binary_vector_space_support_to_vector_not_constant_time(vector, random_words);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "random_words"
+   ],
+   "includes": [
+    "ctw_binary_vector_space.h"
+   ],
+   "random_data": [
+    "random_words"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_hamming_weight": {
+   "initialization": [
+    "uint8_t vector[8] = {0}",
+    "uint32_t length = 64"
+   ],
+   "function_call": "binary_vector_space_hamming_weight(vector, length);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "vector"
+   ],
+   "includes": [
+    "src/binary_vector_space/binary_vector_space.h"
+   ],
+   "random_data": [
+    "vector"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "binary_vector_space_hamming_weight_not_constant_time": {
+   "initialization": [
+    "uint8_t vector[8] = {0}",
+    "uint32_t length = 64"
+   ],
+   "function_call": "binary_vector_space_hamming_weight_not_constant_time(vector, length);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "vector"
+   ],
+   "includes": [
+    "src/binary_vector_space/binary_vector_space.h"
+   ],
+   "random_data": [
+    "vector"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

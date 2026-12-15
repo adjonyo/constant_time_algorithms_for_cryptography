@@ -1,0 +1,647 @@
+{
+ "targets": {
+  "hqc_gf256_multiply": {
+   "initialization": [
+    "uint8_t hq_a",
+    "uint8_t hq_b"
+   ],
+   "function_call": "hqc_gf256_multiply(hq_a, hq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_a",
+    "hq_b"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_a",
+    "hq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_gf256_multiply_not_constant_time": {
+   "initialization": [
+    "uint8_t hq_a",
+    "uint8_t hq_b"
+   ],
+   "function_call": "hqc_gf256_multiply_not_constant_time(hq_a, hq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_a",
+    "hq_b"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_a",
+    "hq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_gf256_inverse": {
+   "initialization": [
+    "uint8_t hq_a"
+   ],
+   "function_call": "hqc_gf256_inverse(hq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_a"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_gf256_inverse_not_constant_time": {
+   "initialization": [
+    "uint8_t hq_a"
+   ],
+   "function_call": "hqc_gf256_inverse_not_constant_time(hq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_a"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_carryless_multiply_word": {
+   "initialization": [
+    "uint64_t hq_result[2] = {0}",
+    "uint64_t hq_a",
+    "uint64_t hq_b"
+   ],
+   "function_call": "hqc_carryless_multiply_word(hq_result, hq_a, hq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_a",
+    "hq_b"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_a",
+    "hq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_carryless_multiply_word_not_constant_time": {
+   "initialization": [
+    "uint64_t hq_result[2] = {0}",
+    "uint64_t hq_a",
+    "uint64_t hq_b"
+   ],
+   "function_call": "hqc_carryless_multiply_word_not_constant_time(hq_result, hq_a, hq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_a",
+    "hq_b"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_a",
+    "hq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_vector_add": {
+   "initialization": [
+    "uint64_t hq_c[277] = {0}",
+    "uint64_t hq_a[277] = {0}",
+    "uint64_t hq_b[277] = {0}"
+   ],
+   "function_call": "ctw_hqc_vector_add(hq_c, hq_a, hq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_a",
+    "hq_b"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_a",
+    "hq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_vector_multiply_not_constant_time": {
+   "initialization": [
+    "uint64_t hq_c[277] = {0}",
+    "uint64_t hq_a[277] = {0}",
+    "uint64_t hq_b[277] = {0}"
+   ],
+   "function_call": "ctw_hqc_vector_multiply_not_constant_time(hq_c, hq_a, hq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_a"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_a",
+    "hq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_vector_from_bytes": {
+   "initialization": [
+    "uint64_t hq_a[277] = {0}",
+    "uint8_t hq_bytes[2209] = {0}"
+   ],
+   "function_call": "ctw_hqc_vector_from_bytes(hq_a, hq_bytes);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_bytes"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_bytes"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_vector_to_bytes": {
+   "initialization": [
+    "uint8_t hq_bytes[2209] = {0}",
+    "uint64_t hq_a[277] = {0}"
+   ],
+   "function_call": "ctw_hqc_vector_to_bytes(hq_bytes, hq_a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_a"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_reduce_modulo_n": {
+   "initialization": [
+    "uint32_t hq_x"
+   ],
+   "function_call": "hqc_reduce_modulo_n(hq_x);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "hq_x"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_reduce_modulo_n_not_constant_time": {
+   "initialization": [
+    "uint32_t hq_x"
+   ],
+   "function_call": "hqc_reduce_modulo_n_not_constant_time(hq_x);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "hq_x"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_vector_from_support": {
+   "initialization": [
+    "uint64_t hq_a[277] = {0}",
+    "uint32_t hq_positions[76] = {0}"
+   ],
+   "function_call": "ctw_hqc_vector_from_support(hq_a, hq_positions);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_positions"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_positions"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_vector_from_support_not_constant_time": {
+   "initialization": [
+    "uint64_t hq_a[277] = {0}",
+    "uint32_t hq_positions[76] = {0}"
+   ],
+   "function_call": "ctw_hqc_vector_from_support_not_constant_time(hq_a, hq_positions);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_positions"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_positions"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_sample_fixed_weight": {
+   "initialization": [
+    "uint64_t hq_a[277] = {0}",
+    "uint8_t hq_seed[32] = {0}"
+   ],
+   "function_call": "ctw_hqc_sample_fixed_weight(hq_a, hq_seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_seed"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_reed_solomon_encode": {
+   "initialization": [
+    "uint8_t hq_codeword[46] = {0}",
+    "uint8_t hq_message[16] = {0}"
+   ],
+   "function_call": "hqc_reed_solomon_encode(hq_codeword, hq_message);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_message"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_message"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_reed_solomon_encode_not_constant_time": {
+   "initialization": [
+    "uint8_t hq_codeword[46] = {0}",
+    "uint8_t hq_message[16] = {0}"
+   ],
+   "function_call": "hqc_reed_solomon_encode_not_constant_time(hq_codeword, hq_message);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_message"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_message"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_reed_solomon_syndromes": {
+   "initialization": [
+    "uint8_t hq_syndromes[30] = {0}",
+    "uint8_t hq_received[46] = {0}"
+   ],
+   "function_call": "hqc_reed_solomon_syndromes(hq_syndromes, hq_received);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_received"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_received"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_reed_solomon_syndromes_not_constant_time": {
+   "initialization": [
+    "uint8_t hq_syndromes[30] = {0}",
+    "uint8_t hq_received[46] = {0}"
+   ],
+   "function_call": "hqc_reed_solomon_syndromes_not_constant_time(hq_syndromes, hq_received);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_received"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_received"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_reed_solomon_error_locator": {
+   "initialization": [
+    "uint8_t hq_sigma[16] = {0}",
+    "uint8_t hq_syndromes[30] = {0}"
+   ],
+   "function_call": "hqc_reed_solomon_error_locator(hq_sigma, hq_syndromes);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_syndromes"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_syndromes"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_reed_solomon_error_locator_not_constant_time": {
+   "initialization": [
+    "uint8_t hq_sigma[16] = {0}",
+    "uint8_t hq_syndromes[30] = {0}"
+   ],
+   "function_call": "hqc_reed_solomon_error_locator_not_constant_time(hq_sigma, hq_syndromes);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_syndromes"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_syndromes"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_reed_solomon_decode": {
+   "initialization": [
+    "uint8_t hq_message[16] = {0}",
+    "uint8_t hq_received[46] = {0}"
+   ],
+   "function_call": "hqc_reed_solomon_decode(hq_message, hq_received);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_received"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_received"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_reed_solomon_decode_not_constant_time": {
+   "initialization": [
+    "uint8_t hq_message[16] = {0}",
+    "uint8_t hq_received[46] = {0}"
+   ],
+   "function_call": "hqc_reed_solomon_decode_not_constant_time(hq_message, hq_received);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_received"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_received"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_reed_muller_encode": {
+   "initialization": [
+    "uint64_t hq_codeword[277] = {0}",
+    "uint8_t hq_message[46] = {0}"
+   ],
+   "function_call": "ctw_hqc_reed_muller_encode(hq_codeword, hq_message);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_message"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_message"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_reed_muller_encode_not_constant_time": {
+   "initialization": [
+    "uint64_t hq_codeword[277] = {0}",
+    "uint8_t hq_message[46] = {0}"
+   ],
+   "function_call": "ctw_hqc_reed_muller_encode_not_constant_time(hq_codeword, hq_message);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_message"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_message"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_reed_muller_decode": {
+   "initialization": [
+    "uint8_t hq_message[46] = {0}",
+    "uint64_t hq_received[277] = {0}"
+   ],
+   "function_call": "ctw_hqc_reed_muller_decode(hq_message, hq_received);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_received"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_received"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_reed_muller_decode_not_constant_time": {
+   "initialization": [
+    "uint8_t hq_message[46] = {0}",
+    "uint64_t hq_received[277] = {0}"
+   ],
+   "function_call": "ctw_hqc_reed_muller_decode_not_constant_time(hq_message, hq_received);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_received"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_received"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_code_encode": {
+   "initialization": [
+    "uint64_t hq_codeword[277] = {0}",
+    "uint8_t hq_message[16] = {0}"
+   ],
+   "function_call": "ctw_hqc_code_encode(hq_codeword, hq_message);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_message"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_message"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_code_encode_not_constant_time": {
+   "initialization": [
+    "uint64_t hq_codeword[277] = {0}",
+    "uint8_t hq_message[16] = {0}"
+   ],
+   "function_call": "ctw_hqc_code_encode_not_constant_time(hq_codeword, hq_message);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_message"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_message"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_code_decode_not_constant_time": {
+   "initialization": [
+    "uint8_t hq_message[16] = {0}",
+    "uint64_t hq_received[277] = {0}"
+   ],
+   "function_call": "ctw_hqc_code_decode_not_constant_time(hq_message, hq_received);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_received"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_received"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

@@ -1,0 +1,493 @@
+{
+ "version": 1,
+ "library": "constant_time_algorithms_for_cryptography",
+ "description": "Each constant-time function must be reported as secure; each variable-time counterpart is a negative control and must be reported as leaking.",
+ "declassification_policy": [
+  "Lengths, sizes, loop counters and parameter sets are public.",
+  "The single accept/reject bit of a rejection sampling on fresh randomness is public.",
+  "Values which are part of the output of a scheme (public keys, ciphertexts, signatures) are public."
+ ],
+ "targets": {
+  "sqisign_fp_add": {
+   "expect": "ct"
+  },
+  "sqisign_fp_add_not_constant_time": {
+   "expect": "leak",
+   "reason": "the subtraction of p is executed only if needed",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_fp_sub": {
+   "expect": "ct"
+  },
+  "sqisign_fp_sub_not_constant_time": {
+   "expect": "leak",
+   "reason": "the addition of p is executed only if needed",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_fp_neg": {
+   "expect": "ct"
+  },
+  "sqisign_fp_neg_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on a = 0, with an early exit of the test",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_fp_mul": {
+   "expect": "ct"
+  },
+  "sqisign_fp_mul_not_constant_time": {
+   "expect": "leak",
+   "reason": "the final subtraction is executed only if needed",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_fp_sqr": {
+   "expect": "ct"
+  },
+  "sqisign_fp_to_montgomery": {
+   "expect": "ct"
+  },
+  "sqisign_fp_from_montgomery": {
+   "expect": "ct"
+  },
+  "sqisign_fp_set_small": {
+   "expect": "ct"
+  },
+  "sqisign_fp_encode": {
+   "expect": "ct"
+  },
+  "sqisign_fp_decode": {
+   "expect": "ct"
+  },
+  "sqisign_fp_is_zero": {
+   "expect": "ct"
+  },
+  "sqisign_fp_is_zero_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exit at the first nonzero word",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_fp_are_equal": {
+   "expect": "ct"
+  },
+  "sqisign_fp_are_equal_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exit at the first difference",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_fp_conditional_copy": {
+   "expect": "ct"
+  },
+  "sqisign_fp_conditional_copy_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on the secret bit",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_fp_conditional_swap": {
+   "expect": "ct"
+  },
+  "sqisign_fp_conditional_swap_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on the secret bit",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_fp_exp3div4": {
+   "expect": "ct"
+  },
+  "sqisign_fp_inv": {
+   "expect": "ct"
+  },
+  "sqisign_fp_inv_not_constant_time": {
+   "expect": "leak",
+   "reason": "binary extended Euclidean algorithm: number of iterations and branches on the parities and on the comparisons",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_fp_is_square": {
+   "expect": "ct"
+  },
+  "sqisign_fp_is_square_not_constant_time": {
+   "expect": "leak",
+   "reason": "binary algorithm for the Jacobi symbol: number of iterations and branches on the parities and on the comparisons",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_fp_sqrt": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_add": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_sub": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_mul": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_neg": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_conjugate": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_sqr": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_inv": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_set_small": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_is_zero": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_are_equal": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_conditional_copy": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_conditional_swap": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_is_square": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_sqrt": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_sqrt_not_constant_time": {
+   "expect": "leak",
+   "reason": "the two tests of the algorithm are branches: on a zero imaginary part (the first exponentiation is skipped), and on the form of the root",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_fp2_is_less_than": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_is_less_than_not_constant_time": {
+   "expect": "leak",
+   "reason": "comparison from the most significant word, with early exit",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_fp2_encode": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_decode": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_dlog_2e": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_dlog_2e_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on each bit of the logarithm: the multiplications which remove the bit are executed only if it is 1",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_fp2_dlog_2e_6_bits": {
+   "expect": "ct"
+  },
+  "sqisign_fp2_dlog_2e_6_bits_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on each bit of the logarithm: the multiplications which remove the bit are executed only if it is 1",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_curve_from_a": {
+   "expect": "ct"
+  },
+  "sqisign_curve_to_a": {
+   "expect": "ct"
+  },
+  "sqisign_curve_normalize": {
+   "expect": "ct"
+  },
+  "sqisign_curve_is_valid": {
+   "expect": "ct"
+  },
+  "sqisign_curve_is_valid_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exits of the comparisons with 2 and -2",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_curve_j_invariant": {
+   "expect": "ct"
+  },
+  "sqisign_curve_has_point_with_x": {
+   "expect": "ct"
+  },
+  "sqisign_point_from_x": {
+   "expect": "ct"
+  },
+  "sqisign_point_normalize": {
+   "expect": "ct"
+  },
+  "sqisign_point_is_infinity": {
+   "expect": "ct"
+  },
+  "sqisign_point_are_equal": {
+   "expect": "ct"
+  },
+  "sqisign_point_are_equal_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the points at infinity, then comparisons with early exit",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_point_conditional_copy": {
+   "expect": "ct"
+  },
+  "sqisign_point_conditional_swap": {
+   "expect": "ct"
+  },
+  "sqisign_point_has_order_two": {
+   "expect": "ct"
+  },
+  "sqisign_point_has_order_four": {
+   "expect": "ct"
+  },
+  "sqisign_xdbl": {
+   "expect": "ct"
+  },
+  "sqisign_xadd": {
+   "expect": "ct"
+  },
+  "sqisign_xdbladd": {
+   "expect": "ct"
+  },
+  "sqisign_xdbl_iter": {
+   "expect": "ct"
+  },
+  "sqisign_ladder": {
+   "expect": "ct"
+  },
+  "sqisign_ladder_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on each bit of the scalar",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_ladder_4_bits": {
+   "expect": "ct"
+  },
+  "sqisign_ladder_4_bits_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on each bit of the scalar",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_ladder3pt": {
+   "expect": "ct"
+  },
+  "sqisign_ladder3pt_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on each bit of the scalar",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_ladder3pt_4_bits": {
+   "expect": "ct"
+  },
+  "sqisign_ladder3pt_4_bits_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on each bit of the scalar",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_biscalar_mul": {
+   "expect": "ct"
+  },
+  "sqisign_biscalar_mul_not_constant_time": {
+   "expect": "leak",
+   "reason": "Euclidean chain: number of iterations, comparisons and parities of the two scalars, then a variable-time ladder",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_biscalar_mul_2_bits": {
+   "expect": "ct"
+  },
+  "sqisign_biscalar_mul_2_bits_not_constant_time": {
+   "expect": "leak",
+   "reason": "Euclidean chain: number of iterations, comparisons and parities of the two scalars, then a variable-time ladder",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_isogeny2_codomain": {
+   "expect": "ct"
+  },
+  "sqisign_isogeny2_eval": {
+   "expect": "ct"
+  },
+  "sqisign_isogeny4_codomain": {
+   "expect": "ct"
+  },
+  "sqisign_isogeny4_eval": {
+   "expect": "ct"
+  },
+  "sqisign_normalize_montgomery": {
+   "expect": "ct"
+  },
+  "sqisign_normalize_montgomery_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exit on a zero denominator; the maximum is found with early-exit comparisons and a branch on each result",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "sqisign_curve_move_four_torsion": {
+   "expect": "ct"
+  },
+  "sqisign_isogeny_chain": {
+   "expect": "ct"
+  },
+  "sqisign_isogeny_chain_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exits on the validity of the kernel; variable-time choice of the canonical coefficient",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  }
+ },
+ "suppressions": [],
+ "baseline": [],
+ "gate": {
+  "fail_on": "open",
+  "unknown_is_failure": true,
+  "error_is_failure": true
+ }
+}

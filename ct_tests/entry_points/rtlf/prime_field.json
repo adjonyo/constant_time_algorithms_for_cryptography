@@ -1,0 +1,467 @@
+{
+ "module": "prime_field",
+ "what": "Runs of RTLF (SILENT.R, through the toolchain: ct-tests --tools rtlf) on the saved measurements. The entry point of RTLF is the one of the measurements, shared with dudect: the harness generated from it produced the files. The analysis itself takes no entry point, only a file. Each file is analysed twice, with the two values of Delta.",
+ "entry_point": "ct_tests/entry_points/dudect/prime_field.json",
+ "harnesses": "ct_tests/entry_points/dudect/harness/prime_field/",
+ "alpha": 0.05,
+ "bootstrap_samples": 10000,
+ "seed_file": "ct_tests/rtlf_seed.R",
+ "delta_default": 0.01,
+ "delta_noise_floor_rule": {
+  "rule": "Delta = the percentile 95 of the largest quantile difference (percentiles 5 to 95 of the two classes) of the A/A control files, rounded up to a whole tick; the same value for every target",
+  "A_ticks": 6,
+  "B_per_tick_of_median": 0.0
+ },
+ "targets": {
+  "prime_field_add_words": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_add_words_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 88,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_sub_words": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_sub_words_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 90,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_from_bytes": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_from_bytes_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 96,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_to_bytes": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_to_bytes_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 103,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_conditional_copy": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_conditional_copy_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 77,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_conditional_copy_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_conditional_copy_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 85,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_conditional_swap": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_conditional_swap_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 81,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_conditional_swap_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_conditional_swap_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 85,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_is_zero": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_is_zero_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 71,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_is_zero_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_is_zero_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 83,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_are_equal": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_are_equal_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 73,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_are_equal_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_are_equal_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 85,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_is_less_than_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_is_less_than_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 90,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_p256_add": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_p256_add_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 136,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_p256_add_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_p256_add_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 97,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_p256_sub": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_p256_sub_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 136,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_p256_sub_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_p256_sub_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 95,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_p256_montgomery_mul": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_p256_montgomery_mul_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 535,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_p256_montgomery_mul_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_p256_montgomery_mul_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 486,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_p256_mul": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_p256_mul_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 993,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_p256_mul_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_p256_mul_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 917,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_p256_to_montgomery": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_p256_to_montgomery_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 535,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_p256_from_montgomery": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_p256_from_montgomery_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 539,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_p256_inv": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_p256_inv_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 175327,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_25519_add": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_25519_add_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 121,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_25519_add_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_25519_add_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 92,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_25519_sub": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_25519_sub_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 134,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_25519_sub_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_25519_sub_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 95,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_25519_mul": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_25519_mul_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 335,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_25519_mul_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_25519_mul_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 316,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_25519_reduce": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_25519_reduce_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 162,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_25519_reduce_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_25519_reduce_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 83,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_25519_inv": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_25519_inv_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 136670,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_25519_pow": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_25519_pow_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 139729,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_25519_pow_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_25519_pow_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 102852,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_gcd": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_gcd_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 64839,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_gcd_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_gcd_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 247,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_divsteps_inv": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_divsteps_inv_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 220564,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_divsteps_inv_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_divsteps_inv_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 94982,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_jump_divsteps_inv": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_jump_divsteps_inv_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 31144,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_jump_divsteps_inv_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_jump_divsteps_inv_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 90978,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_p256_divsteps_inv": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_p256_divsteps_inv_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 31146,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_p256_divsteps_inv_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_p256_divsteps_inv_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 92791,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_25519_divsteps_inv": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_25519_divsteps_inv_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 31225,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_25519_divsteps_inv_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_25519_divsteps_inv_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 94393,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_x25519": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_x25519_measurements.csv.gz",
+   "measurements": 89595,
+   "median_ticks": 943845,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_x25519_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_x25519_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 816679,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_conditional_copy_blinded": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_conditional_copy_blinded_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 105,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_conditional_swap_blinded": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_conditional_swap_blinded_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 119,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "prime_field_x25519_blinded": {
+   "measurements_file": "ct_tests/measurements/prime_field/prime_field_x25519_blinded_measurements.csv.gz",
+   "measurements": 87813,
+   "median_ticks": 963420,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  }
+ }
+}

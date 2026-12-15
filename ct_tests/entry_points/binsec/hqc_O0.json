@@ -1,0 +1,26 @@
+{
+ "targets": {
+  "hqc_reduce_modulo_n_not_constant_time": {
+   "initialization": [
+    "uint32_t hq_x"
+   ],
+   "function_call": "hqc_reduce_modulo_n_not_constant_time(hq_x);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "hq_x"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O0",
+ "compiler": "gcc"
+}

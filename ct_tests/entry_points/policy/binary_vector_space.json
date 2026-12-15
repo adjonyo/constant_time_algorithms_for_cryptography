@@ -1,0 +1,212 @@
+{
+ "version": 1,
+ "library": "constant_time_algorithms_for_cryptography",
+ "description": "Each constant-time function must be reported as secure; each variable-time counterpart is a negative control and must be reported as leaking.",
+ "declassification_policy": [
+  "Lengths, sizes, loop counters and parameter sets are public.",
+  "The single accept/reject bit of a rejection sampling on fresh randomness is public.",
+  "Values which are part of the output of a scheme (public keys, ciphertexts, signatures) are public."
+ ],
+ "targets": {
+  "binary_vector_space_to_row_echelon_form": {
+   "expect": "ct"
+  },
+  "binary_vector_space_to_row_echelon_form_not_constant_time": {
+   "expect": "leak",
+   "reason": "textbook Gaussian elimination: pivot search with early exit, conditional swaps and row additions",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "binary_vector_space_to_reduced_row_echelon_form": {
+   "expect": "ct"
+  },
+  "binary_vector_space_to_reduced_row_echelon_form_not_constant_time": {
+   "expect": "leak",
+   "reason": "textbook Gaussian elimination: pivot search with early exit, conditional swaps and row additions",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "binary_vector_space_to_systematic_form": {
+   "expect": "ct"
+  },
+  "binary_vector_space_to_systematic_form_not_constant_time": {
+   "expect": "leak",
+   "reason": "textbook Gaussian elimination: pivot search with early exit, conditional swaps and row additions",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "binary_vector_space_rank": {
+   "expect": "ct"
+  },
+  "binary_vector_space_rank_not_constant_time": {
+   "expect": "leak",
+   "reason": "textbook Gaussian elimination: pivot search with early exit, conditional swaps and row additions",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "binary_vector_space_to_row_echelon_form_uint8_t": {
+   "expect": "ct"
+  },
+  "binary_vector_space_to_reduced_row_echelon_form_uint8_t": {
+   "expect": "ct"
+  },
+  "binary_vector_space_to_systematic_form_uint8_t": {
+   "expect": "ct"
+  },
+  "binary_vector_space_has_row_echelon_form_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the entries",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "binary_vector_space_has_reduced_row_echelon_form_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the entries",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "binary_vector_space_is_systematic_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the entries",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "binary_vector_space_matrix_mul": {
+   "expect": "ct"
+  },
+  "binary_vector_space_matrix_mul_not_constant_time": {
+   "expect": "leak",
+   "reason": "a row is added only where the entry is 1",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "binary_vector_space_zassenhaus": {
+   "expect": "ct"
+  },
+  "binary_vector_space_zassenhaus_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time elimination; loops bounded by the secret dimensions",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "binary_vector_space_fixed_weight_support": {
+   "expect": "ct"
+  },
+  "binary_vector_space_fixed_weight_support_not_constant_time": {
+   "expect": "leak",
+   "reason": "the search of a repeated position stops at the first match",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "binary_vector_space_fixed_weight_support_by_rejection_not_constant_time": {
+   "expect": "leak",
+   "reason": "rejection of the repeated positions: the number of random words consumed depends on them; remainder computed with a division",
+   "expected_classes": {
+    "timecop": [
+     "control-flow",
+     "variable-latency"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "binary_vector_space_support_to_vector": {
+   "expect": "ct"
+  },
+  "binary_vector_space_support_to_vector_not_constant_time": {
+   "expect": "leak",
+   "reason": "the secret positions are used as memory addresses",
+   "expected_classes": {
+    "timecop": [
+     "memory-access"
+    ],
+    "binsec": [
+     "memory-access"
+    ]
+   }
+  },
+  "binary_vector_space_hamming_weight": {
+   "expect": "ct"
+  },
+  "binary_vector_space_hamming_weight_not_constant_time": {
+   "expect": "leak",
+   "reason": "loop which clears the lowest set bit: its length is the weight",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  }
+ },
+ "suppressions": [],
+ "baseline": [],
+ "gate": {
+  "fail_on": "open",
+  "unknown_is_failure": true,
+  "error_is_failure": true
+ }
+}

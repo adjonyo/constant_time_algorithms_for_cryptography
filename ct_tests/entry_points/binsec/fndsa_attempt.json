@@ -1,0 +1,223 @@
+{
+ "targets": {
+  "fndsa_complete_secret_key": {
+   "initialization": [
+    "int8_t kG[N] = {0}",
+    "int8_t kf[N] = {0}",
+    "int8_t kg[N] = {0}",
+    "int8_t kF[N] = {0}"
+   ],
+   "function_call": "fndsa_complete_secret_key(kG, kf, kg, kF);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "kf",
+    "kg",
+    "kF"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "kf",
+    "kg",
+    "kF"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_sign": {
+   "initialization": [
+    "uint8_t sig[SIG_LEN] = {0}",
+    "uint8_t keymask[SK_LEN] = {0}",
+    "uint8_t seed[SEED_LEN] = {0}"
+   ],
+   "function_call": "ctw_fndsa_sign(sig, keymask, seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "keymask",
+    "seed"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "keymask",
+    "seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_sign_not_constant_time": {
+   "initialization": [
+    "uint8_t sig[SIG_LEN] = {0}",
+    "uint8_t keymask[SK_LEN] = {0}",
+    "uint8_t seed[SEED_LEN] = {0}"
+   ],
+   "function_call": "ctw_fndsa_sign_not_constant_time(sig, keymask, seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "keymask",
+    "seed"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "keymask",
+    "seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_sign_with_sampler": {
+   "initialization": [
+    "uint8_t sig[SIG_LEN] = {0}",
+    "uint8_t keymask[SK_LEN] = {0}",
+    "uint8_t seed[SEED_LEN] = {0}"
+   ],
+   "function_call": "ctw_fndsa_sign_with_sampler(sig, keymask, seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "keymask",
+    "seed"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "keymask",
+    "seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_sign_with_sampler_not_constant_time": {
+   "initialization": [
+    "uint8_t sig[SIG_LEN] = {0}",
+    "uint8_t keymask[SK_LEN] = {0}",
+    "uint8_t seed[SEED_LEN] = {0}"
+   ],
+   "function_call": "ctw_fndsa_sign_with_sampler_not_constant_time(sig, keymask, seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "keymask",
+    "seed"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "keymask",
+    "seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_solve_ntru_not_constant_time": {
+   "initialization": [
+    "int8_t kF[N] = {0}",
+    "int8_t kG[N] = {0}",
+    "uint8_t keymask[SK_LEN] = {0}"
+   ],
+   "function_call": "ctw_fndsa_solve_ntru_not_constant_time(kF, kG, keymask);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "keymask"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "keymask"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_keygen_not_constant_time": {
+   "initialization": [
+    "uint8_t pk[PK_LEN] = {0}",
+    "uint8_t sk[SK_LEN] = {0}",
+    "uint8_t seed[SEED_LEN] = {0}",
+    "uint64_t seedlen = SEED_LEN"
+   ],
+   "function_call": "fndsa_keygen_not_constant_time(pk, sk, seed, seedlen);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "seed"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

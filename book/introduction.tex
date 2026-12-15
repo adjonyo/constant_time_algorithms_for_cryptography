@@ -17,6 +17,7 @@ This chapter explains what a timing attack is,
 what it means for a piece of code to run in \emph{constant time},
 and which programming rules follow from this requirement.
 It then lists the external resources on which the book builds,
+explains how the book can be used by a developer whose code is written by an AI agent,
 and closes with an outline of the chapters.
 }
 
@@ -321,6 +322,82 @@ to the fastest possible code, and it uses small parameters
 (for example the binary field $GF(2^{23})$)
 so that the examples can be followed by hand.
 It is not meant to be used in production.
+
+\section{Writing cryptographic code with an AI agent}
+\label{sec:ai_agents}
+
+More and more code is no longer typed by a developer: it is produced by an AI coding agent,
+which the developer instructs, and whose output the developer reviews.
+This changes who writes the code. It does not change who is responsible for it,
+and it makes the subject of this book more pressing rather than less, for three reasons.
+
+\begin{itemize}
+	\item \textbf{The natural implementation is the one an agent writes by default.}
+	      An agent has learned from the code which exists, and most of the code which exists is not cryptographic:
+	      it compares with \texttt{memcmp}, returns as soon as the answer is known, indexes tables with its data
+	      and divides with \texttt{/}.
+	      The red listings of this book are the code that such an agent produces when it is asked for
+	      \emph{an implementation} of an algorithm and nothing more.
+	\item \textbf{Constant time is invisible to the usual feedback.}
+	      An agent corrects its code by running the tests, and a variable-time implementation passes all of them:
+	      the two versions of each pair of this book return the same outputs.
+	      Nothing in a functional test suite tells the agent, or its reviewer, that something is wrong.
+	\item \textbf{A claim is not a proof.}
+	      An agent which has been asked for constant-time code will say that its code is constant time,
+	      and it may well have written the masks correctly.
+	      The compiler can still turn them into a branch (\autoref{sec:compiler}),
+	      and neither the agent nor a human reader sees this in the source.
+	      The same was true of the code written by hand: in this library, the tools found leaks
+	      in functions which had been written and reviewed as constant time (\autoref{sec:toolchain_results}).
+\end{itemize}
+
+The book can be used in four ways by a developer who works with an agent.
+
+\begin{enumerate}
+	\item \textbf{To write the request.}
+	      An agent can only respect a requirement which it has been given.
+	      \autoref{sec:secret_public} gives the vocabulary: before asking for a function,
+	      say which of its inputs are secret and which are public (lengths, public keys, ciphertexts, parameters),
+	      and ask for the three rules of \autoref{sec:three_rules} to hold for the secret ones.
+	      A request such as ``compare the two tags; both are secret, their length is public''
+	      leaves much less to chance than ``compare the two tags''.
+	\item \textbf{To give the agent its rules and its examples.}
+	      The checklist of \autoref{sec:practices} is short enough to be placed in the instruction file
+	      that the agent reads at the start of each session, and each of its items points to a pair of listings.
+	      The green listings and the corresponding functions of the library are patterns which can be handed over as they are:
+	      a mask built behind a value barrier, a selection, a table scan, a rejection loop whose number of iterations is public.
+	      The repository of the library contains such an instruction file,
+	      which states among other things that every algorithm exists in two versions,
+	      that a variable-time function carries the suffix \texttt{\_not\_constant\_time},
+	      and that a new function is not finished until the tools have run on it.
+	\item \textbf{To review what the agent returns.}
+	      The developer who no longer writes the code still has to read it,
+	      and reading for timing leaks is a skill of its own.
+	      The pairs train exactly this skill: each one shows a leak next to its correction,
+	      and \autoref{sec:catalogue} lists them all with what leaks and through what.
+	      A reviewer who has seen the early exit of \autoref{sec:memcmp} or the division of \autoref{sec:mlkem} in red
+	      recognises them in a diff.
+	\item \textbf{To close the loop with tools instead of trust.}
+	      \autoref{sec:verification} describes tools whose verdict is on the compiled binary and does not depend on
+	      who wrote the source: Timecop and Binsec, which the toolchain of \autoref{sec:toolchain} runs from a short
+	      description of the function and of its secret inputs.
+	      An agent can write this description, run the tools and read their reports itself,
+	      which gives it the feedback that the functional tests cannot give.
+	      The condition is that the declaration of what is secret is reviewed by a human
+	      (a leak on an input which was declared public is not reported),
+	      and that the gate is part of the continuous integration, where the agent cannot skip it.
+	      The variable-time version of each pair has a role here as well:
+	      the tools must report it, which shows that the test is able to see the leak that the constant-time version avoids.
+\end{enumerate}
+
+Two cautions remain.
+An agent is good at reproducing a known pattern and much less reliable at the reasoning behind it,
+for instance at deciding whether the number of iterations of a rejection loop reveals something about the key:
+this judgement stays with the developer, and the sections ``Secret-dependent operations'' of the second part
+are written to support it.
+And a result obtained on one compiler, one set of options and one processor does not carry over to another
+(\autoref{sec:verification_compiler}): the tools have to run on the binaries which are shipped,
+whoever, or whatever, wrote the source.
 
 \section{Outline of the book}
 \label{sec:outline}

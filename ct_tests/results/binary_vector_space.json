@@ -40,7 +40,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.878)",
+      "[checkct:result] Program status is : secure (1.717)",
       "[checkct:info] 1 visited path covering 799 instructions",
       "[checkct:info] 2709 / 2709 control flow checks pass",
       "[checkct:info] 5912 / 5912 memory access checks pass",
@@ -103,15 +103,15 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 18 pending paths (-sse-timeout)"
+      "Exploration incomplete: timeout has left (at least) 17 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f92021 has control flow leak (0.828s)",
-      "[checkct:result] Instruction 0x7ffff7f9207c has control flow leak (0.830s)",
-      "[checkct:result] Program status is : insecure (300.214)",
-      "[checkct:info] 44758 visited paths covering 550 instructions",
-      "[checkct:info] 758827 / 758829 control flow checks pass",
-      "[checkct:info] 1625456 / 1625456 memory access checks pass",
+      "[checkct:result] Instruction 0x7ffff7f88751 has control flow leak (0.582s)",
+      "[checkct:result] Instruction 0x7ffff7f887ac has control flow leak (0.584s)",
+      "[checkct:result] Program status is : insecure (300.180)",
+      "[checkct:info] 72025 visited paths covering 550 instructions",
+      "[checkct:info] 1220927 / 1220929 control flow checks pass",
+      "[checkct:info] 2616529 / 2616529 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -122,7 +122,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 696,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f92021 has control flow leak"
+       "message": "Instruction 0x7ffff7f88751 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -130,7 +130,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 706,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9207c has control flow leak"
+       "message": "Instruction 0x7ffff7f887ac has control flow leak"
       }
      ]
     }
@@ -169,7 +169,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.882)",
+      "[checkct:result] Program status is : secure (1.754)",
       "[checkct:info] 1 visited path covering 821 instructions",
       "[checkct:info] 2749 / 2749 control flow checks pass",
       "[checkct:info] 5989 / 5989 memory access checks pass",
@@ -232,15 +232,15 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 32 pending paths (-sse-timeout)"
+      "Exploration incomplete: timeout has left (at least) 31 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f92021 has control flow leak (0.757s)",
-      "[checkct:result] Instruction 0x7ffff7f9207c has control flow leak (0.759s)",
-      "[checkct:result] Program status is : insecure (300.229)",
-      "[checkct:info] 29290 visited paths covering 550 instructions",
-      "[checkct:info] 471484 / 471486 control flow checks pass",
-      "[checkct:info] 1111336 / 1111336 memory access checks pass",
+      "[checkct:result] Instruction 0x7ffff7f88751 has control flow leak (0.559s)",
+      "[checkct:result] Instruction 0x7ffff7f887ac has control flow leak (0.561s)",
+      "[checkct:result] Program status is : insecure (300.183)",
+      "[checkct:info] 47374 visited paths covering 550 instructions",
+      "[checkct:info] 762499 / 762501 control flow checks pass",
+      "[checkct:info] 1797404 / 1797404 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -251,7 +251,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 696,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f92021 has control flow leak"
+       "message": "Instruction 0x7ffff7f88751 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -259,7 +259,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 706,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9207c has control flow leak"
+       "message": "Instruction 0x7ffff7f887ac has control flow leak"
       }
      ]
     }
@@ -298,7 +298,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.325)",
+      "[checkct:result] Program status is : secure (0.393)",
       "[checkct:info] 1 visited path covering 202 instructions",
       "[checkct:info] 384 / 384 control flow checks pass",
       "[checkct:info] 1075 / 1075 memory access checks pass",
@@ -361,15 +361,15 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 26 pending paths (-sse-timeout)"
+      "Exploration incomplete: timeout has left (at least) 32 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f939d2 has control flow leak (0.581s)",
-      "[checkct:result] Instruction 0x7ffff7f93a06 has control flow leak (0.583s)",
-      "[checkct:result] Program status is : insecure (300.218)",
-      "[checkct:info] 31614 visited paths covering 495 instructions",
-      "[checkct:info] 474234 / 474236 control flow checks pass",
-      "[checkct:info] 982469 / 982469 memory access checks pass",
+      "[checkct:result] Instruction 0x7ffff7f8a102 has control flow leak (0.897s)",
+      "[checkct:result] Instruction 0x7ffff7f8a136 has control flow leak (0.898s)",
+      "[checkct:result] Program status is : insecure (300.358)",
+      "[checkct:info] 51272 visited paths covering 495 instructions",
+      "[checkct:info] 769075 / 769077 control flow checks pass",
+      "[checkct:info] 1593322 / 1593322 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -380,7 +380,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 754,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f939d2 has control flow leak"
+       "message": "Instruction 0x7ffff7f8a102 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -388,7 +388,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 764,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f93a06 has control flow leak"
+       "message": "Instruction 0x7ffff7f8a136 has control flow leak"
       }
      ]
     }
@@ -427,7 +427,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.944)",
+      "[checkct:result] Program status is : secure (1.783)",
       "[checkct:info] 1 visited path covering 876 instructions",
       "[checkct:info] 2749 / 2749 control flow checks pass",
       "[checkct:info] 5990 / 5990 memory access checks pass",
@@ -490,15 +490,15 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 19 pending paths (-sse-timeout)"
+      "Exploration incomplete: timeout has left (at least) 18 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f92021 has control flow leak (0.877s)",
-      "[checkct:result] Instruction 0x7ffff7f9207c has control flow leak (0.880s)",
-      "[checkct:result] Program status is : insecure (300.245)",
-      "[checkct:info] 46729 visited paths covering 521 instructions",
-      "[checkct:info] 511871 / 511873 control flow checks pass",
-      "[checkct:info] 669011 / 669011 memory access checks pass",
+      "[checkct:result] Instruction 0x7ffff7f88751 has control flow leak (0.556s)",
+      "[checkct:result] Instruction 0x7ffff7f887ac has control flow leak (0.559s)",
+      "[checkct:result] Program status is : insecure (300.186)",
+      "[checkct:info] 75133 visited paths covering 521 instructions",
+      "[checkct:info] 822816 / 822818 control flow checks pass",
+      "[checkct:info] 1076486 / 1076486 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -509,7 +509,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 696,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f92021 has control flow leak"
+       "message": "Instruction 0x7ffff7f88751 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -517,7 +517,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 706,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9207c has control flow leak"
+       "message": "Instruction 0x7ffff7f887ac has control flow leak"
       }
      ]
     }
@@ -556,7 +556,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.676)",
+      "[checkct:result] Program status is : secure (0.813)",
       "[checkct:info] 1 visited path covering 431 instructions",
       "[checkct:info] 983 / 983 control flow checks pass",
       "[checkct:info] 2145 / 2145 memory access checks pass",
@@ -599,7 +599,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.675)",
+      "[checkct:result] Program status is : secure (0.613)",
       "[checkct:info] 1 visited path covering 449 instructions",
       "[checkct:info] 1022 / 1022 control flow checks pass",
       "[checkct:info] 2220 / 2220 memory access checks pass",
@@ -642,7 +642,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.382)",
+      "[checkct:result] Program status is : secure (0.421)",
       "[checkct:info] 1 visited path covering 140 instructions",
       "[checkct:info] 68 / 68 control flow checks pass",
       "[checkct:info] 161 / 161 memory access checks pass",
@@ -696,8 +696,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f928a6 has control flow leak (0.258s)",
-      "[checkct:result] Program status is : insecure (8.278)",
+      "[checkct:result] Instruction 0x7ffff7f88fd6 has control flow leak (0.430s)",
+      "[checkct:result] Program status is : insecure (8.988)",
       "[checkct:info] 4753 visited paths covering 82 instructions",
       "[checkct:info] 30235 / 30236 control flow checks pass",
       "[checkct:info] 57054 / 57054 memory access checks pass",
@@ -710,7 +710,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 59,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f928a6 has control flow leak"
+       "message": "Instruction 0x7ffff7f88fd6 has control flow leak"
       }
      ]
     }
@@ -769,17 +769,16 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 31 pending paths (-sse-timeout)",
-      "Exploration incomplete: 1 SMT solver queries remain unsolved (-fml-solver-timeout)"
+      "Exploration incomplete: timeout has left (at least) 27 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f929e7 has control flow leak (0.371s)",
-      "[checkct:result] Instruction 0x7ffff7f92a02 has control flow leak (0.376s)",
-      "[checkct:result] Program status is : insecure (300.306)",
-      "[checkct:info] 152612 visited paths covering 94 instructions",
-      "[checkct:info] 1055384 / 1055386 control flow checks pass",
-      "[checkct:info] 2104084 / 2104084 memory access checks pass",
-      "[checkct:info] 352138 / 352138 division checks pass",
+      "[checkct:result] Instruction 0x7ffff7f89117 has control flow leak (0.252s)",
+      "[checkct:result] Instruction 0x7ffff7f89132 has control flow leak (0.255s)",
+      "[checkct:result] Program status is : insecure (300.213)",
+      "[checkct:info] 236284 visited paths covering 94 instructions",
+      "[checkct:info] 1637806 / 1637808 control flow checks pass",
+      "[checkct:info] 3263183 / 3263183 memory access checks pass",
+      "[checkct:info] 548038 / 548038 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
      "findings": [
@@ -789,7 +788,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 122,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f929e7 has control flow leak"
+       "message": "Instruction 0x7ffff7f89117 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -797,7 +796,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 131,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f92a02 has control flow leak"
+       "message": "Instruction 0x7ffff7f89132 has control flow leak"
       }
      ]
     }
@@ -847,9 +846,9 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f92b1c has control flow leak (0.296s)",
-      "[checkct:result] Instruction 0x7ffff7f92aff has control flow leak (0.300s)",
-      "[checkct:result] Program status is : insecure (0.365)",
+      "[checkct:result] Instruction 0x7ffff7f8924c has control flow leak (0.175s)",
+      "[checkct:result] Instruction 0x7ffff7f8922f has control flow leak (0.178s)",
+      "[checkct:result] Program status is : insecure (0.222)",
       "[checkct:info] 37 visited paths covering 79 instructions",
       "[checkct:info] 266 / 268 control flow checks pass",
       "[checkct:info] 462 / 462 memory access checks pass",
@@ -862,7 +861,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 172,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f92b1c has control flow leak"
+       "message": "Instruction 0x7ffff7f8924c has control flow leak"
       }
      ]
     }
@@ -902,7 +901,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.349)",
+      "[checkct:result] Program status is : secure (0.230)",
       "[checkct:info] 1 visited path covering 161 instructions",
       "[checkct:info] 372 / 372 control flow checks pass",
       "[checkct:info] 906 / 906 memory access checks pass",
@@ -956,15 +955,15 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 30 pending paths (-sse-timeout)"
+      "Exploration incomplete: timeout has left (at least) 25 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f93bf2 has control flow leak (0.288s)",
-      "[checkct:result] Program status is : insecure (300.217)",
-      "[checkct:info] 156816 visited paths covering 136 instructions",
-      "[checkct:info] 1896909 / 1896910 control flow checks pass",
-      "[checkct:info] 4264289 / 4264289 memory access checks pass",
-      "[checkct:info] 313692 / 313692 division checks pass",
+      "[checkct:result] Instruction 0x7ffff7f8a322 has control flow leak (0.200s)",
+      "[checkct:result] Program status is : insecure (300.148)",
+      "[checkct:info] 247730 visited paths covering 136 instructions",
+      "[checkct:info] 2996504 / 2996505 control flow checks pass",
+      "[checkct:info] 6736221 / 6736221 memory access checks pass",
+      "[checkct:info] 495510 / 495510 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
      "findings": [
@@ -974,7 +973,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 791,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f93bf2 has control flow leak"
+       "message": "Instruction 0x7ffff7f8a322 has control flow leak"
       }
      ]
     }
@@ -1014,7 +1013,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (1.180)",
+      "[checkct:result] Program status is : secure (0.982)",
       "[checkct:info] 1 visited path covering 978 instructions",
       "[checkct:info] 2793 / 2793 control flow checks pass",
       "[checkct:info] 6168 / 6168 memory access checks pass",
@@ -1088,15 +1087,15 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 19 pending paths (-sse-timeout)"
+      "Exploration incomplete: timeout has left (at least) 20 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f92021 has control flow leak (0.384s)",
-      "[checkct:result] Instruction 0x7ffff7f9207c has control flow leak (0.386s)",
-      "[checkct:result] Program status is : insecure (300.225)",
-      "[checkct:info] 4760 visited paths covering 345 instructions",
-      "[checkct:info] 174505 / 174507 control flow checks pass",
-      "[checkct:info] 214993 / 214993 memory access checks pass",
+      "[checkct:result] Instruction 0x7ffff7f88751 has control flow leak (0.248s)",
+      "[checkct:result] Instruction 0x7ffff7f887ac has control flow leak (0.251s)",
+      "[checkct:result] Program status is : insecure (300.143)",
+      "[checkct:info] 8420 visited paths covering 345 instructions",
+      "[checkct:info] 306341 / 306343 control flow checks pass",
+      "[checkct:info] 379666 / 379666 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -1107,7 +1106,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 696,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f92021 has control flow leak"
+       "message": "Instruction 0x7ffff7f88751 has control flow leak"
       },
       {
        "leak_class": "control-flow",
@@ -1115,7 +1114,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 706,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f9207c has control flow leak"
+       "message": "Instruction 0x7ffff7f887ac has control flow leak"
       }
      ]
     }
@@ -1154,7 +1153,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.322)",
+      "[checkct:result] Program status is : secure (0.276)",
       "[checkct:info] 1 visited path covering 129 instructions",
       "[checkct:info] 171 / 171 control flow checks pass",
       "[checkct:info] 310 / 310 memory access checks pass",
@@ -1207,15 +1206,14 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 7 pending paths (-sse-timeout)",
-      "Exploration incomplete: 1 SMT solver queries remain unsolved (-fml-solver-timeout)"
+      "Exploration incomplete: timeout has left (at least) 6 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f94053 has control flow leak (0.265s)",
-      "[checkct:result] Program status is : insecure (300.222)",
-      "[checkct:info] 6753 visited paths covering 69 instructions",
-      "[checkct:info] 29015 / 29016 control flow checks pass",
-      "[checkct:info] 34799 / 34799 memory access checks pass",
+      "[checkct:result] Instruction 0x7ffff7f8a783 has control flow leak (0.175s)",
+      "[checkct:result] Program status is : insecure (300.146)",
+      "[checkct:info] 11668 visited paths covering 69 instructions",
+      "[checkct:info] 50110 / 50111 control flow checks pass",
+      "[checkct:info] 60087 / 60087 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -1226,7 +1224,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 843,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f94053 has control flow leak"
+       "message": "Instruction 0x7ffff7f8a783 has control flow leak"
       }
      ]
     }
@@ -1285,15 +1283,16 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 157 pending paths (-sse-timeout)"
+      "Exploration incomplete: timeout has left (at least) 156 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f940a3 has dividend leak (0.316s)",
-      "[checkct:result] Instruction 0x7ffff7f940ea has control flow leak (0.317s)",
-      "[checkct:result] Program status is : insecure (300.306)",
-      "[checkct:info] 6808 visited paths covering 97 instructions",
-      "[checkct:info] 48821 / 48822 control flow checks pass",
-      "[checkct:info] 90671 / 90671 memory access checks pass",
+      "[checkct:result] Instruction 0x7ffff7f8a7d3 has dividend leak (0.220s)",
+      "[checkct:result] Instruction 0x7ffff7f8a80a has dividend leak (0.221s)",
+      "[checkct:result] Instruction 0x7ffff7f8a81a has control flow leak (0.221s)",
+      "[checkct:result] Program status is : insecure (300.218)",
+      "[checkct:info] 9095 visited paths covering 97 instructions",
+      "[checkct:info] 65156 / 65157 control flow checks pass",
+      "[checkct:info] 121055 / 121055 memory access checks pass",
       "[checkct:info] 0 / 2 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -1304,7 +1303,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 873,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f940a3 has dividend leak"
+       "message": "Instruction 0x7ffff7f8a7d3 has dividend leak"
       },
       {
        "leak_class": "control-flow",
@@ -1312,7 +1311,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 875,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f940ea has control flow leak"
+       "message": "Instruction 0x7ffff7f8a81a has control flow leak"
       }
      ]
     }
@@ -1351,7 +1350,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.251)",
+      "[checkct:result] Program status is : secure (0.232)",
       "[checkct:info] 1 visited path covering 221 instructions",
       "[checkct:info] 442 / 442 control flow checks pass",
       "[checkct:info] 753 / 753 memory access checks pass",
@@ -1405,8 +1404,8 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f94172 has memory access leak (0.528s)",
-      "[checkct:result] Program status is : insecure (0.569)",
+      "[checkct:result] Instruction 0x7ffff7f8a8a2 has memory access leak (0.307s)",
+      "[checkct:result] Program status is : insecure (0.319)",
       "[checkct:info] 1 visited path covering 271 instructions",
       "[checkct:info] 191 / 191 control flow checks pass",
       "[checkct:info] 339 / 340 memory access checks pass",
@@ -1419,7 +1418,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 892,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f94172 has memory access leak"
+       "message": "Instruction 0x7ffff7f8a8a2 has memory access leak"
       }
      ]
     }
@@ -1458,7 +1457,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.395)",
+      "[checkct:result] Program status is : secure (0.171)",
       "[checkct:info] 1 visited path covering 43 instructions",
       "[checkct:info] 12 / 12 control flow checks pass",
       "[checkct:info] 16 / 16 memory access checks pass",
@@ -1511,15 +1510,15 @@
      "raw_status": "insecure",
      "gate": "PASS",
      "notes": [
-      "Exploration incomplete: timeout has left (at least) 16 pending paths (-sse-timeout)"
+      "Exploration incomplete: timeout has left (at least) 11 pending paths (-sse-timeout)"
      ],
      "capture": [
-      "[checkct:result] Instruction 0x7ffff7f941ad has control flow leak (0.317s)",
-      "[checkct:result] Instruction 0x7ffff7f941b8 has control flow leak (0.319s)",
-      "[checkct:result] Program status is : insecure (300.306)",
-      "[checkct:info] 60566 visited paths covering 34 instructions",
-      "[checkct:info] 189276 / 189278 control flow checks pass",
-      "[checkct:info] 189280 / 189280 memory access checks pass",
+      "[checkct:result] Instruction 0x7ffff7f8a8dd has control flow leak (0.123s)",
+      "[checkct:result] Instruction 0x7ffff7f8a8e8 has control flow leak (0.124s)",
+      "[checkct:result] Program status is : insecure (300.138)",
+      "[checkct:info] 85185 visited paths covering 34 instructions",
+      "[checkct:info] 266208 / 266210 control flow checks pass",
+      "[checkct:info] 266212 / 266212 memory access checks pass",
       "[checkct:info] 0 / 0 division checks pass",
       "[checkct:warning] Exploration is incomplete:"
      ],
@@ -1530,7 +1529,7 @@
        "file": "/repo/src/binary_vector_space/binary_vector_space.c",
        "line": 904,
        "status": "expected",
-       "message": "Instruction 0x7ffff7f941ad has control flow leak"
+       "message": "Instruction 0x7ffff7f8a8dd has control flow leak"
       }
      ]
     }

@@ -1,0 +1,212 @@
+{
+ "version": 1,
+ "library": "constant_time_algorithms_for_cryptography",
+ "description": "Each constant-time function must be reported as secure; each variable-time counterpart is a negative control and must be reported as leaking.",
+ "declassification_policy": [
+  "Lengths, sizes, loop counters and parameter sets are public.",
+  "The single accept/reject bit of a rejection sampling on fresh randomness is public.",
+  "Values which are part of the output of a scheme (public keys, ciphertexts, signatures) are public."
+ ],
+ "targets": {
+  "bike_polynomial_from_bytes": {
+   "expect": "ct"
+  },
+  "bike_polynomial_to_bytes": {
+   "expect": "ct"
+  },
+  "bike_polynomial_add": {
+   "expect": "ct"
+  },
+  "bike_word_multiply": {
+   "expect": "ct"
+  },
+  "bike_word_multiply_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on each bit of b",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "bike_polynomial_multiply": {
+   "expect": "ct"
+  },
+  "bike_polynomial_multiply_not_constant_time": {
+   "expect": "leak",
+   "reason": "one addition of a shifted copy of b for each nonzero coefficient of a",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "bike_polynomial_k_square": {
+   "expect": "ct"
+  },
+  "bike_polynomial_invert": {
+   "expect": "ct"
+  },
+  "bike_polynomial_invert_not_constant_time": {
+   "expect": "leak",
+   "reason": "extended Euclidean algorithm: iterations, swaps and shifts driven by the degrees of the remainders",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "bike_polynomial_weight": {
+   "expect": "ct"
+  },
+  "bike_polynomial_weight_not_constant_time": {
+   "expect": "leak",
+   "reason": "one loop iteration per nonzero coefficient",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "bike_sample_indices": {
+   "expect": "ct"
+  },
+  "bike_sample_indices_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exit of the search of duplicates",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  },
+  "bike_polynomial_set_bits": {
+   "expect": "ct"
+  },
+  "bike_polynomial_set_bits_not_constant_time": {
+   "expect": "leak",
+   "reason": "secret positions used as addresses",
+   "expected_classes": {
+    "timecop": [
+     "memory-access"
+    ],
+    "binsec": [
+     "memory-access"
+    ]
+   }
+  },
+  "bike_hash_h": {
+   "expect": "ct"
+  },
+  "bike_hash_h_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time sampler and direct writing of the bits",
+   "expected_classes": {
+    "timecop": [
+     "control-flow",
+     "memory-access"
+    ]
+   }
+  },
+  "bike_hash_l": {
+   "expect": "ct"
+  },
+  "bike_hash_k": {
+   "expect": "ct"
+  },
+  "bike_decoder_threshold": {
+   "expect": "ct"
+  },
+  "bike_decoder_threshold_not_constant_time": {
+   "expect": "ct"
+  },
+  "bike_decoder_counters_at_least": {
+   "expect": "ct"
+  },
+  "bike_decoder_counters_at_least_not_constant_time": {
+   "expect": "leak",
+   "reason": "syndrome read at the secret positions, branch on each counter",
+   "expected_classes": {
+    "timecop": [
+     "control-flow",
+     "memory-access"
+    ],
+    "binsec": [
+     "control-flow",
+     "memory-access"
+    ]
+   }
+  },
+  "bike_decode": {
+   "expect": "ct"
+  },
+  "bike_decode_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exit, branch on each counter, one syndrome update per flip",
+   "expected_classes": {
+    "timecop": [
+     "control-flow",
+     "memory-access"
+    ]
+   }
+  },
+  "bike_keygen": {
+   "expect": "ct"
+  },
+  "bike_keygen_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time sampler, Euclidean inversion and sparse multiplication",
+   "expected_classes": {
+    "timecop": [
+     "control-flow",
+     "memory-access"
+    ]
+   }
+  },
+  "bike_encapsulate": {
+   "expect": "ct"
+  },
+  "bike_encapsulate_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time sampling of the error and sparse multiplication",
+   "expected_classes": {
+    "timecop": [
+     "control-flow",
+     "memory-access"
+    ]
+   }
+  },
+  "bike_decapsulate": {
+   "expect": "ct"
+  },
+  "bike_decapsulate_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time decoder, memcmp and branch on the result of the comparison",
+   "expected_classes": {
+    "timecop": [
+     "control-flow",
+     "memory-access"
+    ]
+   }
+  }
+ },
+ "suppressions": [],
+ "baseline": [],
+ "gate": {
+  "fail_on": "open",
+  "unknown_is_failure": true,
+  "error_is_failure": true
+ }
+}

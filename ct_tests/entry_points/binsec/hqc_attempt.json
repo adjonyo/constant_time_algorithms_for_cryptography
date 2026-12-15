@@ -1,0 +1,387 @@
+{
+ "targets": {
+  "hqc_vector_multiply": {
+   "initialization": [
+    "uint64_t hq_c[277] = {0}",
+    "uint64_t hq_a[277] = {0}",
+    "uint64_t hq_b[277] = {0}"
+   ],
+   "function_call": "ctw_hqc_vector_multiply(hq_c, hq_a, hq_b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_a"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_a",
+    "hq_b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_sample_fixed_weight_with_rejection": {
+   "initialization": [
+    "uint64_t hq_a[277] = {0}",
+    "uint8_t hq_seed[32] = {0}"
+   ],
+   "function_call": "ctw_hqc_sample_fixed_weight_with_rejection(hq_a, hq_seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_seed"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_sample_fixed_weight_with_rejection_not_constant_time": {
+   "initialization": [
+    "uint64_t hq_a[277] = {0}",
+    "uint8_t hq_seed[32] = {0}"
+   ],
+   "function_call": "ctw_hqc_sample_fixed_weight_with_rejection_not_constant_time(hq_a, hq_seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_seed"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_sample_fixed_weight_not_constant_time": {
+   "initialization": [
+    "uint64_t hq_a[277] = {0}",
+    "uint8_t hq_seed[32] = {0}"
+   ],
+   "function_call": "ctw_hqc_sample_fixed_weight_not_constant_time(hq_a, hq_seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_seed"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_code_decode": {
+   "initialization": [
+    "uint8_t hq_message[16] = {0}",
+    "uint64_t hq_received[277] = {0}"
+   ],
+   "function_call": "ctw_hqc_code_decode(hq_message, hq_received);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_received"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_received"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_pke_keygen": {
+   "initialization": [
+    "uint8_t hq_public_key[2241] = {0}",
+    "uint8_t hq_secret_key[32] = {0}",
+    "uint8_t hq_seed[32] = {0}"
+   ],
+   "function_call": "hqc_pke_keygen(hq_public_key, hq_secret_key, hq_seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_seed"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_pke_keygen_not_constant_time": {
+   "initialization": [
+    "uint8_t hq_public_key[2241] = {0}",
+    "uint8_t hq_secret_key[32] = {0}",
+    "uint8_t hq_seed[32] = {0}"
+   ],
+   "function_call": "hqc_pke_keygen_not_constant_time(hq_public_key, hq_secret_key, hq_seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_seed"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_pke_encrypt": {
+   "initialization": [
+    "uint64_t hq_u[277] = {0}",
+    "uint64_t hq_v[277] = {0}",
+    "uint8_t hq_message[16] = {0}",
+    "uint8_t hq_theta[32] = {0}"
+   ],
+   "function_call": "ctw_hqc_pke_encrypt(hq_u, hq_v, hq_message, hq_theta);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_message",
+    "hq_theta"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_message",
+    "hq_theta"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_pke_encrypt_not_constant_time": {
+   "initialization": [
+    "uint64_t hq_u[277] = {0}",
+    "uint64_t hq_v[277] = {0}",
+    "uint8_t hq_message[16] = {0}",
+    "uint8_t hq_theta[32] = {0}"
+   ],
+   "function_call": "ctw_hqc_pke_encrypt_not_constant_time(hq_u, hq_v, hq_message, hq_theta);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_message",
+    "hq_theta"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_message",
+    "hq_theta"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_pke_decrypt": {
+   "initialization": [
+    "uint8_t hq_message[16] = {0}",
+    "uint8_t hq_secret_key[32] = {0}"
+   ],
+   "function_call": "ctw_hqc_pke_decrypt(hq_message, hq_secret_key);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_secret_key"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_secret_key"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_pke_decrypt_not_constant_time": {
+   "initialization": [
+    "uint8_t hq_message[16] = {0}",
+    "uint8_t hq_secret_key[32] = {0}"
+   ],
+   "function_call": "ctw_hqc_pke_decrypt_not_constant_time(hq_message, hq_secret_key);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_secret_key"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_secret_key"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_kem_keygen": {
+   "initialization": [
+    "uint8_t hq_public_key[2241] = {0}",
+    "uint8_t hq_secret_key[32] = {0}",
+    "uint8_t hq_seed[32] = {0}"
+   ],
+   "function_call": "hqc_kem_keygen(hq_public_key, hq_secret_key, hq_seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_seed"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_kem_keygen_not_constant_time": {
+   "initialization": [
+    "uint8_t hq_public_key[2241] = {0}",
+    "uint8_t hq_secret_key[32] = {0}",
+    "uint8_t hq_seed[32] = {0}"
+   ],
+   "function_call": "hqc_kem_keygen_not_constant_time(hq_public_key, hq_secret_key, hq_seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_seed"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_kem_encapsulate": {
+   "initialization": [
+    "uint8_t hq_shared_secret[32] = {0}",
+    "uint8_t hq_ciphertext[4433] = {0}",
+    "uint8_t hq_message[16] = {0}",
+    "uint8_t hq_salt[16] = {0}"
+   ],
+   "function_call": "ctw_hqc_kem_encapsulate(hq_shared_secret, hq_ciphertext, hq_message, hq_salt);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_message",
+    "hq_salt"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_message",
+    "hq_salt"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_kem_encapsulate_not_constant_time": {
+   "initialization": [
+    "uint8_t hq_shared_secret[32] = {0}",
+    "uint8_t hq_ciphertext[4433] = {0}",
+    "uint8_t hq_message[16] = {0}",
+    "uint8_t hq_salt[16] = {0}"
+   ],
+   "function_call": "ctw_hqc_kem_encapsulate_not_constant_time(hq_shared_secret, hq_ciphertext, hq_message, hq_salt);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_message",
+    "hq_salt"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_message",
+    "hq_salt"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_kem_decapsulate": {
+   "initialization": [
+    "uint8_t hq_shared_secret[32] = {0}",
+    "uint8_t hq_rejected[32] = {0}",
+    "uint8_t hq_seed[32] = {0}"
+   ],
+   "function_call": "ctw_hqc_kem_decapsulate(hq_shared_secret, hq_rejected, hq_seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_seed"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "hqc_kem_decapsulate_not_constant_time": {
+   "initialization": [
+    "uint8_t hq_shared_secret[32] = {0}",
+    "uint8_t hq_rejected[32] = {0}",
+    "uint8_t hq_seed[32] = {0}"
+   ],
+   "function_call": "ctw_hqc_kem_decapsulate_not_constant_time(hq_shared_secret, hq_rejected, hq_seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "hq_seed"
+   ],
+   "includes": [
+    "src/hqc/hqc.h",
+    "ctw_hqc.h"
+   ],
+   "random_data": [
+    "hq_seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

@@ -1,0 +1,23 @@
+
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#include <ctype.h>
+
+#include "ctw_binary_field.h"
+
+
+
+
+                uint16_t c[2] = {0};
+
+                uint16_t a[2] = {0};
+
+
+int main(){
+	uint8_t ct_result = ctw_binary_field_sqr(c, a);
+	exit(ct_result);
+}
+

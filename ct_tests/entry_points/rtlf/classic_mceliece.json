@@ -1,0 +1,332 @@
+{
+ "module": "classic_mceliece",
+ "what": "Runs of RTLF (SILENT.R, through the toolchain: ct-tests --tools rtlf) on the saved measurements. The entry point of RTLF is the one of the measurements, shared with dudect: the harness generated from it produced the files. The analysis itself takes no entry point, only a file. Each file is analysed twice, with the two values of Delta.",
+ "entry_point": "ct_tests/entry_points/dudect/classic_mceliece.json",
+ "harnesses": "ct_tests/entry_points/dudect/harness/classic_mceliece/",
+ "alpha": 0.05,
+ "bootstrap_samples": 10000,
+ "seed_file": "ct_tests/rtlf_seed.R",
+ "delta_default": 0.01,
+ "delta_noise_floor_rule": {
+  "rule": "Delta = the percentile 95 of the largest quantile difference (percentiles 5 to 95 of the two classes) of the A/A control files, rounded up to a whole tick; the same value for every target",
+  "A_ticks": 6,
+  "B_per_tick_of_median": 0.0
+ },
+ "targets": {
+  "classic_mceliece_gf_multiply": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_gf_multiply_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 113,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_gf_multiply_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_gf_multiply_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 121,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_gf_square": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_gf_square_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 79,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_gf_inverse": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_gf_inverse_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 485,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_gf_inverse_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_gf_inverse_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 129,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_extension_multiply": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_extension_multiply_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 212167,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_polynomial_evaluate": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_polynomial_evaluate_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 3297,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_sort": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_sort_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 3908,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_sort_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_sort_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 354,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_control_bits": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_control_bits_measurements.csv.gz",
+   "measurements": 608,
+   "median_ticks": 131294420,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_control_bits_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_control_bits_not_constant_time_measurements.csv.gz",
+   "measurements": 12771,
+   "median_ticks": 6601037,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_apply_control_bits": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_apply_control_bits_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 274207,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_apply_control_bits_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_apply_control_bits_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 138628,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_support": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_support_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 462665,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_support_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_support_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 944652,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_irreducible": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_irreducible_measurements.csv.gz",
+   "measurements": 4059,
+   "median_ticks": 20542426,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_irreducible_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_irreducible_not_constant_time_measurements.csv.gz",
+   "measurements": 5049,
+   "median_ticks": 13364633,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_field_ordering": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_field_ordering_measurements.csv.gz",
+   "measurements": 78210,
+   "median_ticks": 1083673,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_field_ordering_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_field_ordering_not_constant_time_measurements.csv.gz",
+   "measurements": 25641,
+   "median_ticks": 26580,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_matrix_generation": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_matrix_generation_measurements.csv.gz",
+   "measurements": 513,
+   "median_ticks": 156492299,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_matrix_generation_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_matrix_generation_not_constant_time_measurements.csv.gz",
+   "measurements": 1026,
+   "median_ticks": 55833994,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_fixed_weight": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_fixed_weight_measurements.csv.gz",
+   "measurements": 93258,
+   "median_ticks": 907050,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_fixed_weight_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_fixed_weight_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 4825,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_encode": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_encode_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 147766,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_encode_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_encode_not_constant_time_measurements.csv.gz",
+   "measurements": 29304,
+   "median_ticks": 5390521,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_berlekamp_massey": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_berlekamp_massey_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 841771,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_berlekamp_massey_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_berlekamp_massey_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 307509,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_decode": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_decode_measurements.csv.gz",
+   "measurements": 931,
+   "median_ticks": 71079251,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_decode_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_decode_not_constant_time_measurements.csv.gz",
+   "measurements": 3663,
+   "median_ticks": 20073438,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_keygen": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_keygen_measurements.csv.gz",
+   "measurements": 57,
+   "median_ticks": 1551948509,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_keygen_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_keygen_not_constant_time_measurements.csv.gz",
+   "measurements": 95,
+   "median_ticks": 952286887,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_encapsulate": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_encapsulate_measurements.csv.gz",
+   "measurements": 76626,
+   "median_ticks": 1105072,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_encapsulate_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_encapsulate_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 20615,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_decapsulate": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_decapsulate_measurements.csv.gz",
+   "measurements": 513,
+   "median_ticks": 142250542,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "classic_mceliece_decapsulate_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/classic_mceliece/classic_mceliece_decapsulate_not_constant_time_measurements.csv.gz",
+   "measurements": 1980,
+   "median_ticks": 39061524,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  }
+ }
+}

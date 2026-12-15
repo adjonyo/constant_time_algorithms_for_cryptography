@@ -1,0 +1,278 @@
+{
+ "module": "mldsa",
+ "what": "Runs of RTLF (SILENT.R, through the toolchain: ct-tests --tools rtlf) on the saved measurements. The entry point of RTLF is the one of the measurements, shared with dudect: the harness generated from it produced the files. The analysis itself takes no entry point, only a file. Each file is analysed twice, with the two values of Delta.",
+ "entry_point": "ct_tests/entry_points/dudect/mldsa.json",
+ "harnesses": "ct_tests/entry_points/dudect/harness/mldsa/",
+ "alpha": 0.05,
+ "bootstrap_samples": 10000,
+ "seed_file": "ct_tests/rtlf_seed.R",
+ "delta_default": 0.01,
+ "delta_noise_floor_rule": {
+  "rule": "Delta = the percentile 95 of the largest quantile difference (percentiles 5 to 95 of the two classes) of the A/A control files, rounded up to a whole tick; the same value for every target",
+  "A_ticks": 6,
+  "B_per_tick_of_median": 0.0
+ },
+ "targets": {
+  "mldsa_montgomery_reduce": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_montgomery_reduce_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 67,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_reduce": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_reduce_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 65,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_freeze": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_freeze_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 69,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_freeze_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_freeze_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 70,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_center": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_center_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 75,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_center_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_center_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 73,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_ntt": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_ntt_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 9152,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_inverse_ntt": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_inverse_ntt_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 12196,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_pointwise_multiply": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_pointwise_multiply_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1950,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_power2round": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_power2round_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 71,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_power2round_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_power2round_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 73,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_decompose": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_decompose_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 89,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_decompose_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_decompose_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 128,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_make_hint": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_make_hint_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 126,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_make_hint_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_make_hint_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 178,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_check_norm": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_check_norm_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 275,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_check_norm_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_check_norm_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 572,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_mod_5": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_mod_5_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 65,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_mod_5_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_mod_5_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 66,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_coefficient_from_half_byte": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_coefficient_from_half_byte_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 79,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_coefficient_from_half_byte_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_coefficient_from_half_byte_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 75,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_sample_in_ball": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_sample_in_ball_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 132386,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_sample_in_ball_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_sample_in_ball_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 11969,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_keygen_internal": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_keygen_internal_measurements.csv.gz",
+   "measurements": 32868,
+   "median_ticks": 2573875,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_keygen_internal_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_keygen_internal_not_constant_time_measurements.csv.gz",
+   "measurements": 32571,
+   "median_ticks": 2591763,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_sign_internal": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_sign_internal_measurements.csv.gz",
+   "measurements": 13860,
+   "median_ticks": 4355499,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_sign_internal_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_sign_internal_not_constant_time_measurements.csv.gz",
+   "measurements": 16533,
+   "median_ticks": 3933740,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_sign": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_sign_measurements.csv.gz",
+   "measurements": 8712,
+   "median_ticks": 11151662,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "mldsa_sign_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/mldsa/mldsa_sign_not_constant_time_measurements.csv.gz",
+   "measurements": 11088,
+   "median_ticks": 8604214,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  }
+ }
+}

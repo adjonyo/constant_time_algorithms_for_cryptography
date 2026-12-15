@@ -1,0 +1,48 @@
+{
+ "targets": {
+  "prime_field_x25519": {
+   "initialization": [
+    "uint8_t output[32] = {0}",
+    "uint8_t scalar[32] = {0}",
+    "uint8_t point[32] = {9}"
+   ],
+   "function_call": "prime_field_x25519(output, scalar, point);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "scalar"
+   ],
+   "includes": [
+    "src/prime_field/prime_field.h"
+   ],
+   "random_data": [
+    "scalar"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "prime_field_x25519_blinded": {
+   "initialization": [
+    "uint8_t output[32] = {0}",
+    "uint8_t scalar[32] = {0}",
+    "uint8_t point[32] = {9}"
+   ],
+   "function_call": "prime_field_x25519_blinded(output, scalar, point);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "scalar"
+   ],
+   "includes": [
+    "src/prime_field/prime_field.h"
+   ],
+   "random_data": [
+    "scalar"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

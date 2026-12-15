@@ -1,0 +1,82 @@
+
+# Measurement environment
+#   running on logical CPU       3 (pinned)
+#   frequency governor           performance
+#   current frequency (kHz)      800000
+#   base frequency (kHz)         1900000
+#   turbo                        off
+#   SMT (hyper-threading)        on
+#   thread siblings of this CPU  3
+#   isolated CPUs (isolcpus)     3-9
+#   perf_event_paranoid          0
+#   cycle counter                PMU (perf_event), this thread, user mode only
+#   wall clock                   CLOCK_MONOTONIC_RAW
+#   protocol                     301 samples, each of about 1000 microseconds, after a warm-up
+#   reported                     5th percentile (p5) and median of the samples
+#   cost of one measurement      2760 ns, 122 cycles (amortised over the calls of a sample)
+#
+# function                                                   kind   input     median ns        p5 ns   IQR %  med. cycles    p5 cycles  ins/cyc
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits zero     144549.3     144517.0     0.0     274047.0     273979.0     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits random     144529.8     144495.5     0.0     274005.5     273940.8     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits random     144528.7     144482.3     0.0     274005.8     273911.3     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits zero     144527.8     144494.8     0.0     274006.8     273936.2     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits zero     144523.2     144496.3     0.0     273999.2     273939.3     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits random     144537.0     144498.8     0.0     274022.3     273948.8     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits random     144534.7     144496.0     0.0     274017.7     273947.2     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits zero     144549.0     144506.0     0.0     274044.0     273962.5     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits zero     144540.7     144507.7     0.0     274032.5     273959.8     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits random     144525.7     144492.2     0.0     273999.7     273936.7     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits random     144530.0     144492.8     0.0     274005.8     273935.7     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits zero     144519.2     144492.0     0.0     273992.0     273930.5     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits zero     144507.5     144478.2     0.0     273968.3     273910.8     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits random     144507.3     144477.7     0.0     273968.2     273908.0     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits random     144512.0     144480.8     0.0     273978.2     273912.8     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits zero     144519.2     144484.3     0.0     273988.5     273917.2     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits zero     144508.0     144467.0     0.0     273971.2     273884.2     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits random     144516.5     144477.2     0.0     273984.3     273910.0     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits random     144513.5     144486.5     0.0     273980.8     273921.7     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits zero     144539.7     144500.8     0.0     274024.0     273943.2     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits zero     144529.2     144494.8     0.0     274007.3     273935.8     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits random     144526.2     144494.8     0.0     274003.3     273939.5     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits random     144525.3     144493.2     0.0     274001.2     273934.7     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits zero     144526.5     144496.3     0.0     274003.8     273938.7     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits zero     144555.7     144524.0     0.0     274057.7     273993.3     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits random     144521.5     144481.2     0.0     273991.5     273911.7     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits random     144537.0     144495.8     0.0     274019.2     273938.8     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits zero     144522.2     144492.7     0.0     273996.3     273934.8     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits zero     144521.3     144484.5     0.0     273995.7     273915.8     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits random     144517.3     144480.3     0.0     273984.0     273911.0     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits random     144523.0     144481.2     0.0     273997.7     273910.7     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits zero     144518.5     144471.8     0.0     273987.8     273892.2     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits zero     144518.3     144480.0     0.0     273986.8     273910.3     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits random     144516.5     144477.5     0.0     273985.2     273907.8     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits random     144521.3     144483.7     0.0     273994.3     273918.3     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits zero     144497.8     144462.5     0.0     273949.2     273878.0     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits zero     144513.3     144483.8     0.0     273980.0     273916.2     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits random     144521.8     144483.5     0.0     273993.8     273921.8     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits random     144517.5     144475.2     0.0     273981.3     273902.0     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits zero     144520.3     144487.7     0.0     273993.5     273922.7     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits zero     144505.5     144468.2     0.0     273965.0     273890.7     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits random     144504.3     144470.0     0.0     273964.2     273892.5     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits random     144511.5     144478.3     0.0     273974.8     273902.3     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits zero     144496.3     144473.0     0.0     273947.8     273892.5     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits zero     144523.2     144483.5     0.0     273992.7     273915.7     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits random     144518.5     144485.5     0.0     273987.0     273917.7     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits random     144504.8     144480.7     0.0     273961.7     273911.3     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits zero     144509.8     144482.7     0.0     273971.5     273916.2     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits zero     144485.2     144462.7     0.0     273924.7     273873.2     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits random     144516.2     144483.5     0.0     273983.7     273921.8     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits random     144512.7     144486.2     0.0     273975.3     273919.0     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits zero     144534.8     144499.5     0.0     274019.5     273955.7     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits zero     144543.2     144522.2     0.0     274036.0     273989.8     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits random     144544.3     144515.3     0.0     274037.3     273977.0     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits random     144493.5     144459.3     0.0     273941.7     273871.2     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits zero     144502.3     144479.2     0.0     273958.0     273906.5     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits zero     144491.5     144465.5     0.0     273937.5     273877.8     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits random     144493.7     144467.7     0.0     273940.8     273886.5     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits random     144482.5     144453.7     0.0     273921.2     273862.8     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits zero     144501.5     144482.0     0.0     273958.3     273907.3     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits zero     144487.2     144458.3     0.0     273929.7     273872.3     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits random     144496.5     144469.7     0.0     273945.3     273886.2     3.48
+  apply_control_bits, same loop, same arrays                 ct     values zero, control bits random     144508.3     144482.5     0.0     273969.7     273911.0     3.48
+  apply_control_bits, same loop, same arrays                 ct     values random, control bits zero     144518.2     144483.3     0.0     273989.2     273912.2     3.48

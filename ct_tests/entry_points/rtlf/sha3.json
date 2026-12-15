@@ -1,0 +1,71 @@
+{
+ "module": "sha3",
+ "what": "Runs of RTLF (SILENT.R, through the toolchain: ct-tests --tools rtlf) on the saved measurements. The entry point of RTLF is the one of the measurements, shared with dudect: the harness generated from it produced the files. The analysis itself takes no entry point, only a file. Each file is analysed twice, with the two values of Delta.",
+ "entry_point": "ct_tests/entry_points/dudect/sha3.json",
+ "harnesses": "ct_tests/entry_points/dudect/harness/sha3/",
+ "alpha": 0.05,
+ "bootstrap_samples": 10000,
+ "seed_file": "ct_tests/rtlf_seed.R",
+ "delta_default": 0.01,
+ "delta_noise_floor_rule": {
+  "rule": "Delta = the percentile 95 of the largest quantile difference (percentiles 5 to 95 of the two classes) of the A/A control files, rounded up to a whole tick; the same value for every target",
+  "A_ticks": 6,
+  "B_per_tick_of_median": 0.0
+ },
+ "targets": {
+  "sha3_keccak_f1600": {
+   "measurements_file": "ct_tests/measurements/sha3/sha3_keccak_f1600_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 10409,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sha3_256": {
+   "measurements_file": "ct_tests/measurements/sha3/sha3_256_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 11072,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sha3_384": {
+   "measurements_file": "ct_tests/measurements/sha3/sha3_384_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 11148,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sha3_512": {
+   "measurements_file": "ct_tests/measurements/sha3/sha3_512_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 11250,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sha3_shake128": {
+   "measurements_file": "ct_tests/measurements/sha3/sha3_shake128_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 11250,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "sha3_shake256": {
+   "measurements_file": "ct_tests/measurements/sha3/sha3_shake256_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 11250,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  }
+ }
+}

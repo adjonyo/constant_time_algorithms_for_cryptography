@@ -1,0 +1,115 @@
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}lr>{\raggedright\arraybackslash}p{0.20\textwidth}rrr}
+\caption{Measurements of the same targets with other pairs of classes (class \emph{static} / class \emph{random}). Files: number of collections. Medians: median of the class \emph{static} minus median of the class \emph{random}, in ticks, for each collection. dud., R$_{0.01}$, R$_{\Delta}$: number of collections on which dudect and RTLF report a difference.}\label{tab:statistical_investigation}\\
+\toprule
+Target & Classes & Files & Medians & dud. & R$_{0.01}$ & R$_{\Delta}$ \\
+\midrule
+\endfirsthead
+\toprule
+Target & Classes & Files & Medians & dud. & R$_{0.01}$ & R$_{\Delta}$ \\
+\midrule
+\endhead
+\texttt{classic\_\allowbreak mceliece\_\allowbreak apply\_\allowbreak control\_\allowbreak bits} & zero / random & 5 & $-20$, $-20$, $-24$, $-24$, $-22$ & 5 & 3 & 2 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak apply\_\allowbreak control\_\allowbreak bits} & zero / zero & 2 & $0$, $-1$ & 0 & 0 & 0 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak apply\_\allowbreak control\_\allowbreak bits} & random / random & 6 & $-1$, $1$, $0$, $0$, $0$, $0$ & 0 & 0 & 0 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak apply\_\allowbreak control\_\allowbreak bits} & fixed / random & 5 & $-18$, $-27$, $-24$, $-20$, $-26$ & 5 & 3 & 2 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak apply\_\allowbreak control\_\allowbreak bits} & 0xFF / random & 2 & $-25$, $-28$ & 2 & 1 & 1 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak apply\_\allowbreak control\_\allowbreak bits} & zero / random, rewritten & 5 & $-10$, $-11$, $-8$, $-10$, $-8$ & 5 & 5 & 2 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak apply\_\allowbreak control\_\allowbreak bits} & fixed / random, both copied & 7 & $-8$, $-10$, $-8$, $-12$, $-13$, $-9$, $-9$ & 7 & 7 & 5 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak apply\_\allowbreak control\_\allowbreak bits} & fixed / another fixed & 4 & $1$, $2$, $1$, $0$ & 0 & 0 & 0 \\
+\midrule
+\texttt{classic\_\allowbreak mceliece\_\allowbreak encode} & zero / random & 2 & $-1$, $-2$ & 0 & 0 & 0 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak encode} & zero / zero & 2 & $3$, $0$ & 0 & 1 & 0 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak encode} & random / random & 2 & $2$, $-2$ & 0 & 0 & 0 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak encode} & fixed / random & 2 & $2$, $3$ & 0 & 0 & 0 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak encode} & 0xFF / random & 2 & $-1$, $4$ & 0 & 0 & 0 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak encode} & zero / random, rewritten & 2 & $4$, $2$ & 0 & 0 & 0 \\
+\midrule
+\texttt{fndsa\_\allowbreak complete\_\allowbreak secret\_\allowbreak key} & zero / random & 2 & $-15$, $-4$ & 0 & 1 & 1 \\
+\texttt{fndsa\_\allowbreak complete\_\allowbreak secret\_\allowbreak key} & zero / zero & 2 & $-1$, $2$ & 0 & 2 & 2 \\
+\texttt{fndsa\_\allowbreak complete\_\allowbreak secret\_\allowbreak key} & random / random & 2 & $0$, $4$ & 0 & 0 & 0 \\
+\texttt{fndsa\_\allowbreak complete\_\allowbreak secret\_\allowbreak key} & fixed / random & 2 & $2$, $-1$ & 0 & 1 & 1 \\
+\texttt{fndsa\_\allowbreak complete\_\allowbreak secret\_\allowbreak key} & 0xFF / random & 2 & $-6$, $-7$ & 0 & 2 & 2 \\
+\texttt{fndsa\_\allowbreak complete\_\allowbreak secret\_\allowbreak key} & zero / random, rewritten & 2 & $0$, $1$ & 0 & 1 & 1 \\
+\midrule
+\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak syndromes} & zero / random & 2 & $-1$, $0$ & 0 & 2 & 1 \\
+\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak syndromes} & zero / zero & 2 & $1$, $-1$ & 0 & 2 & 0 \\
+\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak syndromes} & random / random & 2 & $0$, $-1$ & 0 & 1 & 0 \\
+\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak syndromes} & fixed / random & 2 & $-1$, $1$ & 0 & 1 & 0 \\
+\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak syndromes} & 0xFF / random & 2 & $1$, $0$ & 0 & 2 & 0 \\
+\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak syndromes} & zero / random, rewritten & 2 & $-1$, $0$ & 0 & 0 & 0 \\
+\midrule
+\texttt{hqc\_\allowbreak code\_\allowbreak encode} & zero / random & 2 & $0$, $0$ & 0 & 0 & 0 \\
+\texttt{hqc\_\allowbreak code\_\allowbreak encode} & zero / zero & 2 & $0$, $0$ & 0 & 1 & 0 \\
+\texttt{hqc\_\allowbreak code\_\allowbreak encode} & random / random & 2 & $-1$, $0$ & 0 & 2 & 2 \\
+\texttt{hqc\_\allowbreak code\_\allowbreak encode} & fixed / random & 2 & $-1$, $1$ & 0 & 2 & 1 \\
+\texttt{hqc\_\allowbreak code\_\allowbreak encode} & 0xFF / random & 2 & $-1$, $0$ & 0 & 1 & 1 \\
+\texttt{hqc\_\allowbreak code\_\allowbreak encode} & zero / random, rewritten & 2 & $0$, $0$ & 0 & 1 & 0 \\
+\midrule
+\texttt{lattice\_\allowbreak message\_\allowbreak to\_\allowbreak polynomial} & zero / random & 2 & $0$, $0$ & 0 & 1 & 0 \\
+\texttt{lattice\_\allowbreak message\_\allowbreak to\_\allowbreak polynomial} & zero / zero & 2 & $0$, $0$ & 0 & 0 & 0 \\
+\texttt{lattice\_\allowbreak message\_\allowbreak to\_\allowbreak polynomial} & random / random & 2 & $0$, $0$ & 0 & 1 & 0 \\
+\texttt{lattice\_\allowbreak message\_\allowbreak to\_\allowbreak polynomial} & fixed / random & 2 & $0$, $0$ & 0 & 1 & 0 \\
+\texttt{lattice\_\allowbreak message\_\allowbreak to\_\allowbreak polynomial} & 0xFF / random & 2 & $0$, $0$ & 0 & 0 & 0 \\
+\texttt{lattice\_\allowbreak message\_\allowbreak to\_\allowbreak polynomial} & zero / random, rewritten & 2 & $0$, $-1$ & 0 & 0 & 0 \\
+\midrule
+\texttt{mlkem\_\allowbreak pke\_\allowbreak encrypt} & zero / random & 2 & $8$, $-1$ & 0 & 0 & 0 \\
+\texttt{mlkem\_\allowbreak pke\_\allowbreak encrypt} & zero / zero & 2 & $5$, $6$ & 0 & 0 & 0 \\
+\texttt{mlkem\_\allowbreak pke\_\allowbreak encrypt} & random / random & 2 & $-8$, $-4$ & 0 & 0 & 0 \\
+\texttt{mlkem\_\allowbreak pke\_\allowbreak encrypt} & fixed / random & 2 & $-7$, $-2$ & 0 & 0 & 0 \\
+\texttt{mlkem\_\allowbreak pke\_\allowbreak encrypt} & 0xFF / random & 2 & $8$, $0$ & 0 & 0 & 0 \\
+\texttt{mlkem\_\allowbreak pke\_\allowbreak encrypt} & zero / random, rewritten & 2 & $-5$, $7$ & 0 & 0 & 0 \\
+\midrule
+\texttt{sqisign\_\allowbreak normalize\_\allowbreak montgomery} & zero / random & 2 & $0$, $-2$ & 0 & 0 & 0 \\
+\texttt{sqisign\_\allowbreak normalize\_\allowbreak montgomery} & zero / zero & 2 & $1$, $-1$ & 0 & 1 & 1 \\
+\texttt{sqisign\_\allowbreak normalize\_\allowbreak montgomery} & random / random & 2 & $0$, $1$ & 0 & 0 & 0 \\
+\texttt{sqisign\_\allowbreak normalize\_\allowbreak montgomery} & fixed / random & 2 & $-1$, $-2$ & 0 & 0 & 0 \\
+\texttt{sqisign\_\allowbreak normalize\_\allowbreak montgomery} & 0xFF / random & 2 & $1$, $-4$ & 0 & 0 & 0 \\
+\texttt{sqisign\_\allowbreak normalize\_\allowbreak montgomery} & zero / random, rewritten & 2 & $1$, $-2$ & 0 & 0 & 0 \\
+\midrule
+\texttt{fndsa\_\allowbreak fft\_\allowbreak add} & zero / random & 3 & $0$, $-1$, $-1$ & 2 & 3 & 1 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak add} & zero / zero & 3 & $0$, $0$, $0$ & 0 & 0 & 0 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak add} & random / random & 3 & $0$, $0$, $0$ & 0 & 1 & 0 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak add} & fixed / random & 3 & $0$, $0$, $0$ & 2 & 3 & 1 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak add} & fixed / random, both copied & 3 & $0$, $0$, $0$ & 0 & 0 & 0 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak add} & fixed / another fixed & 3 & $1$, $0$, $0$ & 0 & 1 & 0 \\
+\midrule
+\texttt{fndsa\_\allowbreak fft\_\allowbreak sub} & zero / random & 3 & $-1$, $0$, $0$ & 3 & 3 & 3 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak sub} & zero / zero & 3 & $0$, $0$, $0$ & 0 & 0 & 0 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak sub} & random / random & 3 & $0$, $0$, $0$ & 0 & 0 & 0 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak sub} & fixed / random & 3 & $0$, $0$, $-1$ & 3 & 3 & 2 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak sub} & fixed / random, both copied & 3 & $0$, $0$, $0$ & 0 & 0 & 0 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak sub} & fixed / another fixed & 3 & $0$, $0$, $0$ & 0 & 0 & 0 \\
+\midrule
+\texttt{fndsa\_\allowbreak fft\_\allowbreak mul\_\allowbreak adjoint} & zero / random & 3 & $-1$, $-2$, $-2$ & 3 & 3 & 0 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak mul\_\allowbreak adjoint} & zero / zero & 3 & $0$, $0$, $0$ & 0 & 0 & 0 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak mul\_\allowbreak adjoint} & random / random & 3 & $1$, $0$, $-1$ & 0 & 0 & 0 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak mul\_\allowbreak adjoint} & fixed / random & 3 & $-2$, $-2$, $-2$ & 3 & 3 & 0 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak mul\_\allowbreak adjoint} & fixed / random, both copied & 3 & $0$, $0$, $0$ & 0 & 0 & 0 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak mul\_\allowbreak adjoint} & fixed / another fixed & 3 & $0$, $0$, $0$ & 0 & 0 & 0 \\
+\midrule
+\texttt{fndsa\_\allowbreak fft\_\allowbreak div\_\allowbreak self\_\allowbreak adjoint} & zero / random & 3 & $0$, $-2$, $-1$ & 3 & 3 & 2 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak div\_\allowbreak self\_\allowbreak adjoint} & zero / zero & 3 & $0$, $1$, $0$ & 0 & 0 & 0 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak div\_\allowbreak self\_\allowbreak adjoint} & random / random & 3 & $0$, $0$, $0$ & 0 & 0 & 0 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak div\_\allowbreak self\_\allowbreak adjoint} & fixed / random & 3 & $0$, $-1$, $-1$ & 3 & 3 & 3 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak div\_\allowbreak self\_\allowbreak adjoint} & fixed / random, both copied & 3 & $0$, $0$, $0$ & 0 & 0 & 0 \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak div\_\allowbreak self\_\allowbreak adjoint} & fixed / another fixed & 3 & $0$, $0$, $0$ & 0 & 0 & 0 \\
+\midrule
+\texttt{fndsa\_\allowbreak round\_\allowbreak and\_\allowbreak check\_\allowbreak norm} & zero / random & 3 & $-5$, $-28$, $-6$ & 2 & 2 & 1 \\
+\texttt{fndsa\_\allowbreak round\_\allowbreak and\_\allowbreak check\_\allowbreak norm} & zero / zero & 3 & $-1$, $1$, $-1$ & 0 & 3 & 3 \\
+\texttt{fndsa\_\allowbreak round\_\allowbreak and\_\allowbreak check\_\allowbreak norm} & random / random & 3 & $1$, $0$, $-6$ & 0 & 2 & 2 \\
+\texttt{fndsa\_\allowbreak round\_\allowbreak and\_\allowbreak check\_\allowbreak norm} & fixed / random & 3 & $-6$, $-6$, $-12$ & 2 & 2 & 2 \\
+\texttt{fndsa\_\allowbreak round\_\allowbreak and\_\allowbreak check\_\allowbreak norm} & fixed / random, both copied & 3 & $25$, $8$, $-4$ & 0 & 2 & 1 \\
+\texttt{fndsa\_\allowbreak round\_\allowbreak and\_\allowbreak check\_\allowbreak norm} & fixed / another fixed & 3 & $0$, $0$, $0$ & 0 & 3 & 3 \\
+\midrule
+\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak encode} & zero / random & 3 & $0$, $0$, $-2$ & 0 & 2 & 1 \\
+\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak encode} & zero / zero & 3 & $0$, $0$, $-1$ & 0 & 2 & 1 \\
+\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak encode} & random / random & 3 & $0$, $0$, $0$ & 0 & 2 & 1 \\
+\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak encode} & fixed / random & 3 & $0$, $0$, $0$ & 0 & 3 & 1 \\
+\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak encode} & fixed / random, both copied & 3 & $1$, $0$, $0$ & 0 & 2 & 0 \\
+\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak encode} & fixed / another fixed & 3 & $0$, $0$, $-3$ & 0 & 1 & 1 \\
+\bottomrule
+\end{longtable}
+}
+

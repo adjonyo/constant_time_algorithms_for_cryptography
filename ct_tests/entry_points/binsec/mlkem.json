@@ -1,0 +1,46 @@
+{
+ "targets": {
+  "mlkem_byte_encode": {
+   "initialization": [
+    "uint8_t bytes[384] = {0}",
+    "int16_t a[256] = {0}"
+   ],
+   "function_call": "ctw_mlkem_byte_encode(bytes, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_mlkem.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "mlkem_byte_decode": {
+   "initialization": [
+    "int16_t a[256] = {0}",
+    "uint8_t bytes[384] = {0}"
+   ],
+   "function_call": "ctw_mlkem_byte_decode(a, bytes);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "bytes"
+   ],
+   "includes": [
+    "ctw_mlkem.h"
+   ],
+   "random_data": [
+    "bytes"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

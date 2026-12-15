@@ -1,0 +1,242 @@
+{
+ "module": "binary_vector_space",
+ "what": "Runs of RTLF (SILENT.R, through the toolchain: ct-tests --tools rtlf) on the saved measurements. The entry point of RTLF is the one of the measurements, shared with dudect: the harness generated from it produced the files. The analysis itself takes no entry point, only a file. Each file is analysed twice, with the two values of Delta.",
+ "entry_point": "ct_tests/entry_points/dudect/binary_vector_space.json",
+ "harnesses": "ct_tests/entry_points/dudect/harness/binary_vector_space/",
+ "alpha": 0.05,
+ "bootstrap_samples": 10000,
+ "seed_file": "ct_tests/rtlf_seed.R",
+ "delta_default": 0.01,
+ "delta_noise_floor_rule": {
+  "rule": "Delta = the percentile 95 of the largest quantile difference (percentiles 5 to 95 of the two classes) of the A/A control files, rounded up to a whole tick; the same value for every target",
+  "A_ticks": 6,
+  "B_per_tick_of_median": 0.0
+ },
+ "targets": {
+  "binary_vector_space_to_row_echelon_form": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_to_row_echelon_form_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 8030,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_to_row_echelon_form_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_to_row_echelon_form_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 533,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_to_reduced_row_echelon_form": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_to_reduced_row_echelon_form_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 8187,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_to_reduced_row_echelon_form_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_to_reduced_row_echelon_form_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 614,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_to_systematic_form": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_to_systematic_form_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1651,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_to_systematic_form_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_to_systematic_form_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 154,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_rank": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_rank_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 8133,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_rank_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_rank_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 519,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_to_row_echelon_form_uint8_t": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_to_row_echelon_form_uint8_t_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 2917,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_to_reduced_row_echelon_form_uint8_t": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_to_reduced_row_echelon_form_uint8_t_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 2994,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_to_systematic_form_uint8_t": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_to_systematic_form_uint8_t_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 255,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_has_row_echelon_form_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_has_row_echelon_form_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 322,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_has_reduced_row_echelon_form_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_has_reduced_row_echelon_form_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 948,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_is_systematic_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_is_systematic_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 83,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_matrix_mul": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_matrix_mul_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1015,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_matrix_mul_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_matrix_mul_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 775,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_zassenhaus": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_zassenhaus_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 8291,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_zassenhaus_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_zassenhaus_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 616,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_fixed_weight_support": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_fixed_weight_support_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 547,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_fixed_weight_support_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_fixed_weight_support_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 184,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_fixed_weight_support_by_rejection_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_fixed_weight_support_by_rejection_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 385,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_support_to_vector": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_support_to_vector_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1308,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_support_to_vector_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_support_to_vector_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 610,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_hamming_weight": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_hamming_weight_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 107,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "binary_vector_space_hamming_weight_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/binary_vector_space/binary_vector_space_hamming_weight_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 154,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  }
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "version": 1,
+ "library": "constant_time_algorithms_for_cryptography",
+ "description": "Each constant-time function must be reported as secure; each variable-time counterpart is a negative control and must be reported as leaking.",
+ "declassification_policy": [
+  "Lengths, sizes, loop counters and parameter sets are public.",
+  "The single accept/reject bit of a rejection sampling on fresh randomness is public.",
+  "Values which are part of the output of a scheme (public keys, ciphertexts, signatures) are public."
+ ],
+ "targets": {
+  "mldsa_montgomery_reduce": {
+   "expect": "ct"
+  },
+  "mldsa_reduce": {
+   "expect": "ct"
+  },
+  "mldsa_freeze": {
+   "expect": "ct"
+  },
+  "mldsa_freeze_not_constant_time": {
+   "expect": "ct"
+  },
+  "mldsa_center": {
+   "expect": "ct"
+  },
+  "mldsa_center_not_constant_time": {
+   "expect": "ct"
+  },
+  "mldsa_ntt": {
+   "expect": "ct"
+  },
+  "mldsa_inverse_ntt": {
+   "expect": "ct"
+  },
+  "mldsa_pointwise_multiply": {
+   "expect": "ct"
+  },
+  "mldsa_power2round": {
+   "expect": "ct"
+  },
+  "mldsa_power2round_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on the secret remainder",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "mldsa_decompose": {
+   "expect": "ct"
+  },
+  "mldsa_decompose_not_constant_time": {
+   "expect": "leak",
+   "reason": "division instruction on the secret coefficient, branches on the remainder",
+   "expected_classes": {
+    "timecop": [
+     "variable-latency",
+     "control-flow"
+    ],
+    "binsec": [
+     "variable-latency",
+     "control-flow"
+    ]
+   }
+  },
+  "mldsa_make_hint": {
+   "expect": "ct"
+  },
+  "mldsa_make_hint_not_constant_time": {
+   "expect": "leak",
+   "reason": "division instruction on the secret coefficients (mldsa_decompose_not_constant_time)",
+   "expected_classes": {
+    "timecop": [
+     "variable-latency",
+     "control-flow"
+    ],
+    "binsec": [
+     "variable-latency",
+     "control-flow"
+    ]
+   }
+  },
+  "mldsa_check_norm": {
+   "expect": "ct"
+  },
+  "mldsa_check_norm_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exit at the first large coefficient",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "mldsa_mod_5": {
+   "expect": "ct"
+  },
+  "mldsa_mod_5_not_constant_time": {
+   "expect": "ct"
+  },
+  "mldsa_coefficient_from_half_byte": {
+   "expect": "ct"
+  },
+  "mldsa_coefficient_from_half_byte_not_constant_time": {
+   "expect": "ct"
+  },
+  "mldsa_sample_in_ball": {
+   "expect": "ct"
+  },
+  "mldsa_sample_in_ball_not_constant_time": {
+   "expect": "leak",
+   "reason": "secret index used as an address, number of bytes drawn",
+   "expected_classes": {
+    "timecop": [
+     "control-flow",
+     "memory-access"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "mldsa_keygen_internal": {
+   "expect": "ct"
+  },
+  "mldsa_keygen_internal_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on the secret coefficients of t in mldsa_power2round_not_constant_time",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  },
+  "mldsa_sign_internal": {
+   "expect": "ct"
+  },
+  "mldsa_sign_internal_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exit at the first failed rejection condition, variable-time siblings (division, branches on coefficients, secret indices in SampleInBall)",
+   "expected_classes": {
+    "timecop": [
+     "control-flow",
+     "memory-access",
+     "variable-latency"
+    ]
+   }
+  },
+  "mldsa_sign": {
+   "expect": "ct"
+  },
+  "mldsa_sign_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exit at the first failed rejection condition, variable-time siblings (division, branches on coefficients, secret indices in SampleInBall)",
+   "expected_classes": {
+    "timecop": [
+     "control-flow",
+     "memory-access",
+     "variable-latency"
+    ]
+   }
+  }
+ },
+ "suppressions": [
+  {
+   "id": "mldsa-sign-internal-rejected",
+   "tool": "timecop",
+   "target": "mldsa_sign_internal",
+   "function": "mldsa_sign_mu",
+   "leak_class": "control-flow",
+   "reason": "Fiat-Shamir with aborts: the single bit \"rejected\" (the OR of the four rejection conditions, all of them evaluated in constant time) decides whether the attempt is output or the loop continues. Each attempt uses a fresh mask, and the number of attempts is public by design of the scheme.",
+   "reviewed_by": "library authors"
+  },
+  {
+   "id": "mldsa-sign-internal-hint",
+   "tool": "timecop",
+   "target": "mldsa_sign_internal",
+   "function": "mldsa_hint_pack_not_constant_time",
+   "leak_class": "control-flow",
+   "reason": "The hint h is part of the signature: it is encoded (HintBitPack) only once the attempt is accepted, and is then public.",
+   "reviewed_by": "library authors"
+  },
+  {
+   "id": "mldsa-sign-rejected",
+   "tool": "timecop",
+   "target": "mldsa_sign",
+   "function": "mldsa_sign_mu",
+   "leak_class": "control-flow",
+   "reason": "Fiat-Shamir with aborts: the single bit \"rejected\" (the OR of the four rejection conditions, all of them evaluated in constant time) decides whether the attempt is output or the loop continues. Each attempt uses a fresh mask, and the number of attempts is public by design of the scheme.",
+   "reviewed_by": "library authors"
+  },
+  {
+   "id": "mldsa-sign-hint",
+   "tool": "timecop",
+   "target": "mldsa_sign",
+   "function": "mldsa_hint_pack_not_constant_time",
+   "leak_class": "control-flow",
+   "reason": "The hint h is part of the signature: it is encoded (HintBitPack) only once the attempt is accepted, and is then public.",
+   "reviewed_by": "library authors"
+  },
+  {
+   "id": "mldsa-keygen-expand-s",
+   "tool": "timecop",
+   "target": "mldsa_keygen_internal",
+   "function": "mldsa_sample_bounded",
+   "leak_class": "control-flow",
+   "reason": "RejBoundedPoly: rejection sampling of the half bytes of SHAKE256(rho' || nonce). The accept/reject bit of a half byte is declassified; a rejected half byte is discarded and is independent of the accepted ones, which are mapped to the coefficients of s1 and s2 without branch.",
+   "reviewed_by": "library authors"
+  },
+  {
+   "id": "mldsa-keygen-expand-a",
+   "tool": "timecop",
+   "target": "mldsa_keygen_internal",
+   "function": "mldsa_sample_uniform_not_constant_time",
+   "leak_class": "control-flow",
+   "reason": "ExpandA: the matrix A is expanded from rho, which is derived from the secret seed but is published in the public key. Rejection sampling on public data.",
+   "reviewed_by": "library authors"
+  }
+ ],
+ "baseline": [],
+ "gate": {
+  "fail_on": "open",
+  "unknown_is_failure": true,
+  "error_is_failure": true
+ }
+}

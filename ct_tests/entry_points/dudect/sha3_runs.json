@@ -1,0 +1,110 @@
+{
+ "module": "sha3",
+ "what": "Collection of the timing measurements of each target with the dudect harness of the toolchain, mode \"measurements only\". One target at a time, harness pinned to one isolated core.",
+ "entry_point": "ct_tests/entry_points/dudect/sha3.json",
+ "collection": {
+  "date_utc": "2026-12-14 10:08",
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "kernel": "Linux 6.8.0-149-generic x86_64",
+  "cpu_core": 3,
+  "timeout_seconds": 60,
+  "flags": "gcc -g -O2",
+  "source": "commit 236cc90, digest of src/ ct_tests/wrappers/ ct_tests/targets/: efa31ac290752a06",
+  "toolchain": "commit 4a8c1aa"
+ },
+ "toolchain_options": [
+  "ct-tests",
+  "--tools",
+  "dudect",
+  "--dudect_mode",
+  "measurements",
+  "--libraries",
+  "ctalgo",
+  "--template",
+  "no",
+  "--compilation",
+  "no",
+  "--run",
+  "yes"
+ ],
+ "targets": {
+  "sha3_keccak_f1600": {
+   "measured": true,
+   "batch_size": 1000,
+   "batches_requested": 101,
+   "batches_collected": 101,
+   "measurements": 100899,
+   "static": 50425,
+   "random": 50474,
+   "median_ticks": 10409,
+   "seconds": 1.0,
+   "stopped_by_timeout": false,
+   "measurements_file": "ct_tests/measurements/sha3/sha3_keccak_f1600_measurements.csv.gz"
+  },
+  "sha3_256": {
+   "measured": true,
+   "batch_size": 1000,
+   "batches_requested": 101,
+   "batches_collected": 101,
+   "measurements": 100899,
+   "static": 50466,
+   "random": 50433,
+   "median_ticks": 11072,
+   "seconds": 1.0,
+   "stopped_by_timeout": false,
+   "measurements_file": "ct_tests/measurements/sha3/sha3_256_measurements.csv.gz"
+  },
+  "sha3_384": {
+   "measured": true,
+   "batch_size": 1000,
+   "batches_requested": 101,
+   "batches_collected": 101,
+   "measurements": 100899,
+   "static": 50297,
+   "random": 50602,
+   "median_ticks": 11148,
+   "seconds": 1.0,
+   "stopped_by_timeout": false,
+   "measurements_file": "ct_tests/measurements/sha3/sha3_384_measurements.csv.gz"
+  },
+  "sha3_512": {
+   "measured": true,
+   "batch_size": 1000,
+   "batches_requested": 101,
+   "batches_collected": 101,
+   "measurements": 100899,
+   "static": 50122,
+   "random": 50777,
+   "median_ticks": 11250,
+   "seconds": 1.0,
+   "stopped_by_timeout": false,
+   "measurements_file": "ct_tests/measurements/sha3/sha3_512_measurements.csv.gz"
+  },
+  "sha3_shake128": {
+   "measured": true,
+   "batch_size": 1000,
+   "batches_requested": 101,
+   "batches_collected": 101,
+   "measurements": 100899,
+   "static": 50597,
+   "random": 50302,
+   "median_ticks": 11250,
+   "seconds": 1.0,
+   "stopped_by_timeout": false,
+   "measurements_file": "ct_tests/measurements/sha3/sha3_shake128_measurements.csv.gz"
+  },
+  "sha3_shake256": {
+   "measured": true,
+   "batch_size": 1000,
+   "batches_requested": 101,
+   "batches_collected": 101,
+   "measurements": 100899,
+   "static": 50445,
+   "random": 50454,
+   "median_ticks": 11250,
+   "seconds": 1.0,
+   "stopped_by_timeout": false,
+   "measurements_file": "ct_tests/measurements/sha3/sha3_shake256_measurements.csv.gz"
+  }
+ }
+}

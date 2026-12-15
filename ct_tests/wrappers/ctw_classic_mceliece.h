@@ -7,6 +7,7 @@
 // Wrappers used by the constant-time tests of the module classic_mceliece (ct_tests/targets/classic_mceliece.py).
 // They only build structurally valid inputs around the function under test; see the comments in the .c file.
 
+classic_mceliece_gf_t ctw_classic_mceliece_gf_inverse_not_constant_time(uint16_t a);
 uint8_t ctw_classic_mceliece_control_bits(uint8_t control_bits[5888], const uint8_t random_bytes[16384]);
 uint8_t ctw_classic_mceliece_control_bits_not_constant_time(uint8_t control_bits[5888], const uint8_t random_bytes[16384]);
 uint8_t ctw_classic_mceliece_matrix_generation(const uint8_t random_g[128], const uint8_t random_pi[16384]);

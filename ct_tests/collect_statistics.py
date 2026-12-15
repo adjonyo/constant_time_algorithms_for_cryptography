@@ -2,8 +2,9 @@
 """Collect, for each target of a module, the verdicts of dudect (statistics only) and of RTLF on the saved measurements.
 
 usage (inside the container): collect_statistics.py <work directory> <module>
-It reads <work>/claims.json, the index of the measurements, <work>/dudect_n<N>/dudect/<target>/<target>.log and
-<work>/rtlf/<target>_measurements_summary_results.json, and writes <work>/statistics.json.
+It reads <work>/claims.json, the index of the measurements, <work>/dudect_n<N>/dudect/<target>/<target>.log,
+<work>/rtlf/<target>_measurements_summary_results.json (Delta = default of the toolchain) and
+<work>/rtlf_noise_floor/... (Delta = noise floor of the controls), and writes <work>/statistics.json.
 The verdicts are the ones printed by the tools: nothing is recomputed here.
 """
 import csv
@@ -47,13 +48,19 @@ def dudect_result(work, name, batch_size):
     return out
 
 
-def rtlf_result(work, name):
-    base = os.path.join(work, 'rtlf', name + '_measurements')
+def rtlf_result(work, name, directory='rtlf'):
+    base = os.path.join(work, directory, name + '_measurements')
     if not os.path.isfile(base + '_summary_results.json'):
         tail = ''
         if os.path.isfile(base + '.log'):
             tail = ' | '.join(l.strip() for l in open(base + '.log', errors='replace').read().strip().split('\n')[-3:])
-        return {'verdict': 'error', 'output': tail or '(no RTLF output)'}
+        out = {'verdict': 'error', 'output': tail or '(no RTLF output)'}
+        # the tool prints its statistic before it stops: -Inf when no quantile of any bootstrap sample differs by Delta
+        # (the difference is below Delta without any doubt, and the script then fails on a comparison with NaN)
+        m = re.search(r'Test statistic: (\S+), Threshold: (\S+), Difference: (\S+)', tail)
+        if m:
+            out.update(printed_statistic=m.group(1), printed_threshold=m.group(2), printed_difference=m.group(3))
+        return out
     r = json.load(open(base + '_summary_results.json'))
     t = r['test_result']
     # the decision is the one of the tool. When its statistic is not a finite number (a quantile whose bootstrap
@@ -69,6 +76,7 @@ def main():
     work, module = sys.argv[1], sys.argv[2]
     claims = json.load(open(os.path.join(work, 'claims.json')))
     index = {r['target']: r for r in csv.DictReader(open(os.path.join(HERE, 'measurements', 'index.csv'))) if r['module'] == module}
+    manifest = json.load(open(os.path.join(HERE, 'entry_points', 'rtlf', module + '.json')))
     out = {'module': module, 'tools': open(os.path.join(work, 'versions_statistical.txt')).read().strip().split('\n'), 'targets': {}}
     for name, claim in claims.items():
         row = index.get(name, {})
@@ -78,15 +86,21 @@ def main():
             entry.update(batch_size=int(row['batch_size']), static=int(row['static']), random=int(row['random']),
                          median_ticks=int(row['median_ticks']))
             entry['dudect'] = dudect_result(work, name, row['batch_size'])
+            # RTLF with the default Delta of the toolchain, and with the noise floor of the control measurements
             entry['rtlf'] = rtlf_result(work, name)
+            if 'noise_floor' in manifest['targets'][name]['delta']:
+                entry['rtlf_noise_floor'] = rtlf_result(work, name, 'rtlf_noise_floor')
+                assert entry['rtlf_noise_floor'].get('delta', manifest['targets'][name]['delta']['noise_floor']) == manifest['targets'][name]['delta']['noise_floor']
         else:
             entry['not_measured'] = row.get('harness') or 'no measurement'
         out['targets'][name] = entry
     json.dump(out, open(os.path.join(work, 'statistics.json'), 'w'), indent=1)
     count = lambda tool, verdict: sum(1 for e in out['targets'].values() if e.get(tool, {}).get('verdict') == verdict)
-    print(module, '-', len(out['targets']), 'targets; dudect: %d leak, %d no evidence, %d not enough, %d other; RTLF: %d difference, %d no difference, %d error' % (
+    print(module, '-', len(out['targets']), 'targets; dudect: %d leak, %d no evidence, %d not enough, %d other; '
+          'RTLF (Delta 0.01): %d difference, %d no difference, %d error; RTLF (noise floor): %d difference, %d no difference, %d error' % (
         count('dudect', 'leak'), count('dudect', 'no-evidence'), count('dudect', 'not-enough'), count('dudect', 'error') + count('dudect', 'unclear'),
-        count('rtlf', 'difference'), count('rtlf', 'no-difference'), count('rtlf', 'error')))
+        count('rtlf', 'difference'), count('rtlf', 'no-difference'), count('rtlf', 'error'),
+        count('rtlf_noise_floor', 'difference'), count('rtlf_noise_floor', 'no-difference'), count('rtlf_noise_floor', 'error')))
 
 
 if __name__ == '__main__':

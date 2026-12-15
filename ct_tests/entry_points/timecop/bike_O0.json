@@ -1,0 +1,34 @@
+{
+ "targets": {
+  "bike_decoder_threshold_not_constant_time": {
+   "initialization": [
+    "uint32_t sweight"
+   ],
+   "function_call": "ctw_bike_decoder_threshold_not_constant_time(sweight);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "sweight"
+   ],
+   "includes": [
+    "src/bike/bike.h",
+    "ctw_bike.h"
+   ],
+   "random_data": [
+    "sweight"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "WORDS": "193",
+    "BLOCK_BYTES": "1541",
+    "D": "71",
+    "T": "134",
+    "PK_BYTES": "1541",
+    "SK_BYTES": "5223",
+    "CT_BYTES": "1573"
+   }
+  }
+ },
+ "compilation_flags": "-g -O0",
+ "compiler": "gcc"
+}

@@ -40,7 +40,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.254)",
+      "[checkct:result] Program status is : secure (0.272)",
       "[checkct:info] 1 visited path covering 58 instructions",
       "[checkct:info] 900 / 900 control flow checks pass",
       "[checkct:info] 650 / 650 memory access checks pass",
@@ -83,7 +83,7 @@
      "gate": "PASS",
      "notes": [],
      "capture": [
-      "[checkct:result] Program status is : secure (0.259)",
+      "[checkct:result] Program status is : secure (0.270)",
       "[checkct:info] 1 visited path covering 56 instructions",
       "[checkct:info] 900 / 900 control flow checks pass",
       "[checkct:info] 652 / 652 memory access checks pass",
@@ -123,7 +123,7 @@
    "binsec_attempt": {
     "status": "secure",
     "capture": [
-     "[checkct:result] Program status is : secure (933.209)",
+     "[checkct:result] Program status is : secure (1.412)",
      "[checkct:info] 1 visited path covering 490 instructions",
      "[checkct:info] 3097 / 3097 control flow checks pass",
      "[checkct:info] 9105 / 9105 memory access checks pass",
@@ -182,7 +182,8 @@
    "binsec_attempt": {
     "status": "unknown",
     "capture": [
-     "[checkct:result] Instruction 0x7ffff7fa5a00 has control flow leak (949.105s)"
+     "(Binsec did not report a status: timeout or error)",
+     ""
     ]
    }
   },
@@ -217,8 +218,14 @@
    "binsec_attempt": {
     "status": "unknown",
     "capture": [
-     "(Binsec did not report a status: timeout or error)",
-     ""
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (11.170)",
+     "[checkct:info] 0 visited path covering 1194 instructions",
+     "[checkct:info] 85267 / 85267 control flow checks pass",
+     "[checkct:info] 223125 / 223125 memory access checks pass",
+     "[checkct:info] 19900 / 19900 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
     ]
    }
   },
@@ -252,7 +259,7 @@
    "binsec_attempt": {
     "status": "secure",
     "capture": [
-     "[checkct:result] Program status is : secure (942.834)",
+     "[checkct:result] Program status is : secure (3.790)",
      "[checkct:info] 1 visited path covering 685 instructions",
      "[checkct:info] 42286 / 42286 control flow checks pass",
      "[checkct:info] 82633 / 82633 memory access checks pass",
@@ -389,8 +396,8 @@
    "binsec_attempt": {
     "status": "unknown",
     "capture": [
-     "[checkct:result] Instruction 0x7ffff7fa1aa7 has memory access leak (936.059s)",
-     "[checkct:result] Instruction 0x7ffff7fa1aba has memory access leak (940.045s)"
+     "[checkct:result] Instruction 0x7ffff7f971d7 has memory access leak (2.038s)",
+     "[checkct:result] Instruction 0x7ffff7f971ea has memory access leak (3.060s)"
     ]
    }
   },
@@ -424,8 +431,14 @@
    "binsec_attempt": {
     "status": "unknown",
     "capture": [
-     "(Binsec did not report a status: timeout or error)",
-     ""
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (11.428)",
+     "[checkct:info] 0 visited path covering 1009 instructions",
+     "[checkct:info] 74332 / 74332 control flow checks pass",
+     "[checkct:info] 209153 / 209153 memory access checks pass",
+     "[checkct:info] 24000 / 24000 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
     ]
    }
   },
@@ -478,12 +491,18 @@
     }
    },
    "binsec_attempt": {
-    "status": "unknown",
+    "status": "insecure",
     "capture": [
-     "(Binsec did not report a status: timeout or error)",
-     "             max path depth                   173632",
-     "             visited instructions (unrolled)  173632",
-     "             visited instructions (static)    310"
+     "[checkct:result] Instruction 0x7ffff7f971d7 has memory access leak (5.660s)",
+     "[checkct:result] Instruction 0x7ffff7f971ea has memory access leak (6.309s)",
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : insecure (11.714)",
+     "[checkct:info] 0 visited path covering 982 instructions",
+     "[checkct:info] 74568 / 74568 control flow checks pass",
+     "[checkct:info] 211585 / 211587 memory access checks pass",
+     "[checkct:info] 24200 / 24200 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
     ]
    }
   },
@@ -519,7 +538,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (7.169)",
+     "[checkct:result] Program status is : unknown (9.122)",
      "[checkct:info] 0 visited path covering 1168 instructions",
      "[checkct:info] 86870 / 86870 control flow checks pass",
      "[checkct:info] 225369 / 225369 memory access checks pass",
@@ -591,10 +610,10 @@
    "binsec_attempt": {
     "status": "insecure",
     "capture": [
-     "[checkct:result] Instruction 0x7ffff7fa1aa7 has memory access leak (5.467s)",
-     "[checkct:result] Instruction 0x7ffff7fa1aba has memory access leak (6.911s)",
+     "[checkct:result] Instruction 0x7ffff7f971d7 has memory access leak (5.453s)",
+     "[checkct:result] Instruction 0x7ffff7f971ea has memory access leak (6.794s)",
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : insecure (11.988)",
+     "[checkct:result] Program status is : insecure (8.704)",
      "[checkct:info] 0 visited path covering 1449 instructions",
      "[checkct:info] 98038 / 98038 control flow checks pass",
      "[checkct:info] 236277 / 236279 memory access checks pass",
@@ -636,7 +655,7 @@
     "status": "unknown",
     "capture": [
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : unknown (7.089)",
+     "[checkct:result] Program status is : unknown (5.702)",
      "[checkct:info] 0 visited path covering 1169 instructions",
      "[checkct:info] 86870 / 86870 control flow checks pass",
      "[checkct:info] 225370 / 225370 memory access checks pass",
@@ -698,10 +717,10 @@
    "binsec_attempt": {
     "status": "insecure",
     "capture": [
-     "[checkct:result] Instruction 0x7ffff7fa1aa7 has memory access leak (5.706s)",
-     "[checkct:result] Instruction 0x7ffff7fa1aba has memory access leak (7.185s)",
+     "[checkct:result] Instruction 0x7ffff7f971d7 has memory access leak (3.591s)",
+     "[checkct:result] Instruction 0x7ffff7f971ea has memory access leak (4.620s)",
      "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
-     "[checkct:result] Program status is : insecure (11.233)",
+     "[checkct:result] Program status is : insecure (5.840)",
      "[checkct:info] 0 visited path covering 1450 instructions",
      "[checkct:info] 98038 / 98038 control flow checks pass",
      "[checkct:info] 236278 / 236280 memory access checks pass",

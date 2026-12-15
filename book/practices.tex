@@ -118,6 +118,10 @@ It ends with a table of the recurring patterns, and with a method for writing a 
 	\item \textbf{Test the failure paths.}
 	      Invalid ciphertexts, decoding failures and rejected attempts are the cases which the attacker triggers on purpose,
 	      and the ones which the official test vectors cover least.
+	\item \textbf{Test the test.} A harness is code, and a timing measurement is an experiment.
+	      Read what the harness gives to the function, and run it under a sanitizer;
+	      measure two identical classes before comparing two different ones, and take the difference they show
+	      as the smallest difference worth reporting (\autoref{sec:statistical_results}).
 \end{enumerate}
 
 \subsection{When the attacker measures power}
@@ -127,7 +131,7 @@ are others, and a constant-time implementation tells the attacker where to look.
 The following points come from the study of the conditional move and swap of \autoref{sec:blinded_cswap}~\cite{santos2025sidechannel}.
 
 \begin{enumerate}
-	\setcounter{enumi}{26}
+	\setcounter{enumi}{27}
 	\item \textbf{Do not amplify a secret bit.} A mask of 32 zeros or 32 ones makes one secret bit change 32 bits of every value it touches.
 	      Let the bit change one bit: use it arithmetically, as a multiplier blinded by a value which changes at each call.
 	\item \textbf{Never write back the same value.} A conditional move which leaves its destination unchanged changes no bit of the memory,

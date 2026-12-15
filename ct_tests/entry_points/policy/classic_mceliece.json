@@ -1,0 +1,252 @@
+{
+ "version": 1,
+ "library": "constant_time_algorithms_for_cryptography",
+ "description": "Each constant-time function must be reported as secure; each variable-time counterpart is a negative control and must be reported as leaking.",
+ "declassification_policy": [
+  "Lengths, sizes, loop counters and parameter sets are public.",
+  "The single accept/reject bit of a rejection sampling on fresh randomness is public.",
+  "Values which are part of the output of a scheme (public keys, ciphertexts, signatures) are public."
+ ],
+ "targets": {
+  "classic_mceliece_gf_multiply": {
+   "expect": "ct"
+  },
+  "classic_mceliece_gf_multiply_not_constant_time": {
+   "expect": "ct"
+  },
+  "classic_mceliece_gf_square": {
+   "expect": "ct"
+  },
+  "classic_mceliece_gf_inverse": {
+   "expect": "ct"
+  },
+  "classic_mceliece_gf_inverse_not_constant_time": {
+   "expect": "leak",
+   "reason": "extended Euclidean algorithm: the loops and branches depend on the degrees of the remainders",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "classic_mceliece_extension_multiply": {
+   "expect": "ct"
+  },
+  "classic_mceliece_polynomial_evaluate": {
+   "expect": "ct"
+  },
+  "classic_mceliece_sort": {
+   "expect": "ct"
+  },
+  "classic_mceliece_sort_not_constant_time": {
+   "expect": "leak",
+   "reason": "insertion sort: the inner loop stops according to a comparison of secret values",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "classic_mceliece_control_bits": {
+   "expect": "ct"
+  },
+  "classic_mceliece_control_bits_not_constant_time": {
+   "expect": "leak",
+   "reason": "the values of the secret permutation are used as array indices",
+   "expected_classes": {
+    "timecop": [
+     "memory-access"
+    ]
+   }
+  },
+  "classic_mceliece_apply_control_bits": {
+   "expect": "ct"
+  },
+  "classic_mceliece_apply_control_bits_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on each control bit",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "classic_mceliece_support": {
+   "expect": "ct"
+  },
+  "classic_mceliece_support_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on each control bit",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "classic_mceliece_irreducible": {
+   "expect": "ct"
+  },
+  "classic_mceliece_irreducible_not_constant_time": {
+   "expect": "leak",
+   "reason": "pivot search, early exit and skipped rows in the Gaussian elimination",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  },
+  "classic_mceliece_field_ordering": {
+   "expect": "ct"
+  },
+  "classic_mceliece_field_ordering_not_constant_time": {
+   "expect": "leak",
+   "reason": "insertion sort and early exit on equal values",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "classic_mceliece_matrix_generation": {
+   "expect": "ct"
+  },
+  "classic_mceliece_matrix_generation_not_constant_time": {
+   "expect": "leak",
+   "reason": "rows added only when a bit of the secret matrix is 1, pivot search, early exit",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  },
+  "classic_mceliece_fixed_weight": {
+   "expect": "ct"
+  },
+  "classic_mceliece_fixed_weight_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the sampled integers, early exits, and bits of e written at secret positions",
+   "expected_classes": {
+    "timecop": [
+     "control-flow",
+     "memory-access"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "classic_mceliece_encode": {
+   "expect": "ct"
+  },
+  "classic_mceliece_encode_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on each bit of e",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "classic_mceliece_berlekamp_massey": {
+   "expect": "ct"
+  },
+  "classic_mceliece_berlekamp_massey_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the discrepancy and on the length",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "classic_mceliece_decode": {
+   "expect": "ct"
+  },
+  "classic_mceliece_decode_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time parts, root search stopped after t roots, early exits",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  },
+  "classic_mceliece_keygen": {
+   "expect": "ct"
+  },
+  "classic_mceliece_keygen_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time parts and early exits",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  },
+  "classic_mceliece_encapsulate": {
+   "expect": "ct"
+  },
+  "classic_mceliece_encapsulate_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time FixedWeight and Encode",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "classic_mceliece_decapsulate": {
+   "expect": "ct"
+  },
+  "classic_mceliece_decapsulate_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time decoder, and if/else on the result of the decoding",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  }
+ },
+ "suppressions": [
+  {
+   "id": "classic-mceliece-keygen-retry",
+   "tool": "timecop",
+   "target": "classic_mceliece_keygen",
+   "function": "classic_mceliece_keygen_internal",
+   "leak_class": "control-flow",
+   "reason": "Loop of SeededKeyGen required by the specification: one accept/retry bit per attempt. Irreducible, FieldOrdering and MatGen are computed completely and their three results are combined before this single test. A rejected attempt only used the parts s, a, beta of its own SHAKE256 output, which are thrown away; the next attempt depends only on delta', a disjoint part of that output. The bit says nothing about the key pair which is finally returned.",
+   "reviewed_by": "library authors"
+  }
+ ],
+ "baseline": [],
+ "gate": {
+  "fail_on": "open",
+  "unknown_is_failure": true,
+  "error_is_failure": true
+ }
+}

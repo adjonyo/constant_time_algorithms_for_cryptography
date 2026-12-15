@@ -1,0 +1,26 @@
+
+# Measurement environment
+#   running on logical CPU       3 (pinned)
+#   frequency governor           performance
+#   current frequency (kHz)      800000
+#   base frequency (kHz)         1900000
+#   turbo                        off
+#   SMT (hyper-threading)        on
+#   thread siblings of this CPU  3
+#   isolated CPUs (isolcpus)     3-9
+#   perf_event_paranoid          0
+#   cycle counter                PMU (perf_event), this thread, user mode only
+#   wall clock                   CLOCK_MONOTONIC_RAW
+#   protocol                     301 samples, each of about 1000 microseconds, after a warm-up
+#   reported                     5th percentile (p5) and median of the samples
+#   cost of one measurement      2797 ns, 111 cycles (amortised over the calls of a sample)
+#
+# function                                                   kind   input     median ns        p5 ns   IQR %  med. cycles    p5 cycles  ins/cyc
+  two loops: first loop                                      ct     zero           20.0         20.0     0.0         38.0         37.9     3.64
+  two loops: second loop                                     ct     random         20.7         20.7     0.2         39.2         39.2     3.52
+  two loops, inputs exchanged: first loop                    ct     random         20.0         20.0     0.0         38.0         37.9     3.64
+  two loops, inputs exchanged: second loop                   ct     zero           20.7         20.7     0.2         39.2         39.2     3.52
+  one loop                                                   ct     zero           24.5         24.5     0.1         46.4         46.4     2.97
+  one loop                                                   ct     random         24.4         24.4     0.2         46.3         46.2     2.98
+  one loop                                                   ct     zero           24.5         24.5     0.1         46.4         46.4     2.97
+  one loop                                                   ct     random         20.0         20.0     0.0         38.0         38.0     3.63

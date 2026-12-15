@@ -1,0 +1,585 @@
+{
+ "version": 1,
+ "library": "constant_time_algorithms_for_cryptography",
+ "description": "Each constant-time function must be reported as secure; each variable-time counterpart is a negative control and must be reported as leaking.",
+ "declassification_policy": [
+  "Lengths, sizes, loop counters and parameter sets are public.",
+  "The single accept/reject bit of a rejection sampling on fresh randomness is public.",
+  "Values which are part of the output of a scheme (public keys, ciphertexts, signatures) are public."
+ ],
+ "targets": {
+  "fndsa_fpr_shift_right": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_shift_right_not_constant_time": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_shift_left": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_shift_left_not_constant_time": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_shift_right_sticky": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_shift_right_sticky_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the secret amount and on the bits that are shifted out",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_fpr_normalize": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_normalize_not_constant_time": {
+   "expect": "leak",
+   "reason": "loop whose number of iterations is the number of leading zeros of the secret",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_fpr_of": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_of_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the secret operands (signs, exponents, special cases, rounding)",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_fpr_scaled": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_scaled_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the secret operands (signs, exponents, special cases, rounding)",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_fpr_rint": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_rint_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the secret operands (signs, exponents, special cases, rounding)",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_fpr_floor": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_floor_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the secret operands (signs, exponents, special cases, rounding)",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_fpr_trunc": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_trunc_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the secret operands (signs, exponents, special cases, rounding)",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_fpr_neg": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_half": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_half_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on x = 0",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_fpr_double": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_double_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on x = 0",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_fpr_add": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_add_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the secret operands (signs, exponents, special cases, rounding)",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_fpr_sub": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_sub_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the secret operands (signs, exponents, special cases, rounding)",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_fpr_mul": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_mul_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the secret operands (signs, exponents, special cases, rounding)",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_fpr_sqr": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_sqr_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the secret operands (signs, exponents, special cases, rounding)",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_fpr_div": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_div_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the secret operands (signs, exponents, special cases, rounding)",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_fpr_sqrt": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_sqrt_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the secret operands (signs, exponents, special cases, rounding)",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_fpr_is_less_than": {
+   "expect": "ct"
+  },
+  "fndsa_fpr_is_less_than_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the secret operands (signs, exponents, special cases, rounding)",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_fft": {
+   "expect": "ct"
+  },
+  "fndsa_inverse_fft": {
+   "expect": "ct"
+  },
+  "fndsa_fft_neg": {
+   "expect": "ct"
+  },
+  "fndsa_fft_adjoint": {
+   "expect": "ct"
+  },
+  "fndsa_fft_add": {
+   "expect": "ct"
+  },
+  "fndsa_fft_sub": {
+   "expect": "ct"
+  },
+  "fndsa_fft_mul": {
+   "expect": "ct"
+  },
+  "fndsa_fft_mul_adjoint": {
+   "expect": "ct"
+  },
+  "fndsa_fft_div_self_adjoint": {
+   "expect": "ct"
+  },
+  "fndsa_fft_mul_constant": {
+   "expect": "ct"
+  },
+  "fndsa_fft_ldl": {
+   "expect": "ct"
+  },
+  "fndsa_fft_split": {
+   "expect": "ct"
+  },
+  "fndsa_fft_merge": {
+   "expect": "ct"
+  },
+  "fndsa_mod_q_reduce": {
+   "expect": "ct"
+  },
+  "fndsa_mod_q_reduce_not_constant_time": {
+   "expect": "ct"
+  },
+  "fndsa_mod_q_add": {
+   "expect": "ct"
+  },
+  "fndsa_mod_q_add_not_constant_time": {
+   "expect": "ct"
+  },
+  "fndsa_mod_q_sub": {
+   "expect": "ct"
+  },
+  "fndsa_mod_q_sub_not_constant_time": {
+   "expect": "ct"
+  },
+  "fndsa_mod_q_mul": {
+   "expect": "ct"
+  },
+  "fndsa_mod_q_mul_not_constant_time": {
+   "expect": "ct"
+  },
+  "fndsa_mod_q_inverse": {
+   "expect": "ct"
+  },
+  "fndsa_mod_q_inverse_not_constant_time": {
+   "expect": "leak",
+   "reason": "extended Euclidean algorithm: loop count and divisions depend on the secret",
+   "expected_classes": {
+    "timecop": [
+     "control-flow",
+     "variable-latency"
+    ],
+    "binsec": [
+     "control-flow",
+     "variable-latency"
+    ]
+   }
+  },
+  "fndsa_mod_q_center": {
+   "expect": "ct"
+  },
+  "fndsa_mod_q_center_not_constant_time": {
+   "expect": "ct"
+  },
+  "fndsa_ntt": {
+   "expect": "ct"
+  },
+  "fndsa_inverse_ntt": {
+   "expect": "ct"
+  },
+  "fndsa_decode_secret_key": {
+   "expect": "ct"
+  },
+  "fndsa_decode_secret_key_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on the sign of each coefficient and return at the first invalid value",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_encode_secret_key": {
+   "expect": "ct"
+  },
+  "fndsa_encode_secret_key_not_constant_time": {
+   "expect": "leak",
+   "reason": "return at the first coefficient which is out of range",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_complete_secret_key": {
+   "expect": "ct"
+  },
+  "fndsa_complete_secret_key_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the signs, Euclidean inversion, return at the first value which is not invertible or out of range",
+   "expected_classes": {
+    "timecop": [
+     "control-flow",
+     "variable-latency"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_sampler_init": {
+   "expect": "ct"
+  },
+  "fndsa_sampler_init_with_random_bytes": {
+   "expect": "ct"
+  },
+  "fndsa_sampler_base": {
+   "expect": "ct"
+  },
+  "fndsa_sampler_base_not_constant_time": {
+   "expect": "leak",
+   "reason": "table search which stops at the first entry not larger than the secret random value",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_sampler_bernoulli_exp": {
+   "expect": "ct"
+  },
+  "fndsa_sampler_bernoulli_exp_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time floating point, branch on s > 63, lazy comparison which stops at the first different byte",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_sampler_z": {
+   "expect": "ct"
+  },
+  "fndsa_sampler_z_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time base sampler, Bernoulli sampler and floating point; branch on the bit b",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_round_and_check_norm": {
+   "expect": "ct"
+  },
+  "fndsa_round_and_check_norm_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time rounding; return at the first coefficient out of range or when the partial norm exceeds the bound",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_sign": {
+   "expect": "ct"
+  },
+  "fndsa_sign_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time key decoding, completion of G, sampler over the integers, rounding and norm test",
+   "expected_classes": {
+    "timecop": [
+     "control-flow",
+     "variable-latency"
+    ]
+   }
+  },
+  "fndsa_sign_with_sampler": {
+   "expect": "ct"
+  },
+  "fndsa_sign_with_sampler_not_constant_time": {
+   "expect": "leak",
+   "reason": "variable-time key decoding, completion of G, sampler over the integers, rounding and norm test",
+   "expected_classes": {
+    "timecop": [
+     "control-flow",
+     "variable-latency"
+    ]
+   }
+  },
+  "fndsa_solve_ntru_not_constant_time": {
+   "expect": "leak",
+   "reason": "big-integer comparisons, bit lengths, binary GCD and reduction loops depend on the secret f and g",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  },
+  "fndsa_keygen_not_constant_time": {
+   "expect": "leak",
+   "reason": "rejection of f and g on secret-dependent tests, variable-time NTRU solver",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  }
+ },
+ "suppressions": [
+  {
+   "id": "fndsa-sampler-z-accept-bit",
+   "target": "fndsa_sampler_z",
+   "function": "fndsa_sampler_z",
+   "leak_class": "control-flow",
+   "reason": "The loop of SamplerZ is a rejection loop: the single bit \"this attempt is accepted\" is public. Each attempt uses fresh random bytes and the factor ccs makes the acceptance probability independent of the center, of the standard deviation and of the sample (Howe, Prest, Ricosset, Rossi, Isochronous Gaussian Sampling, 2020).",
+   "reviewed_by": "library authors"
+  },
+  {
+   "id": "fndsa_sign-sampler-accept-bit",
+   "tool": "timecop",
+   "target": "fndsa_sign",
+   "function": "fndsa_sampler_z",
+   "leak_class": "control-flow",
+   "reason": "The loop of SamplerZ is a rejection loop: the single bit \"this attempt is accepted\" is public. Each attempt uses fresh random bytes and the factor ccs makes the acceptance probability independent of the center, of the standard deviation and of the sample (Howe, Prest, Ricosset, Rossi, Isochronous Gaussian Sampling, 2020).",
+   "reviewed_by": "library authors"
+  },
+  {
+   "id": "fndsa_sign-key-validity-and-attempt-accept-bits",
+   "tool": "timecop",
+   "target": "fndsa_sign",
+   "function": "fndsa_sign_core",
+   "leak_class": "control-flow",
+   "reviewed_by": "library authors",
+   "reason": "Two public bits, each computed without branch before being tested: (1) the validity of the secret key (well-formed encoding, f invertible, G in range), which is the return value of the signature for an invalid key; (2) the accept bit of a signature attempt (norm and range test of fndsa_round_and_check_norm). An attempt uses fresh randomness and the distribution of the sampled vector does not depend on the secret basis, so the number of attempts is public."
+  },
+  {
+   "id": "fndsa_sign-compress-signature",
+   "tool": "timecop",
+   "target": "fndsa_sign",
+   "function": "fndsa_compress",
+   "leak_class": "control-flow",
+   "reviewed_by": "library authors",
+   "reason": "fndsa_compress encodes s2 once the attempt has passed the norm test: s2 is then the signature, which is public, or a candidate rejected only because its encoding is too long, which is no more sensitive than a signature (the distribution of the sampled vectors does not depend on the secret basis). The encoding is variable time by design, as in the reference implementation."
+  },
+  {
+   "id": "fndsa_sign_with_sampler-sampler-accept-bit",
+   "tool": "timecop",
+   "target": "fndsa_sign_with_sampler",
+   "function": "fndsa_sampler_z",
+   "leak_class": "control-flow",
+   "reason": "The loop of SamplerZ is a rejection loop: the single bit \"this attempt is accepted\" is public. Each attempt uses fresh random bytes and the factor ccs makes the acceptance probability independent of the center, of the standard deviation and of the sample (Howe, Prest, Ricosset, Rossi, Isochronous Gaussian Sampling, 2020).",
+   "reviewed_by": "library authors"
+  },
+  {
+   "id": "fndsa_sign_with_sampler-key-validity-and-attempt-accept-bits",
+   "tool": "timecop",
+   "target": "fndsa_sign_with_sampler",
+   "function": "fndsa_sign_core",
+   "leak_class": "control-flow",
+   "reviewed_by": "library authors",
+   "reason": "Two public bits, each computed without branch before being tested: (1) the validity of the secret key (well-formed encoding, f invertible, G in range), which is the return value of the signature for an invalid key; (2) the accept bit of a signature attempt (norm and range test of fndsa_round_and_check_norm). An attempt uses fresh randomness and the distribution of the sampled vector does not depend on the secret basis, so the number of attempts is public."
+  },
+  {
+   "id": "fndsa_sign_with_sampler-compress-signature",
+   "tool": "timecop",
+   "target": "fndsa_sign_with_sampler",
+   "function": "fndsa_compress",
+   "leak_class": "control-flow",
+   "reviewed_by": "library authors",
+   "reason": "fndsa_compress encodes s2 once the attempt has passed the norm test: s2 is then the signature, which is public, or a candidate rejected only because its encoding is too long, which is no more sensitive than a signature (the distribution of the sampled vectors does not depend on the secret basis). The encoding is variable time by design, as in the reference implementation."
+  }
+ ],
+ "baseline": [],
+ "gate": {
+  "fail_on": "open",
+  "unknown_is_failure": true,
+  "error_is_failure": true
+ }
+}

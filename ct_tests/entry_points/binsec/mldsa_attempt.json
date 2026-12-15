@@ -1,0 +1,174 @@
+{
+ "targets": {
+  "mldsa_keygen_internal": {
+   "initialization": [
+    "uint8_t pk[PK_LEN] = {0}",
+    "uint8_t sk[SK_LEN] = {0}",
+    "uint8_t seed[32] = {0}"
+   ],
+   "function_call": "ctw_mldsa_keygen_internal(pk, sk, seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "seed"
+   ],
+   "includes": [
+    "src/mldsa/mldsa.h",
+    "ctw_mldsa.h"
+   ],
+   "random_data": [
+    "seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "PK_LEN": "1952",
+    "SK_LEN": "4032"
+   }
+  },
+  "mldsa_keygen_internal_not_constant_time": {
+   "initialization": [
+    "uint8_t pk[PK_LEN] = {0}",
+    "uint8_t sk[SK_LEN] = {0}",
+    "uint8_t seed[32] = {0}"
+   ],
+   "function_call": "ctw_mldsa_keygen_internal_not_constant_time(pk, sk, seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "seed"
+   ],
+   "includes": [
+    "src/mldsa/mldsa.h",
+    "ctw_mldsa.h"
+   ],
+   "random_data": [
+    "seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "PK_LEN": "1952",
+    "SK_LEN": "4032"
+   }
+  },
+  "mldsa_sign_internal": {
+   "initialization": [
+    "uint8_t sig[SIG_LEN] = {0}",
+    "uint8_t sk_mask[MASK_LEN] = {0}",
+    "uint8_t msg[MSG_LEN] = {0}",
+    "uint8_t rnd[32] = {0}"
+   ],
+   "function_call": "ctw_mldsa_sign_internal(sig, sk_mask, msg, rnd);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sk_mask",
+    "rnd"
+   ],
+   "includes": [
+    "src/mldsa/mldsa.h",
+    "ctw_mldsa.h"
+   ],
+   "random_data": [
+    "rnd"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "SIG_LEN": "3309",
+    "MASK_LEN": "4000",
+    "MSG_LEN": "32",
+    "CTX_LEN": "8"
+   }
+  },
+  "mldsa_sign_internal_not_constant_time": {
+   "initialization": [
+    "uint8_t sig[SIG_LEN] = {0}",
+    "uint8_t sk_mask[MASK_LEN] = {0}",
+    "uint8_t msg[MSG_LEN] = {0}",
+    "uint8_t rnd[32] = {0}"
+   ],
+   "function_call": "ctw_mldsa_sign_internal_not_constant_time(sig, sk_mask, msg, rnd);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sk_mask",
+    "rnd"
+   ],
+   "includes": [
+    "src/mldsa/mldsa.h",
+    "ctw_mldsa.h"
+   ],
+   "random_data": [
+    "rnd"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "SIG_LEN": "3309",
+    "MASK_LEN": "4000",
+    "MSG_LEN": "32",
+    "CTX_LEN": "8"
+   }
+  },
+  "mldsa_sign": {
+   "initialization": [
+    "uint8_t sig[SIG_LEN] = {0}",
+    "uint8_t sk_mask[MASK_LEN] = {0}",
+    "uint8_t msg[MSG_LEN] = {0}",
+    "uint8_t ctx[CTX_LEN] = {0}",
+    "uint8_t rnd[32] = {0}"
+   ],
+   "function_call": "ctw_mldsa_sign(sig, sk_mask, msg, ctx, rnd);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sk_mask",
+    "rnd"
+   ],
+   "includes": [
+    "src/mldsa/mldsa.h",
+    "ctw_mldsa.h"
+   ],
+   "random_data": [
+    "rnd"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "SIG_LEN": "3309",
+    "MASK_LEN": "4000",
+    "MSG_LEN": "32",
+    "CTX_LEN": "8"
+   }
+  },
+  "mldsa_sign_not_constant_time": {
+   "initialization": [
+    "uint8_t sig[SIG_LEN] = {0}",
+    "uint8_t sk_mask[MASK_LEN] = {0}",
+    "uint8_t msg[MSG_LEN] = {0}",
+    "uint8_t ctx[CTX_LEN] = {0}",
+    "uint8_t rnd[32] = {0}"
+   ],
+   "function_call": "ctw_mldsa_sign_not_constant_time(sig, sk_mask, msg, ctx, rnd);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sk_mask",
+    "rnd"
+   ],
+   "includes": [
+    "src/mldsa/mldsa.h",
+    "ctw_mldsa.h"
+   ],
+   "random_data": [
+    "rnd"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "SIG_LEN": "3309",
+    "MASK_LEN": "4000",
+    "MSG_LEN": "32",
+    "CTX_LEN": "8"
+   }
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

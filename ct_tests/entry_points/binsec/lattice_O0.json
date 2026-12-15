@@ -1,0 +1,66 @@
+{
+ "targets": {
+  "lattice_compress_not_constant_time": {
+   "initialization": [
+    "uint16_t x",
+    "uint8_t d = 4"
+   ],
+   "function_call": "ctw_lattice_compress_not_constant_time(x, d);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "ctw_lattice.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "lattice_message_to_polynomial_not_constant_time": {
+   "initialization": [
+    "int16_t a[256] = {0}",
+    "uint8_t message[32] = {0}"
+   ],
+   "function_call": "ctw_lattice_message_to_polynomial_not_constant_time(a, message);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "message"
+   ],
+   "includes": [
+    "ctw_lattice.h"
+   ],
+   "random_data": [
+    "message"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "lattice_polynomial_to_message_not_constant_time": {
+   "initialization": [
+    "uint8_t message[32] = {0}",
+    "int16_t a[256] = {0}"
+   ],
+   "function_call": "ctw_lattice_polynomial_to_message_not_constant_time(message, a);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "ctw_lattice.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O0",
+ "compiler": "gcc"
+}

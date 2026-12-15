@@ -1,0 +1,202 @@
+{
+ "targets": {
+  "utils_mask_uint32_t_not_constant_time": {
+   "initialization": [
+    "uint32_t a"
+   ],
+   "function_call": "utils_mask_uint32_t_not_constant_time(a);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_select_uint32_t_not_constant_time": {
+   "initialization": [
+    "uint32_t a",
+    "uint32_t b",
+    "uint32_t bit"
+   ],
+   "function_call": "utils_select_uint32_t_not_constant_time(a, b, bit);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b",
+    "bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_is_zero_uint16_t_not_constant_time": {
+   "initialization": [
+    "uint16_t a"
+   ],
+   "function_call": "utils_is_zero_uint16_t_not_constant_time(a);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_is_zero_uint32_t_not_constant_time": {
+   "initialization": [
+    "uint32_t a"
+   ],
+   "function_call": "utils_is_zero_uint32_t_not_constant_time(a);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_are_equal_uint32_t_not_constant_time": {
+   "initialization": [
+    "uint32_t a",
+    "uint32_t b"
+   ],
+   "function_call": "utils_are_equal_uint32_t_not_constant_time(a, b);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_is_less_than_uint32_t_not_constant_time": {
+   "initialization": [
+    "uint32_t a",
+    "uint32_t b"
+   ],
+   "function_call": "utils_is_less_than_uint32_t_not_constant_time(a, b);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_is_greater_than_uint8_t_not_constant_time": {
+   "initialization": [
+    "uint8_t a",
+    "uint8_t b"
+   ],
+   "function_call": "utils_is_greater_than_uint8_t_not_constant_time(a, b);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_is_greater_than_uint16_t_not_constant_time": {
+   "initialization": [
+    "uint16_t a",
+    "uint16_t b"
+   ],
+   "function_call": "utils_is_greater_than_uint16_t_not_constant_time(a, b);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "utils_conditional_assignment": {
+   "initialization": [
+    "uint8_t a",
+    "uint8_t b",
+    "uint8_t c",
+    "uint8_t j = 3"
+   ],
+   "function_call": "utils_conditional_assignment(a, b, c, j);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b",
+    "c"
+   ],
+   "includes": [
+    "src/utils/utils.h"
+   ],
+   "random_data": [
+    "a",
+    "b",
+    "c"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O0",
+ "compiler": "gcc"
+}

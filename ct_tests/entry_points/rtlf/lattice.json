@@ -1,0 +1,152 @@
+{
+ "module": "lattice",
+ "what": "Runs of RTLF (SILENT.R, through the toolchain: ct-tests --tools rtlf) on the saved measurements. The entry point of RTLF is the one of the measurements, shared with dudect: the harness generated from it produced the files. The analysis itself takes no entry point, only a file. Each file is analysed twice, with the two values of Delta.",
+ "entry_point": "ct_tests/entry_points/dudect/lattice.json",
+ "harnesses": "ct_tests/entry_points/dudect/harness/lattice/",
+ "alpha": 0.05,
+ "bootstrap_samples": 10000,
+ "seed_file": "ct_tests/rtlf_seed.R",
+ "delta_default": 0.01,
+ "delta_noise_floor_rule": {
+  "rule": "Delta = the percentile 95 of the largest quantile difference (percentiles 5 to 95 of the two classes) of the A/A control files, rounded up to a whole tick; the same value for every target",
+  "A_ticks": 6,
+  "B_per_tick_of_median": 0.0
+ },
+ "targets": {
+  "lattice_compress": {
+   "measurements_file": "ct_tests/measurements/lattice/lattice_compress_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 83,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "lattice_compress_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/lattice/lattice_compress_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 89,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "lattice_decompress": {
+   "measurements_file": "ct_tests/measurements/lattice/lattice_decompress_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 69,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "lattice_message_to_polynomial": {
+   "measurements_file": "ct_tests/measurements/lattice/lattice_message_to_polynomial_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 3259,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "lattice_message_to_polynomial_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/lattice/lattice_message_to_polynomial_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 828,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "lattice_polynomial_to_message": {
+   "measurements_file": "ct_tests/measurements/lattice/lattice_polynomial_to_message_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 5415,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "lattice_polynomial_to_message_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/lattice/lattice_polynomial_to_message_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 5613,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "lattice_sample_centered_binomial": {
+   "measurements_file": "ct_tests/measurements/lattice/lattice_sample_centered_binomial_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1456,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "lattice_sample_centered_binomial_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/lattice/lattice_sample_centered_binomial_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 534,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "lattice_sample_centered_binomial_eta3": {
+   "measurements_file": "ct_tests/measurements/lattice/lattice_sample_centered_binomial_eta3_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1635,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "lattice_sample_centered_binomial_eta3_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/lattice/lattice_sample_centered_binomial_eta3_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 983,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "lattice_sample_gaussian": {
+   "measurements_file": "ct_tests/measurements/lattice/lattice_sample_gaussian_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 87,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "lattice_sample_gaussian_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/lattice/lattice_sample_gaussian_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 87,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "lattice_implicit_rejection": {
+   "measurements_file": "ct_tests/measurements/lattice/lattice_implicit_rejection_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1724,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "lattice_implicit_rejection_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/lattice/lattice_implicit_rejection_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 255,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  }
+ }
+}

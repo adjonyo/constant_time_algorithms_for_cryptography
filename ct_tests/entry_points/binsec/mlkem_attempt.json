@@ -1,0 +1,257 @@
+{
+ "targets": {
+  "mlkem_sample_noise": {
+   "initialization": [
+    "int16_t a[256] = {0}",
+    "uint8_t sigma[32] = {0}"
+   ],
+   "function_call": "ctw_mlkem_sample_noise(a, sigma);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sigma"
+   ],
+   "includes": [
+    "ctw_mlkem.h"
+   ],
+   "random_data": [
+    "sigma"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "mlkem_pke_keygen": {
+   "initialization": [
+    "uint8_t d[32] = {0}"
+   ],
+   "function_call": "ctw_mlkem_pke_keygen(d);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "d"
+   ],
+   "includes": [
+    "ctw_mlkem.h"
+   ],
+   "random_data": [
+    "d"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "mlkem_pke_encrypt": {
+   "initialization": [
+    "uint8_t message[32] = {0}",
+    "uint8_t randomness[32] = {0}"
+   ],
+   "function_call": "ctw_mlkem_pke_encrypt(message, randomness);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "message",
+    "randomness"
+   ],
+   "includes": [
+    "ctw_mlkem.h"
+   ],
+   "random_data": [
+    "message",
+    "randomness"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "mlkem_pke_decrypt": {
+   "initialization": [
+    "uint8_t message[32] = {0}",
+    "uint8_t key_mask[1152] = {0}"
+   ],
+   "function_call": "ctw_mlkem_pke_decrypt(message, key_mask);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "key_mask"
+   ],
+   "includes": [
+    "ctw_mlkem.h"
+   ],
+   "random_data": [],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "mlkem_keygen_internal": {
+   "initialization": [
+    "uint8_t d[32] = {0}",
+    "uint8_t z[32] = {0}"
+   ],
+   "function_call": "ctw_mlkem_keygen_internal(d, z);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "d",
+    "z"
+   ],
+   "includes": [
+    "ctw_mlkem.h"
+   ],
+   "random_data": [
+    "d",
+    "z"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "mlkem_keygen_internal_not_constant_time": {
+   "initialization": [
+    "uint8_t d[32] = {0}",
+    "uint8_t z[32] = {0}"
+   ],
+   "function_call": "ctw_mlkem_keygen_internal_not_constant_time(d, z);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "d",
+    "z"
+   ],
+   "includes": [
+    "ctw_mlkem.h"
+   ],
+   "random_data": [
+    "d",
+    "z"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "mlkem_encaps_internal": {
+   "initialization": [
+    "uint8_t shared_secret[32] = {0}",
+    "uint8_t message[32] = {0}"
+   ],
+   "function_call": "ctw_mlkem_encaps_internal(shared_secret, message);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "message"
+   ],
+   "includes": [
+    "ctw_mlkem.h"
+   ],
+   "random_data": [
+    "message"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "mlkem_encaps_internal_not_constant_time": {
+   "initialization": [
+    "uint8_t shared_secret[32] = {0}",
+    "uint8_t message[32] = {0}"
+   ],
+   "function_call": "ctw_mlkem_encaps_internal_not_constant_time(shared_secret, message);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "message"
+   ],
+   "includes": [
+    "ctw_mlkem.h"
+   ],
+   "random_data": [
+    "message"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "mlkem_decaps_internal": {
+   "initialization": [
+    "uint8_t shared_secret[32] = {0}",
+    "uint8_t key_mask[1152] = {0}",
+    "uint8_t z[32] = {0}"
+   ],
+   "function_call": "ctw_mlkem_decaps_internal(shared_secret, key_mask, z);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "key_mask",
+    "z"
+   ],
+   "includes": [
+    "ctw_mlkem.h"
+   ],
+   "random_data": [
+    "z"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "mlkem_decaps_internal_not_constant_time": {
+   "initialization": [
+    "uint8_t shared_secret[32] = {0}",
+    "uint8_t key_mask[1152] = {0}",
+    "uint8_t z[32] = {0}"
+   ],
+   "function_call": "ctw_mlkem_decaps_internal_not_constant_time(shared_secret, key_mask, z);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "key_mask",
+    "z"
+   ],
+   "includes": [
+    "ctw_mlkem.h"
+   ],
+   "random_data": [
+    "z"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "mlkem_decaps_internal__invalid_ciphertext": {
+   "initialization": [
+    "uint8_t shared_secret[32] = {0}",
+    "uint8_t key_mask[1152] = {0}",
+    "uint8_t z[32] = {0}"
+   ],
+   "function_call": "ctw_mlkem_decaps_internal_invalid_ciphertext(shared_secret, key_mask, z);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "key_mask",
+    "z"
+   ],
+   "includes": [
+    "ctw_mlkem.h"
+   ],
+   "random_data": [
+    "z"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "mlkem_decaps_internal_not_constant_time__invalid_ciphertext": {
+   "initialization": [
+    "uint8_t shared_secret[32] = {0}",
+    "uint8_t key_mask[1152] = {0}",
+    "uint8_t z[32] = {0}"
+   ],
+   "function_call": "ctw_mlkem_decaps_internal_not_constant_time_invalid_ciphertext(shared_secret, key_mask, z);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "key_mask",
+    "z"
+   ],
+   "includes": [
+    "ctw_mlkem.h"
+   ],
+   "random_data": [
+    "z"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

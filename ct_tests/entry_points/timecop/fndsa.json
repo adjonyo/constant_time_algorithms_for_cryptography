@@ -1,0 +1,2168 @@
+{
+ "targets": {
+  "fndsa_fpr_shift_right": {
+   "initialization": [
+    "uint64_t x",
+    "uint32_t n"
+   ],
+   "function_call": "ctw_fndsa_fpr_shift_right(x, n);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x",
+    "n"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x",
+    "n"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_shift_right_not_constant_time": {
+   "initialization": [
+    "uint64_t x",
+    "uint32_t n"
+   ],
+   "function_call": "ctw_fndsa_fpr_shift_right_not_constant_time(x, n);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x",
+    "n"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x",
+    "n"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_shift_left": {
+   "initialization": [
+    "uint64_t x",
+    "uint32_t n"
+   ],
+   "function_call": "ctw_fndsa_fpr_shift_left(x, n);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x",
+    "n"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x",
+    "n"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_shift_left_not_constant_time": {
+   "initialization": [
+    "uint64_t x",
+    "uint32_t n"
+   ],
+   "function_call": "ctw_fndsa_fpr_shift_left_not_constant_time(x, n);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x",
+    "n"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x",
+    "n"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_shift_right_sticky": {
+   "initialization": [
+    "uint64_t x",
+    "uint32_t n"
+   ],
+   "function_call": "ctw_fndsa_fpr_shift_right_sticky(x, n);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x",
+    "n"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x",
+    "n"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_shift_right_sticky_not_constant_time": {
+   "initialization": [
+    "uint64_t x",
+    "uint32_t n"
+   ],
+   "function_call": "ctw_fndsa_fpr_shift_right_sticky_not_constant_time(x, n);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x",
+    "n"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x",
+    "n"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_normalize": {
+   "initialization": [
+    "uint64_t x"
+   ],
+   "function_call": "ctw_fndsa_fpr_normalize(x);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_normalize_not_constant_time": {
+   "initialization": [
+    "uint64_t x"
+   ],
+   "function_call": "ctw_fndsa_fpr_normalize_not_constant_time(x);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_of": {
+   "initialization": [
+    "int64_t x"
+   ],
+   "function_call": "fndsa_fpr_of(x);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_of_not_constant_time": {
+   "initialization": [
+    "int64_t x"
+   ],
+   "function_call": "fndsa_fpr_of_not_constant_time(x);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_scaled": {
+   "initialization": [
+    "int64_t x",
+    "int32_t scale = -8"
+   ],
+   "function_call": "fndsa_fpr_scaled(x, scale);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_scaled_not_constant_time": {
+   "initialization": [
+    "int64_t x",
+    "int32_t scale = -8"
+   ],
+   "function_call": "fndsa_fpr_scaled_not_constant_time(x, scale);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_rint": {
+   "initialization": [
+    "uint64_t x"
+   ],
+   "function_call": "fndsa_fpr_rint(x);",
+   "return_type": "int64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_rint_not_constant_time": {
+   "initialization": [
+    "uint64_t x"
+   ],
+   "function_call": "fndsa_fpr_rint_not_constant_time(x);",
+   "return_type": "int64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_floor": {
+   "initialization": [
+    "uint64_t x"
+   ],
+   "function_call": "fndsa_fpr_floor(x);",
+   "return_type": "int64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_floor_not_constant_time": {
+   "initialization": [
+    "uint64_t x"
+   ],
+   "function_call": "fndsa_fpr_floor_not_constant_time(x);",
+   "return_type": "int64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_trunc": {
+   "initialization": [
+    "uint64_t x"
+   ],
+   "function_call": "fndsa_fpr_trunc(x);",
+   "return_type": "int64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_trunc_not_constant_time": {
+   "initialization": [
+    "uint64_t x"
+   ],
+   "function_call": "fndsa_fpr_trunc_not_constant_time(x);",
+   "return_type": "int64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_neg": {
+   "initialization": [
+    "uint64_t x"
+   ],
+   "function_call": "fndsa_fpr_neg(x);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_half": {
+   "initialization": [
+    "uint64_t x"
+   ],
+   "function_call": "fndsa_fpr_half(x);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_half_not_constant_time": {
+   "initialization": [
+    "uint64_t x"
+   ],
+   "function_call": "fndsa_fpr_half_not_constant_time(x);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_double": {
+   "initialization": [
+    "uint64_t x"
+   ],
+   "function_call": "fndsa_fpr_double(x);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_double_not_constant_time": {
+   "initialization": [
+    "uint64_t x"
+   ],
+   "function_call": "fndsa_fpr_double_not_constant_time(x);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_add": {
+   "initialization": [
+    "uint64_t x",
+    "uint64_t y"
+   ],
+   "function_call": "fndsa_fpr_add(x, y);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x",
+    "y"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x",
+    "y"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_add_not_constant_time": {
+   "initialization": [
+    "uint64_t x",
+    "uint64_t y"
+   ],
+   "function_call": "fndsa_fpr_add_not_constant_time(x, y);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x",
+    "y"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x",
+    "y"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_sub": {
+   "initialization": [
+    "uint64_t x",
+    "uint64_t y"
+   ],
+   "function_call": "fndsa_fpr_sub(x, y);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x",
+    "y"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x",
+    "y"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_sub_not_constant_time": {
+   "initialization": [
+    "uint64_t x",
+    "uint64_t y"
+   ],
+   "function_call": "fndsa_fpr_sub_not_constant_time(x, y);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x",
+    "y"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x",
+    "y"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_mul": {
+   "initialization": [
+    "uint64_t x",
+    "uint64_t y"
+   ],
+   "function_call": "fndsa_fpr_mul(x, y);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x",
+    "y"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x",
+    "y"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_mul_not_constant_time": {
+   "initialization": [
+    "uint64_t x",
+    "uint64_t y"
+   ],
+   "function_call": "fndsa_fpr_mul_not_constant_time(x, y);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x",
+    "y"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x",
+    "y"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_sqr": {
+   "initialization": [
+    "uint64_t x"
+   ],
+   "function_call": "fndsa_fpr_sqr(x);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_sqr_not_constant_time": {
+   "initialization": [
+    "uint64_t x"
+   ],
+   "function_call": "fndsa_fpr_sqr_not_constant_time(x);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_div": {
+   "initialization": [
+    "uint64_t x",
+    "uint64_t y"
+   ],
+   "function_call": "fndsa_fpr_div(x, y);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x",
+    "y"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x",
+    "y"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_div_not_constant_time": {
+   "initialization": [
+    "uint64_t x",
+    "uint64_t y"
+   ],
+   "function_call": "fndsa_fpr_div_not_constant_time(x, y);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x",
+    "y"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x",
+    "y"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_sqrt": {
+   "initialization": [
+    "uint64_t x"
+   ],
+   "function_call": "fndsa_fpr_sqrt(x);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_sqrt_not_constant_time": {
+   "initialization": [
+    "uint64_t x"
+   ],
+   "function_call": "fndsa_fpr_sqrt_not_constant_time(x);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_is_less_than": {
+   "initialization": [
+    "uint64_t x",
+    "uint64_t y"
+   ],
+   "function_call": "fndsa_fpr_is_less_than(x, y);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "x",
+    "y"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x",
+    "y"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fpr_is_less_than_not_constant_time": {
+   "initialization": [
+    "uint64_t x",
+    "uint64_t y"
+   ],
+   "function_call": "fndsa_fpr_is_less_than_not_constant_time(x, y);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "x",
+    "y"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x",
+    "y"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_fft": {
+   "initialization": [
+    "uint64_t fa[FFT_N] = {0}",
+    "uint8_t logn = FFT_LOGN"
+   ],
+   "function_call": "fndsa_fft(fa, logn);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "fa"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "fa"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "FFT_N": "16",
+    "FFT_HN": "8",
+    "FFT_LOGN": "4"
+   }
+  },
+  "fndsa_inverse_fft": {
+   "initialization": [
+    "uint64_t fa[FFT_N] = {0}",
+    "uint8_t logn = FFT_LOGN"
+   ],
+   "function_call": "fndsa_inverse_fft(fa, logn);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "fa"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "fa"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "FFT_N": "16",
+    "FFT_HN": "8",
+    "FFT_LOGN": "4"
+   }
+  },
+  "fndsa_fft_neg": {
+   "initialization": [
+    "uint64_t fa[FFT_N] = {0}",
+    "uint8_t logn = FFT_LOGN"
+   ],
+   "function_call": "fndsa_fft_neg(fa, logn);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "fa"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "fa"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "FFT_N": "16",
+    "FFT_HN": "8",
+    "FFT_LOGN": "4"
+   }
+  },
+  "fndsa_fft_adjoint": {
+   "initialization": [
+    "uint64_t fa[FFT_N] = {0}",
+    "uint8_t logn = FFT_LOGN"
+   ],
+   "function_call": "fndsa_fft_adjoint(fa, logn);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "fa"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "fa"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "FFT_N": "16",
+    "FFT_HN": "8",
+    "FFT_LOGN": "4"
+   }
+  },
+  "fndsa_fft_add": {
+   "initialization": [
+    "uint64_t fa[FFT_N] = {0}",
+    "uint64_t fb[FFT_N] = {0}",
+    "uint8_t logn = FFT_LOGN"
+   ],
+   "function_call": "fndsa_fft_add(fa, fb, logn);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "fa",
+    "fb"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "fa",
+    "fb"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "FFT_N": "16",
+    "FFT_HN": "8",
+    "FFT_LOGN": "4"
+   }
+  },
+  "fndsa_fft_sub": {
+   "initialization": [
+    "uint64_t fa[FFT_N] = {0}",
+    "uint64_t fb[FFT_N] = {0}",
+    "uint8_t logn = FFT_LOGN"
+   ],
+   "function_call": "fndsa_fft_sub(fa, fb, logn);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "fa",
+    "fb"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "fa",
+    "fb"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "FFT_N": "16",
+    "FFT_HN": "8",
+    "FFT_LOGN": "4"
+   }
+  },
+  "fndsa_fft_mul": {
+   "initialization": [
+    "uint64_t fa[FFT_N] = {0}",
+    "uint64_t fb[FFT_N] = {0}",
+    "uint8_t logn = FFT_LOGN"
+   ],
+   "function_call": "fndsa_fft_mul(fa, fb, logn);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "fa",
+    "fb"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "fa",
+    "fb"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "FFT_N": "16",
+    "FFT_HN": "8",
+    "FFT_LOGN": "4"
+   }
+  },
+  "fndsa_fft_mul_adjoint": {
+   "initialization": [
+    "uint64_t fa[FFT_N] = {0}",
+    "uint64_t fb[FFT_N] = {0}",
+    "uint8_t logn = FFT_LOGN"
+   ],
+   "function_call": "fndsa_fft_mul_adjoint(fa, fb, logn);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "fa",
+    "fb"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "fa",
+    "fb"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "FFT_N": "16",
+    "FFT_HN": "8",
+    "FFT_LOGN": "4"
+   }
+  },
+  "fndsa_fft_div_self_adjoint": {
+   "initialization": [
+    "uint64_t fa[FFT_N] = {0}",
+    "uint64_t fb[FFT_N] = {0}",
+    "uint8_t logn = FFT_LOGN"
+   ],
+   "function_call": "fndsa_fft_div_self_adjoint(fa, fb, logn);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "fa",
+    "fb"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "fa",
+    "fb"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "FFT_N": "16",
+    "FFT_HN": "8",
+    "FFT_LOGN": "4"
+   }
+  },
+  "fndsa_fft_mul_constant": {
+   "initialization": [
+    "uint64_t fa[FFT_N] = {0}",
+    "uint64_t x",
+    "uint8_t logn = FFT_LOGN"
+   ],
+   "function_call": "fndsa_fft_mul_constant(fa, x, logn);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "fa",
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "fa",
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "FFT_N": "16",
+    "FFT_HN": "8",
+    "FFT_LOGN": "4"
+   }
+  },
+  "fndsa_fft_ldl": {
+   "initialization": [
+    "uint64_t fa[FFT_N] = {0}",
+    "uint64_t fb[FFT_N] = {0}",
+    "uint64_t fc[FFT_N] = {0}",
+    "uint8_t logn = FFT_LOGN"
+   ],
+   "function_call": "fndsa_fft_ldl(fa, fb, fc, logn);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "fa",
+    "fb",
+    "fc"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "fa",
+    "fb",
+    "fc"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "FFT_N": "16",
+    "FFT_HN": "8",
+    "FFT_LOGN": "4"
+   }
+  },
+  "fndsa_fft_split": {
+   "initialization": [
+    "uint64_t fh0[FFT_HN] = {0}",
+    "uint64_t fh1[FFT_HN] = {0}",
+    "uint64_t fa[FFT_N] = {0}",
+    "uint8_t logn = FFT_LOGN"
+   ],
+   "function_call": "fndsa_fft_split(fh0, fh1, fa, logn);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "fa"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "fa"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "FFT_N": "16",
+    "FFT_HN": "8",
+    "FFT_LOGN": "4"
+   }
+  },
+  "fndsa_fft_merge": {
+   "initialization": [
+    "uint64_t fa[FFT_N] = {0}",
+    "uint64_t fh0[FFT_HN] = {0}",
+    "uint64_t fh1[FFT_HN] = {0}",
+    "uint8_t logn = FFT_LOGN"
+   ],
+   "function_call": "fndsa_fft_merge(fa, fh0, fh1, logn);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "fh0",
+    "fh1"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "fh0",
+    "fh1"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "FFT_N": "16",
+    "FFT_HN": "8",
+    "FFT_LOGN": "4"
+   }
+  },
+  "fndsa_mod_q_reduce": {
+   "initialization": [
+    "uint32_t x"
+   ],
+   "function_call": "ctw_fndsa_mod_q_reduce(x);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_mod_q_reduce_not_constant_time": {
+   "initialization": [
+    "uint32_t x"
+   ],
+   "function_call": "ctw_fndsa_mod_q_reduce_not_constant_time(x);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_mod_q_add": {
+   "initialization": [
+    "uint16_t a",
+    "uint16_t b"
+   ],
+   "function_call": "ctw_fndsa_mod_q_add(a, b);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_mod_q_add_not_constant_time": {
+   "initialization": [
+    "uint16_t a",
+    "uint16_t b"
+   ],
+   "function_call": "ctw_fndsa_mod_q_add_not_constant_time(a, b);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_mod_q_sub": {
+   "initialization": [
+    "uint16_t a",
+    "uint16_t b"
+   ],
+   "function_call": "ctw_fndsa_mod_q_sub(a, b);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_mod_q_sub_not_constant_time": {
+   "initialization": [
+    "uint16_t a",
+    "uint16_t b"
+   ],
+   "function_call": "ctw_fndsa_mod_q_sub_not_constant_time(a, b);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_mod_q_mul": {
+   "initialization": [
+    "uint16_t a",
+    "uint16_t b"
+   ],
+   "function_call": "ctw_fndsa_mod_q_mul(a, b);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_mod_q_mul_not_constant_time": {
+   "initialization": [
+    "uint16_t a",
+    "uint16_t b"
+   ],
+   "function_call": "ctw_fndsa_mod_q_mul_not_constant_time(a, b);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_mod_q_inverse": {
+   "initialization": [
+    "uint16_t a"
+   ],
+   "function_call": "ctw_fndsa_mod_q_inverse(a);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_mod_q_inverse_not_constant_time": {
+   "initialization": [
+    "uint16_t a"
+   ],
+   "function_call": "ctw_fndsa_mod_q_inverse_not_constant_time(a);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_mod_q_center": {
+   "initialization": [
+    "uint16_t a"
+   ],
+   "function_call": "ctw_fndsa_mod_q_center(a);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_mod_q_center_not_constant_time": {
+   "initialization": [
+    "uint16_t a"
+   ],
+   "function_call": "ctw_fndsa_mod_q_center_not_constant_time(a);",
+   "return_type": "int16_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "a"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_ntt": {
+   "initialization": [
+    "uint16_t pa[N] = {0}"
+   ],
+   "function_call": "ctw_fndsa_ntt(pa);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "pa"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "pa"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_inverse_ntt": {
+   "initialization": [
+    "uint16_t pa[N] = {0}"
+   ],
+   "function_call": "ctw_fndsa_inverse_ntt(pa);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "pa"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "pa"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_decode_secret_key": {
+   "initialization": [
+    "int8_t kf[N] = {0}",
+    "int8_t kg[N] = {0}",
+    "int8_t kF[N] = {0}",
+    "uint8_t sk[SK_LEN] = {0}"
+   ],
+   "function_call": "fndsa_decode_secret_key(kf, kg, kF, sk);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sk"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "sk"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_decode_secret_key_not_constant_time": {
+   "initialization": [
+    "int8_t kf[N] = {0}",
+    "int8_t kg[N] = {0}",
+    "int8_t kF[N] = {0}",
+    "uint8_t sk[SK_LEN] = {0}"
+   ],
+   "function_call": "fndsa_decode_secret_key_not_constant_time(kf, kg, kF, sk);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sk"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "sk"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_encode_secret_key": {
+   "initialization": [
+    "uint8_t sk[SK_LEN] = {0}",
+    "int8_t kf[N] = {0}",
+    "int8_t kg[N] = {0}",
+    "int8_t kF[N] = {0}"
+   ],
+   "function_call": "fndsa_encode_secret_key(sk, kf, kg, kF);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "kf",
+    "kg",
+    "kF"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "kf",
+    "kg",
+    "kF"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_encode_secret_key_not_constant_time": {
+   "initialization": [
+    "uint8_t sk[SK_LEN] = {0}",
+    "int8_t kf[N] = {0}",
+    "int8_t kg[N] = {0}",
+    "int8_t kF[N] = {0}"
+   ],
+   "function_call": "fndsa_encode_secret_key_not_constant_time(sk, kf, kg, kF);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "kf",
+    "kg",
+    "kF"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "kf",
+    "kg",
+    "kF"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_complete_secret_key": {
+   "initialization": [
+    "int8_t kG[N] = {0}",
+    "int8_t kf[N] = {0}",
+    "int8_t kg[N] = {0}",
+    "int8_t kF[N] = {0}"
+   ],
+   "function_call": "fndsa_complete_secret_key(kG, kf, kg, kF);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "kf",
+    "kg",
+    "kF"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "kf",
+    "kg",
+    "kF"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_complete_secret_key_not_constant_time": {
+   "initialization": [
+    "int8_t kG[N] = {0}",
+    "int8_t kf[N] = {0}",
+    "int8_t kg[N] = {0}",
+    "int8_t kF[N] = {0}"
+   ],
+   "function_call": "fndsa_complete_secret_key_not_constant_time(kG, kf, kg, kF);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "kf",
+    "kg",
+    "kF"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "kf",
+    "kg",
+    "kF"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_sampler_init": {
+   "initialization": [
+    "uint8_t seed[SEED_LEN] = {0}"
+   ],
+   "function_call": "ctw_fndsa_sampler_init(seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "seed"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_sampler_init_with_random_bytes": {
+   "initialization": [
+    "uint8_t rb[CTW_FNDSA_SAMPLER_BYTES] = {0}"
+   ],
+   "function_call": "ctw_fndsa_sampler_init_with_random_bytes(rb);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "rb"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "rb"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_sampler_base": {
+   "initialization": [
+    "uint8_t rb[9] = {0}"
+   ],
+   "function_call": "ctw_fndsa_sampler_base(rb);",
+   "return_type": "int32_t",
+   "secret_arguments": [
+    "rb"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "rb"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_sampler_base_not_constant_time": {
+   "initialization": [
+    "uint8_t rb[9] = {0}"
+   ],
+   "function_call": "ctw_fndsa_sampler_base_not_constant_time(rb);",
+   "return_type": "int32_t",
+   "secret_arguments": [
+    "rb"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "rb"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_sampler_bernoulli_exp": {
+   "initialization": [
+    "uint8_t rb[8] = {0}",
+    "uint16_t xfp",
+    "uint8_t ccsoff"
+   ],
+   "function_call": "ctw_fndsa_sampler_bernoulli_exp(rb, xfp, ccsoff);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "rb",
+    "xfp",
+    "ccsoff"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "rb",
+    "xfp",
+    "ccsoff"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_sampler_bernoulli_exp_not_constant_time": {
+   "initialization": [
+    "uint8_t rb[8] = {0}",
+    "uint16_t xfp",
+    "uint8_t ccsoff"
+   ],
+   "function_call": "ctw_fndsa_sampler_bernoulli_exp_not_constant_time(rb, xfp, ccsoff);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "rb",
+    "xfp",
+    "ccsoff"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "rb",
+    "xfp",
+    "ccsoff"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_sampler_z": {
+   "initialization": [
+    "uint8_t rb[CTW_FNDSA_SAMPLER_BYTES] = {0}",
+    "int16_t mufp",
+    "uint8_t sigoff"
+   ],
+   "function_call": "ctw_fndsa_sampler_z(rb, mufp, sigoff);",
+   "return_type": "int32_t",
+   "secret_arguments": [
+    "rb",
+    "mufp",
+    "sigoff"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "rb",
+    "mufp",
+    "sigoff"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_sampler_z_not_constant_time": {
+   "initialization": [
+    "uint8_t rb[CTW_FNDSA_SAMPLER_BYTES] = {0}",
+    "int16_t mufp",
+    "uint8_t sigoff"
+   ],
+   "function_call": "ctw_fndsa_sampler_z_not_constant_time(rb, mufp, sigoff);",
+   "return_type": "int32_t",
+   "secret_arguments": [
+    "rb",
+    "mufp",
+    "sigoff"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "rb",
+    "mufp",
+    "sigoff"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "fndsa_round_and_check_norm": {
+   "initialization": [
+    "int16_t s2[N] = {0}",
+    "uint16_t hc[N] = {0}",
+    "uint64_t v0[N] = {0}",
+    "uint64_t v1[N] = {0}"
+   ],
+   "function_call": "fndsa_round_and_check_norm(s2, hc, v0, v1);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "v0",
+    "v1"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "hc",
+    "v0",
+    "v1"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_round_and_check_norm_not_constant_time": {
+   "initialization": [
+    "int16_t s2[N] = {0}",
+    "uint16_t hc[N] = {0}",
+    "uint64_t v0[N] = {0}",
+    "uint64_t v1[N] = {0}"
+   ],
+   "function_call": "fndsa_round_and_check_norm_not_constant_time(s2, hc, v0, v1);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "v0",
+    "v1"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "hc",
+    "v0",
+    "v1"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_sign": {
+   "initialization": [
+    "uint8_t sig[SIG_LEN] = {0}",
+    "uint8_t keymask[SK_LEN] = {0}",
+    "uint8_t seed[SEED_LEN] = {0}"
+   ],
+   "function_call": "ctw_fndsa_sign(sig, keymask, seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "keymask",
+    "seed"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "keymask",
+    "seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_sign_not_constant_time": {
+   "initialization": [
+    "uint8_t sig[SIG_LEN] = {0}",
+    "uint8_t keymask[SK_LEN] = {0}",
+    "uint8_t seed[SEED_LEN] = {0}"
+   ],
+   "function_call": "ctw_fndsa_sign_not_constant_time(sig, keymask, seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "keymask",
+    "seed"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "keymask",
+    "seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_sign_with_sampler": {
+   "initialization": [
+    "uint8_t sig[SIG_LEN] = {0}",
+    "uint8_t keymask[SK_LEN] = {0}",
+    "uint8_t seed[SEED_LEN] = {0}"
+   ],
+   "function_call": "ctw_fndsa_sign_with_sampler(sig, keymask, seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "keymask",
+    "seed"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "keymask",
+    "seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_sign_with_sampler_not_constant_time": {
+   "initialization": [
+    "uint8_t sig[SIG_LEN] = {0}",
+    "uint8_t keymask[SK_LEN] = {0}",
+    "uint8_t seed[SEED_LEN] = {0}"
+   ],
+   "function_call": "ctw_fndsa_sign_with_sampler_not_constant_time(sig, keymask, seed);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "keymask",
+    "seed"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "keymask",
+    "seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_solve_ntru_not_constant_time": {
+   "initialization": [
+    "int8_t kF[N] = {0}",
+    "int8_t kG[N] = {0}",
+    "uint8_t keymask[SK_LEN] = {0}"
+   ],
+   "function_call": "ctw_fndsa_solve_ntru_not_constant_time(kF, kG, keymask);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "keymask"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "keymask"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  },
+  "fndsa_keygen_not_constant_time": {
+   "initialization": [
+    "uint8_t pk[PK_LEN] = {0}",
+    "uint8_t sk[SK_LEN] = {0}",
+    "uint8_t seed[SEED_LEN] = {0}",
+    "uint64_t seedlen = SEED_LEN"
+   ],
+   "function_call": "fndsa_keygen_not_constant_time(pk, sk, seed, seedlen);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "seed"
+   ],
+   "includes": [
+    "src/fndsa/fndsa.h",
+    "src/fndsa/fndsa_fft.h",
+    "ctw_fndsa.h"
+   ],
+   "random_data": [
+    "seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "N": "512",
+    "SK_LEN": "1281",
+    "SIG_LEN": "666",
+    "PK_LEN": "897",
+    "SEED_LEN": "32"
+   }
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

@@ -3,6 +3,9 @@
 #
 # usage: ct_tests/run.sh <module> [target ...]
 #
+# The entry points and the policy are the committed files ct_tests/entry_points/{timecop,binsec,policy}/<module>*.json;
+# the run stops if they are not the ones generated from ct_tests/targets (python3 ct_tests/make_entry_point.py tree).
+#
 # environment:
 #   CT_TOOLCHAIN  path of a checkout of the toolchain project (default: ../adjonyok-project)
 #   CT_IMAGE      Docker image of the toolchain (default: ct-fuzzing-toolchain:dev)

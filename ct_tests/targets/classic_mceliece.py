@@ -22,6 +22,11 @@ DECAP = ['uint8_t ss[64] = {0}', 'uint8_t skmask[6492] = {0}']
 BINSEC_LARGE = ('Binsec: exploration did not complete (unknown): the execution path is longer than the limit of '
                 '1000000 instructions set by the toolchain (-sse-depth)')
 T1 = ('timecop',)
+# These targets have no argument in `random` (the mask stays at zero for Timecop and Binsec). For the statistical
+# tools the mask is in `stat_random`: the class 'static' is the valid key (or the accepted random bytes), the class
+# 'random' is the key xored with a random mask, on which the decoding fails. The functions read every field element
+# of a key through classic_mceliece_gf_load, which keeps 12 bits, and any control bits describe a permutation: they
+# are defined on any key (checked under AddressSanitizer and UBSan with random masks).
 VALID_KEY = ('The secret key is a valid key, generated in the wrapper from a fixed seed, xored with a secret mask '
              'equal to zero: all its bytes are secret. The ciphertext is public and valid')
 
@@ -34,9 +39,11 @@ TARGETS = [
                   'the compiler turns these short branches into conditional moves or masks'),
     target('classic_mceliece_gf_square', 'ct', 'classic_mceliece_gf_square(a);', ['uint16_t a'], ['a'], ret=GF, includes=H),
     target('classic_mceliece_gf_inverse', 'ct', 'classic_mceliece_gf_inverse(a);', ['uint16_t a'], ['a'], ret=GF, includes=H),
-    target('classic_mceliece_gf_inverse_not_constant_time', 'leak', 'classic_mceliece_gf_inverse_not_constant_time(a);',
-           ['uint16_t a'], ['a'], ret=GF, includes=H, classes=['control-flow'],
-           reason='extended Euclidean algorithm: the loops and branches depend on the degrees of the remainders'),
+    target('classic_mceliece_gf_inverse_not_constant_time', 'leak', 'ctw_classic_mceliece_gf_inverse_not_constant_time(a);',
+           ['uint16_t a'], ['a'], ret=GF, includes=W, classes=['control-flow'],
+           reason='extended Euclidean algorithm: the loops and branches depend on the degrees of the remainders',
+           note='The wrapper keeps the 12 low bits of the argument: the function is defined on the field elements, and its '
+                'loop does not terminate on the 15 non-zero multiples of the field polynomial'),
     # polynomials
     target('classic_mceliece_extension_multiply', 'ct', 'classic_mceliece_extension_multiply(out, a, b);', EXT, ['a', 'b'], includes=H),
     target('classic_mceliece_polynomial_evaluate', 'ct', 'classic_mceliece_polynomial_evaluate(f, a);',
@@ -71,7 +78,7 @@ TARGETS = [
     target('classic_mceliece_fixed_weight', 'ct', 'classic_mceliece_fixed_weight(e, rnd);', FW, ['rnd'], includes=H,
            note='The returned accept/reject bit is public (rejection sampling on fresh randomness)'),
     target('classic_mceliece_fixed_weight_not_constant_time', 'leak', 'ctw_classic_mceliece_fixed_weight_not_constant_time(e, rnd);', FW, ['rnd'],
-           random=[], includes=W, classes=['control-flow', 'memory-access'], binsec_classes=['control-flow'],
+           random=[], stat_random=['rnd'], includes=W, classes=['control-flow', 'memory-access'], binsec_classes=['control-flow'],
            reason='branches on the sampled integers, early exits, and bits of e written at secret positions',
            note='The random bytes are fixed bytes which are accepted, xored with a secret mask equal to zero. '
                 'Binsec reports the branches; its exploration stops at the timeout before a path reaches the writes at secret positions'),
@@ -82,9 +89,9 @@ TARGETS = [
     target('classic_mceliece_berlekamp_massey', 'ct', 'classic_mceliece_berlekamp_massey(locator, syndromes);', BM, ['syndromes'], includes=H),
     target('classic_mceliece_berlekamp_massey_not_constant_time', 'leak', 'classic_mceliece_berlekamp_massey_not_constant_time(locator, syndromes);',
            BM, ['syndromes'], includes=H, classes=['control-flow'], reason='branches on the discrepancy and on the length'),
-    target('classic_mceliece_decode', 'ct', 'ctw_classic_mceliece_decode(e, skmask);', DEC, ['skmask'], random=[], includes=W, note=VALID_KEY),
+    target('classic_mceliece_decode', 'ct', 'ctw_classic_mceliece_decode(e, skmask);', DEC, ['skmask'], random=[], stat_random=['skmask'], includes=W, note=VALID_KEY),
     target('classic_mceliece_decode_not_constant_time', 'leak', 'ctw_classic_mceliece_decode_not_constant_time(e, skmask);', DEC, ['skmask'],
-           random=[], includes=W, classes=['control-flow'], reason='variable-time parts, root search stopped after t roots, early exits',
+           random=[], stat_random=['skmask'], includes=W, classes=['control-flow'], reason='variable-time parts, root search stopped after t roots, early exits',
            note=VALID_KEY),
     # key encapsulation mechanism
     target('classic_mceliece_keygen', 'ct', 'ctw_classic_mceliece_keygen(sk, seed);', KG, ['seed'], includes=W,
@@ -99,10 +106,10 @@ TARGETS = [
            note='The public matrix T is filled with a few pseudo-random bytes in the wrapper. The returned accept/reject bit is public'),
     target('classic_mceliece_encapsulate_not_constant_time', 'leak', 'ctw_classic_mceliece_encapsulate_not_constant_time(ct, ss, rnd);', ENCAP,
            ['rnd'], includes=W, classes=['control-flow'], reason='variable-time FixedWeight and Encode'),
-    target('classic_mceliece_decapsulate', 'ct', 'ctw_classic_mceliece_decapsulate(ss, skmask);', DECAP, ['skmask'], random=[], includes=W,
+    target('classic_mceliece_decapsulate', 'ct', 'ctw_classic_mceliece_decapsulate(ss, skmask);', DECAP, ['skmask'], random=[], stat_random=['skmask'], includes=W,
            note=VALID_KEY + ', then modified in one bit (implicit rejection)'),
     target('classic_mceliece_decapsulate_not_constant_time', 'leak', 'ctw_classic_mceliece_decapsulate_not_constant_time(ss, skmask);', DECAP,
-           ['skmask'], random=[], includes=W, classes=['control-flow'],
+           ['skmask'], random=[], stat_random=['skmask'], includes=W, classes=['control-flow'],
            reason='variable-time decoder, and if/else on the result of the decoding', note=VALID_KEY + ', then modified in one bit'),
 ]
 

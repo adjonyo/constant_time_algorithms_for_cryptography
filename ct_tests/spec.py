@@ -19,7 +19,8 @@ EXPECTATIONS = ('ct', 'leak', 'no-leak-in-this-build')
 
 
 def target(name, expect, call, decl, secret, random=None, ret='uint8_t', includes=None, macros=None,
-           classes=None, binsec_classes=None, reason='', note='', tools=('timecop', 'binsec'), binsec_expect=None):
+           classes=None, binsec_classes=None, reason='', note='', tools=('timecop', 'binsec'), binsec_expect=None,
+           stat_random=None):
     """
     name      name of the implementation under test (the key of the target)
     expect    one of EXPECTATIONS
@@ -38,6 +39,12 @@ def target(name, expect, call, decl, secret, random=None, ret='uint8_t', include
     random    names of the arguments filled with random bytes for Timecop and symbolic for Binsec
               (default: the secret ones). An argument which is initialised in decl and is not in random
               keeps its value: use this for the public lengths and parameters.
+    stat_random  names of the arguments which the harness of the statistical tools (dudect) takes from the block
+              of bytes of a measurement: all zero for the class 'static', random for the class 'random'
+              (default: the ones of `random`). It is given for the targets whose secret is a mask applied to a
+              valid key (`random` empty: Timecop and Binsec keep the mask at zero, so that the key is valid):
+              with the mask in stat_random, the class 'static' is the valid key and the class 'random' a random
+              key. Use it only when the function is safe on any value of the argument.
     ret       return type of the call
     classes   for expect='leak': the leak classes that Timecop must report
               ('control-flow', 'memory-access', 'variable-latency')
@@ -51,4 +58,5 @@ def target(name, expect, call, decl, secret, random=None, ret='uint8_t', include
                 random=list(random if random is not None else secret), ret=ret,
                 includes=list(includes or []), macros=dict(macros or {}), classes=list(classes or []),
                 binsec_classes=binsec_classes, reason=reason, note=note, tools=list(tools),
-                binsec_expect=binsec_expect)
+                binsec_expect=binsec_expect,
+                stat_random=list(stat_random if stat_random is not None else (random if random is not None else secret)))
