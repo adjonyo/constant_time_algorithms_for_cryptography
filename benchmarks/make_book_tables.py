@@ -18,7 +18,7 @@ ALIASES = {'utils_memcmp': 'constant_time_memcmp',
            'utils_conditional_assignment': 'utils_constant_time_conditional_assignment'}
 TITLES = OrderedDict([
     ('utils', 'Basic utilities'), ('binary_field', 'Binary finite fields'), ('prime_field', 'Prime finite fields'),
-    ('binary_vector_space', 'Binary vector spaces'), ('polynomial_ring', 'Polynomial rings'), ('sha3', 'SHA-3'),
+    ('binary_vector_space', 'Binary vector spaces'), ('polynomial_ring', 'Polynomial rings'), ('sha3', 'SHA-3'), ('symmetric', 'Symmetric primitives'),
     ('lattice', 'Lattices'), ('mlkem', 'ML-KEM'), ('mldsa', 'ML-DSA'), ('slhdsa', 'SLH-DSA'), ('fndsa', 'FN-DSA'),
     ('hqc', 'HQC'), ('bike', 'BIKE'), ('classic_mceliece', 'Classic McEliece'), ('sqisign', 'SQIsign')])
 

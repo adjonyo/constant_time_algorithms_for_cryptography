@@ -310,7 +310,7 @@ The library is organised in modules, and each module comes with its tests and it
 The modules of the building blocks are
 \texttt{utils}, \texttt{binary\_field}, \texttt{prime\_field}, \texttt{binary\_vector\_space}
 and \texttt{polynomial\_ring};
-the ones of the post-quantum algorithms are \texttt{sha3}, \texttt{lattice}
+the ones of the post-quantum algorithms are \texttt{sha3}, \texttt{symmetric}, \texttt{lattice}
 and one module for each of the algorithms of \autoref{tab:pqc_algorithms}.
 The functions of the library are named \texttt{<module>\_<action>},
 they write their result through their first pointer argument,
@@ -421,7 +421,9 @@ with the modular reductions and the number theoretic transform.
 \autoref{part:pqc} applies the building blocks to the post-quantum algorithms.
 \autoref{sec:pqc_overview} gives the common picture:
 which algorithms have been standardised, what is secret in each of them,
-and where the Fujisaki-Okamoto transform requires care.
+and where the Fujisaki-Okamoto transform requires care;
+it ends with the symmetric primitives which surround these algorithms in a protocol,
+the random generator, the key derivation and the authenticated cipher (\autoref{sec:symmetric}).
 \autoref{sec:lattices} covers the operations which are specific to lattice-based schemes:
 sampling, compression and the encoding of the messages.
 \autoref{sec:mlkem} goes through ML-KEM,

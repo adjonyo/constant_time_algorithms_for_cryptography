@@ -1,0 +1,24 @@
+
+
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    #include <stdint.h>
+    #include <ctype.h>
+
+    #include "src/symmetric/symmetric.h"
+#include "ctw_symmetric.h"
+
+
+
+
+                    uint8_t sy_round_keys[240] = {0};
+
+                    uint8_t sy_key[32] = {0};
+
+
+    int main(){
+    	uint8_t ct_result = ctw_symmetric_aes_key_expansion(sy_round_keys, sy_key);
+    	exit(ct_result);
+    }
+

@@ -14,11 +14,15 @@ The eight constant-time targets are the ones which the first collection (2026-12
 | 1, 2 | `environment.txt` | the eight targets | `standard`, `aa-zero`, `aa-random`, `fixed-random`, `ones`, `rewrite-random` |
 | 3, 4, 5 | `environment_2.txt` | `classic_mceliece_apply_control_bits` | `standard`, `fixed-random`, `recopy-random`, `rewrite-random` |
 | 6, 7, 8, 9 | `environment_3.txt` | `classic_mceliece_apply_control_bits` | `fixed-fixed`, `recopy-random`, `aa-random` |
+| 1, 2 | `environment_5.txt` (2026-12-15, source of the module `symmetric`) | `symmetric_aes_encrypt_block`, `symmetric_aes_ctr` | `standard`, `aa-zero`, `aa-random`, `recopy-random`, `fixed-fixed` |
+| 1, 2 | `environment_6.txt` (2026-12-15) | `utils_lookup_uint8_t`, `slhdsa_chain`, `sqisign_fp2_sqrt` | `standard`, `aa-zero`, `aa-random`, `recopy-random`, `fixed-fixed` |
 | 1, 2, 3 | `environment_4.txt` | `fndsa_fft_add`, `fndsa_fft_sub`, `fndsa_fft_mul_adjoint`, `fndsa_fft_div_self_adjoint`, `fndsa_round_and_check_norm`, `hqc_reed_solomon_encode` | `standard`, `aa-zero`, `aa-random`, `fixed-random`, `fixed-fixed`, `recopy-random` |
 
 The six targets of the last line are the other constant-time targets which a tool reports above the noise floor
 in the collection of 2026-12-14 (outside of the values which are public by design).
-The four collections were made one after the other, from copies of the same working tree; the runs
+The two collections of 2026-12-15 were made from the working tree which contains the module `symmetric`
+(digest `97515c3b65d23f86`; the functions of the other modules are unchanged, but the library is another binary).
+The four collections of 2026-12-14 were made one after the other, from copies of the same working tree; the runs
 of the second and of the third were renumbered when the files were put in this directory (they were runs 1 to 3
 and 1 to 4 on the machine).
 
@@ -53,12 +57,14 @@ What these files show is told in the book (section "Statistical measurements") a
 - `fndsa_round_and_check_norm` has two modes 7,000 ticks apart, which move from one run to the next; its A/A files
   show differences of thousands of ticks at some percentile. With the standard classes the class `static` is 5 to
   28 ticks faster in the three runs; with `recopy-random` the sign is no longer constant (+25, +8, -4).
-- The seven other targets of the first collection, and `hqc_reed_solomon_encode`, show nothing which their own A/A
-  files do not show.
-
-Three other constant-time targets which RTLF reports above the noise floor in the collection of 2026-12-14
-(`utils_lookup_uint8_t`, `slhdsa_chain`, `sqisign_fp2_sqrt`) have no file here: the machine could not be reached
-when their turn came.
+- `utils_lookup_uint8_t`, `slhdsa_chain` and `sqisign_fp2_sqrt`, which RTLF alone reported above the noise floor on
+  2026-12-14, measured again one day later: medians equal within 2 ticks with the standard classes. Nothing is
+  reported on `sqisign_fp2_sqrt`; `utils_lookup_uint8_t` is not reported above the noise floor with the standard
+  classes (dudect reports one `recopy-random` file, |t| = 11.1, with equal medians); `slhdsa_chain` is reported
+  again by RTLF above the noise floor, with the standard classes and also with `fixed-fixed` and `recopy-random`.
+- The seven other targets of the first collection, `hqc_reed_solomon_encode`, and the two targets of the module
+  `symmetric` which RTLF reports above the noise floor (`symmetric_aes_encrypt_block`, `symmetric_aes_ctr`: medians of
+  the two classes equal within 3 ticks in all the files), show nothing which their own A/A files do not show.
 
 The harnesses of the variants are saved in `../entry_points/dudect/harness_variants/`. They were not copied from
 the machine: they are derived from the saved harness of the target by the function which the collection script

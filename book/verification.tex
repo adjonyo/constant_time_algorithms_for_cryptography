@@ -593,7 +593,8 @@ Six targets take as secret a mask applied to a valid key, which Timecop and Bins
 for them the class \emph{static} is the valid key, and the class \emph{random} a random key, on which the decoding fails.
 A fast function is measured 100\,899 times. A slow one is measured for at most one minute,
 which gives fewer measurements: \stFew{} targets have fewer than 10\,000, the number below which dudect draws no conclusion.
-All the \stMeasured{} targets are measured.
+All the \stMeasured{} targets are measured: those of the module \texttt{symmetric}, which was added to the library afterwards,
+one day after the others, with the same procedure and without new controls.
 The measurements, the entry points and the generated harnesses are saved in the directory \texttt{ct\_tests} of the library,
 with the commands which produced them.
 
@@ -678,7 +679,7 @@ dudect reports a leak on \stCtDudect{} targets, and RTLF a difference on \stCtRt
 	      The difference is below the noise floor: the A/A controls, on which the same test with the same $\Delta$ reports
 	      a difference on \stControlRtlf{} files out of \stControlRtlfDecided{}, show what such a report is worth.
 	\item \textbf{D} (\stCtCasesAbove{} targets): reported by dudect, or by RTLF above the noise floor, on a function in which neither Timecop nor Binsec finds a leak.
-	      They are the subject of the next paragraph: eight of them were measured again, with other pairs of classes.
+	      They are the subject of the next paragraph: they were measured again, with other pairs of classes.
 \end{itemize}
 In the table, \emph{Diff.} is the largest difference, in ticks, between the percentiles 5 to 95 of the two classes, and $\Delta$ the noise floor.
 They describe the measurements, and are not a test.
@@ -691,8 +692,9 @@ With the noise floor it stops on \stRtlfErrorNf{}, for the reason given above.
 
 \paragraph{The harness is a part of what is measured.}
 A difference between an all-zero input and a random one can come from the function, from the zeros, or from the measurement.
-To tell them apart, eight targets of the class D, and the eight which a first collection had left unexplained
-(the Benes network of Classic McEliece is in both lists), were measured again with the same harness and other classes: two identical classes (zero and zero, random and random);
+To tell them apart, the targets of the class D, and the eight which a first collection had left unexplained
+(the Benes network of Classic McEliece is in both lists), were measured again with the same harness and other classes
+(\texttt{mlkem\_byte\_decode} is one of the control functions, and has its A/A files there): two identical classes (zero and zero, random and random);
 a fixed random input against random inputs, and an input of bytes \texttt{0xFF} against random inputs, which have no zero;
 two different fixed inputs; and two variants in which the random inputs are written a second time before the measurement.
 The last ones answer a question about the harness. Before each batch of a thousand measurements, it fills the whole buffer
@@ -732,12 +734,20 @@ of the two classes in each collection, and the number of collections on which ea
 	      dudect reports a leak on two of its six A/A files, and RTLF with $\Delta = 0.01$ a difference on the six.
 	      The second one receives the same reports of RTLF whether its two classes are different, identical or fixed.
 	      On such a function a difference between two percentiles is a property of the sample.
+	\item \emph{The encryption of a block of AES and the counter mode} (\autoref{sec:symmetric_aes}), which RTLF reports above the noise floor
+	      and dudect does not: in the ten collections of each, with all the pairs of classes, the medians of the two classes are equal within 3 ticks,
+	      out of 597\,000 and 1.6 million, and the A/A files show jumps of the same kind as the others.
 	\item \emph{The seven other targets of the first collection} show nothing which their own A/A files do not show.
-	\item \emph{Three targets of the class D were not measured again}: \texttt{utils\_lookup\_uint8\_t}, \texttt{slhdsa\_chain}
-	      and \texttt{sqisign\_fp2\_sqrt}, which RTLF reports above the noise floor and dudect does not ($|t| < 2.1$).
-	      The medians of their two classes are equal within 2 ticks, and the difference is at one end of the range of percentiles;
-	      the measurements of the first one have two modes, 250 ticks apart, and the third one is a control function,
-	      on whose six A/A files RTLF reports nothing above the noise floor. Nothing more is known about them.
+	\item \emph{Three targets reported by RTLF only} (\texttt{utils\_lookup\_uint8\_t}, \texttt{slhdsa\_chain}
+	      and \texttt{sqisign\_fp2\_sqrt}, above the noise floor, with $|t| < 2.1$ for dudect) were measured again one day later,
+	      twice with each pair of classes; the medians of the two classes are equal within 2 ticks with the classes of the harness.
+	      Nothing is reported on the square root any more.
+	      The table lookup is no longer reported above the noise floor with the classes of the harness;
+	      dudect reports it once, on one of the two collections where a fixed input is compared with random inputs which are copied a second time,
+	      with equal medians.
+	      The hash chain is reported again by RTLF above the noise floor in its two collections,
+	      and as well between two fixed inputs and between a fixed input and random ones: a report which does not depend on the pair of classes.
+	      None of these reports comes with a difference between the medians; these measurements do not explain them further.
 \end{itemize}
 The addition modulo $2^{255} - 19$, which the benchmarks of \autoref{sec:performance} measured one cycle slower on one of their two inputs,
 is the same story with another harness: the cycle follows the measurement loop, and not the input (\autoref{sec:performance_method}).
@@ -752,8 +762,8 @@ the targets were not measured again with a harness which treats the two classes 
 One difference of about ten cycles out of 274\,000 remains unexplained.
 What these measurements add to the two other tools is therefore limited, and it is of another kind:
 on the targets which could be measured often enough, the leaks which the tools locate are visible in the execution time in most cases;
-the constant-time versions which were measured a second time show, outside of the values which are public by design,
-no difference which resists a change of the classes, with the one exception above, and three were not measured a second time;
+the constant-time versions show, outside of the values which are public by design,
+no difference of their medians which resists a change of the classes or a second measurement, with the one exception above;
 and a statistical verdict, in one direction or in the other, has to be read with the controls next to it.
 
 

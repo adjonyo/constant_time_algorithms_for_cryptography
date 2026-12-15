@@ -1,44 +1,44 @@
-\newcommand{\stTargets}{535}
-\newcommand{\stMeasured}{535}
+\newcommand{\stTargets}{571}
+\newcommand{\stMeasured}{571}
 \newcommand{\stNotMeasured}{0}
 \newcommand{\stFew}{50}
 \newcommand{\stRtlfError}{15}
-\newcommand{\stRtlfErrorNf}{109}
+\newcommand{\stRtlfErrorNf}{112}
 \newcommand{\stAlpha}{0.05}
-\newcommand{\stCt}{337}
+\newcommand{\stCt}{359}
 \newcommand{\stCtDudect}{13}
-\newcommand{\stCtRtlf}{79}
-\newcommand{\stCtRtlfNf}{26}
-\newcommand{\stCtAny}{79}
-\newcommand{\stCtNone}{258}
-\newcommand{\stCtDudectOrNf}{27}
-\newcommand{\stCtNoneNf}{310}
-\newcommand{\stLeak}{166}
-\newcommand{\stLeakDudect}{135}
-\newcommand{\stLeakRtlf}{157}
-\newcommand{\stLeakRtlfNf}{146}
-\newcommand{\stLeakAny}{157}
-\newcommand{\stLeakNone}{9}
-\newcommand{\stLeakDudectOrNf}{153}
-\newcommand{\stLeakNoneNf}{13}
-\newcommand{\stNlb}{32}
+\newcommand{\stCtRtlf}{84}
+\newcommand{\stCtRtlfNf}{28}
+\newcommand{\stCtAny}{84}
+\newcommand{\stCtNone}{275}
+\newcommand{\stCtDudectOrNf}{29}
+\newcommand{\stCtNoneNf}{330}
+\newcommand{\stLeak}{179}
+\newcommand{\stLeakDudect}{140}
+\newcommand{\stLeakRtlf}{165}
+\newcommand{\stLeakRtlfNf}{152}
+\newcommand{\stLeakAny}{165}
+\newcommand{\stLeakNone}{14}
+\newcommand{\stLeakDudectOrNf}{159}
+\newcommand{\stLeakNoneNf}{20}
+\newcommand{\stNlb}{33}
 \newcommand{\stNlbDudect}{0}
 \newcommand{\stNlbRtlf}{4}
 \newcommand{\stNlbRtlfNf}{0}
 \newcommand{\stNlbAny}{4}
-\newcommand{\stNlbNone}{28}
+\newcommand{\stNlbNone}{29}
 \newcommand{\stNlbDudectOrNf}{0}
-\newcommand{\stNlbNoneNf}{32}
-\newcommand{\stCtCases}{79}
+\newcommand{\stNlbNoneNf}{33}
+\newcommand{\stCtCases}{84}
 \newcommand{\stCtCasesPublic}{16}
-\newcommand{\stCtCasesNoise}{52}
-\newcommand{\stCtCasesAbove}{11}
-\newcommand{\stLeakMissed}{9}
-\newcommand{\stLeakMissedNf}{13}
-\newcommand{\stCtRtlfDecided}{327}
-\newcommand{\stCtRtlfExpected}{16}
-\newcommand{\stCtRtlfNfDecided}{257}
-\newcommand{\stCtRtlfNfExpected}{13}
+\newcommand{\stCtCasesNoise}{55}
+\newcommand{\stCtCasesAbove}{13}
+\newcommand{\stLeakMissed}{14}
+\newcommand{\stLeakMissedNf}{20}
+\newcommand{\stCtRtlfDecided}{349}
+\newcommand{\stCtRtlfExpected}{17}
+\newcommand{\stCtRtlfNfDecided}{278}
+\newcommand{\stCtRtlfNfExpected}{14}
 \newcommand{\stCtFewNoReport}{22}
 \newcommand{\stCtDudectPublic}{6}
 \newcommand{\stControlFiles}{102}
@@ -53,7 +53,7 @@
 \newcommand{\stControlRtlfNf}{0}
 \newcommand{\stControlRtlfNfError}{34}
 \newcommand{\stControlRtlfNfDecided}{68}
-\newcommand{\stInvestigationFiles}{228}
+\newcommand{\stInvestigationFiles}{278}
 
 \begin{table}[h]
 \centering
@@ -70,6 +70,7 @@ Module & Targets & Meas. & Few & n & dud. & R$_{0.01}$ & R$_{\Delta}$ & n & dud.
 \texttt{binary\_\allowbreak vector\_\allowbreak space} & 25 & 25 & 0 & 12 & 0 & 2 & 0 & 13 & 13 & 13 & 13 & 0 & 0 & 0 & 0 & 0 / 2 \\
 \texttt{polynomial\_\allowbreak ring} & 23 & 23 & 0 & 15 & 0 & 6 & 0 & 3 & 3 & 3 & 3 & 5 & 0 & 1 & 0 & 2 / 9 \\
 \texttt{sha3} & 6 & 6 & 0 & 6 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 / 0 \\
+\texttt{symmetric} & 36 & 36 & 0 & 22 & 0 & 5 & 2 & 13 & 5 & 8 & 6 & 1 & 0 & 0 & 0 & 0 / 3 \\
 \texttt{lattice} & 15 & 15 & 0 & 8 & 0 & 1 & 0 & 4 & 2 & 3 & 2 & 3 & 0 & 2 & 0 & 1 / 4 \\
 \texttt{mlkem} & 14 & 14 & 0 & 10 & 3 & 4 & 3 & 4 & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 0 / 0 \\
 \texttt{mldsa} & 29 & 29 & 1 & 17 & 2 & 7 & 3 & 8 & 7 & 8 & 8 & 4 & 0 & 0 & 0 & 1 / 11 \\
@@ -80,7 +81,7 @@ Module & Targets & Meas. & Few & n & dud. & R$_{0.01}$ & R$_{\Delta}$ & n & dud.
 \texttt{bike} & 32 & 32 & 8 & 19 & 0 & 4 & 0 & 12 & 6 & 11 & 11 & 1 & 0 & 0 & 0 & 0 / 3 \\
 \texttt{classic\_\allowbreak mceliece} & 35 & 35 & 11 & 19 & 1 & 4 & 2 & 15 & 10 & 15 & 15 & 1 & 0 & 0 & 0 & 0 / 1 \\
 \midrule
-Total & 535 & 535 & 50 & 337 & 13 & 79 & 26 & 166 & 135 & 157 & 146 & 32 & 0 & 4 & 0 & 15 / 109 \\
+Total & 571 & 571 & 50 & 359 & 13 & 84 & 28 & 179 & 140 & 165 & 152 & 33 & 0 & 4 & 0 & 15 / 112 \\
 \bottomrule
 \end{tabular}
 \caption{Verdicts of dudect and of RTLF on the saved measurements. Meas.: targets which were measured. Few: measured targets with fewer than 10\,000 measurements, on which dudect draws no conclusion. For each kind of claim (\autoref{tab:evidence_summary}): n, the number of measured targets, then the number on which dudect reports a leak ($|t| > 10$), the number on which RTLF reports a difference with the default smallest difference of the toolchain (R$_{0.01}$: 0.01 tick) and with the noise floor of the control measurements (R$_{\Delta}$). RTLF error: targets on which the tool stops without a decision, for each of the two values.}

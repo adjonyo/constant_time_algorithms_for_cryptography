@@ -9,7 +9,7 @@ The second column says what the variable-time version leaks: it is the comment w
 The list is generated from the source code by the script \texttt{make\_catalogue.py}.
 }
 
-In total, the library contains 189 such pairs.
+In total, the library contains 202 such pairs.
 
 \section{Basic utilities}
 
@@ -142,6 +142,31 @@ Constant-time function & What its variable-time counterpart leaks \\
 \texttt{polynomial\_\allowbreak ring\_\allowbreak are\_\allowbreak equal} & the loop stops at the first coefficient which differs. \\
 \texttt{polynomial\_\allowbreak ring\_\allowbreak mul\_\allowbreak schoolbook} & the products by the coefficients which are zero are skipped, so that the amount of work reveals how many coefficients of the secret polynomials are zero; the reductions use the operator \%. \\
 \texttt{polynomial\_\allowbreak ring\_\allowbreak cyclic\_\allowbreak mul} & branch on each coefficient of b; a rotation of a is added only where the coefficient is 1. \\
+\bottomrule
+\end{longtable}
+}
+
+\section{Symmetric primitives}
+
+{\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}}
+\toprule
+Constant-time function & What its variable-time counterpart leaks \\
+\midrule
+\endhead
+\texttt{symmetric\_\allowbreak aes\_\allowbreak gf256\_\allowbreak multiply} & there is one branch per bit of b, and one per doubling of a. The sequence of taken branches (visible to a branch predictor) is b itself, and the reductions reveal bits of a. \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak sbox} & the secret byte x is used as an address in the table of the S-box. The table spans several lines of the cache: which line is loaded, hence the high bits of x, is visible to an attacker who shares the cache, and it changes the time of the access. In AES, x is a byte of the state, that is, in the first round, a byte of the plaintext XOR a byte of the key. \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak ctr\_\allowbreak increment} & the loop stops at the first byte which does not produce a carry. The number of iterations is the number of trailing bytes of the counter equal to 0xFF, plus one. It matters when the counter is secret, as the value v of CTR\_DRBG is. \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak key\_\allowbreak expansion} & the bytes of the key, and of the round keys derived from it, are used as addresses in the table of the S-box (cache timing). \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak encrypt\_\allowbreak block} & in every round, the sixteen bytes of the state are used as addresses in the table of the S-box (cache timing). In the first round the state is the plaintext XOR the key, and in the last round the output of the table is the ciphertext XOR the last round key: an attacker who knows the plaintext or the ciphertext, and observes which lines of the table are loaded, learns bits of the key. \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak ctr} & every block of the keystream is computed with the table of the S-box read at secret addresses (cache timing). The inputs of the cipher, the successive values of the counter, are known to the attacker. \\
+\texttt{symmetric\_\allowbreak ctr\_\allowbreak drbg\_\allowbreak instantiate} & the key of the generator is expanded, and the counter v is encrypted, with the table of the S-box read at secret addresses (cache timing); the increment of v stops at the first byte without carry. \\
+\texttt{symmetric\_\allowbreak ctr\_\allowbreak drbg\_\allowbreak generate} & the key of the generator is expanded, and the counter v is encrypted, with the table of the S-box read at secret addresses (cache timing); the increment of v stops at the first byte without carry. The key and v are the whole state: who recovers them predicts all the following outputs, and the blocks of output are themselves the ciphertexts which help the recovery. \\
+\texttt{symmetric\_\allowbreak chacha20\_\allowbreak poly1305\_\allowbreak decrypt} & the comparison of the tags stops at the first byte which differs, and its result is used in a branch. The execution time reveals how many leading bytes of the submitted tag are correct: an attacker who can submit forgeries finds the valid tag of a ciphertext of their choice one byte at a time. The cipher and the authenticator are the ones of the constant-time version: only the verification differs. \\
+\texttt{symmetric\_\allowbreak gf128\_\allowbreak multiply} & this is the multiplication as the specification of GCM writes it, with two branches per iteration: one on a bit of x, one on the bit of v which the shift pushes out. The sequence of taken branches (visible to a branch predictor) is the operand x, and the number of additions is its weight. In GHASH the operands are the hash key h and the running state: both are secret. \\
+\texttt{symmetric\_\allowbreak ghash\_\allowbreak update} & every block is multiplied by the hash key with the branching multiplication. \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak gcm\_\allowbreak encrypt} & the blocks are encrypted with the table of the S-box read at secret addresses (cache timing), and the tag is computed with the branching multiplication in GF(2\^{}128). \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak gcm\_\allowbreak decrypt} & the comparison of the tags stops at the first byte which differs, and its result is used in a branch. The execution time reveals how many leading bytes of the submitted tag are correct: an attacker who can submit forgeries finds the valid tag of a ciphertext of their choice one byte at a time, with at most 256 trials per byte. In addition, the expected tag is computed with the table of the S-box and the branching multiplication. \\
 \bottomrule
 \end{longtable}
 }

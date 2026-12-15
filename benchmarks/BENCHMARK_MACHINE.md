@@ -5,8 +5,8 @@ is configured, and the exact procedure of a run. The results are in `results/lin
 The reasons behind each setting are in `workshop_material/performance_measurement_notes.pdf`.
 
 All the values below were read from the machine on 2026-12-11, the day of the first reference run. The run was made
-again on 2026-12-14, on the same configuration, after the wrapper of one benchmark had changed; the results kept
-are the ones of 2026-12-14, and the measurement environment printed by the harness is at the top of their log.
+again on 2026-12-14, after the wrapper of one benchmark had changed, and on 2026-12-15, with the module
+`symmetric`, on the same configuration; the results kept are the ones of 2026-12-15 (one run of all the benchmarks), and the measurement environment printed by the harness is at the top of their log.
 Nothing on the machine was changed for the runs: it had been configured beforehand with the installer `install-bench.sh` of the workshop (an internal script, not distributed in this repository; the two sections below list everything it sets).
 
 ## Hardware
@@ -28,7 +28,7 @@ Nothing on the machine was changed for the runs: it had been configured beforeha
 | Operating system | Ubuntu 24.04 LTS, Linux 6.8.0-149-generic (x86-64) |
 | Compiler | gcc 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1); GNU ld 2.42; glibc 2.39 |
 | Build | CMake 3.28.3, `-DCMAKE_BUILD_TYPE=Release`, i.e. `-O3 -DNDEBUG`; no `-march` option, static libraries, no LTO |
-| Source | commit `236cc90` for the library (`src/`); the wrappers of `ct_tests/wrappers/` and the generated benchmarks are the ones of the working tree of 2026-12-14 (the commit which contains this file) |
+| Source | commit `f1242f4` plus the module `symmetric`, its wrappers and its generated benchmarks: the working tree of 2026-12-15 (the commit which contains this file) |
 
 ## Boot configuration (kernel command line)
 
@@ -74,7 +74,7 @@ Cores 0 to 2 are the *system* cores (everything else runs there, including the S
 
 Not controlled: the data-independent timing mode of the processor (this processor generation predates the
 `DOITM` control), the alignment of the code, and the room temperature. The package temperature read before and
-after the run of 2026-12-11 was between 47 and 58 degrees Celsius (it was not read on 2026-12-14); the frequency being fixed at the base clock, far below the
+after the run of 2026-12-11 was between 47 and 58 degrees Celsius (it was not read on 2026-12-14 and 2026-12-15); the frequency being fixed at the base clock, far below the
 thermal limit, there is no throttling.
 
 ## The run
@@ -95,8 +95,8 @@ BENCH_CPU=3 BENCH_SAMPLE_US=1000 BENCH_CSV=run.csv \
 | Core | logical CPU 3, an isolated core; the process is pinned with `taskset` and again by the harness (`BENCH_CPU`) |
 | Priority | normal scheduling class (`chrt` needs root, which the account used does not have); the core being isolated, nothing else is scheduled on it |
 | ASLR | off system-wide, and `setarch -R` in addition |
-| Machine state | no other user process, one SSH session on a system core; on 2026-12-14 the run followed the collection of the timing measurements of `ct_tests/` (finished) and the build |
-| Duration | about 10 minutes for the 951 measurements (535 implementations, most of them on two inputs) |
+| Machine state | no other user process, one SSH session on a system core; on 2026-12-14 and 2026-12-15 the run followed the collection of the timing measurements of `ct_tests/` (finished) and the build |
+| Duration | about 11 minutes for the 1019 measurements (571 implementations, most of them on two inputs) |
 
 ## What is measured, and how
 
@@ -118,21 +118,22 @@ BENCH_CPU=3 BENCH_SAMPLE_US=1000 BENCH_CSV=run.csv \
 
 ## Quality of the measurements
 
-- The interquartile range of the samples, relative to the median, is 0.02 % for the median function, and below
-  0.24 % for 90 % of them. The largest values belong to functions of a few cycles and to the long operations
+- The interquartile range of the samples, relative to the median, is 0.03 % for the median function, and below
+  0.27 % for 90 % of them. The largest values belong to functions of a few cycles and to the long operations
   measured with 5 samples.
 - The median and the 5th percentile of the cycle counts differ by 0.03 % for the median function.
-- Of the 273 constant-time functions measured on both inputs, 264 take the same number of cycles within 2 %.
+- Of the 293 constant-time functions measured on both inputs, 281 take the same number of cycles within 2 %.
   Four of the others use rejection sampling, and their time depends on the number of attempts by design
-  (`fndsa_sampler_z`, `classic_mceliece_keygen`, `mldsa_sign`, `mldsa_sign_internal`). The five remaining ones
-  differ by 2.5 % to 9.4 % (`polynomial_ring_are_equal`: 79.0 and 86.5 cycles; `sqisign_fp_are_equal`: 10.5 and
-  10.0; `binary_field_carryless_squaring`: 15.8 and 16.4; `polynomial_ring_reduce`: 243 and 236;
-  `prime_field_25519_add`: 38.0 and 38.9).
-  Four runs were made, three on 2026-12-11 on three successive builds and this one; the functions in this list
-  changed from one run to the next (on 2026-12-11 it was `prime_field_25519_add`,
-  `lattice_sample_centered_binomial_eta3`, `polynomial_ring_reduce` and `binary_field_compute_mask_inverse`),
-  except `prime_field_25519_add`, which showed the same one-cycle difference each time. For the
-  others this points to the layout of the code or to the measurement rather than to a leak.
+  (`fndsa_sampler_z`, `classic_mceliece_keygen`, `mldsa_sign`, `mldsa_sign_internal`). The eight remaining ones
+  differ by 2.5 % to 14 % (`prime_field_is_zero`: 8.0 and 7.0 cycles; `binary_field_compute_mask_inverse`: 8.6 and
+  8.1; `fndsa_sampler_init_with_random_bytes`: 44.0 and 46.7; `sqisign_fp_are_equal`: 10.5 and 10.0;
+  `binary_field_carryless_squaring`: 15.8 and 16.4; `polynomial_ring_reduce`: 236 and 244;
+  `binary_vector_space_to_row_echelon_form_uint8_t`: 1676 and 1628; `prime_field_25519_add`: 38.0 and 38.9).
+  Five runs were made, three on 2026-12-11 on three successive builds, one on 2026-12-14 and this one; the
+  functions in this list changed from one run to the next (`polynomial_ring_are_equal`, 79.0 and 86.5 cycles on
+  2026-12-14, is not in it any more), except `prime_field_25519_add`, which showed the same one-cycle
+  difference each time. For the others this points to the layout of the code or to the measurement rather than
+  to a leak.
 - `prime_field_25519_add` was examined on 2026-12-14 (`ct_tests/experiments/README.md`). Its machine code in this
   build is a straight line of `mov`, `add`, `shr`, `neg` and `and`: no branch, no conditional move, no instruction
   whose duration depends on its operands. The benchmark measures the two inputs in two loops, at two places of the

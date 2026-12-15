@@ -8,15 +8,15 @@ noise floor of the A/A control measurements, Delta = 6 ticks (the 95th percentil
 
 | Claim | Measured | dudect: leak | RTLF, Delta = 0.01: difference | RTLF, noise floor: difference | dudect or RTLF (noise floor) | none of the three |
 |---|---|---|---|---|---|---|
-| constant time | 337 | 13 | 79 | 26 | 27 | 258 |
-| leak | 166 | 135 | 157 | 146 | 153 | 9 |
-| no leak in this build | 32 | 0 | 4 | 0 | 0 | 28 |
+| constant time | 359 | 13 | 84 | 28 | 29 | 275 |
+| leak | 179 | 140 | 165 | 152 | 159 | 14 |
+| no leak in this build | 33 | 0 | 4 | 0 | 0 | 29 |
 
-535 of the 535 targets are measured; 50 have fewer than 10,000 measurements (no conclusion of dudect). RTLF stops without a decision on 15 targets (Delta = 0.01) and 109 (noise floor).
+571 of the 571 targets are measured; 50 have fewer than 10,000 measurements (no conclusion of dudect). RTLF stops without a decision on 15 targets (Delta = 0.01) and 112 (noise floor).
 
 ## Constant-time targets on which a tool reports a difference
 
-79 targets. P (16): the target has a report accepted by the policy of the constant-time tests (a value public by design, such as the accept bit of a rejection sampling). N (52): reported by RTLF only, and only with Delta = 0.01: below the noise floor. D (11): reported by dudect, or by RTLF above the noise floor (see the book, section "Statistical measurements", for each of them).
+84 targets. P (16): the target has a report accepted by the policy of the constant-time tests (a value public by design, such as the accept bit of a rejection sampling). N (55): reported by RTLF only, and only with Delta = 0.01: below the noise floor. D (13): reported by dudect, or by RTLF above the noise floor (see the book, section "Statistical measurements", for each of them).
 
 Diff.: largest difference, in ticks, between the percentiles 5 to 95 of the two classes (a description, not a test).
 
@@ -36,6 +36,11 @@ Diff.: largest difference, in ticks, between the percentiles 5 to 95 of the two 
 | `polynomial_ring_inverse_ntt` | 20163 | 2 | 6 | none (2.79) | difference | none | N |
 | `polynomial_ring_mul_ntt_domain` | 9897 | 4 | 6 | none (1.82) | difference | none | N |
 | `polynomial_ring_mul` | 53390 | 2 | 6 | none (2.93) | difference | none | N |
+| `symmetric_aes_gf256_multiply` | 241 | 0 | 6 | none (1.77) | difference | error | N |
+| `symmetric_aes_key_expansion` | 113187 | 2 | 6 | none (1.01) | difference | none | N |
+| `symmetric_aes_encrypt_block` | 597371 | 153 | 6 | none (1.79) | difference | difference | D |
+| `symmetric_aes_ctr` | 1565266 | 519 | 6 | none (1.24) | difference | difference | D |
+| `symmetric_poly1305` | 867 | 2 | 6 | none (2.9) | difference | none | N |
 | `lattice_polynomial_to_message` | 5415 | 2 | 6 | none (4.66) | difference | none | N |
 | `mlkem_byte_encode` | 1656 | 156 | 6 | none (1.88) | difference | none | N |
 | `mlkem_byte_decode` | 1910 | 228 | 6 | leak (11.55) | difference | difference | D |
@@ -104,11 +109,16 @@ Diff.: largest difference, in ticks, between the percentiles 5 to 95 of the two 
 
 ## Variable-time targets on which no tool reports a difference
 
-9 targets in which Timecop or Binsec find a leak (13 are reported neither by dudect nor by RTLF with the noise floor).
+14 targets in which Timecop or Binsec find a leak (20 are reported neither by dudect nor by RTLF with the noise floor).
 
 | Target | Measurements | dudect (abs. t) |
 |---|---|---|
 | `prime_field_p256_add_not_constant_time` | 100899 | no-evidence (1.78) |
+| `symmetric_aes_sbox_not_constant_time` | 100899 | no-evidence (1.91) |
+| `symmetric_aes_encrypt_block_not_constant_time` | 100899 | no-evidence (1.85) |
+| `symmetric_aes_ctr_increment_not_constant_time` | 100899 | no-evidence (8.13) |
+| `symmetric_chacha20_poly1305_decrypt_not_constant_time` | 100899 | no-evidence (1.42) |
+| `symmetric_chacha20_poly1305_round_trip_not_constant_time` | 100899 | no-evidence (2.78) |
 | `lattice_sample_centered_binomial_not_constant_time` | 100899 | no-evidence (3.09) |
 | `mlkem_encaps_internal_not_constant_time` | 100899 | no-evidence (1.32) |
 | `mlkem_decaps_internal_not_constant_time` | 97614 | no-evidence (1.28) |

@@ -5,6 +5,11 @@ Variable-time target, leak found by Timecop or Binsec & Meas. & dudect ($|t|$) &
 \midrule
 \endhead
 \texttt{prime\_\allowbreak field\_\allowbreak p256\_\allowbreak add\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 100\,899 & none (1.78) & none & error \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak sbox\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 100\,899 & none (1.91) & none & error \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak encrypt\_\allowbreak block\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 100\,899 & none (1.85) & none & none \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak ctr\_\allowbreak increment\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 100\,899 & none (8.13) & none & none \\
+\texttt{symmetric\_\allowbreak chacha20\_\allowbreak poly1305\_\allowbreak decrypt\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 100\,899 & none (1.42) & none & none \\
+\texttt{symmetric\_\allowbreak chacha20\_\allowbreak poly1305\_\allowbreak round\_\allowbreak trip\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 100\,899 & none (2.78) & none & none \\
 \texttt{lattice\_\allowbreak sample\_\allowbreak centered\_\allowbreak binomial\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 100\,899 & none (3.09) & none & none \\
 \texttt{mlkem\_\allowbreak encaps\_\allowbreak internal\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 100\,899 & none (1.32) & none & none \\
 \texttt{mlkem\_\allowbreak decaps\_\allowbreak internal\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 97\,614 & none (1.28) & none & none \\

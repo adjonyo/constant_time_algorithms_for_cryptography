@@ -7,7 +7,7 @@ input of `ct_tests/run_statistics.sh`, which runs dudect (statistics only) and R
 
 | | |
 |---|---|
-| Date | 2026-12-14 |
+| Date | 2026-12-14 for fifteen modules (535 targets); 2026-12-15 for the module `symmetric` (36 targets), see "Two collections" |
 | Machine | the dedicated benchmark machine described in [`benchmarks/BENCHMARK_MACHINE.md`](../../benchmarks/BENCHMARK_MACHINE.md) (Intel Core i9-10900T, hyper-threading and turbo off, frequency pinned, address randomisation off, cores 3 to 9 isolated) |
 | Source measured | the line `source` of `environment.txt`: the commit on which the working tree was based, and a digest of the files of `src/`, `ct_tests/wrappers/` and `ct_tests/targets/` which were sent to the machine (see "Checking the source" below) |
 | Toolchain | commit `4a8c1aa`, branch `fix-dudect-harness-input-layout` (see "The toolchain" below) |
@@ -18,7 +18,8 @@ input of `ct_tests/run_statistics.sh`, which runs dudect (statistics only) and R
 | Order | one target after the other; all the compilations are finished before the first measurement |
 | Duration | 11 minutes of compilation, then 1 hour 39 minutes of measurements; the controls followed (13 minutes), then the variants of the investigation |
 
-`environment.txt` and `collection.json` are written by the collection script on the machine. `index.csv` has one
+`environment.txt` and `collection.json` are written by the collection script on the machine (`environment_symmetric.txt`
+and `collection_symmetric.json` for the collection of the module `symmetric`). `index.csv` has one
 line per target, and [`SUMMARY.md`](SUMMARY.md) (generated) counts what was measured, module by module.
 
 ## Files
@@ -65,19 +66,40 @@ reason why there is no harness).
 
 ## Which measurements are kept
 
-Every file of this directory comes from the single collection of 2026-12-14, made with the corrected toolchain.
+Every file of this directory comes from one of the two collections described below, both made with the corrected
+toolchain; the files of fifteen modules come from the single collection of 2026-12-14.
 Nothing is kept from the first collection (2026-12-11, toolchain commit `017a27f`): with that version of the
 generator 110 harnesses read an argument outside the block of the measurement, and 78 computed a scalar argument
 from the first bytes of the block (16 had both defects). The correction changes the text of every harness, since
 the layout of the block is now written as macros. The 357 harnesses without either defect compile to the same
 machine code for the function which prepares the arguments and calls the target (compared with `objdump`,
 `gcc -O2`, before and after the correction); they were measured again all the same, so that one rule holds for
-the whole directory: one collection, one commit of the toolchain, one source, one session on the machine.
+these fifteen modules: one collection, one commit of the toolchain, one source, one session on the machine.
 The same rule applies to the two other directories of measurements, which were collected in the same session.
 
 A function whose source changes must be measured again (`measure_remote.sh start --targets ...` in a new
 directory of the machine, then the files and the lines of the index are replaced), and the tree of entry points
 regenerated, before `run_statistics.sh` is run on it.
+
+## Two collections
+
+The module `symmetric` was added to the library after the collection of 2026-12-14. Its 36 targets were measured
+on 2026-12-15, in a collection of their own, with the same script, the same machine, the same core, the same
+compiler and flags, and the same commit of the toolchain (`4a8c1aa`):
+
+| | Fifteen modules, 535 targets | Module `symmetric`, 36 targets |
+|---|---|---|
+| Date | 2026-12-14 | 2026-12-15 |
+| Metadata | `environment.txt`, `collection.json` | `environment_symmetric.txt`, `collection_symmetric.json` |
+| Source | based on commit `236cc90`, digest `efa31ac290752a06` | based on commit `f1242f4`, digest `97515c3b65d23f86` (the files of the fifteen other modules are unchanged between the two; the digest covers `src/`, `ct_tests/wrappers/` and `ct_tests/targets/`, which now contain `symmetric`) |
+| Duration | 11 minutes of build, 1 hour 39 of measurements | 1 minute of build, 6 minutes of measurements |
+| Lines of `index.csv` | the lines of the fifteen modules | the lines `symmetric,...`, inserted at their place in the order of the modules |
+
+The two sets of files were not measured in the same session: a comparison between a target of `symmetric` and a
+target of another module compares two days. Inside a file, the two classes are always from the same run.
+The A/A controls, and therefore the noise floor given to RTLF (Delta = 6 ticks), are those of 2026-12-14; they were
+not measured again on 2026-12-15, and the same Delta is used for the 36 new targets.
+The command of the digest, below, gives `97515c3b65d23f86` on the commit which contains the module `symmetric`.
 
 ## Commands
 
@@ -138,7 +160,7 @@ git ls-files src ct_tests/wrappers ct_tests/targets | LC_ALL=C sort | xargs shas
 
 ## Notes on the collection
 
-- **All the 535 targets are measured**, and no collection was stopped by the limit of 60 seconds
+- **All the 571 targets are measured** (535 on 2026-12-14, 36 on 2026-12-15), and no collection was stopped by the limit of 60 seconds
   (`stopped_by_timeout` is 0 on every line). In the first collection `classic_mceliece_gf_inverse_not_constant_time`
   had been stopped: its harness filled the 16 bits of its argument, and the Euclidean loop of this variable-time
   function does not terminate on the 15 non-zero multiples of the field polynomial, which are not field elements.

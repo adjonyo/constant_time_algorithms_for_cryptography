@@ -24,7 +24,8 @@ illustrated by examples in `examples/binary_field`.
 
 The modules are:
 - building blocks: `utils`, `binary_field`, `prime_field`, `binary_vector_space`, `polynomial_ring`;
-- post-quantum algorithms: `sha3`, `lattice`, `mlkem` (ML-KEM), `mldsa` (ML-DSA), `slhdsa` (SLH-DSA),
+- post-quantum algorithms: `sha3`, `symmetric` (the symmetric primitives around them: AES, CTR_DRBG, AES-GCM, ChaCha20-Poly1305, SHA-2, HMAC, HKDF),
+  `lattice`, `mlkem` (ML-KEM), `mldsa` (ML-DSA), `slhdsa` (SLH-DSA),
   `fndsa` (Falcon-512), `sqisign` (building blocks of SQIsign: fields, Montgomery curves, isogenies; not the signature scheme),
   `hqc` (HQC), `bike` (BIKE), `classic_mceliece` (Classic McEliece).
 

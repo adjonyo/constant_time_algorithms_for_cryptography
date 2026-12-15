@@ -6,24 +6,24 @@
 Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 \midrule
 \endhead
-\texttt{constant\_\allowbreak time\_\allowbreak memcmp} & 67.0 & 59.5 & 6.0 & 11.17 \\
-\texttt{utils\_\allowbreak mask\_\allowbreak uint32\_\allowbreak t}$^{*}$ & 4.0 & 4.0 & -- & 1.00 \\
+\texttt{constant\_\allowbreak time\_\allowbreak memcmp} & 68.0 & 54.0 & 7.0 & 9.72 \\
+\texttt{utils\_\allowbreak mask\_\allowbreak uint32\_\allowbreak t}$^{*}$ & 6.0 & 5.0 & -- & 1.20 \\
 \texttt{utils\_\allowbreak select\_\allowbreak uint32\_\allowbreak t}$^{*}$ & 5.0 & 5.0 & -- & 1.00 \\
-\texttt{utils\_\allowbreak is\_\allowbreak zero\_\allowbreak uint16\_\allowbreak t}$^{*}$ & 14.0 & 5.0 & -- & 2.80 \\
-\texttt{utils\_\allowbreak is\_\allowbreak zero\_\allowbreak uint32\_\allowbreak t}$^{*}$ & 4.0 & 4.0 & -- & 1.00 \\
-\texttt{utils\_\allowbreak are\_\allowbreak equal\_\allowbreak uint32\_\allowbreak t}$^{*}$ & 5.0 & 5.0 & -- & 1.00 \\
-\texttt{utils\_\allowbreak is\_\allowbreak less\_\allowbreak than\_\allowbreak uint32\_\allowbreak t}$^{*}$ & 5.0 & 4.0 & -- & 1.25 \\
-\texttt{utils\_\allowbreak is\_\allowbreak greater\_\allowbreak than\_\allowbreak uint8\_\allowbreak t}$^{*}$ & 5.0 & 5.0 & -- & 1.00 \\
-\texttt{utils\_\allowbreak is\_\allowbreak greater\_\allowbreak than\_\allowbreak uint16\_\allowbreak t}$^{*}$ & 5.0 & 4.0 & -- & 1.25 \\
+\texttt{utils\_\allowbreak is\_\allowbreak zero\_\allowbreak uint16\_\allowbreak t}$^{*}$ & 14.0 & 4.0 & -- & 3.50 \\
+\texttt{utils\_\allowbreak is\_\allowbreak zero\_\allowbreak uint32\_\allowbreak t}$^{*}$ & 6.0 & 5.0 & -- & 1.20 \\
+\texttt{utils\_\allowbreak are\_\allowbreak equal\_\allowbreak uint32\_\allowbreak t}$^{*}$ & 5.0 & 4.0 & -- & 1.25 \\
+\texttt{utils\_\allowbreak is\_\allowbreak less\_\allowbreak than\_\allowbreak uint32\_\allowbreak t}$^{*}$ & 6.0 & 5.0 & -- & 1.20 \\
+\texttt{utils\_\allowbreak is\_\allowbreak greater\_\allowbreak than\_\allowbreak uint8\_\allowbreak t}$^{*}$ & 5.0 & 4.0 & -- & 1.25 \\
+\texttt{utils\_\allowbreak is\_\allowbreak greater\_\allowbreak than\_\allowbreak uint16\_\allowbreak t}$^{*}$ & 5.0 & 5.0 & -- & 1.00 \\
 \texttt{utils\_\allowbreak constant\_\allowbreak time\_\allowbreak conditional\_\allowbreak assignment}$^{*}$ & 5.0 & 5.0 & -- & 1.00 \\
-\texttt{utils\_\allowbreak conditional\_\allowbreak copy} & 15.0 & 15.0 & 12.0 & 1.25 \\
-\texttt{utils\_\allowbreak conditional\_\allowbreak swap} & 17.0 & 12.0 & 11.0 & 1.55 \\
-\texttt{utils\_\allowbreak lookup\_\allowbreak uint8\_\allowbreak t} & 250 & 5.0 & 5.0 & 50.01 \\
+\texttt{utils\_\allowbreak conditional\_\allowbreak copy} & 15.0 & 11.0 & 10.0 & 1.50 \\
+\texttt{utils\_\allowbreak conditional\_\allowbreak swap} & 17.0 & 11.0 & 11.0 & 1.55 \\
+\texttt{utils\_\allowbreak lookup\_\allowbreak uint8\_\allowbreak t} & 251 & 5.0 & 5.0 & 50.12 \\
 \midrule
 \multicolumn{5}{l}{\emph{Without variable-time counterpart (naturally constant time):}} \\
 \texttt{utils\_\allowbreak value\_\allowbreak barrier\_\allowbreak uint32\_\allowbreak t} & 5.0 & & & \\
 \texttt{utils\_\allowbreak secure\_\allowbreak zero} & 33.0 & & & \\
-\texttt{utils\_\allowbreak zero\_\allowbreak not\_\allowbreak secure} & 8.0 & & & \\
+\texttt{utils\_\allowbreak zero\_\allowbreak not\_\allowbreak secure} & 7.0 & & & \\
 \bottomrule
 \end{longtable}
 }
@@ -36,30 +36,30 @@ Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 \midrule
 \endhead
-\texttt{binary\_\allowbreak field\_\allowbreak is\_\allowbreak zero} & 16.0 & 5.0 & 7.0 & 2.29 \\
-\texttt{binary\_\allowbreak field\_\allowbreak are\_\allowbreak equal} & 18.1 & 6.0 & 5.0 & 3.62 \\
-\texttt{binary\_\allowbreak field\_\allowbreak conditional\_\allowbreak assignment} & 21.9 & 8.0 & 9.0 & 2.43 \\
-\texttt{binary\_\allowbreak field\_\allowbreak carryless\_\allowbreak multiplication\_\allowbreak schoolbook}$^{*}$ & 243 & 78.8 & 78.8 & 3.08 \\
-\texttt{binary\_\allowbreak field\_\allowbreak red} & 11.0 & 130 & 131 & 0.08 \\
-\texttt{binary\_\allowbreak field\_\allowbreak mul} & 189 & 160 & 162 & 1.16 \\
+\texttt{binary\_\allowbreak field\_\allowbreak is\_\allowbreak zero} & 16.0 & 6.0 & 8.0 & 2.00 \\
+\texttt{binary\_\allowbreak field\_\allowbreak are\_\allowbreak equal} & 18.1 & 7.0 & 5.0 & 3.62 \\
+\texttt{binary\_\allowbreak field\_\allowbreak conditional\_\allowbreak assignment} & 21.9 & 9.0 & 9.0 & 2.43 \\
+\texttt{binary\_\allowbreak field\_\allowbreak carryless\_\allowbreak multiplication\_\allowbreak schoolbook}$^{*}$ & 245 & 78.8 & 78.8 & 3.11 \\
+\texttt{binary\_\allowbreak field\_\allowbreak red} & 11.0 & 124 & 104 & 0.11 \\
+\texttt{binary\_\allowbreak field\_\allowbreak mul} & 189 & 183 & 183 & 1.04 \\
 \texttt{binary\_\allowbreak field\_\allowbreak carryless\_\allowbreak squaring} & 16.4 & 9.0 & 9.0 & 1.81 \\
-\texttt{binary\_\allowbreak field\_\allowbreak sqr} & 20.1 & 124 & 90.2 & 0.22 \\
-\texttt{binary\_\allowbreak field\_\allowbreak square\_\allowbreak multiply} & 4887 & 3042 & 3042 & 1.61 \\
-\texttt{binary\_\allowbreak field\_\allowbreak gcd\_\allowbreak inv} & 668 & 18.0 & 874 & 0.76 \\
-\texttt{binary\_\allowbreak field\_\allowbreak deg} & 94.7 & 73.0 & 11.0 & 8.61 \\
+\texttt{binary\_\allowbreak field\_\allowbreak sqr} & 20.1 & 90.4 & 98.7 & 0.20 \\
+\texttt{binary\_\allowbreak field\_\allowbreak square\_\allowbreak multiply} & 4886 & 3042 & 3042 & 1.61 \\
+\texttt{binary\_\allowbreak field\_\allowbreak gcd\_\allowbreak inv} & 668 & 18.0 & 885 & 0.75 \\
+\texttt{binary\_\allowbreak field\_\allowbreak deg} & 94.7 & 70.1 & 11.0 & 8.61 \\
 \midrule
 \multicolumn{5}{l}{\emph{Without variable-time counterpart (naturally constant time):}} \\
-\texttt{binary\_\allowbreak field\_\allowbreak set\_\allowbreak mask} & 6.0 & & & \\
+\texttt{binary\_\allowbreak field\_\allowbreak set\_\allowbreak mask} & 5.0 & & & \\
 \texttt{binary\_\allowbreak field\_\allowbreak compute\_\allowbreak mask} & 8.0 & & & \\
-\texttt{binary\_\allowbreak field\_\allowbreak compute\_\allowbreak mask\_\allowbreak inverse} & 8.2 & & & \\
-\texttt{binary\_\allowbreak field\_\allowbreak ith\_\allowbreak coefficient} & 8.0 & & & \\
-\texttt{binary\_\allowbreak field\_\allowbreak and} & 21.4 & & & \\
-\texttt{binary\_\allowbreak field\_\allowbreak add} & 21.2 & & & \\
+\texttt{binary\_\allowbreak field\_\allowbreak compute\_\allowbreak mask\_\allowbreak inverse} & 8.1 & & & \\
+\texttt{binary\_\allowbreak field\_\allowbreak ith\_\allowbreak coefficient} & 7.0 & & & \\
+\texttt{binary\_\allowbreak field\_\allowbreak and} & 21.1 & & & \\
+\texttt{binary\_\allowbreak field\_\allowbreak add} & 21.0 & & & \\
 \texttt{binary\_\allowbreak field\_\allowbreak carryless\_\allowbreak multiplication\_\allowbreak karatsuba} & 178 & & & \\
 \texttt{binary\_\allowbreak field\_\allowbreak mul\_\allowbreak generator} & 189 & & & \\
-\texttt{binary\_\allowbreak field\_\allowbreak ac\_\allowbreak inv} & 1597 & & & \\
+\texttt{binary\_\allowbreak field\_\allowbreak ac\_\allowbreak inv} & 1596 & & & \\
 \texttt{binary\_\allowbreak field\_\allowbreak exponentiation\_\allowbreak inv} & 4883 & & & \\
-\texttt{binary\_\allowbreak field\_\allowbreak exponentiation\_\allowbreak inv\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 4520 & & & \\
+\texttt{binary\_\allowbreak field\_\allowbreak exponentiation\_\allowbreak inv\_\allowbreak not\_\allowbreak constant\_\allowbreak time} & 4511 & & & \\
 \bottomrule
 \end{longtable}
 }
@@ -72,25 +72,25 @@ Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 \midrule
 \endhead
-\texttt{prime\_\allowbreak field\_\allowbreak conditional\_\allowbreak copy} & 9.0 & 7.3 & 7.0 & 1.29 \\
-\texttt{prime\_\allowbreak field\_\allowbreak conditional\_\allowbreak swap} & 11.0 & 7.0 & 7.2 & 1.53 \\
-\texttt{prime\_\allowbreak field\_\allowbreak is\_\allowbreak zero} & 7.0 & 8.0 & 6.0 & 1.17 \\
-\texttt{prime\_\allowbreak field\_\allowbreak are\_\allowbreak equal} & 8.0 & 9.0 & 7.0 & 1.14 \\
+\texttt{prime\_\allowbreak field\_\allowbreak conditional\_\allowbreak copy} & 9.0 & 6.0 & 8.0 & 1.12 \\
+\texttt{prime\_\allowbreak field\_\allowbreak conditional\_\allowbreak swap} & 11.0 & 7.7 & 7.7 & 1.43 \\
+\texttt{prime\_\allowbreak field\_\allowbreak is\_\allowbreak zero} & 7.0 & 7.0 & 6.0 & 1.17 \\
+\texttt{prime\_\allowbreak field\_\allowbreak are\_\allowbreak equal} & 8.0 & 9.0 & 6.0 & 1.33 \\
 \texttt{prime\_\allowbreak field\_\allowbreak p256\_\allowbreak add} & 91.0 & 21.0 & 21.0 & 4.33 \\
 \texttt{prime\_\allowbreak field\_\allowbreak p256\_\allowbreak sub} & 94.0 & 21.0 & 29.0 & 3.24 \\
 \texttt{prime\_\allowbreak field\_\allowbreak p256\_\allowbreak montgomery\_\allowbreak mul} & 317 & 279 & 279 & 1.13 \\
-\texttt{prime\_\allowbreak field\_\allowbreak p256\_\allowbreak mul} & 635 & 561 & 589 & 1.08 \\
+\texttt{prime\_\allowbreak field\_\allowbreak p256\_\allowbreak mul} & 636 & 561 & 589 & 1.08 \\
 \texttt{prime\_\allowbreak field\_\allowbreak 25519\_\allowbreak add} & 38.9 & 22.0 & 22.0 & 1.77 \\
 \texttt{prime\_\allowbreak field\_\allowbreak 25519\_\allowbreak sub} & 39.9 & 23.0 & 23.0 & 1.73 \\
 \texttt{prime\_\allowbreak field\_\allowbreak 25519\_\allowbreak mul} & 201 & 172 & 191 & 1.05 \\
-\texttt{prime\_\allowbreak field\_\allowbreak 25519\_\allowbreak reduce} & 52.4 & 15.0 & 23.0 & 2.28 \\
+\texttt{prime\_\allowbreak field\_\allowbreak 25519\_\allowbreak reduce} & 52.3 & 15.0 & 23.0 & 2.27 \\
 \texttt{prime\_\allowbreak field\_\allowbreak 25519\_\allowbreak pow} & 105.5 k & 51.9 k & 79.2 k & 1.33 \\
 \texttt{prime\_\allowbreak field\_\allowbreak gcd} & 45.7 k & 88.0 & 13.6 k & 3.37 \\
 \texttt{prime\_\allowbreak field\_\allowbreak divsteps\_\allowbreak inv} & 218.1 k & 37.0 & 93.9 k & 2.32 \\
 \texttt{prime\_\allowbreak field\_\allowbreak jump\_\allowbreak divsteps\_\allowbreak inv} & 25.0 k & 37.0 & 94.9 k & 0.26 \\
 \texttt{prime\_\allowbreak field\_\allowbreak p256\_\allowbreak divsteps\_\allowbreak inv} & 25.0 k & 37.0 & 94.8 k & 0.26 \\
-\texttt{prime\_\allowbreak field\_\allowbreak 25519\_\allowbreak divsteps\_\allowbreak inv} & 25.1 k & 77.0 & 93.5 k & 0.27 \\
-\texttt{prime\_\allowbreak field\_\allowbreak x25519} & 714.9 k & 652.9 k & 652.9 k & 1.09 \\
+\texttt{prime\_\allowbreak field\_\allowbreak 25519\_\allowbreak divsteps\_\allowbreak inv} & 25.1 k & 77.0 & 93.6 k & 0.27 \\
+\texttt{prime\_\allowbreak field\_\allowbreak x25519} & 715.4 k & 652.0 k & 652.6 k & 1.10 \\
 \midrule
 \multicolumn{5}{l}{\emph{Without variable-time counterpart (naturally constant time):}} \\
 \texttt{prime\_\allowbreak field\_\allowbreak add\_\allowbreak words} & 17.0 & & & \\
@@ -99,11 +99,11 @@ Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 \texttt{prime\_\allowbreak field\_\allowbreak to\_\allowbreak bytes} & 44.0 & & & \\
 \texttt{prime\_\allowbreak field\_\allowbreak p256\_\allowbreak to\_\allowbreak montgomery} & 317 & & & \\
 \texttt{prime\_\allowbreak field\_\allowbreak p256\_\allowbreak from\_\allowbreak montgomery} & 320 & & & \\
-\texttt{prime\_\allowbreak field\_\allowbreak p256\_\allowbreak inv} & 122.1 k & & & \\
+\texttt{prime\_\allowbreak field\_\allowbreak p256\_\allowbreak inv} & 122.2 k & & & \\
 \texttt{prime\_\allowbreak field\_\allowbreak 25519\_\allowbreak inv} & 103.3 k & & & \\
 \texttt{prime\_\allowbreak field\_\allowbreak conditional\_\allowbreak copy\_\allowbreak blinded} & 30.5 & & & \\
 \texttt{prime\_\allowbreak field\_\allowbreak conditional\_\allowbreak swap\_\allowbreak blinded} & 45.8 & & & \\
-\texttt{prime\_\allowbreak field\_\allowbreak x25519\_\allowbreak blinded} & 732.5 k & & & \\
+\texttt{prime\_\allowbreak field\_\allowbreak x25519\_\allowbreak blinded} & 732.7 k & & & \\
 \bottomrule
 \end{longtable}
 }
@@ -116,19 +116,19 @@ Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 \midrule
 \endhead
-\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak to\_\allowbreak row\_\allowbreak echelon\_\allowbreak form} & 4347 & 482 & 149 & 29.27 \\
-\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak to\_\allowbreak reduced\_\allowbreak row\_\allowbreak echelon\_\allowbreak form} & 4435 & 485 & 221 & 20.06 \\
-\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak to\_\allowbreak systematic\_\allowbreak form} & 1567 & 66.3 & 83.4 & 18.79 \\
-\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak rank} & 4404 & 472 & 121 & 36.38 \\
-\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak matrix\_\allowbreak mul} & 757 & 338 & 385 & 1.97 \\
-\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak zassenhaus} & 4539 & 556 & 246 & 18.43 \\
-\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak fixed\_\allowbreak weight\_\allowbreak support} & 226 & 93.5 & 102 & 2.23 \\
-\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak support\_\allowbreak to\_\allowbreak vector} & 671 & 271 & 270 & 2.49 \\
-\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak hamming\_\allowbreak weight} & 44.0 & 23.0 & 46.8 & 0.94 \\
+\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak to\_\allowbreak row\_\allowbreak echelon\_\allowbreak form} & 4445 & 384 & 150 & 29.58 \\
+\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak to\_\allowbreak reduced\_\allowbreak row\_\allowbreak echelon\_\allowbreak form} & 4528 & 384 & 215 & 21.06 \\
+\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak to\_\allowbreak systematic\_\allowbreak form} & 1566 & 66.7 & 83.5 & 18.76 \\
+\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak rank} & 4505 & 375 & 122 & 36.91 \\
+\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak matrix\_\allowbreak mul} & 719 & 309 & 386 & 1.86 \\
+\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak zassenhaus} & 4624 & 466 & 247 & 18.71 \\
+\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak fixed\_\allowbreak weight\_\allowbreak support} & 230 & 89.0 & 106 & 2.17 \\
+\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak support\_\allowbreak to\_\allowbreak vector} & 673 & 276 & 274 & 2.45 \\
+\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak hamming\_\allowbreak weight} & 44.0 & 24.1 & 57.2 & 0.77 \\
 \midrule
 \multicolumn{5}{l}{\emph{Without variable-time counterpart (naturally constant time):}} \\
-\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak to\_\allowbreak row\_\allowbreak echelon\_\allowbreak form\_\allowbreak uint8\_\allowbreak t} & 1566 & & & \\
-\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak to\_\allowbreak reduced\_\allowbreak row\_\allowbreak echelon\_\allowbreak form\_\allowbreak uint8\_\allowbreak t} & 1647 & & & \\
+\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak to\_\allowbreak row\_\allowbreak echelon\_\allowbreak form\_\allowbreak uint8\_\allowbreak t} & 1628 & & & \\
+\texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak to\_\allowbreak reduced\_\allowbreak row\_\allowbreak echelon\_\allowbreak form\_\allowbreak uint8\_\allowbreak t} & 1740 & & & \\
 \texttt{binary\_\allowbreak vector\_\allowbreak space\_\allowbreak to\_\allowbreak systematic\_\allowbreak form\_\allowbreak uint8\_\allowbreak t} & 188 & & & \\
 \bottomrule
 \end{longtable}
@@ -142,23 +142,23 @@ Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 \midrule
 \endhead
-\texttt{polynomial\_\allowbreak ring\_\allowbreak montgomery\_\allowbreak reduce}$^{*}$ & 7.0 & 6.0 & -- & 1.17 \\
-\texttt{polynomial\_\allowbreak ring\_\allowbreak barrett\_\allowbreak reduce} & 5.0 & 7.0 & -- & 0.71 \\
-\texttt{polynomial\_\allowbreak ring\_\allowbreak to\_\allowbreak positive}$^{*}$ & 5.0 & 4.1 & -- & 1.23 \\
-\texttt{polynomial\_\allowbreak ring\_\allowbreak coefficient\_\allowbreak mul}$^{*}$ & 7.1 & 7.0 & -- & 1.01 \\
-\texttt{polynomial\_\allowbreak ring\_\allowbreak are\_\allowbreak equal} & 86.5 & 370 & 6.0 & 14.42 \\
-\texttt{polynomial\_\allowbreak ring\_\allowbreak mul\_\allowbreak schoolbook} & 333.1 k & 2020 & 356.9 k & 0.93 \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak montgomery\_\allowbreak reduce}$^{*}$ & 7.0 & 7.0 & -- & 1.00 \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak barrett\_\allowbreak reduce} & 5.0 & 6.0 & -- & 0.83 \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak to\_\allowbreak positive}$^{*}$ & 5.0 & 6.0 & -- & 0.83 \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak coefficient\_\allowbreak mul}$^{*}$ & 7.0 & 7.0 & -- & 1.00 \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak are\_\allowbreak equal} & 87.9 & 547 & 7.0 & 12.56 \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak mul\_\allowbreak schoolbook} & 333.1 k & 2023 & 357.1 k & 0.93 \\
 \texttt{polynomial\_\allowbreak ring\_\allowbreak cyclic\_\allowbreak mul}$^{*}$ & 234 & 234 & -- & 1.00 \\
 \midrule
 \multicolumn{5}{l}{\emph{Without variable-time counterpart (naturally constant time):}} \\
-\texttt{polynomial\_\allowbreak ring\_\allowbreak add} & 515 & & & \\
-\texttt{polynomial\_\allowbreak ring\_\allowbreak sub} & 515 & & & \\
-\texttt{polynomial\_\allowbreak ring\_\allowbreak reduce} & 236 & & & \\
-\texttt{polynomial\_\allowbreak ring\_\allowbreak to\_\allowbreak canonical} & 284 & & & \\
-\texttt{polynomial\_\allowbreak ring\_\allowbreak ntt} & 3554 & & & \\
-\texttt{polynomial\_\allowbreak ring\_\allowbreak inverse\_\allowbreak ntt} & 5438 & & & \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak add} & 519 & & & \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak sub} & 518 & & & \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak reduce} & 244 & & & \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak to\_\allowbreak canonical} & 280 & & & \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak ntt} & 3555 & & & \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak inverse\_\allowbreak ntt} & 5432 & & & \\
 \texttt{polynomial\_\allowbreak ring\_\allowbreak mul\_\allowbreak ntt\_\allowbreak domain} & 2498 & & & \\
-\texttt{polynomial\_\allowbreak ring\_\allowbreak mul} & 15.6 k & & & \\
+\texttt{polynomial\_\allowbreak ring\_\allowbreak mul} & 15.5 k & & & \\
 \bottomrule
 \end{longtable}
 }
@@ -175,11 +175,47 @@ Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 \midrule
 \multicolumn{5}{l}{\emph{Without variable-time counterpart (naturally constant time):}} \\
 \texttt{sha3\_\allowbreak keccak\_\allowbreak f1600} & 3703 & & & \\
-\texttt{sha3\_\allowbreak 256} & 4189 & & & \\
+\texttt{sha3\_\allowbreak 256} & 4182 & & & \\
 \texttt{sha3\_\allowbreak 384} & 4245 & & & \\
 \texttt{sha3\_\allowbreak 512} & 4311 & & & \\
 \texttt{sha3\_\allowbreak shake128} & 4317 & & & \\
-\texttt{sha3\_\allowbreak shake256} & 4317 & & & \\
+\texttt{sha3\_\allowbreak shake256} & 4313 & & & \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{Symmetric primitives}
+
+{\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.44\textwidth}rrrr}
+\toprule
+Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
+\midrule
+\endhead
+\texttt{symmetric\_\allowbreak aes\_\allowbreak gf256\_\allowbreak multiply}$^{*}$ & 99.0 & 22.0 & -- & 4.50 \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak sbox} & 1068 & 5.0 & -- & 214 \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak key\_\allowbreak expansion} & 57.3 k & 1566 & 1566 & 36.61 \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak encrypt\_\allowbreak block} & 300.8 k & 4959 & 4959 & 60.65 \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak ctr\_\allowbreak increment} & 29.4 & 7.1 & 7.1 & 4.13 \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak ctr} & 787.7 k & 11.9 k & 11.9 k & 66.25 \\
+\texttt{symmetric\_\allowbreak ctr\_\allowbreak drbg} & 2.36 M & 36.0 k & 36.0 k & 65.64 \\
+\texttt{symmetric\_\allowbreak gf128\_\allowbreak multiply} & 2100 & 701 & 716 & 2.93 \\
+\texttt{symmetric\_\allowbreak ghash\_\allowbreak update} & 6398 & 2210 & 7239 & 0.88 \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak gcm\_\allowbreak encrypt} & 1.29 M & 23.3 k & 23.3 k & 55.15 \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak gcm\_\allowbreak decrypt} & 1.29 M & 13.1 k & 13.1 k & 98.53 \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak gcm\_\allowbreak round\_\allowbreak trip} & 2.52 M & 45.4 k & 45.2 k & 55.63 \\
+\texttt{symmetric\_\allowbreak chacha20\_\allowbreak poly1305\_\allowbreak decrypt} & 2611 & 1796 & 1795 & 1.45 \\
+\texttt{symmetric\_\allowbreak chacha20\_\allowbreak poly1305\_\allowbreak round\_\allowbreak trip} & 5183 & 5128 & 5128 & 1.01 \\
+\midrule
+\multicolumn{5}{l}{\emph{Without variable-time counterpart (naturally constant time):}} \\
+\texttt{symmetric\_\allowbreak chacha20\_\allowbreak block} & 632 & & & \\
+\texttt{symmetric\_\allowbreak chacha20} & 1506 & & & \\
+\texttt{symmetric\_\allowbreak poly1305} & 687 & & & \\
+\texttt{symmetric\_\allowbreak chacha20\_\allowbreak poly1305\_\allowbreak encrypt} & 2546 & & & \\
+\texttt{symmetric\_\allowbreak sha256} & 3028 & & & \\
+\texttt{symmetric\_\allowbreak sha512} & 2476 & & & \\
+\texttt{symmetric\_\allowbreak hmac\_\allowbreak sha256} & 7963 & & & \\
+\texttt{symmetric\_\allowbreak hkdf\_\allowbreak sha256} & 19.7 k & & & \\
 \bottomrule
 \end{longtable}
 }
@@ -192,13 +228,13 @@ Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 \midrule
 \endhead
-\texttt{lattice\_\allowbreak compress}$^{*}$ & 14.3 & 15.5 & -- & 0.93 \\
-\texttt{lattice\_\allowbreak message\_\allowbreak to\_\allowbreak polynomial}$^{*}$ & 1485 & 325 & 325 & 4.57 \\
-\texttt{lattice\_\allowbreak polynomial\_\allowbreak to\_\allowbreak message}$^{*}$ & 1105 & 1084 & 1078 & 1.03 \\
-\texttt{lattice\_\allowbreak sample\_\allowbreak centered\_\allowbreak binomial} & 498 & 430 & 431 & 1.15 \\
+\texttt{lattice\_\allowbreak compress}$^{*}$ & 14.4 & 15.6 & -- & 0.92 \\
+\texttt{lattice\_\allowbreak message\_\allowbreak to\_\allowbreak polynomial}$^{*}$ & 1485 & 323 & 323 & 4.60 \\
+\texttt{lattice\_\allowbreak polynomial\_\allowbreak to\_\allowbreak message}$^{*}$ & 1086 & 1080 & 1080 & 1.01 \\
+\texttt{lattice\_\allowbreak sample\_\allowbreak centered\_\allowbreak binomial} & 495 & 428 & 427 & 1.16 \\
 \texttt{lattice\_\allowbreak sample\_\allowbreak centered\_\allowbreak binomial\_\allowbreak eta3} & 772 & 590 & 590 & 1.31 \\
-\texttt{lattice\_\allowbreak sample\_\allowbreak gaussian} & 10.0 & 19.0 & -- & 0.53 \\
-\texttt{lattice\_\allowbreak implicit\_\allowbreak rejection} & 1576 & 1459 & 13.0 & 121 \\
+\texttt{lattice\_\allowbreak sample\_\allowbreak gaussian} & 10.0 & 15.0 & -- & 0.67 \\
+\texttt{lattice\_\allowbreak implicit\_\allowbreak rejection} & 1581 & 1467 & 13.0 & 122 \\
 \midrule
 \multicolumn{5}{l}{\emph{Without variable-time counterpart (naturally constant time):}} \\
 \texttt{lattice\_\allowbreak decompress} & 6.0 & & & \\
@@ -214,18 +250,18 @@ Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 \midrule
 \endhead
-\texttt{mlkem\_\allowbreak keygen\_\allowbreak internal} & 293.0 k & 291.5 k & 293.9 k & 1.00 \\
-\texttt{mlkem\_\allowbreak encaps\_\allowbreak internal} & 318.8 k & 318.0 k & 318.1 k & 1.00 \\
-\texttt{mlkem\_\allowbreak decaps\_\allowbreak internal} & 411.0 k & 369.9 k & 406.9 k & 1.01 \\
-\texttt{mlkem\_\allowbreak decaps\_\allowbreak internal\_\allowbreak \_\allowbreak invalid\_\allowbreak ciphertext} & 411.0 k & 408.0 k & 406.7 k & 1.01 \\
+\texttt{mlkem\_\allowbreak keygen\_\allowbreak internal} & 293.7 k & 293.1 k & 294.8 k & 1.00 \\
+\texttt{mlkem\_\allowbreak encaps\_\allowbreak internal} & 318.3 k & 317.4 k & 317.6 k & 1.00 \\
+\texttt{mlkem\_\allowbreak decaps\_\allowbreak internal} & 410.8 k & 368.9 k & 406.0 k & 1.01 \\
+\texttt{mlkem\_\allowbreak decaps\_\allowbreak internal\_\allowbreak \_\allowbreak invalid\_\allowbreak ciphertext} & 411.0 k & 407.3 k & 406.0 k & 1.01 \\
 \midrule
 \multicolumn{5}{l}{\emph{Without variable-time counterpart (naturally constant time):}} \\
-\texttt{mlkem\_\allowbreak byte\_\allowbreak encode} & 1554 & & & \\
-\texttt{mlkem\_\allowbreak byte\_\allowbreak decode} & 1801 & & & \\
-\texttt{mlkem\_\allowbreak sample\_\allowbreak noise} & 5209 & & & \\
-\texttt{mlkem\_\allowbreak pke\_\allowbreak keygen} & 251.1 k & & & \\
+\texttt{mlkem\_\allowbreak byte\_\allowbreak encode} & 1550 & & & \\
+\texttt{mlkem\_\allowbreak byte\_\allowbreak decode} & 1800 & & & \\
+\texttt{mlkem\_\allowbreak sample\_\allowbreak noise} & 5195 & & & \\
+\texttt{mlkem\_\allowbreak pke\_\allowbreak keygen} & 252.6 k & & & \\
 \texttt{mlkem\_\allowbreak pke\_\allowbreak encrypt} & 274.3 k & & & \\
-\texttt{mlkem\_\allowbreak pke\_\allowbreak decrypt} & 47.6 k & & & \\
+\texttt{mlkem\_\allowbreak pke\_\allowbreak decrypt} & 47.3 k & & & \\
 \bottomrule
 \end{longtable}
 }
@@ -238,25 +274,25 @@ Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 \midrule
 \endhead
-\texttt{mldsa\_\allowbreak freeze}$^{*}$ & 4.1 & 5.0 & -- & 0.82 \\
+\texttt{mldsa\_\allowbreak freeze}$^{*}$ & 6.0 & 6.0 & -- & 1.00 \\
 \texttt{mldsa\_\allowbreak center}$^{*}$ & 6.0 & 6.0 & -- & 1.00 \\
-\texttt{mldsa\_\allowbreak power2round} & 4.1 & 7.0 & -- & 0.58 \\
+\texttt{mldsa\_\allowbreak power2round} & 6.0 & 7.0 & -- & 0.86 \\
 \texttt{mldsa\_\allowbreak decompose} & 18.0 & 40.0 & -- & 0.45 \\
 \texttt{mldsa\_\allowbreak make\_\allowbreak hint} & 25.0 & 77.0 & -- & 0.32 \\
-\texttt{mldsa\_\allowbreak check\_\allowbreak norm} & 198 & 482 & 8.0 & 24.76 \\
-\texttt{mldsa\_\allowbreak mod\_\allowbreak 5}$^{*}$ & 6.0 & 4.1 & -- & 1.47 \\
-\texttt{mldsa\_\allowbreak coefficient\_\allowbreak from\_\allowbreak half\_\allowbreak byte}$^{*}$ & 13.0 & 17.0 & -- & 0.76 \\
-\texttt{mldsa\_\allowbreak sample\_\allowbreak in\_\allowbreak ball} & 73.1 k & 4811 & 4843 & 15.08 \\
+\texttt{mldsa\_\allowbreak check\_\allowbreak norm} & 198 & 539 & 8.0 & 24.76 \\
+\texttt{mldsa\_\allowbreak mod\_\allowbreak 5}$^{*}$ & 5.0 & 6.0 & -- & 0.83 \\
+\texttt{mldsa\_\allowbreak coefficient\_\allowbreak from\_\allowbreak half\_\allowbreak byte}$^{*}$ & 14.0 & 15.0 & -- & 0.93 \\
+\texttt{mldsa\_\allowbreak sample\_\allowbreak in\_\allowbreak ball} & 72.5 k & 4813 & 4846 & 14.97 \\
 \texttt{mldsa\_\allowbreak keygen\_\allowbreak internal} & 1.21 M & 1.22 M & 1.22 M & 0.99 \\
-\texttt{mldsa\_\allowbreak sign\_\allowbreak internal} & 2.78 M & 2.03 M & 2.05 M & 1.36 \\
-\texttt{mldsa\_\allowbreak sign} & 5.07 M & 4.55 M & 1.67 M & 3.04 \\
+\texttt{mldsa\_\allowbreak sign\_\allowbreak internal} & 2.77 M & 2.02 M & 2.05 M & 1.36 \\
+\texttt{mldsa\_\allowbreak sign} & 5.07 M & 4.53 M & 1.67 M & 3.04 \\
 \midrule
 \multicolumn{5}{l}{\emph{Without variable-time counterpart (naturally constant time):}} \\
 \texttt{mldsa\_\allowbreak montgomery\_\allowbreak reduce} & 5.0 & & & \\
-\texttt{mldsa\_\allowbreak reduce} & 6.0 & & & \\
-\texttt{mldsa\_\allowbreak ntt} & 6953 & & & \\
-\texttt{mldsa\_\allowbreak inverse\_\allowbreak ntt} & 8377 & & & \\
-\texttt{mldsa\_\allowbreak pointwise\_\allowbreak multiply} & 1122 & & & \\
+\texttt{mldsa\_\allowbreak reduce} & 5.0 & & & \\
+\texttt{mldsa\_\allowbreak ntt} & 7006 & & & \\
+\texttt{mldsa\_\allowbreak inverse\_\allowbreak ntt} & 8410 & & & \\
+\texttt{mldsa\_\allowbreak pointwise\_\allowbreak multiply} & 1190 & & & \\
 \bottomrule
 \end{longtable}
 }
@@ -272,25 +308,25 @@ Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 \multicolumn{5}{l}{(no pair in this module)} \\
 \midrule
 \multicolumn{5}{l}{\emph{Without variable-time counterpart (naturally constant time):}} \\
-\texttt{slhdsa\_\allowbreak prf} & 4407 & & & \\
+\texttt{slhdsa\_\allowbreak prf} & 4408 & & & \\
 \texttt{slhdsa\_\allowbreak f} & 4399 & & & \\
-\texttt{slhdsa\_\allowbreak h} & 4485 & & & \\
-\texttt{slhdsa\_\allowbreak t} & 21.8 k & & & \\
+\texttt{slhdsa\_\allowbreak h} & 4491 & & & \\
+\texttt{slhdsa\_\allowbreak t} & 21.7 k & & & \\
 \texttt{slhdsa\_\allowbreak base\_\allowbreak 2b} & 190 & & & \\
-\texttt{slhdsa\_\allowbreak base\_\allowbreak 2b\_\allowbreak reference} & 852 & & & \\
-\texttt{slhdsa\_\allowbreak wots\_\allowbreak message\_\allowbreak to\_\allowbreak digits} & 87.2 & & & \\
+\texttt{slhdsa\_\allowbreak base\_\allowbreak 2b\_\allowbreak reference} & 859 & & & \\
+\texttt{slhdsa\_\allowbreak wots\_\allowbreak message\_\allowbreak to\_\allowbreak digits} & 87.0 & & & \\
 \texttt{slhdsa\_\allowbreak chain} & 65.7 k & & & \\
 \texttt{slhdsa\_\allowbreak wots\_\allowbreak pk\_\allowbreak gen} & 2.47 M & & & \\
 \texttt{slhdsa\_\allowbreak wots\_\allowbreak sign} & 1.27 M & & & \\
-\texttt{slhdsa\_\allowbreak xmss\_\allowbreak node} & 19.80 M & & & \\
-\texttt{slhdsa\_\allowbreak xmss\_\allowbreak sign} & 18.58 M & & & \\
-\texttt{slhdsa\_\allowbreak fors\_\allowbreak sk\_\allowbreak gen} & 4401 & & & \\
+\texttt{slhdsa\_\allowbreak xmss\_\allowbreak node} & 19.83 M & & & \\
+\texttt{slhdsa\_\allowbreak xmss\_\allowbreak sign} & 18.60 M & & & \\
+\texttt{slhdsa\_\allowbreak fors\_\allowbreak sk\_\allowbreak gen} & 4415 & & & \\
 \texttt{slhdsa\_\allowbreak fors\_\allowbreak node} & 48.7 k & & & \\
-\texttt{slhdsa\_\allowbreak fors\_\allowbreak sign} & 26.85 M & & & \\
-\texttt{slhdsa\_\allowbreak keygen\_\allowbreak internal} & 19.80 M & & & \\
-\texttt{slhdsa\_\allowbreak ht\_\allowbreak sign} & 434.33 M & & & \\
-\texttt{slhdsa\_\allowbreak sign\_\allowbreak internal} & 482.29 M & & & \\
-\texttt{slhdsa\_\allowbreak sign} & 482.15 M & & & \\
+\texttt{slhdsa\_\allowbreak fors\_\allowbreak sign} & 26.87 M & & & \\
+\texttt{slhdsa\_\allowbreak keygen\_\allowbreak internal} & 19.83 M & & & \\
+\texttt{slhdsa\_\allowbreak ht\_\allowbreak sign} & 434.68 M & & & \\
+\texttt{slhdsa\_\allowbreak sign\_\allowbreak internal} & 482.65 M & & & \\
+\texttt{slhdsa\_\allowbreak sign} & 482.56 M & & & \\
 \bottomrule
 \end{longtable}
 }
@@ -303,59 +339,59 @@ Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 \midrule
 \endhead
-\texttt{fndsa\_\allowbreak fpr\_\allowbreak shift\_\allowbreak right}$^{*}$ & 58.0 & 6.0 & -- & 9.67 \\
-\texttt{fndsa\_\allowbreak fpr\_\allowbreak shift\_\allowbreak left}$^{*}$ & 51.0 & 7.0 & -- & 7.29 \\
-\texttt{fndsa\_\allowbreak fpr\_\allowbreak shift\_\allowbreak right\_\allowbreak sticky} & 67.0 & 7.0 & -- & 9.57 \\
-\texttt{fndsa\_\allowbreak fpr\_\allowbreak normalize} & 66.5 & 9.0 & -- & 7.39 \\
+\texttt{fndsa\_\allowbreak fpr\_\allowbreak shift\_\allowbreak right}$^{*}$ & 54.0 & 7.0 & -- & 7.72 \\
+\texttt{fndsa\_\allowbreak fpr\_\allowbreak shift\_\allowbreak left}$^{*}$ & 51.0 & 6.0 & -- & 8.50 \\
+\texttt{fndsa\_\allowbreak fpr\_\allowbreak shift\_\allowbreak right\_\allowbreak sticky} & 67.0 & 7.0 & -- & 9.58 \\
+\texttt{fndsa\_\allowbreak fpr\_\allowbreak normalize} & 66.8 & 10.0 & -- & 6.68 \\
 \texttt{fndsa\_\allowbreak fpr\_\allowbreak of} & 72.4 & 10.5 & -- & 6.89 \\
-\texttt{fndsa\_\allowbreak fpr\_\allowbreak scaled} & 76.0 & 10.4 & -- & 7.28 \\
-\texttt{fndsa\_\allowbreak fpr\_\allowbreak rint} & 114 & 6.0 & -- & 19.01 \\
-\texttt{fndsa\_\allowbreak fpr\_\allowbreak floor} & 66.0 & 6.0 & -- & 11.00 \\
-\texttt{fndsa\_\allowbreak fpr\_\allowbreak trunc} & 64.0 & 8.0 & -- & 8.00 \\
-\texttt{fndsa\_\allowbreak fpr\_\allowbreak half} & 6.0 & 5.0 & -- & 1.20 \\
+\texttt{fndsa\_\allowbreak fpr\_\allowbreak scaled} & 75.1 & 10.4 & -- & 7.18 \\
+\texttt{fndsa\_\allowbreak fpr\_\allowbreak rint} & 119 & 6.0 & -- & 19.86 \\
+\texttt{fndsa\_\allowbreak fpr\_\allowbreak floor} & 63.0 & 4.5 & -- & 14.00 \\
+\texttt{fndsa\_\allowbreak fpr\_\allowbreak trunc} & 68.5 & 8.0 & -- & 8.56 \\
+\texttt{fndsa\_\allowbreak fpr\_\allowbreak half} & 4.1 & 6.0 & -- & 0.68 \\
 \texttt{fndsa\_\allowbreak fpr\_\allowbreak double} & 4.0 & 5.0 & -- & 0.80 \\
-\texttt{fndsa\_\allowbreak fpr\_\allowbreak add} & 154 & 27.0 & -- & 5.71 \\
-\texttt{fndsa\_\allowbreak fpr\_\allowbreak sub} & 155 & 26.0 & -- & 5.96 \\
+\texttt{fndsa\_\allowbreak fpr\_\allowbreak add} & 156 & 25.0 & -- & 6.24 \\
+\texttt{fndsa\_\allowbreak fpr\_\allowbreak sub} & 156 & 26.0 & -- & 6.00 \\
 \texttt{fndsa\_\allowbreak fpr\_\allowbreak mul} & 35.1 & 19.0 & -- & 1.85 \\
-\texttt{fndsa\_\allowbreak fpr\_\allowbreak sqr} & 36.1 & 13.0 & -- & 2.77 \\
-\texttt{fndsa\_\allowbreak fpr\_\allowbreak div} & 358 & 127 & -- & 2.82 \\
-\texttt{fndsa\_\allowbreak fpr\_\allowbreak sqrt} & 406 & 199 & -- & 2.04 \\
+\texttt{fndsa\_\allowbreak fpr\_\allowbreak sqr} & 36.0 & 13.0 & -- & 2.77 \\
+\texttt{fndsa\_\allowbreak fpr\_\allowbreak div} & 357 & 116 & -- & 3.08 \\
+\texttt{fndsa\_\allowbreak fpr\_\allowbreak sqrt} & 406 & 220 & -- & 1.84 \\
 \texttt{fndsa\_\allowbreak fpr\_\allowbreak is\_\allowbreak less\_\allowbreak than} & 8.0 & 6.0 & -- & 1.33 \\
-\texttt{fndsa\_\allowbreak mod\_\allowbreak q\_\allowbreak reduce}$^{*}$ & 11.0 & 7.7 & -- & 1.43 \\
-\texttt{fndsa\_\allowbreak mod\_\allowbreak q\_\allowbreak add}$^{*}$ & 30.1 & 26.0 & -- & 1.16 \\
-\texttt{fndsa\_\allowbreak mod\_\allowbreak q\_\allowbreak sub}$^{*}$ & 29.4 & 24.0 & -- & 1.22 \\
-\texttt{fndsa\_\allowbreak mod\_\allowbreak q\_\allowbreak mul}$^{*}$ & 33.1 & 26.1 & -- & 1.27 \\
-\texttt{fndsa\_\allowbreak mod\_\allowbreak q\_\allowbreak inverse} & 511 & 160 & -- & 3.20 \\
-\texttt{fndsa\_\allowbreak mod\_\allowbreak q\_\allowbreak center}$^{*}$ & 18.6 & 17.0 & -- & 1.10 \\
-\texttt{fndsa\_\allowbreak decode\_\allowbreak secret\_\allowbreak key} & 13.5 k & 5.0 & 4.0 & 3377 \\
-\texttt{fndsa\_\allowbreak encode\_\allowbreak secret\_\allowbreak key} & 11.7 k & 5362 & 14.5 & 805 \\
-\texttt{fndsa\_\allowbreak complete\_\allowbreak secret\_\allowbreak key} & 503.2 k & 162.8 k & 328.0 k & 1.53 \\
-\texttt{fndsa\_\allowbreak sampler\_\allowbreak base} & 105 & 120 & 75.5 & 1.40 \\
-\texttt{fndsa\_\allowbreak sampler\_\allowbreak bernoulli\_\allowbreak exp} & 1157 & 742 & 708 & 1.64 \\
-\texttt{fndsa\_\allowbreak sampler\_\allowbreak z} & 5179 & 1270 & 918 & 5.64 \\
-\texttt{fndsa\_\allowbreak round\_\allowbreak and\_\allowbreak check\_\allowbreak norm} & 118.4 k & 6162 & 18.0 & 6576 \\
-\texttt{fndsa\_\allowbreak sign} & 26.46 M & 24.16 M & 24.13 M & 1.10 \\
-\texttt{fndsa\_\allowbreak sign\_\allowbreak with\_\allowbreak sampler} & 26.33 M & 24.16 M & 24.11 M & 1.09 \\
+\texttt{fndsa\_\allowbreak mod\_\allowbreak q\_\allowbreak reduce}$^{*}$ & 11.0 & 8.0 & -- & 1.38 \\
+\texttt{fndsa\_\allowbreak mod\_\allowbreak q\_\allowbreak add}$^{*}$ & 30.4 & 23.4 & -- & 1.30 \\
+\texttt{fndsa\_\allowbreak mod\_\allowbreak q\_\allowbreak sub}$^{*}$ & 29.9 & 23.2 & -- & 1.29 \\
+\texttt{fndsa\_\allowbreak mod\_\allowbreak q\_\allowbreak mul}$^{*}$ & 33.7 & 25.3 & -- & 1.33 \\
+\texttt{fndsa\_\allowbreak mod\_\allowbreak q\_\allowbreak inverse} & 514 & 160 & -- & 3.22 \\
+\texttt{fndsa\_\allowbreak mod\_\allowbreak q\_\allowbreak center}$^{*}$ & 20.0 & 15.0 & -- & 1.33 \\
+\texttt{fndsa\_\allowbreak decode\_\allowbreak secret\_\allowbreak key} & 13.7 k & 5.0 & 5.0 & 2740 \\
+\texttt{fndsa\_\allowbreak encode\_\allowbreak secret\_\allowbreak key} & 11.7 k & 5358 & 14.5 & 804 \\
+\texttt{fndsa\_\allowbreak complete\_\allowbreak secret\_\allowbreak key} & 506.2 k & 161.9 k & 325.7 k & 1.55 \\
+\texttt{fndsa\_\allowbreak sampler\_\allowbreak base} & 105 & 126 & 75.5 & 1.39 \\
+\texttt{fndsa\_\allowbreak sampler\_\allowbreak bernoulli\_\allowbreak exp} & 1146 & 754 & 707 & 1.62 \\
+\texttt{fndsa\_\allowbreak sampler\_\allowbreak z} & 5205 & 1269 & 946 & 5.50 \\
+\texttt{fndsa\_\allowbreak round\_\allowbreak and\_\allowbreak check\_\allowbreak norm} & 125.2 k & 6180 & 17.0 & 7365 \\
+\texttt{fndsa\_\allowbreak sign} & 26.55 M & 24.26 M & 24.22 M & 1.10 \\
+\texttt{fndsa\_\allowbreak sign\_\allowbreak with\_\allowbreak sampler} & 26.42 M & 24.26 M & 24.21 M & 1.09 \\
 \midrule
 \multicolumn{5}{l}{\emph{Without variable-time counterpart (naturally constant time):}} \\
 \texttt{fndsa\_\allowbreak fpr\_\allowbreak neg} & 5.0 & & & \\
-\texttt{fndsa\_\allowbreak fft} & 13.2 k & & & \\
-\texttt{fndsa\_\allowbreak inverse\_\allowbreak fft} & 13.9 k & & & \\
-\texttt{fndsa\_\allowbreak fft\_\allowbreak neg} & 74.5 & & & \\
-\texttt{fndsa\_\allowbreak fft\_\allowbreak adjoint} & 46.5 & & & \\
-\texttt{fndsa\_\allowbreak fft\_\allowbreak add} & 2538 & & & \\
-\texttt{fndsa\_\allowbreak fft\_\allowbreak sub} & 2540 & & & \\
-\texttt{fndsa\_\allowbreak fft\_\allowbreak mul} & 3691 & & & \\
-\texttt{fndsa\_\allowbreak fft\_\allowbreak mul\_\allowbreak adjoint} & 3714 & & & \\
-\texttt{fndsa\_\allowbreak fft\_\allowbreak div\_\allowbreak self\_\allowbreak adjoint} & 3527 & & & \\
+\texttt{fndsa\_\allowbreak fft} & 13.3 k & & & \\
+\texttt{fndsa\_\allowbreak inverse\_\allowbreak fft} & 14.0 k & & & \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak neg} & 88.0 & & & \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak adjoint} & 44.0 & & & \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak add} & 2567 & & & \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak sub} & 2564 & & & \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak mul} & 3708 & & & \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak mul\_\allowbreak adjoint} & 3723 & & & \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak div\_\allowbreak self\_\allowbreak adjoint} & 3418 & & & \\
 \texttt{fndsa\_\allowbreak fft\_\allowbreak mul\_\allowbreak constant} & 631 & & & \\
-\texttt{fndsa\_\allowbreak fft\_\allowbreak ldl} & 6667 & & & \\
-\texttt{fndsa\_\allowbreak fft\_\allowbreak split} & 4438 & & & \\
-\texttt{fndsa\_\allowbreak fft\_\allowbreak merge} & 4371 & & & \\
-\texttt{fndsa\_\allowbreak ntt} & 59.7 k & & & \\
-\texttt{fndsa\_\allowbreak inverse\_\allowbreak ntt} & 58.8 k & & & \\
-\texttt{fndsa\_\allowbreak sampler\_\allowbreak init} & 228 & & & \\
-\texttt{fndsa\_\allowbreak sampler\_\allowbreak init\_\allowbreak with\_\allowbreak random\_\allowbreak bytes} & 44.0 & & & \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak ldl} & 6566 & & & \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak split} & 4447 & & & \\
+\texttt{fndsa\_\allowbreak fft\_\allowbreak merge} & 4382 & & & \\
+\texttt{fndsa\_\allowbreak ntt} & 58.6 k & & & \\
+\texttt{fndsa\_\allowbreak inverse\_\allowbreak ntt} & 58.4 k & & & \\
+\texttt{fndsa\_\allowbreak sampler\_\allowbreak init} & 229 & & & \\
+\texttt{fndsa\_\allowbreak sampler\_\allowbreak init\_\allowbreak with\_\allowbreak random\_\allowbreak bytes} & 46.7 & & & \\
 \bottomrule
 \end{longtable}
 }
@@ -368,33 +404,33 @@ Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 \midrule
 \endhead
-\texttt{hqc\_\allowbreak gf256\_\allowbreak multiply} & 72.8 & 6.0 & -- & 12.12 \\
-\texttt{hqc\_\allowbreak gf256\_\allowbreak inverse} & 677 & 6.0 & -- & 113 \\
+\texttt{hqc\_\allowbreak gf256\_\allowbreak multiply} & 71.5 & 5.0 & -- & 14.30 \\
+\texttt{hqc\_\allowbreak gf256\_\allowbreak inverse} & 676 & 5.0 & -- & 135 \\
 \texttt{hqc\_\allowbreak carryless\_\allowbreak multiply\_\allowbreak word} & 648 & 224 & -- & 2.89 \\
-\texttt{hqc\_\allowbreak vector\_\allowbreak multiply} & 12.41 M & 53.8 k & 12.03 M & 1.03 \\
-\texttt{hqc\_\allowbreak reduce\_\allowbreak modulo\_\allowbreak n}$^{*}$ & 13.0 & 4.0 & -- & 3.25 \\
-\texttt{hqc\_\allowbreak vector\_\allowbreak from\_\allowbreak support} & 189.3 k & 547 & 421 & 449 \\
-\texttt{hqc\_\allowbreak sample\_\allowbreak fixed\_\allowbreak weight\_\allowbreak with\_\allowbreak rejection} & 141.9 k & 6306 & 6307 & 22.50 \\
-\texttt{hqc\_\allowbreak sample\_\allowbreak fixed\_\allowbreak weight} & 117.2 k & 10.6 k & 10.6 k & 11.09 \\
-\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak encode} & 33.8 k & 288 & 1653 & 20.47 \\
-\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak syndromes} & 83.4 k & 1849 & 15.0 k & 5.55 \\
-\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak error\_\allowbreak locator} & 67.7 k & 678 & 2787 & 24.30 \\
-\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak decode} & 210.0 k & 1884 & 23.5 k & 8.93 \\
-\texttt{hqc\_\allowbreak reed\_\allowbreak muller\_\allowbreak encode} & 1825 & 558 & 553 & 3.30 \\
-\texttt{hqc\_\allowbreak reed\_\allowbreak muller\_\allowbreak decode} & 198.7 k & 132.4 k & 136.7 k & 1.45 \\
-\texttt{hqc\_\allowbreak code\_\allowbreak encode} & 35.7 k & 851 & 2227 & 16.01 \\
-\texttt{hqc\_\allowbreak code\_\allowbreak decode} & 408.9 k & 129.4 k & 155.0 k & 2.64 \\
-\texttt{hqc\_\allowbreak pke\_\allowbreak keygen} & 13.03 M & 268.1 k & 269.8 k & 48.28 \\
-\texttt{hqc\_\allowbreak pke\_\allowbreak encrypt} & 25.59 M & 475.1 k & 465.9 k & 54.93 \\
-\texttt{hqc\_\allowbreak pke\_\allowbreak decrypt} & 13.10 M & 341.2 k & 340.7 k & 38.46 \\
-\texttt{hqc\_\allowbreak kem\_\allowbreak keygen} & 13.03 M & 274.2 k & 273.3 k & 47.69 \\
-\texttt{hqc\_\allowbreak kem\_\allowbreak encapsulate} & 25.68 M & 563.4 k & 560.0 k & 45.85 \\
-\texttt{hqc\_\allowbreak kem\_\allowbreak decapsulate} & 142.66 M & 41.20 M & 41.22 M & 3.46 \\
+\texttt{hqc\_\allowbreak vector\_\allowbreak multiply} & 12.42 M & 53.8 k & 12.03 M & 1.03 \\
+\texttt{hqc\_\allowbreak reduce\_\allowbreak modulo\_\allowbreak n}$^{*}$ & 15.0 & 4.0 & -- & 3.75 \\
+\texttt{hqc\_\allowbreak vector\_\allowbreak from\_\allowbreak support} & 202.0 k & 558 & 422 & 479 \\
+\texttt{hqc\_\allowbreak sample\_\allowbreak fixed\_\allowbreak weight\_\allowbreak with\_\allowbreak rejection} & 144.4 k & 6297 & 6305 & 22.90 \\
+\texttt{hqc\_\allowbreak sample\_\allowbreak fixed\_\allowbreak weight} & 123.5 k & 10.4 k & 10.4 k & 11.90 \\
+\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak encode} & 33.6 k & 288 & 1653 & 20.30 \\
+\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak syndromes} & 83.4 k & 1844 & 15.0 k & 5.55 \\
+\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak error\_\allowbreak locator} & 67.9 k & 685 & 2787 & 24.38 \\
+\texttt{hqc\_\allowbreak reed\_\allowbreak solomon\_\allowbreak decode} & 210.3 k & 2944 & 23.5 k & 8.94 \\
+\texttt{hqc\_\allowbreak reed\_\allowbreak muller\_\allowbreak encode} & 2006 & 558 & 553 & 3.63 \\
+\texttt{hqc\_\allowbreak reed\_\allowbreak muller\_\allowbreak decode} & 198.3 k & 132.7 k & 139.3 k & 1.42 \\
+\texttt{hqc\_\allowbreak code\_\allowbreak encode} & 35.6 k & 851 & 2226 & 15.98 \\
+\texttt{hqc\_\allowbreak code\_\allowbreak decode} & 408.8 k & 136.6 k & 160.3 k & 2.55 \\
+\texttt{hqc\_\allowbreak pke\_\allowbreak keygen} & 13.06 M & 268.4 k & 270.3 k & 48.30 \\
+\texttt{hqc\_\allowbreak pke\_\allowbreak encrypt} & 25.66 M & 467.7 k & 464.8 k & 55.21 \\
+\texttt{hqc\_\allowbreak pke\_\allowbreak decrypt} & 13.12 M & 344.1 k & 343.9 k & 38.15 \\
+\texttt{hqc\_\allowbreak kem\_\allowbreak keygen} & 13.05 M & 274.7 k & 273.5 k & 47.72 \\
+\texttt{hqc\_\allowbreak kem\_\allowbreak encapsulate} & 25.74 M & 563.4 k & 560.5 k & 45.92 \\
+\texttt{hqc\_\allowbreak kem\_\allowbreak decapsulate} & 142.95 M & 41.31 M & 41.32 M & 3.46 \\
 \midrule
 \multicolumn{5}{l}{\emph{Without variable-time counterpart (naturally constant time):}} \\
-\texttt{hqc\_\allowbreak vector\_\allowbreak add} & 301 & & & \\
-\texttt{hqc\_\allowbreak vector\_\allowbreak from\_\allowbreak bytes} & 9085 & & & \\
-\texttt{hqc\_\allowbreak vector\_\allowbreak to\_\allowbreak bytes} & 7210 & & & \\
+\texttt{hqc\_\allowbreak vector\_\allowbreak add} & 240 & & & \\
+\texttt{hqc\_\allowbreak vector\_\allowbreak from\_\allowbreak bytes} & 9095 & & & \\
+\texttt{hqc\_\allowbreak vector\_\allowbreak to\_\allowbreak bytes} & 7217 & & & \\
 \bottomrule
 \end{longtable}
 }
@@ -408,25 +444,25 @@ Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 \midrule
 \endhead
 \texttt{bike\_\allowbreak word\_\allowbreak multiply} & 408 & 224 & -- & 1.82 \\
-\texttt{bike\_\allowbreak polynomial\_\allowbreak multiply} & 2.84 M & 34.4 k & 5.96 M & 0.48 \\
-\texttt{bike\_\allowbreak polynomial\_\allowbreak invert} & 47.04 M & 7166 & 10.45 M & 4.50 \\
-\texttt{bike\_\allowbreak polynomial\_\allowbreak weight} & 712 & 430 & 17.1 k & 0.04 \\
-\texttt{bike\_\allowbreak sample\_\allowbreak indices} & 26.1 k & 18.5 k & 18.5 k & 1.41 \\
-\texttt{bike\_\allowbreak polynomial\_\allowbreak set\_\allowbreak bits} & 33.7 k & 821 & 683 & 49.36 \\
-\texttt{bike\_\allowbreak hash\_\allowbreak h} & 529.8 k & 35.9 k & 36.0 k & 14.73 \\
-\texttt{bike\_\allowbreak decoder\_\allowbreak threshold}$^{*}$ & 12.0 & 8.0 & -- & 1.50 \\
-\texttt{bike\_\allowbreak decoder\_\allowbreak counters\_\allowbreak at\_\allowbreak least} & 900.3 k & 5.58 M & 5.58 M & 0.16 \\
-\texttt{bike\_\allowbreak decode} & 108.96 M & 90.55 M & 90.56 M & 1.20 \\
-\texttt{bike\_\allowbreak keygen} & 50.22 M & 25.89 M & 25.80 M & 1.95 \\
-\texttt{bike\_\allowbreak encapsulate} & 3.59 M & 354.6 k & 349.1 k & 10.27 \\
-\texttt{bike\_\allowbreak decapsulate} & 165.72 M & 122.35 M & 99.95 M & 1.66 \\
+\texttt{bike\_\allowbreak polynomial\_\allowbreak multiply} & 2.83 M & 34.4 k & 5.91 M & 0.48 \\
+\texttt{bike\_\allowbreak polynomial\_\allowbreak invert} & 47.02 M & 7072 & 10.43 M & 4.51 \\
+\texttt{bike\_\allowbreak polynomial\_\allowbreak weight} & 712 & 615 & 16.9 k & 0.04 \\
+\texttt{bike\_\allowbreak sample\_\allowbreak indices} & 27.8 k & 18.7 k & 18.7 k & 1.49 \\
+\texttt{bike\_\allowbreak polynomial\_\allowbreak set\_\allowbreak bits} & 30.8 k & 822 & 683 & 45.07 \\
+\texttt{bike\_\allowbreak hash\_\allowbreak h} & 565.4 k & 35.6 k & 35.7 k & 15.83 \\
+\texttt{bike\_\allowbreak decoder\_\allowbreak threshold}$^{*}$ & 13.0 & 7.0 & -- & 1.86 \\
+\texttt{bike\_\allowbreak decoder\_\allowbreak counters\_\allowbreak at\_\allowbreak least} & 888.2 k & 5.76 M & 5.77 M & 0.15 \\
+\texttt{bike\_\allowbreak decode} & 108.83 M & 90.59 M & 90.56 M & 1.20 \\
+\texttt{bike\_\allowbreak keygen} & 50.20 M & 25.81 M & 25.72 M & 1.95 \\
+\texttt{bike\_\allowbreak encapsulate} & 3.62 M & 354.0 k & 348.6 k & 10.39 \\
+\texttt{bike\_\allowbreak decapsulate} & 165.40 M & 122.38 M & 99.99 M & 1.65 \\
 \midrule
 \multicolumn{5}{l}{\emph{Without variable-time counterpart (naturally constant time):}} \\
-\texttt{bike\_\allowbreak polynomial\_\allowbreak from\_\allowbreak bytes} & 6334 & & & \\
-\texttt{bike\_\allowbreak polynomial\_\allowbreak to\_\allowbreak bytes} & 5036 & & & \\
-\texttt{bike\_\allowbreak polynomial\_\allowbreak add} & 217 & & & \\
-\texttt{bike\_\allowbreak polynomial\_\allowbreak k\_\allowbreak square} & 86.1 k & & & \\
-\texttt{bike\_\allowbreak hash\_\allowbreak l} & 137.9 k & & & \\
+\texttt{bike\_\allowbreak polynomial\_\allowbreak from\_\allowbreak bytes} & 6328 & & & \\
+\texttt{bike\_\allowbreak polynomial\_\allowbreak to\_\allowbreak bytes} & 5044 & & & \\
+\texttt{bike\_\allowbreak polynomial\_\allowbreak add} & 177 & & & \\
+\texttt{bike\_\allowbreak polynomial\_\allowbreak k\_\allowbreak square} & 86.0 k & & & \\
+\texttt{bike\_\allowbreak hash\_\allowbreak l} & 140.5 k & & & \\
 \texttt{bike\_\allowbreak hash\_\allowbreak k} & 67.4 k & & & \\
 \bottomrule
 \end{longtable}
@@ -441,26 +477,26 @@ Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 \midrule
 \endhead
 \texttt{classic\_\allowbreak mceliece\_\allowbreak gf\_\allowbreak multiply}$^{*}$ & 26.0 & 35.0 & -- & 0.74 \\
-\texttt{classic\_\allowbreak mceliece\_\allowbreak gf\_\allowbreak inverse} & 324 & 116 & -- & 2.80 \\
-\texttt{classic\_\allowbreak mceliece\_\allowbreak sort} & 4059 & 214 & 214 & 18.97 \\
-\texttt{classic\_\allowbreak mceliece\_\allowbreak control\_\allowbreak bits} & 134.58 M & 4.90 M & 4.98 M & 27.03 \\
-\texttt{classic\_\allowbreak mceliece\_\allowbreak apply\_\allowbreak control\_\allowbreak bits} & 273.9 k & 161.2 k & 763.9 k & 0.36 \\
-\texttt{classic\_\allowbreak mceliece\_\allowbreak support} & 290.8 k & 169.8 k & 769.2 k & 0.38 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak gf\_\allowbreak inverse} & 322 & 116 & -- & 2.77 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak sort} & 4038 & 183 & 183 & 22.06 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak control\_\allowbreak bits} & 131.35 M & 5.93 M & 6.02 M & 21.82 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak apply\_\allowbreak control\_\allowbreak bits} & 273.9 k & 137.0 k & 760.2 k & 0.36 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak support} & 290.8 k & 145.6 k & 767.9 k & 0.38 \\
 \texttt{classic\_\allowbreak mceliece\_\allowbreak irreducible} & 4.80 M & 2.26 M & 6.75 M & 0.71 \\
-\texttt{classic\_\allowbreak mceliece\_\allowbreak field\_\allowbreak ordering} & 1.14 M & 24.7 k & 6.28 M & 0.18 \\
-\texttt{classic\_\allowbreak mceliece\_\allowbreak matrix\_\allowbreak generation} & 78.99 M & 20.60 M & 45.81 M & 1.72 \\
-\texttt{classic\_\allowbreak mceliece\_\allowbreak fixed\_\allowbreak weight} & 362.9 k & 4514 & 2451 & 148 \\
-\texttt{classic\_\allowbreak mceliece\_\allowbreak encode} & 58.8 k & 29.7 k & 5.74 M & 0.01 \\
-\texttt{classic\_\allowbreak mceliece\_\allowbreak berlekamp\_\allowbreak massey} & 241.1 k & 122.8 k & 558.0 k & 0.43 \\
-\texttt{classic\_\allowbreak mceliece\_\allowbreak decode} & 35.06 M & 18.96 M & 18.33 M & 1.91 \\
-\texttt{classic\_\allowbreak mceliece\_\allowbreak keygen} & 372.30 M & 486.22 M & 57.50 M & 6.47 \\
-\texttt{classic\_\allowbreak mceliece\_\allowbreak encapsulate} & 440.7 k & 19.7 k & 289.4 k & 1.52 \\
-\texttt{classic\_\allowbreak mceliece\_\allowbreak decapsulate} & 70.16 M & 37.35 M & 36.80 M & 1.91 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak field\_\allowbreak ordering} & 1.09 M & 25.7 k & 6.28 M & 0.17 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak matrix\_\allowbreak generation} & 83.05 M & 20.52 M & 45.86 M & 1.81 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak fixed\_\allowbreak weight} & 405.2 k & 4618 & 2487 & 163 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak encode} & 59.3 k & 30.2 k & 5.54 M & 0.01 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak berlekamp\_\allowbreak massey} & 242.3 k & 123.8 k & 558.1 k & 0.43 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak decode} & 35.07 M & 18.96 M & 18.33 M & 1.91 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak keygen} & 379.85 M & 488.47 M & 57.79 M & 6.57 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak encapsulate} & 483.0 k & 20.2 k & 276.5 k & 1.75 \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak decapsulate} & 70.18 M & 37.36 M & 36.81 M & 1.91 \\
 \midrule
 \multicolumn{5}{l}{\emph{Without variable-time counterpart (naturally constant time):}} \\
 \texttt{classic\_\allowbreak mceliece\_\allowbreak gf\_\allowbreak square} & 10.0 & & & \\
-\texttt{classic\_\allowbreak mceliece\_\allowbreak extension\_\allowbreak multiply} & 35.8 k & & & \\
-\texttt{classic\_\allowbreak mceliece\_\allowbreak polynomial\_\allowbreak evaluate} & 1638 & & & \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak extension\_\allowbreak multiply} & 35.9 k & & & \\
+\texttt{classic\_\allowbreak mceliece\_\allowbreak polynomial\_\allowbreak evaluate} & 1642 & & & \\
 \bottomrule
 \end{longtable}
 }
@@ -474,62 +510,62 @@ Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 \midrule
 \endhead
 \texttt{sqisign\_\allowbreak fp\_\allowbreak add} & 80.0 & 27.0 & 27.0 & 2.96 \\
-\texttt{sqisign\_\allowbreak fp\_\allowbreak sub} & 78.0 & 27.5 & 41.0 & 1.90 \\
-\texttt{sqisign\_\allowbreak fp\_\allowbreak neg} & 82.9 & 18.0 & 15.0 & 5.53 \\
-\texttt{sqisign\_\allowbreak fp\_\allowbreak mul} & 585 & 554 & 554 & 1.06 \\
+\texttt{sqisign\_\allowbreak fp\_\allowbreak sub} & 78.0 & 27.5 & 44.2 & 1.76 \\
+\texttt{sqisign\_\allowbreak fp\_\allowbreak neg} & 83.1 & 18.0 & 15.0 & 5.54 \\
+\texttt{sqisign\_\allowbreak fp\_\allowbreak mul} & 585 & 555 & 554 & 1.06 \\
 \texttt{sqisign\_\allowbreak fp\_\allowbreak is\_\allowbreak zero} & 8.0 & 9.0 & 8.0 & 1.00 \\
 \texttt{sqisign\_\allowbreak fp\_\allowbreak are\_\allowbreak equal} & 10.0 & 13.0 & 7.0 & 1.43 \\
 \texttt{sqisign\_\allowbreak fp\_\allowbreak conditional\_\allowbreak copy} & 17.0 & 22.0 & 22.0 & 0.77 \\
 \texttt{sqisign\_\allowbreak fp\_\allowbreak conditional\_\allowbreak swap} & 20.0 & 22.0 & 22.0 & 0.91 \\
-\texttt{sqisign\_\allowbreak fp\_\allowbreak inv} & 197.3 k & 681 & 23.5 k & 8.39 \\
-\texttt{sqisign\_\allowbreak fp\_\allowbreak is\_\allowbreak square} & 196.7 k & 605 & 11.8 k & 16.68 \\
+\texttt{sqisign\_\allowbreak fp\_\allowbreak inv} & 197.3 k & 681 & 23.6 k & 8.38 \\
+\texttt{sqisign\_\allowbreak fp\_\allowbreak is\_\allowbreak square} & 196.7 k & 605 & 11.8 k & 16.69 \\
 \texttt{sqisign\_\allowbreak fp2\_\allowbreak sqrt} & 395.0 k & 197.9 k & 396.0 k & 1.00 \\
-\texttt{sqisign\_\allowbreak fp2\_\allowbreak is\_\allowbreak less\_\allowbreak than} & 2438 & 2408 & 1188 & 2.05 \\
-\texttt{sqisign\_\allowbreak fp2\_\allowbreak dlog\_\allowbreak 2e} & 10.23 M & 7.41 M & 8.88 M & 1.15 \\
-\texttt{sqisign\_\allowbreak fp2\_\allowbreak dlog\_\allowbreak 2e\_\allowbreak 6\_\allowbreak bits} & 83.8 k & 68.5 k & 68.5 k & 1.22 \\
-\texttt{sqisign\_\allowbreak curve\_\allowbreak is\_\allowbreak valid} & 2691 & 1433 & 1433 & 1.88 \\
-\texttt{sqisign\_\allowbreak point\_\allowbreak are\_\allowbreak equal} & 4412 & 42.0 & 4366 & 1.01 \\
+\texttt{sqisign\_\allowbreak fp2\_\allowbreak is\_\allowbreak less\_\allowbreak than} & 2437 & 2407 & 1188 & 2.05 \\
+\texttt{sqisign\_\allowbreak fp2\_\allowbreak dlog\_\allowbreak 2e} & 10.25 M & 7.41 M & 8.88 M & 1.15 \\
+\texttt{sqisign\_\allowbreak fp2\_\allowbreak dlog\_\allowbreak 2e\_\allowbreak 6\_\allowbreak bits} & 83.8 k & 68.5 k & 68.6 k & 1.22 \\
+\texttt{sqisign\_\allowbreak curve\_\allowbreak is\_\allowbreak valid} & 2690 & 1433 & 1432 & 1.88 \\
+\texttt{sqisign\_\allowbreak point\_\allowbreak are\_\allowbreak equal} & 4375 & 42.0 & 4310 & 1.02 \\
 \texttt{sqisign\_\allowbreak ladder} & 7.84 M & 7.83 M & 7.83 M & 1.00 \\
 \texttt{sqisign\_\allowbreak ladder\_\allowbreak 4\_\allowbreak bits} & 111.7 k & 111.4 k & 111.4 k & 1.00 \\
 \texttt{sqisign\_\allowbreak ladder3pt} & 7.87 M & 7.83 M & 7.83 M & 1.00 \\
-\texttt{sqisign\_\allowbreak ladder3pt\_\allowbreak 4\_\allowbreak bits} & 109.6 k & 109.2 k & 109.2 k & 1.00 \\
+\texttt{sqisign\_\allowbreak ladder3pt\_\allowbreak 4\_\allowbreak bits} & 109.6 k & 109.2 k & 109.1 k & 1.00 \\
 \texttt{sqisign\_\allowbreak biscalar\_\allowbreak mul} & 12.20 M & 27.4 k & 8.28 M & 1.47 \\
-\texttt{sqisign\_\allowbreak biscalar\_\allowbreak mul\_\allowbreak 2\_\allowbreak bits} & 103.0 k & 27.4 k & 75.7 k & 1.36 \\
-\texttt{sqisign\_\allowbreak normalize\_\allowbreak montgomery} & 251.3 k & 19.4 k & 631.9 k & 0.40 \\
-\texttt{sqisign\_\allowbreak isogeny\_\allowbreak chain} & 36.25 M & 36.62 M & 36.62 M & 0.99 \\
+\texttt{sqisign\_\allowbreak biscalar\_\allowbreak mul\_\allowbreak 2\_\allowbreak bits} & 103.1 k & 27.4 k & 75.7 k & 1.36 \\
+\texttt{sqisign\_\allowbreak normalize\_\allowbreak montgomery} & 251.3 k & 19.4 k & 631.7 k & 0.40 \\
+\texttt{sqisign\_\allowbreak isogeny\_\allowbreak chain} & 36.27 M & 36.63 M & 36.63 M & 0.99 \\
 \midrule
 \multicolumn{5}{l}{\emph{Without variable-time counterpart (naturally constant time):}} \\
 \texttt{sqisign\_\allowbreak fp\_\allowbreak sqr} & 588 & & & \\
 \texttt{sqisign\_\allowbreak fp\_\allowbreak to\_\allowbreak montgomery} & 587 & & & \\
 \texttt{sqisign\_\allowbreak fp\_\allowbreak from\_\allowbreak montgomery} & 591 & & & \\
 \texttt{sqisign\_\allowbreak fp\_\allowbreak set\_\allowbreak small} & 586 & & & \\
-\texttt{sqisign\_\allowbreak fp\_\allowbreak encode} & 733 & & & \\
+\texttt{sqisign\_\allowbreak fp\_\allowbreak encode} & 742 & & & \\
 \texttt{sqisign\_\allowbreak fp\_\allowbreak decode} & 816 & & & \\
 \texttt{sqisign\_\allowbreak fp\_\allowbreak exp3div4} & 195.5 k & & & \\
 \texttt{sqisign\_\allowbreak fp\_\allowbreak sqrt} & 196.1 k & & & \\
 \texttt{sqisign\_\allowbreak fp2\_\allowbreak add} & 162 & & & \\
 \texttt{sqisign\_\allowbreak fp2\_\allowbreak sub} & 160 & & & \\
-\texttt{sqisign\_\allowbreak fp2\_\allowbreak mul} & 2149 & & & \\
+\texttt{sqisign\_\allowbreak fp2\_\allowbreak mul} & 2151 & & & \\
 \texttt{sqisign\_\allowbreak fp2\_\allowbreak neg} & 167 & & & \\
 \texttt{sqisign\_\allowbreak fp2\_\allowbreak conjugate} & 101 & & & \\
 \texttt{sqisign\_\allowbreak fp2\_\allowbreak sqr} & 1408 & & & \\
-\texttt{sqisign\_\allowbreak fp2\_\allowbreak inv} & 199.7 k & & & \\
-\texttt{sqisign\_\allowbreak fp2\_\allowbreak set\_\allowbreak small} & 1179 & & & \\
-\texttt{sqisign\_\allowbreak fp2\_\allowbreak is\_\allowbreak zero} & 18.0 & & & \\
+\texttt{sqisign\_\allowbreak fp2\_\allowbreak inv} & 199.8 k & & & \\
+\texttt{sqisign\_\allowbreak fp2\_\allowbreak set\_\allowbreak small} & 1180 & & & \\
+\texttt{sqisign\_\allowbreak fp2\_\allowbreak is\_\allowbreak zero} & 18.1 & & & \\
 \texttt{sqisign\_\allowbreak fp2\_\allowbreak are\_\allowbreak equal} & 23.0 & & & \\
-\texttt{sqisign\_\allowbreak fp2\_\allowbreak conditional\_\allowbreak copy} & 40.5 & & & \\
+\texttt{sqisign\_\allowbreak fp2\_\allowbreak conditional\_\allowbreak copy} & 36.0 & & & \\
 \texttt{sqisign\_\allowbreak fp2\_\allowbreak conditional\_\allowbreak swap} & 42.0 & & & \\
 \texttt{sqisign\_\allowbreak fp2\_\allowbreak is\_\allowbreak square} & 198.6 k & & & \\
-\texttt{sqisign\_\allowbreak fp2\_\allowbreak encode} & 1476 & & & \\
+\texttt{sqisign\_\allowbreak fp2\_\allowbreak encode} & 1489 & & & \\
 \texttt{sqisign\_\allowbreak fp2\_\allowbreak decode} & 1574 & & & \\
-\texttt{sqisign\_\allowbreak curve\_\allowbreak from\_\allowbreak a} & 2543 & & & \\
+\texttt{sqisign\_\allowbreak curve\_\allowbreak from\_\allowbreak a} & 2541 & & & \\
 \texttt{sqisign\_\allowbreak curve\_\allowbreak to\_\allowbreak a} & 202.4 k & & & \\
 \texttt{sqisign\_\allowbreak curve\_\allowbreak normalize} & 203.1 k & & & \\
 \texttt{sqisign\_\allowbreak curve\_\allowbreak j\_\allowbreak invariant} & 214.8 k & & & \\
 \texttt{sqisign\_\allowbreak curve\_\allowbreak has\_\allowbreak point\_\allowbreak with\_\allowbreak x} & 207.7 k & & & \\
-\texttt{sqisign\_\allowbreak point\_\allowbreak from\_\allowbreak x} & 1197 & & & \\
-\texttt{sqisign\_\allowbreak point\_\allowbreak normalize} & 204.1 k & & & \\
-\texttt{sqisign\_\allowbreak point\_\allowbreak is\_\allowbreak infinity} & 22.4 & & & \\
+\texttt{sqisign\_\allowbreak point\_\allowbreak from\_\allowbreak x} & 1193 & & & \\
+\texttt{sqisign\_\allowbreak point\_\allowbreak normalize} & 204.0 k & & & \\
+\texttt{sqisign\_\allowbreak point\_\allowbreak is\_\allowbreak infinity} & 20.4 & & & \\
 \texttt{sqisign\_\allowbreak point\_\allowbreak conditional\_\allowbreak copy} & 74.0 & & & \\
 \texttt{sqisign\_\allowbreak point\_\allowbreak conditional\_\allowbreak swap} & 87.0 & & & \\
 \texttt{sqisign\_\allowbreak point\_\allowbreak has\_\allowbreak order\_\allowbreak two} & 12.1 k & & & \\
@@ -538,9 +574,9 @@ Constant-time function & CT & VT, test input & VT, random input & CT/VT \\
 \texttt{sqisign\_\allowbreak xadd} & 12.4 k & & & \\
 \texttt{sqisign\_\allowbreak xdbladd} & 24.2 k & & & \\
 \texttt{sqisign\_\allowbreak xdbl\_\allowbreak iter} & 60.2 k & & & \\
-\texttt{sqisign\_\allowbreak isogeny2\_\allowbreak codomain} & 3009 & & & \\
-\texttt{sqisign\_\allowbreak isogeny2\_\allowbreak eval} & 9611 & & & \\
-\texttt{sqisign\_\allowbreak isogeny4\_\allowbreak codomain} & 7360 & & & \\
+\texttt{sqisign\_\allowbreak isogeny2\_\allowbreak codomain} & 3007 & & & \\
+\texttt{sqisign\_\allowbreak isogeny2\_\allowbreak eval} & 9618 & & & \\
+\texttt{sqisign\_\allowbreak isogeny4\_\allowbreak codomain} & 7357 & & & \\
 \texttt{sqisign\_\allowbreak isogeny4\_\allowbreak eval} & 16.7 k & & & \\
 \texttt{sqisign\_\allowbreak curve\_\allowbreak move\_\allowbreak four\_\allowbreak torsion} & 31.1 k & & & \\
 \bottomrule

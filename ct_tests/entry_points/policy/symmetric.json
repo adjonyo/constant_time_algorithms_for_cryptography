@@ -1,0 +1,246 @@
+{
+ "version": 1,
+ "library": "constant_time_algorithms_for_cryptography",
+ "description": "Each constant-time function must be reported as secure; each variable-time counterpart is a negative control and must be reported as leaking.",
+ "declassification_policy": [
+  "Lengths, sizes, loop counters and parameter sets are public.",
+  "The single accept/reject bit of a rejection sampling on fresh randomness is public.",
+  "Values which are part of the output of a scheme (public keys, ciphertexts, signatures) are public."
+ ],
+ "targets": {
+  "symmetric_aes_gf256_multiply": {
+   "expect": "ct"
+  },
+  "symmetric_aes_gf256_multiply_not_constant_time": {
+   "expect": "ct"
+  },
+  "symmetric_aes_sbox": {
+   "expect": "ct"
+  },
+  "symmetric_aes_sbox_not_constant_time": {
+   "expect": "leak",
+   "reason": "S-box of AES read in a table at secret addresses",
+   "expected_classes": {
+    "timecop": [
+     "memory-access"
+    ],
+    "binsec": [
+     "memory-access"
+    ]
+   }
+  },
+  "symmetric_aes_key_expansion": {
+   "expect": "ct"
+  },
+  "symmetric_aes_key_expansion_not_constant_time": {
+   "expect": "leak",
+   "reason": "S-box of AES read in a table at secret addresses",
+   "expected_classes": {
+    "timecop": [
+     "memory-access"
+    ],
+    "binsec": [
+     "memory-access"
+    ]
+   }
+  },
+  "symmetric_aes_encrypt_block": {
+   "expect": "ct"
+  },
+  "symmetric_aes_encrypt_block_not_constant_time": {
+   "expect": "leak",
+   "reason": "S-box of AES read in a table at secret addresses",
+   "expected_classes": {
+    "timecop": [
+     "memory-access"
+    ],
+    "binsec": [
+     "memory-access"
+    ]
+   }
+  },
+  "symmetric_aes_ctr_increment": {
+   "expect": "ct"
+  },
+  "symmetric_aes_ctr_increment_not_constant_time": {
+   "expect": "leak",
+   "reason": "the loop stops at the first byte without carry",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "symmetric_aes_ctr": {
+   "expect": "ct"
+  },
+  "symmetric_aes_ctr_not_constant_time": {
+   "expect": "leak",
+   "reason": "S-box of AES read in a table at secret addresses",
+   "expected_classes": {
+    "timecop": [
+     "memory-access"
+    ],
+    "binsec": [
+     "memory-access"
+    ]
+   }
+  },
+  "symmetric_ctr_drbg": {
+   "expect": "ct"
+  },
+  "symmetric_ctr_drbg_not_constant_time": {
+   "expect": "leak",
+   "reason": "S-box of AES read in a table at secret addresses; increment of the secret counter with an early exit",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ],
+    "binsec": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  },
+  "symmetric_gf128_multiply": {
+   "expect": "ct"
+  },
+  "symmetric_gf128_multiply_not_constant_time": {
+   "expect": "leak",
+   "reason": "one branch per bit of the operands",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "symmetric_ghash_update": {
+   "expect": "ct"
+  },
+  "symmetric_ghash_update_not_constant_time": {
+   "expect": "leak",
+   "reason": "one branch per bit of the operands in the multiplication by the hash key",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "symmetric_aes_gcm_encrypt": {
+   "expect": "ct"
+  },
+  "symmetric_aes_gcm_encrypt_not_constant_time": {
+   "expect": "leak",
+   "reason": "S-box of AES read in a table at secret addresses; one branch per bit of the operands in GHASH",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ],
+    "binsec": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  },
+  "symmetric_aes_gcm_decrypt": {
+   "expect": "ct"
+  },
+  "symmetric_aes_gcm_decrypt_not_constant_time": {
+   "expect": "leak",
+   "reason": "comparison of the tags with an early exit, and a branch on its result; S-box of AES read in a table at secret addresses; one branch per bit of the operands in GHASH",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ],
+    "binsec": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  },
+  "symmetric_aes_gcm_round_trip": {
+   "expect": "ct"
+  },
+  "symmetric_aes_gcm_round_trip_not_constant_time": {
+   "expect": "leak",
+   "reason": "comparison of the tags with an early exit, and a branch on its result; S-box of AES read in a table at secret addresses; one branch per bit of the operands in GHASH",
+   "expected_classes": {
+    "timecop": [
+     "memory-access",
+     "control-flow"
+    ],
+    "binsec": [
+     "memory-access",
+     "control-flow"
+    ]
+   }
+  },
+  "symmetric_chacha20_block": {
+   "expect": "ct"
+  },
+  "symmetric_chacha20": {
+   "expect": "ct"
+  },
+  "symmetric_poly1305": {
+   "expect": "ct"
+  },
+  "symmetric_chacha20_poly1305_encrypt": {
+   "expect": "ct"
+  },
+  "symmetric_chacha20_poly1305_decrypt": {
+   "expect": "ct"
+  },
+  "symmetric_chacha20_poly1305_decrypt_not_constant_time": {
+   "expect": "leak",
+   "reason": "comparison of the tags with an early exit, and a branch on its result",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  },
+  "symmetric_chacha20_poly1305_round_trip": {
+   "expect": "ct"
+  },
+  "symmetric_chacha20_poly1305_round_trip_not_constant_time": {
+   "expect": "leak",
+   "reason": "comparison of the tags with an early exit, and a branch on its result",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  },
+  "symmetric_sha256": {
+   "expect": "ct"
+  },
+  "symmetric_sha512": {
+   "expect": "ct"
+  },
+  "symmetric_hmac_sha256": {
+   "expect": "ct"
+  },
+  "symmetric_hkdf_sha256": {
+   "expect": "ct"
+  }
+ },
+ "suppressions": [],
+ "baseline": [],
+ "gate": {
+  "fail_on": "open",
+  "unknown_is_failure": true,
+  "error_is_failure": true
+ }
+}

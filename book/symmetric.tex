@@ -1,0 +1,857 @@
+\section{Symmetric primitives around the post-quantum algorithms}
+\label{sec:symmetric}
+
+No post-quantum algorithm works alone.
+Inside, it calls a hash function to expand its seeds and to derive its keys;
+before, a random generator produces these seeds;
+after, a symmetric cipher uses the shared secret to protect the data.
+All these components process the same secrets as the algorithm itself, and they are attacked in the same way.
+This section says which symmetric primitives appear where,
+and goes through the ones which are not constant time when written in the natural way:
+AES, the random generator and the authenticated encryption built on it.
+ChaCha20, Poly1305 and SHA-2, which are constant time almost by construction, close the section.
+The corresponding code is in the module \texttt{symmetric} of the library.
+
+\subsection{Where they appear}
+\label{sec:symmetric_where}
+
+\paragraph{Inside the algorithms.}
+\autoref{tab:symmetric_primitives} lists the symmetric primitives of the algorithms of this part of the book.
+The standards and the current specifications use the SHA-3 family of \autoref{sec:sha3} almost exclusively;
+SLH-DSA, which also has parameter sets based on SHA-2, is the exception.
+This was not always so.
+Several submissions used AES in counter mode as a pseudorandom generator in earlier versions.
+The third round specification of Kyber defines a ``90s'' variant in which AES-256 in counter mode replaces SHAKE,
+and SHA-256 and SHA-512 replace SHA3-256 and SHA3-512, chosen because these primitives are
+accelerated in hardware on many processors~\cite{kyber2021spec};
+the one of Dilithium defines a variant which expands the matrix and the secret vectors with AES-256 in counter mode~\cite{dilithium2021spec}.
+Neither variant was standardised: FIPS 203 and FIPS 204 only use SHA-3 and SHAKE.
+The specification of Kyber is explicit about the reason why such a variant is delicate in software:
+``table-based implementations of AES are notorious for leaking secrets through cache timing'',
+and its reference code used a bitsliced AES for this reason~\cite{kyber2021spec}.
+FrodoKEM, which is not discussed in this book, still generates its public matrix with either AES-128 or SHAKE128~\cite{frodokem2021spec}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.13\textwidth}p{0.3\textwidth}p{0.27\textwidth}p{0.18\textwidth}}
+    \toprule
+    Algorithm & Standard or current specification & Earlier versions and variants & Library \\
+    \midrule
+    ML-KEM & SHA3-256, SHA3-512, SHAKE128, SHAKE256~\cite{fips203} &
+    Kyber-90s (round 3): AES-256 in counter mode, SHA-256, SHA-512~\cite{kyber2021spec} & as FIPS 203 \\
+    ML-DSA & SHAKE128 for the matrix, SHAKE256 elsewhere~\cite{fips204}; the message may be hashed first with an approved hash function &
+    Dilithium-AES (round 3): AES-256 in counter mode for the expansions~\cite{dilithium2021spec} & as FIPS 204 \\
+    SLH-DSA & six parameter sets with SHAKE256; six with SHA-256, SHA-512, HMAC and MGF1~\cite{fips205} &
+    & the SHAKE sets \\
+    FN-DSA & SHAKE256~\cite{falcon2020spec}; the sampler of the reference implementation draws from a generator based on ChaCha20 &
+    & SHAKE256 \\
+    HQC & SHAKE256, SHA3-256, SHA3-512~\cite{hqc2026spec} &
+    before 2021: the AES-based seed expander provided by NIST, SHA-512 & as version 5.1 \\
+    BIKE & SHAKE256, SHA3-384~\cite{bike2024spec} &
+    before version 4.2 (2021): AES-256 in counter mode, SHA-384 & SHAKE256, SHA3-384 \\
+    Classic McEliece & SHAKE256~\cite{mceliece2022spec} & & SHAKE256 \\
+    SQIsign & SHAKE256~\cite{sqisign2026spec} & & not used by the building blocks \\
+    \bottomrule
+\end{tabular}
+\caption{Symmetric primitives used inside the post-quantum algorithms.}
+\label{tab:symmetric_primitives}
+\end{table}
+
+\paragraph{Before: the random generator.}
+All the algorithms start from random bytes, and their security is bounded by the quality of these bytes.
+FIPS 203 requires them to come from an approved random bit generator, with a security strength of at least 128, 192 and 256 bits
+for the three parameter sets~\cite{fips203}.
+The deterministic generators approved by NIST are Hash\_DRBG, HMAC\_DRBG and CTR\_DRBG~\cite{sp80090a};
+the last one is AES in counter mode.
+CTR\_DRBG with AES-256 is also what the known answer tests of all the submissions to the NIST process are made with:
+the program which generates them replaces the system generator by the file \texttt{rng.c} provided by NIST,
+seeded with the 48 bytes $\mathtt{00}, \mathtt{01}, \ldots, \mathtt{2f}$, so that the keys, the ciphertexts and the signatures can be reproduced.
+An implementer who validates a post-quantum algorithm against these files therefore needs an AES,
+even when the algorithm itself does not contain one (\autoref{sec:symmetric_ctr}).
+
+\paragraph{After: the cipher.}
+A key encapsulation mechanism only produces 32 secret bytes.
+FIPS 203 allows them to be used directly as a symmetric key, or to be given to an approved key derivation function~\cite{fips203};
+the data is then encrypted and authenticated by a symmetric algorithm.
+In TLS 1.3 the hybrid key exchange X25519MLKEM768 concatenates the shared secret of ML-KEM-768 and the one of X25519,
+and gives the result to the key schedule of the protocol, which is built on HKDF~\cite{rfc9954,rfc10024};
+the records are then protected by an authenticated cipher, among which AES-GCM and ChaCha20-Poly1305~\cite{rfc9846}.
+Hybrid public key encryption (HPKE) has the same three stages: a key encapsulation, a key derivation,
+and an authenticated encryption with AES-GCM or ChaCha20-Poly1305~\cite{rfc9180}.
+
+The consequence for this book is that the session key goes through all the stages.
+A decapsulation which is constant time, followed by an AES which reads tables at addresses derived from the key,
+leaks the key which the decapsulation has protected.
+The attacker does not care which of the two components gave it away.
+
+\paragraph{The security categories.}
+Symmetric primitives are also the unit in which the security of the post-quantum algorithms is expressed.
+The call for proposals of NIST~\cite{nist2016call} defines five categories:
+an attack on a scheme of category 1, 3 or 5 must require resources comparable to or greater than
+those of a key search on AES-128, AES-192 or AES-256,
+and an attack on a scheme of category 2 or 4 those of a collision search on SHA-256 or SHA-384 (or on SHA3-256, SHA3-384).
+ML-KEM-512, ML-KEM-768 and ML-KEM-1024 claim the categories 1, 3 and 5.
+
+\paragraph{What the library contains.}
+\autoref{tab:symmetric_functions} lists the functions of the module \texttt{symmetric}.
+As in the rest of the library, a function whose natural implementation leaks exists in two versions,
+and the two are tested against each other; the others have a single version.
+The lengths of all the inputs are public.
+The module is written to be read: it is portable C, it processes one block at a time, and it is slow.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.3\textwidth}p{0.22\textwidth}p{0.38\textwidth}}
+    \toprule
+    Primitive & Specification & What the natural implementation leaks \\
+    \midrule
+    AES-128, 192, 256 (encryption) & FIPS 197~\cite{fips197} & the table of the S-box is read at secret addresses \\
+    Counter mode & SP 800-38A~\cite{sp80038a} & inherited from AES \\
+    CTR\_DRBG with AES-256 & SP 800-90A~\cite{sp80090a} & inherited from AES; increment of the secret counter \\
+    GCM & SP 800-38D~\cite{sp80038d} & inherited from AES; multiplication in $GF(2^{128})$; comparison of the tags \\
+    ChaCha20 & RFC 8439~\cite{rfc8439} & nothing \\
+    Poly1305 & RFC 8439 & nothing \\
+    ChaCha20-Poly1305 & RFC 8439 & comparison of the tags \\
+    SHA-256, SHA-512 & FIPS 180-4~\cite{fips180} & nothing \\
+    HMAC and HKDF with SHA-256 & FIPS 198-1~\cite{fips198}, RFC 5869~\cite{rfc5869} & nothing \\
+    \bottomrule
+\end{tabular}
+\caption{The module \texttt{symmetric}.}
+\label{tab:symmetric_functions}
+\end{table}
+
+
+\paragraph{Verification of the claims.}
+The functions of the module have been tested with Timecop and Binsec, as described in \autoref{sec:verification};
+the reports are in \autoref{sec:evidence_symmetric}.
+The module is described by 36 targets: 22 implementations claimed constant time and 14 variable-time counterparts.
+The expanded key of AES and the state of the generator are built inside small wrappers, from an array of secret bytes;
+the authenticated decryptions are tested twice, on a forgery (the ciphertext and the tag are arbitrary public values)
+and on a valid ciphertext, produced by the wrapper.
+\begin{itemize}
+	\item Timecop reports the 22 constant-time implementations as secure, and 13 counterparts as leaking:
+	      a memory access at a secret address for the table of the S-box, a branch on secret data for the increment of the counter,
+	      for the multiplication in $GF(2^{128})$ and for the comparison of the tags.
+	\item The fourteenth counterpart, the multiplication in $GF(2^8)$ with a branch on each bit, is reported secure by both tools:
+	      at \texttt{-O2} the compiler turns its two short branches into masks and conditional moves.
+	      On a build without optimisation both tools find the branches (\autoref{sec:toolchain_results}).
+	\item Binsec reaches the same verdict on the 28 targets on which it is gated: 16 constant-time implementations,
+	      among them the S-box, the key expansion, the multiplication in $GF(2^{128})$, GHASH, ChaCha20, Poly1305, the two directions of ChaCha20-Poly1305,
+	      SHA-256, SHA-512, HMAC and HKDF, and 12 counterparts (11 which leak, and the multiplication of the previous item).
+	\item A block of the constant-time AES computes its S-box 224 times, about 40\,000 masked operations:
+	      the six constant-time targets which encrypt a block exceed the depth of 1\,000\,000 instructions of Binsec, which answers \emph{unknown}.
+	      They are gated with Timecop only; their building blocks, the multiplication in $GF(2^8)$, the S-box and the key expansion, are proved by Binsec separately,
+	      and the sequence of operations of a block is fixed by public values.
+	\item Two counterparts are gated with Timecop only, and both are about the comparison of the tags in ChaCha20-Poly1305.
+	      On the forgery, Binsec does not decide within its time limit the two queries about the branch which compares
+	      the submitted tag with the output of Poly1305, and answers \emph{unknown}.
+	      On the valid ciphertext it answers \emph{secure}, and it is right: the tag which is verified was computed from the same key,
+	      the two tags are equal for every value of the secrets, and the early exit is never taken.
+	      Timecop, which follows the data flow only, reports the conditional jump in both cases.
+	      The leak of an early exit is on the path of the forgeries, which is the one an attacker chooses.
+	\item No report is suppressed.
+\end{itemize}
+The execution times of the 36 targets were measured on the machine of \autoref{sec:performance_machine}
+and analysed with dudect and RTLF (\autoref{sec:statistical_results}).
+The two tools report the five counterparts which contain the branching multiplication in $GF(2^{128})$, with values of $|t|$ from 600 to 1\,900.
+dudect reports none of the eight other counterparts, and RTLF, above the noise floor, only the key expansion with the table.
+The two classes of the harness, an all-zero input against a random one, do not separate the accesses to the table of the S-box:
+the table stays in the cache during the measurement, and a cache-timing attack needs an adversary who disturbs it.
+They do not exercise the early exit of the comparison of the tags either: a random tag differs from the expected one at the first byte
+in both classes. A statistical test sees a leak only if its two classes exercise it.
+Of the 22 constant-time targets, dudect reports none, and RTLF reports two above the noise floor, the encryption of a block and the counter mode;
+their measurements have several modes, and they are discussed with the others in \autoref{sec:statistical_results}.
+
+\paragraph{Cost.}
+On the same machine (\autoref{sec:performance_results}), the constant-time AES-256 of this module encrypts a block in 301\,000 cycles,
+against 5\,000 for the version with a table: computing the S-box costs 1\,070 cycles, reading it costs 5.
+The generator pays the same factor (2.4 million cycles for an instantiation and 48 bytes, against 36\,000),
+and so does GCM (1.3 million cycles for 40 bytes and 20 bytes of associated data, against 23\,000).
+This is the price of the most readable constant-time AES, not of constant time:
+with the instructions of the processor, a block costs a few tens of cycles.
+GHASH is different: the masked multiplication in $GF(2^{128})$ costs 2\,100 cycles and the branching one 720 on a random input,
+but inside GHASH the branch is mispredicted, and the masked version is faster (6\,400 cycles against 7\,200 for 40 bytes).
+ChaCha20-Poly1305 encrypts the same 40 bytes in 2\,500 cycles, and SHA-256 hashes 64 bytes in 3\,000.
+
+\subsection{AES}
+\label{sec:symmetric_aes}
+
+AES~\cite{fips197} encrypts a block of 16 bytes in 10, 12 or 14 rounds, according to the size of the key.
+A round applies a fixed substitution, the \emph{S-box}, to each byte of the state,
+moves the bytes, mixes each column with a linear map, and adds a round key.
+The moves and the linear map act on public positions, and the additions are XORs.
+The S-box is the only step which needs care: it is a table of 256 bytes, and the index is a byte of the state.
+
+This is the situation of \autoref{sec:lookuptable}, and it is the textbook example of a cache attack.
+In the first round the state is the plaintext XOR the key:
+an attacker who knows the plaintext and learns which line of the table has been loaded learns bits of the key.
+Bernstein recovered a complete AES key from the timings of a server on another computer~\cite{bernstein2005cache};
+Osvik, Shamir and Tromer recovered the key of an encrypted disk partition after 800 writes,
+with 65 milliseconds of measurements~\cite{osvik2006cache}.
+Both attacks were on implementations which merge the S-box and the linear map in larger tables, of 1024 bytes each:
+the table of the S-box alone spans fewer lines of the cache and reveals less at each access, by the same mechanism.
+
+\notctlabel\ The natural implementation of the S-box is the table of the standard.
+
+\begin{lstlisting}[
+style=notct,
+caption={The S-box of AES as a table (not constant time).},
+label={lst:nct:symmetric_sbox}
+]
+// NOT CONSTANT TIME: the secret byte x is used as an address in the table of the S-box.
+// The table spans several lines of the cache: which line is loaded, hence the high bits of x, is visible to an
+// attacker who shares the cache, and it changes the time of the access. In AES, x is a byte of the state,
+// that is, in the first round, a byte of the plaintext XOR a byte of the key.
+uint8_t symmetric_aes_sbox_not_constant_time(uint8_t x) {
+    return symmetric_aes_sbox_table[x];
+}
+\end{lstlisting}
+
+\ctlabel\ The S-box has a definition: the inverse in $GF(2^8) = GF(2)[x]/(x^8 + x^4 + x^3 + x + 1)$,
+with 0 sent to 0, followed by an affine map over $GF(2)$.
+The library computes it from this definition, with the tools of \autoref{sec:binary_fiels}.
+The inverse of $a$ is $a^{254}$, computed with a fixed chain of multiplications as in \autoref{sec:inversion}:
+the exponent is public, the chain of multiplications is fixed, and $0^{254} = 0$ without a special case.
+
+\begin{lstlisting}[
+style=ct,
+caption={The S-box of AES computed from its definition.},
+label={lst:symmetric_sbox}
+]
+// a^254 in GF(2^8): the inverse of a if a != 0, and 0 if a = 0, which is what the S-box needs.
+// The exponent is public: the chain of 7 squarings and 4 multiplications is the same for all the inputs,
+// and there is no special case for zero.
+static uint8_t symmetric_aes_gf256_inverse(uint8_t a) {
+    uint8_t a2, a3, a12, a15, a240, a252;
+
+    a2 = symmetric_aes_gf256_multiply(a, a);
+    a3 = symmetric_aes_gf256_multiply(a2, a);
+    a12 = symmetric_aes_gf256_multiply(a3, a3);
+    a12 = symmetric_aes_gf256_multiply(a12, a12);
+    a15 = symmetric_aes_gf256_multiply(a12, a3);
+    a240 = a15;
+    for (uint8_t i = 0; i < 4; ++i)
+        a240 = symmetric_aes_gf256_multiply(a240, a240);
+    a252 = symmetric_aes_gf256_multiply(a240, a12);
+    return symmetric_aes_gf256_multiply(a252, a2);
+}
+
+static uint8_t symmetric_aes_rotate_left(uint8_t a, uint8_t n) {
+    return (uint8_t) ((uint8_t) (a << n) | (uint8_t) (a >> (8u - n)));
+}
+
+// the S-box of AES, computed from its definition: no table, hence no address which depends on x
+uint8_t symmetric_aes_sbox(uint8_t x) {
+    uint8_t b = symmetric_aes_gf256_inverse(x);
+
+    // affine map over GF(2)
+    return (uint8_t) (b ^ symmetric_aes_rotate_left(b, 1) ^ symmetric_aes_rotate_left(b, 2)
+                      ^ symmetric_aes_rotate_left(b, 3) ^ symmetric_aes_rotate_left(b, 4) ^ 0x63u);
+}
+\end{lstlisting}
+
+The multiplication in $GF(2^8)$ is itself a pair.
+
+\notctlabel\ The natural implementation adds and reduces when a bit is set.
+
+\begin{lstlisting}[
+style=notct,
+caption={Multiplication in the field of AES (not constant time).},
+label={lst:nct:symmetric_gf256_multiply}
+]
+// NOT CONSTANT TIME: there is one branch per bit of b, and one per doubling of a.
+// The sequence of taken branches (visible to a branch predictor) is b itself, and the reductions reveal bits of a.
+uint8_t symmetric_aes_gf256_multiply_not_constant_time(uint8_t a, uint8_t b) {
+    uint8_t product = 0;
+
+    for (uint8_t i = 0; i < 8; ++i) {
+        if ((b >> i) & 0x1u)
+            product ^= a;
+        if (a & 0x80u)
+            a = (uint8_t) ((uint8_t) (a << 1u) ^ 0x1Bu);
+        else
+            a = (uint8_t) (a << 1u);
+    }
+    return product;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library does the same eight steps for all the operands, with masks:
+
+\begin{lstlisting}[
+style=ct,
+caption={Multiplication in the field of AES.},
+label={lst:symmetric_gf256_multiply}
+]
+// a * x in GF(2^8): shift, and subtract the modulus x^8 + x^4 + x^3 + x + 1 if the bit 8 is set
+static uint8_t symmetric_aes_gf256_double(uint8_t a) {
+    uint8_t mask = (uint8_t) utils_mask_uint32_t((uint32_t) a >> 7u);
+
+    return (uint8_t) ((uint8_t) (a << 1u) ^ (uint8_t) (mask & 0x1Bu));
+}
+
+// a * b in GF(2^8), bit by bit: the same eight additions and doublings for all the inputs,
+// each addition being masked by the corresponding bit of b
+uint8_t symmetric_aes_gf256_multiply(uint8_t a, uint8_t b) {
+    uint8_t product = 0;
+    uint8_t mask;
+
+    for (uint8_t i = 0; i < 8; ++i) {
+        mask = (uint8_t) utils_mask_uint32_t(((uint32_t) b >> i) & 0x1u);
+        product ^= (uint8_t) (a & mask);
+        a = symmetric_aes_gf256_double(a);
+    }
+    return product;
+}
+\end{lstlisting}
+
+The encryption of a block and the key expansion are written once, and receive the S-box as a parameter:
+the constant-time functions \texttt{symmetric\_aes\_encrypt\_block} and \texttt{symmetric\_aes\_key\_expansion}
+use \autoref{lst:symmetric_sbox}, their counterparts use the table.
+The key expansion must not be forgotten: it applies the S-box to the bytes of the key itself.
+The linear map only needs the multiplication by $x$ of \autoref{lst:symmetric_gf256_multiply}.
+Only the encryption direction is implemented, because the modes which follow never decrypt a block.
+
+\paragraph{Cost, and what production libraries do.}
+The computed S-box replaces one memory access by 11 multiplications of 8 masked steps each.
+It was chosen because it can be checked against the definition of the standard in a few lines,
+and because it reuses techniques which the book has already described; it is far too slow for real use.
+A second simple option is the full scan of \autoref{lst:utils_lookup}, which reads the 256 entries for each byte.
+Production libraries do neither.
+On the processors which have AES instructions, they use them: the instruction processes a whole round without any table.
+Elsewhere they use a \emph{bitsliced} implementation:
+the S-box is written as a circuit of logic gates~\cite{canright2005compact,boyar2010new},
+and the gates are evaluated with the logical instructions of the processor on words
+which hold one bit of several bytes, or of several blocks, at once~\cite{kasper2009faster}.
+BearSSL documents the choice: of its five implementations of AES, the two which use tables are described as not constant time,
+and the two portable constant-time ones are bitsliced, with the circuit of Boyar and Peralta~\cite{pornin2018constant}.
+
+
+\subsection{Counter mode and CTR\_DRBG}
+\label{sec:symmetric_ctr}
+
+In counter mode~\cite{sp80038a} the cipher encrypts the successive values of a counter,
+and the result is XORed to the data.
+Used on its own output, without data, it is a pseudorandom generator:
+this is how Kyber-90s expanded its seeds, with the seed as the key.
+The counter is public, and the mode adds no leak to the one of the block cipher.
+But it gives the attacker of a table-based AES the best conditions: the inputs of the cipher are known and consecutive.
+
+CTR\_DRBG~\cite{sp80090a} is a random generator built on the same idea.
+Its state is a key and a counter $V$, \emph{both secret}.
+A request increments $V$ and encrypts it as many times as needed;
+then the generator replaces its key and its counter by three more encryptions, so that a state which is compromised later
+does not reveal the past outputs.
+The library implements the variant of the NIST known answer tests: AES-256, no derivation function, no reseeding.
+Two operations of the generator handle secrets.
+
+\paragraph{The block cipher.}
+Cohney et al.~\cite{cohney2020pseudorandom} showed that a CTR\_DRBG built on a table-based AES can be attacked through the cache:
+they recover the state of the generator from implementations in use at the time,
+among which the FIPS module of OpenSSL 1.0.2, and from the state the long-term keys of a TLS endpoint.
+The generator makes the attack easier than on an ordinary encryption:
+the output blocks are ciphertexts produced under the secret key, and the key is not changed until the end of the request.
+An attacker who recovers the state predicts every following output:
+all the seeds, the nonces and the keys of all the algorithms which draw from the generator, post-quantum or not.
+
+\paragraph{The increment.}
+The counter of the counter mode is public, the counter $V$ of the generator is not.
+The file \texttt{rng.c} of the known answer tests increments it as one does by hand, stopping at the first byte which does not overflow.
+
+\notctlabel\ The natural implementation:
+
+\begin{lstlisting}[
+style=notct,
+caption={Increment of a counter stored in bytes (not constant time).},
+label={lst:nct:symmetric_increment}
+]
+// NOT CONSTANT TIME: the loop stops at the first byte which does not produce a carry.
+// The number of iterations is the number of trailing bytes of the counter equal to 0xFF, plus one.
+// It matters when the counter is secret, as the value v of CTR_DRBG is.
+uint8_t symmetric_aes_ctr_increment_not_constant_time(uint8_t *counter, uint8_t len) {
+    for (uint8_t i = len; i > 0; --i) {
+        if (counter[i - 1] == 0xFFu) {
+            counter[i - 1] = 0x00u;
+        } else {
+            counter[i - 1]++;
+            break;
+        }
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library propagates the carry through all the bytes:
+
+\begin{lstlisting}[
+style=ct,
+caption={Increment of a counter stored in bytes.},
+label={lst:symmetric_increment}
+]
+// counter = counter + 1 modulo 2^(8 len), most significant byte first.
+// The carry is propagated through all the bytes, also when it is zero.
+uint8_t symmetric_aes_ctr_increment(uint8_t *counter, uint8_t len) {
+    uint16_t carry = 1;
+
+    for (uint8_t i = len; i > 0; --i) {
+        carry = (uint16_t) (carry + counter[i - 1]);
+        counter[i - 1] = (uint8_t) carry;
+        carry >>= 8u;
+    }
+    return SUCCESS;
+}
+\end{lstlisting}
+
+The leak of the first version is small: the loop takes more than one iteration once in 256 calls,
+and its length then tells how many trailing bytes of $V$ were equal to \texttt{0xFF}.
+It is in the book because the file was distributed with the submissions,
+and because the leak costs nothing to avoid.
+
+\autoref{lst:symmetric_drbg_update} is the update of the state.
+The constant-time generator and its counterpart share it, and differ in the S-box and in the increment which they give to it.
+
+\begin{lstlisting}[
+style=ct,
+caption={Update of the state of CTR\_DRBG.},
+label={lst:symmetric_drbg_update}
+]
+// CTR_DRBG_Update: replace the key and v by the encryption of the next three values of the counter v,
+// to which provided_data (48 bytes, or NULL) is added. Here v is secret: it is half of the state of the generator.
+static void symmetric_ctr_drbg_update_with(symmetric_ctr_drbg_t *drbg, const uint8_t *provided_data,
+                                           const symmetric_aes_operations_t *operations) {
+    symmetric_aes_key_t expanded_key;
+    uint8_t temp[SYMMETRIC_CTR_DRBG_SEED_BYTE_SIZE];
+
+    symmetric_aes_key_expansion_with(&expanded_key, drbg->key, 8, operations);
+    for (uint8_t i = 0; i < 3; ++i) {
+        operations->increment(drbg->v, SYMMETRIC_AES_BLOCK_BYTE_SIZE);
+        symmetric_aes_encrypt_block_with(temp + SYMMETRIC_AES_BLOCK_BYTE_SIZE * i, drbg->v, &expanded_key, operations);
+    }
+    if (provided_data != NULL) {
+        for (uint8_t i = 0; i < SYMMETRIC_CTR_DRBG_SEED_BYTE_SIZE; ++i)
+            temp[i] ^= provided_data[i];
+    }
+    for (uint8_t i = 0; i < SYMMETRIC_CTR_DRBG_KEY_BYTE_SIZE; ++i)
+        drbg->key[i] = temp[i];
+    for (uint8_t i = 0; i < SYMMETRIC_AES_BLOCK_BYTE_SIZE; ++i)
+        drbg->v[i] = temp[SYMMETRIC_CTR_DRBG_KEY_BYTE_SIZE + i];
+    utils_secure_zero(&expanded_key, sizeof(expanded_key));
+    utils_secure_zero(temp, sizeof(temp));
+}
+\end{lstlisting}
+
+The tests instantiate the generator as the known answer tests do, and check that its first 48 bytes are the value
+\texttt{seed = 061550234D158C5E...} which opens the response files of the submissions.
+
+
+\subsection{GCM}
+\label{sec:symmetric_gcm}
+
+GCM~\cite{mcgrew2005gcm,sp80038d} encrypts in counter mode, and authenticates the ciphertext with GHASH:
+the blocks of the associated data and of the ciphertext are the coefficients of a polynomial,
+which is evaluated at a secret point $H$ of $GF(2^{128})$; the tag is the result, masked by one more block of keystream.
+$H$ is the encryption of the zero block: who learns it can forge messages.
+Besides the block cipher, three operations of the mode handle secrets.
+
+\paragraph{The multiplication in $GF(2^{128})$.}
+The specification describes it bit by bit, with two conditions per iteration.
+
+\notctlabel\ The natural implementation follows the specification:
+
+\begin{lstlisting}[
+style=notct,
+caption={Multiplication in the field of GCM (not constant time).},
+label={lst:nct:symmetric_gf128_multiply}
+]
+// NOT CONSTANT TIME: this is the multiplication as the specification of GCM writes it, with two branches per
+// iteration: one on a bit of x, one on the bit of v which the shift pushes out. The sequence of taken branches
+// (visible to a branch predictor) is the operand x, and the number of additions is its weight.
+// In GHASH the operands are the hash key h and the running state: both are secret.
+uint8_t symmetric_gf128_multiply_not_constant_time(uint8_t z[16], const uint8_t x[16], const uint8_t y[16]) {
+    uint64_t z_high = 0, z_low = 0;
+    uint64_t v_high = symmetric_load_uint64_t(y), v_low = symmetric_load_uint64_t(y + 8);
+
+    for (uint8_t i = 0; i < 128; ++i) {
+        if ((x[i / 8u] >> (7u - i % 8u)) & 0x1u) {
+            z_high ^= v_high;
+            z_low ^= v_low;
+        }
+        if (v_low & 0x1u) {
+            v_low = (v_low >> 1u) | (v_high << 63u);
+            v_high = (v_high >> 1u) ^ SYMMETRIC_GF128_MODULUS;
+        } else {
+            v_low = (v_low >> 1u) | (v_high << 63u);
+            v_high = v_high >> 1u;
+        }
+    }
+    symmetric_store_uint64_t(z, z_high);
+    symmetric_store_uint64_t(z + 8, z_low);
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library replaces the two conditions by masks, as \autoref{sec:carryless_multiplication} does:
+
+\begin{lstlisting}[
+style=ct,
+caption={Multiplication in the field of GCM.},
+label={lst:symmetric_gf128_multiply}
+]
+// return
+//  0xFFFFFFFFFFFFFFFF, if bit != 0
+//  0x0000000000000000, if bit == 0
+static uint64_t symmetric_mask_uint64_t(uint64_t bit) {
+    uint64_t mask = utils_mask_uint32_t((uint32_t) bit);
+
+    return mask | (mask << 32u);
+}
+
+// z = x * y in GF(2^128).
+// In GCM the bit 0 of a block, the most significant bit of its first byte, is the coefficient of degree 0:
+// multiplying by the indeterminate is a shift to the right.
+// The 128 iterations do the same operations for all the inputs: the addition of v is masked by the current bit of x,
+// and the reduction of v by the bit which the shift pushes out.
+uint8_t symmetric_gf128_multiply(uint8_t z[16], const uint8_t x[16], const uint8_t y[16]) {
+    uint64_t z_high = 0, z_low = 0;
+    uint64_t v_high = symmetric_load_uint64_t(y), v_low = symmetric_load_uint64_t(y + 8);
+    uint64_t mask;
+
+    for (uint8_t i = 0; i < 128; ++i) {
+        // z = z + v if the coefficient of degree i of x is 1
+        mask = symmetric_mask_uint64_t(((uint64_t) x[i / 8u] >> (7u - i % 8u)) & 0x1u);
+        z_high ^= v_high & mask;
+        z_low ^= v_low & mask;
+        // v = v * (the indeterminate), reduced
+        mask = symmetric_mask_uint64_t(v_low & 0x1u);
+        v_low = (v_low >> 1u) | (v_high << 63u);
+        v_high = (v_high >> 1u) ^ (mask & SYMMETRIC_GF128_MODULUS);
+    }
+    symmetric_store_uint64_t(z, z_high);
+    symmetric_store_uint64_t(z + 8, z_low);
+    utils_secure_zero(&v_high, sizeof(v_high));
+    utils_secure_zero(&v_low, sizeof(v_low));
+    utils_secure_zero(&z_high, sizeof(z_high));
+    utils_secure_zero(&z_low, sizeof(z_low));
+    return SUCCESS;
+}
+\end{lstlisting}
+
+The implementations which are fast without special instructions do not multiply bit by bit:
+they precompute a table of multiples of $H$, and index it with the bits of the data.
+The table depends on the key and the index on the running state, which is again the situation of \autoref{sec:lookuptable}.
+K\"asper and Schwabe note that no cache-timing attack against GCM had been published when they wrote,
+and conclude that the common implementations are potentially vulnerable to a recovery of the authentication key~\cite{kasper2009faster}.
+The constant-time alternatives are the carry-less multiplication instruction of recent processors,
+and, in portable code, a carry-less multiplication built from integer multiplications~\cite{pornin2018constant}.
+The library has no table-based GHASH.
+
+\paragraph{The comparison of the tags.}
+The receiver computes the tag of what it has received and compares it with the tag which came with the message.
+This is the comparison of \autoref{sec:memcmp}, with the attacker in the best position:
+they choose one of the two arrays, and the other one is the secret which they want.
+A comparison which stops at the first difference lets them find the valid tag of a message of their choice
+one byte at a time, with at most 256 attempts per byte instead of $2^{128}$ for the whole tag.
+
+\paragraph{The release of the plaintext.}
+The counter mode can decrypt without waiting for the tag,
+and a decryption which writes its output before the verification hands unauthenticated plaintext to the caller.
+What the receiver does with a message, and how long it takes, must not depend on anything but the validity of the tag:
+the attack Lucky Thirteen~\cite{alfardan2013lucky}, on an older construction of TLS,
+exploited a difference of this kind in the time taken to reject a record.
+
+\notctlabel\ The natural implementation compares with an early exit and branches on the result.
+
+\begin{lstlisting}[
+style=notct,
+caption={Decryption and verification in GCM (not constant time).},
+label={lst:nct:symmetric_gcm_decrypt}
+]
+// NOT CONSTANT TIME: the comparison of the tags stops at the first byte which differs, and its result is used in a
+// branch. The execution time reveals how many leading bytes of the submitted tag are correct: an attacker who can
+// submit forgeries finds the valid tag of a ciphertext of their choice one byte at a time, with at most 256 trials
+// per byte. In addition, the expected tag is computed with the table of the S-box and the branching multiplication.
+uint8_t symmetric_aes_gcm_decrypt_not_constant_time(uint8_t *plaintext, const symmetric_aes_key_t *expanded_key,
+                                                    const uint8_t *iv, size_t iv_len,
+                                                    const uint8_t *associated_data, size_t associated_data_len,
+                                                    const uint8_t *ciphertext, size_t len,
+                                                    const uint8_t tag[SYMMETRIC_GCM_TAG_BYTE_SIZE]) {
+    uint8_t h[16], j0[16], expected_tag[SYMMETRIC_GCM_TAG_BYTE_SIZE];
+
+    symmetric_gcm_setup(h, j0, expanded_key, iv, iv_len, &symmetric_gcm_variable_time_operations);
+    symmetric_gcm_tag(expected_tag, expanded_key, h, j0, associated_data, associated_data_len, ciphertext, len,
+                      &symmetric_gcm_variable_time_operations);
+    if (utils_memcmp_not_constant_time(tag, expected_tag, SYMMETRIC_GCM_TAG_BYTE_SIZE) != 0) {
+        for (size_t i = 0; i < len; ++i)
+            plaintext[i] = 0;
+        return FAILURE;
+    }
+    symmetric_gcm_ctr(plaintext, ciphertext, len, expanded_key, j0, 0xFFu, &symmetric_gcm_variable_time_operations);
+    return SUCCESS;
+}
+\end{lstlisting}
+
+\ctlabel\ The version of the library verifies first, with the comparison of \autoref{sec:memcmp},
+and turns the result into a mask which is applied to every byte of the output:
+
+\begin{lstlisting}[
+style=ct,
+caption={Decryption and verification in GCM.},
+label={lst:symmetric_gcm_decrypt}
+]
+// The tag is verified before anything is decrypted, and the result of the verification is never used in a branch:
+// the comparison reads the 16 bytes of the two tags, and each byte of the output is masked with the result.
+// With a wrong tag the output is all zeros, and the function has executed the same instructions as with a valid one.
+uint8_t symmetric_aes_gcm_decrypt(uint8_t *plaintext, const symmetric_aes_key_t *expanded_key,
+                                  const uint8_t *iv, size_t iv_len,
+                                  const uint8_t *associated_data, size_t associated_data_len,
+                                  const uint8_t *ciphertext, size_t len, const uint8_t tag[SYMMETRIC_GCM_TAG_BYTE_SIZE]) {
+    uint8_t h[16], j0[16], expected_tag[SYMMETRIC_GCM_TAG_BYTE_SIZE];
+    uint8_t different;
+    uint32_t valid_mask;
+
+    symmetric_gcm_setup(h, j0, expanded_key, iv, iv_len, &symmetric_gcm_constant_time_operations);
+    symmetric_gcm_tag(expected_tag, expanded_key, h, j0, associated_data, associated_data_len, ciphertext, len,
+                      &symmetric_gcm_constant_time_operations);
+    // different is 0 if the two tags are equal, nonzero otherwise
+    different = (uint8_t) constant_time_memcmp(tag, expected_tag, SYMMETRIC_GCM_TAG_BYTE_SIZE);
+    valid_mask = ~utils_mask_uint32_t(different);
+    symmetric_gcm_ctr(plaintext, ciphertext, len, expanded_key, j0, (uint8_t) valid_mask,
+                      &symmetric_gcm_constant_time_operations);
+    utils_secure_zero(h, sizeof(h));
+    utils_secure_zero(expected_tag, sizeof(expected_tag));
+    // SUCCESS is 1 and FAILURE is 0
+    return (uint8_t) (valid_mask & SUCCESS);
+}
+\end{lstlisting}
+
+Whether the tag is valid is not a secret in the end: the function returns it, and the caller acts on it.
+What must not be visible is \emph{where} the two tags differ.
+The version of the library goes further than necessary and does not branch on the validity inside the function either,
+which makes its property simple to state: the same instructions are executed for a valid and for a forged message.
+In both versions a forged message produces an output of zeros.
+
+
+\subsection{ChaCha20 and Poly1305}
+\label{sec:symmetric_chacha20}
+
+ChaCha20~\cite{bernstein2008chacha,rfc8439} is a stream cipher designed with software and timing attacks in mind.
+\naturalctlabel\ Its state is 16 words of 32 bits, and its only operations are the addition modulo $2^{32}$, the XOR
+and the rotation by a constant: no table, no branch, no multiplication.
+The natural implementation of \autoref{lst:symmetric_chacha20} is constant time, and the library has no other one.
+
+\begin{lstlisting}[
+style=ct,
+caption={The quarter round of ChaCha20.},
+label={lst:symmetric_chacha20}
+]
+// The quarter round acts on four words of the state with additions modulo 2^32, XORs,
+// and rotations by amounts which are fixed by the specification:
+// there is no table, no branch, and no operation whose duration depends on its operands.
+static void symmetric_chacha20_quarter_round(uint32_t state[16], uint8_t a, uint8_t b, uint8_t c, uint8_t d) {
+    state[a] += state[b];
+    state[d] = symmetric_chacha20_rotate_left(state[d] ^ state[a], 16);
+    state[c] += state[d];
+    state[b] = symmetric_chacha20_rotate_left(state[b] ^ state[c], 12);
+    state[a] += state[b];
+    state[d] = symmetric_chacha20_rotate_left(state[d] ^ state[a], 8);
+    state[c] += state[d];
+    state[b] = symmetric_chacha20_rotate_left(state[b] ^ state[c], 7);
+}
+\end{lstlisting}
+
+This is why ChaCha20 is the usual answer when a fast generator is needed inside an algorithm
+and AES instructions cannot be assumed.
+The reference implementation of Falcon is an example:
+its Gaussian sampler, which consumes a large quantity of random bytes for each signature,
+draws them from a generator based on ChaCha20 which is seeded from SHAKE256.
+The specification of Falcon only prescribes SHAKE256, and the library uses it for the sampler as well (\autoref{sec:fndsa_implementation}).
+
+Poly1305~\cite{bernstein2005poly1305,rfc8439} is a one-time authenticator:
+like GHASH it evaluates a polynomial at a secret point, here modulo the prime $2^{130} - 5$.
+Its arithmetic is the one of \autoref{sec:special_prime}, in small:
+\naturalctlabel\ with five limbs of 26 bits, the products fit in 64 bits, the carries are propagated by shifts whether they are zero or not,
+and nothing depends on the values.
+Two points need attention.
+The multiplication of two words is assumed to take a time which does not depend on its operands,
+which does not hold on all processors (\autoref{sec:variable_time_instructions}).
+And the result must be reduced to $[0, p)$ at the end, which is a conditional subtraction:
+\autoref{lst:symmetric_poly1305_final} does it with a mask, as \autoref{sec:complete_reduction} does.
+The library has no variable-time counterpart for it:
+the condition is true for a negligible fraction of the inputs, and a pair would show nothing.
+
+\begin{lstlisting}[
+style=ct,
+caption={End of Poly1305: reduction to the canonical representative and addition of the second half of the key.},
+label={lst:symmetric_poly1305_final}
+]
+// tag = (h mod p) + s mod 2^128.
+// The accumulator is first brought below 2^130, then to [0, p): h - p is computed, and it replaces h if it is
+// not negative. The selection is made with a mask, and not with a comparison followed by a branch.
+static void symmetric_poly1305_final(symmetric_poly1305_context_t *context, uint8_t tag[SYMMETRIC_POLY1305_TAG_BYTE_SIZE]) {
+    uint32_t *h = context->h;
+    uint32_t g[5];
+    uint32_t carry, mask;
+    uint32_t words[4];
+    uint64_t sum;
+
+    // complete propagation of the carries. The first pass may produce a carry out of the last limb,
+    // which is folded into the first one; the second pass cannot: h < 2^130
+    for (uint8_t pass = 0; pass < 2; ++pass) {
+        carry = 0;
+        for (uint8_t i = 0; i < 5; ++i) {
+            h[i] += carry;
+            carry = h[i] >> 26u;
+            h[i] &= SYMMETRIC_POLY1305_LIMB_MASK;
+        }
+        h[0] += carry * 5u;
+    }
+
+    // g = h + 5 modulo 2^130: the carry out of the last limb is 1 if and only if h >= p, and then g = h - p
+    carry = 5;
+    for (uint8_t i = 0; i < 5; ++i) {
+        g[i] = h[i] + carry;
+        carry = g[i] >> 26u;
+        g[i] &= SYMMETRIC_POLY1305_LIMB_MASK;
+    }
+    mask = utils_mask_uint32_t(carry);
+    for (uint8_t i = 0; i < 5; ++i)
+        h[i] = (h[i] & ~mask) | (g[i] & mask);
+
+    // h modulo 2^128, as four words of 32 bits
+    words[0] = h[0] | (h[1] << 26u);
+    words[1] = (h[1] >> 6u) | (h[2] << 20u);
+    words[2] = (h[2] >> 12u) | (h[3] << 14u);
+    words[3] = (h[3] >> 18u) | (h[4] << 8u);
+    // tag = h + s modulo 2^128
+    sum = 0;
+    for (uint8_t i = 0; i < 4; ++i) {
+        sum += (uint64_t) words[i] + context->s[i];
+        symmetric_store_uint32_t_little_endian(tag + 4 * i, (uint32_t) sum);
+        sum >>= 32u;
+    }
+
+    utils_secure_zero(context, sizeof(*context));
+    utils_secure_zero(g, sizeof(g));
+    utils_secure_zero(words, sizeof(words));
+    utils_secure_zero(&sum, sizeof(sum));
+}
+\end{lstlisting}
+
+The authenticated encryption ChaCha20-Poly1305~\cite{rfc8439} combines the two as GCM combines the counter mode and GHASH,
+and its decryption has the same two versions as \autoref{lst:symmetric_gcm_decrypt}:
+the comparison of the tags is the only operation of the construction whose natural implementation leaks.
+
+
+\subsection{SHA-2, HMAC and HKDF}
+\label{sec:symmetric_sha2}
+
+SHA-256 and SHA-512~\cite{fips180} are the hash functions of the SHA-2 parameter sets of SLH-DSA, of the variants of \autoref{tab:symmetric_primitives},
+and of the key schedule of TLS.
+\naturalctlabel\ Like the permutation of SHA-3 (\autoref{lst:keccak}), their compression function has no table indexed by the data and no branch.
+It differs from it in one respect: it uses additions modulo $2^{32}$ or $2^{64}$,
+which every processor executes in a time independent of the operands.
+The two functions of the round which look like decisions, ``choice'' and ``majority'', are written with AND and XOR.
+
+\begin{lstlisting}[
+style=ct,
+caption={The compression function of SHA-256.},
+label={lst:symmetric_sha256}
+]
+// the compression function of SHA-256: update the state with a block of 64 bytes.
+// The 64 rounds are the same for all the inputs: there is no branch and no table lookup which depends on the data.
+static void symmetric_sha256_compress(uint32_t state[8], const uint8_t block[SYMMETRIC_SHA256_BLOCK_BYTE_SIZE]) {
+    uint32_t w[64];
+    uint32_t v[8];
+    uint32_t t1, t2, s0, s1, choice, majority;
+
+    // message schedule
+    for (uint8_t i = 0; i < 16; ++i)
+        w[i] = ((uint32_t) block[4 * i] << 24u) | ((uint32_t) block[4 * i + 1] << 16u)
+               | ((uint32_t) block[4 * i + 2] << 8u) | (uint32_t) block[4 * i + 3];
+    for (uint8_t i = 16; i < 64; ++i) {
+        s0 = symmetric_sha256_rotate_right(w[i - 15], 7) ^ symmetric_sha256_rotate_right(w[i - 15], 18) ^ (w[i - 15] >> 3u);
+        s1 = symmetric_sha256_rotate_right(w[i - 2], 17) ^ symmetric_sha256_rotate_right(w[i - 2], 19) ^ (w[i - 2] >> 10u);
+        w[i] = w[i - 16] + s0 + w[i - 7] + s1;
+    }
+
+    for (uint8_t i = 0; i < 8; ++i)
+        v[i] = state[i];
+    for (uint8_t i = 0; i < 64; ++i) {
+        s1 = symmetric_sha256_rotate_right(v[4], 6) ^ symmetric_sha256_rotate_right(v[4], 11) ^ symmetric_sha256_rotate_right(v[4], 25);
+        // each bit of v[4] chooses between the bits of v[5] and v[6]: a selection written with AND and XOR
+        choice = (v[4] & v[5]) ^ (~v[4] & v[6]);
+        t1 = v[7] + s1 + choice + symmetric_sha256_constants[i] + w[i];
+        s0 = symmetric_sha256_rotate_right(v[0], 2) ^ symmetric_sha256_rotate_right(v[0], 13) ^ symmetric_sha256_rotate_right(v[0], 22);
+        majority = (v[0] & v[1]) ^ (v[0] & v[2]) ^ (v[1] & v[2]);
+        t2 = s0 + majority;
+        for (uint8_t j = 7; j > 0; --j)
+            v[j] = v[j - 1];
+        v[4] += t1;
+        v[0] = t1 + t2;
+    }
+    for (uint8_t i = 0; i < 8; ++i)
+        state[i] += v[i];
+
+    utils_secure_zero(w, sizeof(w));
+    utils_secure_zero(v, sizeof(v));
+    utils_secure_zero(&t1, sizeof(t1));
+    utils_secure_zero(&t2, sizeof(t2));
+}
+\end{lstlisting}
+
+What \autoref{sec:sha3} says about the length applies here as well:
+the number of blocks, and the place of the padding, depend on the length of the input, which is public.
+HMAC~\cite{fips198} hashes the key, completed to a block, with the message;
+a key which is longer than a block is hashed first, a decision on its length.
+HKDF~\cite{rfc5869} is made of calls to HMAC.
+Neither adds a secret-dependent operation to the ones of the hash function,
+and the library has a single version of both.
+The remark of \autoref{sec:symmetric_gcm} on the verification applies to HMAC when it is used as an authenticator:
+the receiver must compare the tags as in \autoref{sec:memcmp}.
+
+
+\subsection{Examples}
+\label{sec:symmetric_examples}
+
+The examples of the module put the pieces of \autoref{sec:symmetric_where} together.
+\begin{description}
+	\item[The generator in front of a key generation.]
+	      CTR\_DRBG is instantiated with the 48 bytes of the known answer tests, and produces the seeds $d$ and $z$
+	      of an ML-KEM-768 key generation (\autoref{sec:mlkem_implementation}).
+	\item[A key encapsulation followed by an authenticated encryption.]
+	      Bob encapsulates for the ML-KEM-768 key of Alice, derives a key from the shared secret with HKDF,
+	      and encrypts a message with AES-256-GCM; Alice decapsulates, derives the same key and decrypts.
+	      A second example does the same with ChaCha20-Poly1305, with another label in the derivation,
+	      so that the two ciphers never receive the same key.
+	      When the ciphertext of ML-KEM is modified, the decapsulation does not fail (\autoref{sec:fo_transform}):
+	      Alice obtains another key, and it is the authenticated cipher which refuses the message.
+	\item[The comparison of the tags.]
+	      The variable-time decryption is given forged tags whose first bytes are correct,
+	      and the example prints how many bytes its comparison has read: one more than the number of correct bytes.
+\end{description}
+In the second example every operation on the side of Alice processes a secret:
+the decapsulation, the key derivation, the key expansion of AES, the computation of the tag, its comparison, the decryption.
+The first one is the subject of \autoref{sec:mlkem}; the others are the subject of this section.
+
+
+\subsection{Checklist}
+\label{sec:symmetric_checklist}
+
+\begin{itemize}
+	\item No table indexed by a byte of the state or of the key in AES, including in the key expansion:
+	      the instructions of the processor, a bitsliced circuit, or a computed S-box (\autoref{sec:symmetric_aes}).
+	\item The same holds for the AES of the random generator: its state is the most valuable secret of the system
+	      (\autoref{sec:symmetric_ctr}).
+	\item No table of multiples of the hash key in GHASH, and no branch on its bits (\autoref{sec:symmetric_gcm}).
+	\item The tags are compared completely, and no plaintext is released before the verification
+	      (\autoref{sec:memcmp}, \autoref{sec:symmetric_gcm}).
+	\item The final reduction of Poly1305 is a masked selection (\autoref{sec:symmetric_chacha20}).
+	\item The lengths are public, and only the lengths: no secret is hashed or encrypted with a length which depends on another secret
+	      (\autoref{sec:sha3}).
+	\item The shared secret of the key encapsulation, the derived keys, the expanded keys and the state of the generator
+	      are cleaned (\autoref{sec:secure_zero}).
+	\item The symmetric components are verified with the same tools, and on the same binaries, as the post-quantum algorithm
+	      which they surround (\autoref{sec:verification}).
+\end{itemize}

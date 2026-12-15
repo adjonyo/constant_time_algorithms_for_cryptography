@@ -1,0 +1,1950 @@
+{
+ "module": "symmetric",
+ "gate_verdict": "PASS",
+ "gate_verdicts": {
+  "timecop": "PASS",
+  "binsec": "PASS"
+ },
+ "gate_reasons": [],
+ "targets": {
+  "symmetric_aes_gf256_multiply": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_a",
+     "sy_b"
+    ],
+    "call": "symmetric_aes_gf256_multiply(sy_a, sy_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.482)",
+      "[checkct:info] 1 visited path covering 66 instructions",
+      "[checkct:info] 75 / 75 control flow checks pass",
+      "[checkct:info] 129 / 129 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "symmetric_aes_gf256_multiply_not_constant_time": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "no-leak-in-this-build",
+    "note": "",
+    "reason": "branch on each bit of b, and on the bit of a which the doubling pushes out: the compiler turns these short branches into masks and conditional moves",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_a",
+     "sy_b"
+    ],
+    "call": "symmetric_aes_gf256_multiply_not_constant_time(sy_a, sy_b);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.467)",
+      "[checkct:info] 1 visited path covering 35 instructions",
+      "[checkct:info] 11 / 11 control flow checks pass",
+      "[checkct:info] 9 / 9 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   },
+   "unoptimised": {
+    "timecop": {
+     "status": "insecure",
+     "capture": [
+      "valgrind (timecop): 2 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at symmetric_aes_gf256_multiply_not_constant_time (symmetric_aes.c:308)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at symmetric_aes_gf256_multiply_not_constant_time (symmetric_aes.c:310)"
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa835e has control flow leak (0.174s)",
+      "[checkct:result] Instruction 0x7ffff7fa836d has control flow leak (0.175s)",
+      "[checkct:result] Program status is : insecure (14.484)",
+      "[checkct:info] 13312 visited paths covering 50 instructions",
+      "[checkct:info] 48470 / 48472 control flow checks pass",
+      "[checkct:info] 262145 / 262145 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ]
+    }
+   }
+  },
+  "symmetric_aes_sbox": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_x"
+    ],
+    "call": "symmetric_aes_sbox(sy_x);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.561)",
+      "[checkct:info] 1 visited path covering 118 instructions",
+      "[checkct:info] 821 / 821 control flow checks pass",
+      "[checkct:info] 1367 / 1367 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "symmetric_aes_sbox_not_constant_time": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "leak",
+    "note": "",
+    "reason": "S-box of AES read in a table at secret addresses",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_x"
+    ],
+    "call": "symmetric_aes_sbox_not_constant_time(sy_x);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at symmetric_aes_sbox_not_constant_time (symmetric_aes.c:342)"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "symmetric_aes_sbox_not_constant_time",
+       "file": "repo/src/symmetric/symmetric_aes.c",
+       "line": 342,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa6c7f has memory access leak (0.410s)",
+      "[checkct:result] Program status is : insecure (0.431)",
+      "[checkct:info] 1 visited path covering 17 instructions",
+      "[checkct:info] 3 / 3 control flow checks pass",
+      "[checkct:info] 8 / 9 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "symmetric_aes_sbox_not_constant_time",
+       "file": "/repo/src/symmetric/symmetric_aes.c",
+       "line": 342,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa6c7f has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "symmetric_aes_key_expansion": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_key"
+    ],
+    "call": "ctw_symmetric_aes_key_expansion(sy_round_keys, sy_key);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (5.955)",
+      "[checkct:info] 1 visited path covering 344 instructions",
+      "[checkct:info] 43369 / 43369 control flow checks pass",
+      "[checkct:info] 72622 / 72622 memory access checks pass",
+      "[checkct:info] 208 / 208 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "symmetric_aes_key_expansion_not_constant_time": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "leak",
+    "note": "",
+    "reason": "S-box of AES read in a table at secret addresses",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_key"
+    ],
+    "call": "ctw_symmetric_aes_key_expansion_not_constant_time(sy_round_keys, sy_key);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 5 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at symmetric_aes_sbox_not_constant_time (symmetric_aes.c:342)"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "symmetric_aes_sbox_not_constant_time",
+       "file": "repo/src/symmetric/symmetric_aes.c",
+       "line": 342,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa6c7f has memory access leak (0.574s)",
+      "[checkct:result] Program status is : insecure (0.809)",
+      "[checkct:info] 1 visited path covering 261 instructions",
+      "[checkct:info] 833 / 833 control flow checks pass",
+      "[checkct:info] 1954 / 1955 memory access checks pass",
+      "[checkct:info] 208 / 208 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "symmetric_aes_sbox_not_constant_time",
+       "file": "/repo/src/symmetric/symmetric_aes.c",
+       "line": 342,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa6c7f has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "symmetric_aes_encrypt_block": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth). The building blocks symmetric_aes_gf256_multiply, symmetric_aes_sbox and symmetric_aes_key_expansion are proved by Binsec separately",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sy_plaintext",
+     "sy_key"
+    ],
+    "call": "ctw_symmetric_aes_encrypt_block(sy_ciphertext, sy_plaintext, sy_key);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (5.803)",
+     "[checkct:info] 0 visited path covering 448 instructions",
+     "[checkct:info] 165111 / 165111 control flow checks pass",
+     "[checkct:info] 275458 / 275458 memory access checks pass",
+     "[checkct:info] 208 / 208 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "symmetric_aes_encrypt_block_not_constant_time": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "leak",
+    "note": "",
+    "reason": "S-box of AES read in a table at secret addresses",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_plaintext",
+     "sy_key"
+    ],
+    "call": "ctw_symmetric_aes_encrypt_block_not_constant_time(sy_ciphertext, sy_plaintext, sy_key);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 6 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at symmetric_aes_sbox_not_constant_time (symmetric_aes.c:342)"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "symmetric_aes_sbox_not_constant_time",
+       "file": "repo/src/symmetric/symmetric_aes.c",
+       "line": 342,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa6c7f has memory access leak (0.581s)",
+      "[checkct:result] Program status is : insecure (1.021)",
+      "[checkct:info] 1 visited path covering 402 instructions",
+      "[checkct:info] 2721 / 2721 control flow checks pass",
+      "[checkct:info] 5954 / 5955 memory access checks pass",
+      "[checkct:info] 208 / 208 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "symmetric_aes_sbox_not_constant_time",
+       "file": "/repo/src/symmetric/symmetric_aes.c",
+       "line": 342,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa6c7f has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "symmetric_aes_ctr_increment": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_counter"
+    ],
+    "call": "symmetric_aes_ctr_increment(sy_counter, sy_counter_len);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.587)",
+      "[checkct:info] 1 visited path covering 34 instructions",
+      "[checkct:info] 20 / 20 control flow checks pass",
+      "[checkct:info] 40 / 40 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "symmetric_aes_ctr_increment_not_constant_time": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "leak",
+    "note": "",
+    "reason": "the loop stops at the first byte without carry",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_counter"
+    ],
+    "call": "symmetric_aes_ctr_increment_not_constant_time(sy_counter, sy_counter_len);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at symmetric_aes_ctr_increment_not_constant_time (symmetric_aes.c:350)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "symmetric_aes_ctr_increment_not_constant_time",
+       "file": "repo/src/symmetric/symmetric_aes.c",
+       "line": 350,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa6cca has control flow leak (1.692s)",
+      "[checkct:result] Program status is : insecure (2.015)",
+      "[checkct:info] 17 visited paths covering 34 instructions",
+      "[checkct:info] 52 / 53 control flow checks pass",
+      "[checkct:info] 104 / 104 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "symmetric_aes_ctr_increment_not_constant_time",
+       "file": "/repo/src/symmetric/symmetric_aes.c",
+       "line": 350,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa6cca has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "symmetric_aes_ctr": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth). The building blocks symmetric_aes_gf256_multiply, symmetric_aes_sbox and symmetric_aes_key_expansion are proved by Binsec separately",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sy_input",
+     "sy_key"
+    ],
+    "call": "ctw_symmetric_aes_ctr(sy_output, sy_input, sy_key, sy_counter_block);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (6.026)",
+     "[checkct:info] 0 visited path covering 491 instructions",
+     "[checkct:info] 165104 / 165104 control flow checks pass",
+     "[checkct:info] 275471 / 275471 memory access checks pass",
+     "[checkct:info] 208 / 208 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "symmetric_aes_ctr_not_constant_time": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "leak",
+    "note": "",
+    "reason": "S-box of AES read in a table at secret addresses",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_input",
+     "sy_key"
+    ],
+    "call": "ctw_symmetric_aes_ctr_not_constant_time(sy_output, sy_input, sy_key, sy_counter_block);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 6 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at symmetric_aes_sbox_not_constant_time (symmetric_aes.c:342)"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "symmetric_aes_sbox_not_constant_time",
+       "file": "repo/src/symmetric/symmetric_aes.c",
+       "line": 342,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa6c7f has memory access leak (2.146s)",
+      "[checkct:result] Program status is : insecure (12.354)",
+      "[checkct:info] 49 visited paths covering 500 instructions",
+      "[checkct:info] 100777 / 100777 control flow checks pass",
+      "[checkct:info] 216349 / 216350 memory access checks pass",
+      "[checkct:info] 208 / 208 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "symmetric_aes_sbox_not_constant_time",
+       "file": "/repo/src/symmetric/symmetric_aes.c",
+       "line": 342,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa6c7f has memory access leak"
+      }
+     ]
+    }
+   }
+  },
+  "symmetric_ctr_drbg": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth). The building blocks symmetric_aes_gf256_multiply, symmetric_aes_sbox and symmetric_aes_key_expansion are proved by Binsec separately",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sy_entropy"
+    ],
+    "call": "ctw_symmetric_ctr_drbg(sy_output, sy_entropy);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (3.724)",
+     "[checkct:info] 0 visited path covering 507 instructions",
+     "[checkct:info] 165101 / 165101 control flow checks pass",
+     "[checkct:info] 275490 / 275490 memory access checks pass",
+     "[checkct:info] 208 / 208 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "symmetric_ctr_drbg_not_constant_time": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "leak",
+    "note": "",
+    "reason": "S-box of AES read in a table at secret addresses; increment of the secret counter with an early exit",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_entropy"
+    ],
+    "call": "ctw_symmetric_ctr_drbg_not_constant_time(sy_output, sy_entropy);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 14 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at symmetric_aes_sbox_not_constant_time (symmetric_aes.c:342)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at symmetric_aes_ctr_increment_not_constant_time (symmetric_aes.c:350)"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "symmetric_aes_sbox_not_constant_time",
+       "file": "repo/src/symmetric/symmetric_aes.c",
+       "line": 342,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "symmetric_aes_ctr_increment_not_constant_time",
+       "file": "repo/src/symmetric/symmetric_aes.c",
+       "line": 350,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa6c7f has memory access leak (3.854s)",
+      "[checkct:result] Instruction 0x7ffff7fa6cca has control flow leak (3.979s)",
+      "[checkct:result] Program status is : insecure (45.075)",
+      "[checkct:info] 97 visited paths covering 601 instructions",
+      "[checkct:info] 726398 / 726399 control flow checks pass",
+      "[checkct:info] 1569276 / 1569277 memory access checks pass",
+      "[checkct:info] 10608 / 10608 division checks pass"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "symmetric_aes_sbox_not_constant_time",
+       "file": "/repo/src/symmetric/symmetric_aes.c",
+       "line": 342,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa6c7f has memory access leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "symmetric_aes_ctr_increment_not_constant_time",
+       "file": "/repo/src/symmetric/symmetric_aes.c",
+       "line": 350,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa6cca has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "symmetric_gf128_multiply": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_x",
+     "sy_y"
+    ],
+    "call": "symmetric_gf128_multiply(sy_z, sy_x, sy_y);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (2.824)",
+      "[checkct:info] 1 visited path covering 170 instructions",
+      "[checkct:info] 1220 / 1220 control flow checks pass",
+      "[checkct:info] 3301 / 3301 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "symmetric_gf128_multiply_not_constant_time": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "leak",
+    "note": "",
+    "reason": "one branch per bit of the operands",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_x",
+     "sy_y"
+    ],
+    "call": "symmetric_gf128_multiply_not_constant_time(sy_z, sy_x, sy_y);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at symmetric_gf128_multiply_not_constant_time (symmetric_gcm.c:210)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "symmetric_gf128_multiply_not_constant_time",
+       "file": "repo/src/symmetric/symmetric_gcm.c",
+       "line": 210,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 120 pending paths (-sse-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa8ea7 has control flow leak (0.341s)",
+      "[checkct:result] Program status is : insecure (300.229)",
+      "[checkct:info] 161892 visited paths covering 86 instructions",
+      "[checkct:info] 3237976 / 3237977 control flow checks pass",
+      "[checkct:info] 3399873 / 3399873 memory access checks pass",
+      "[checkct:info] 324024 / 324024 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "symmetric_gf128_multiply_not_constant_time",
+       "file": "/repo/src/symmetric/symmetric_gcm.c",
+       "line": 210,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa8ea7 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "symmetric_ghash_update": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_y",
+     "sy_h"
+    ],
+    "call": "symmetric_ghash_update(sy_y, sy_h, sy_input, sy_input_len);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.735)",
+      "[checkct:info] 1 visited path covering 223 instructions",
+      "[checkct:info] 3745 / 3745 control flow checks pass",
+      "[checkct:info] 10031 / 10031 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "symmetric_ghash_update_not_constant_time": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "leak",
+    "note": "",
+    "reason": "one branch per bit of the operands in the multiplication by the hash key",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_y",
+     "sy_h"
+    ],
+    "call": "symmetric_ghash_update_not_constant_time(sy_y, sy_h, sy_input, sy_input_len);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at symmetric_gf128_multiply_not_constant_time (symmetric_gcm.c:210)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "symmetric_gf128_multiply_not_constant_time",
+       "file": "repo/src/symmetric/symmetric_gcm.c",
+       "line": 210,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 327 pending paths (-sse-timeout)",
+      "Exploration incomplete: 29 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa8ea7 has control flow leak (0.400s)",
+      "[checkct:result] Program status is : insecure (300.295)",
+      "[checkct:info] 0 visited path covering 135 instructions",
+      "[checkct:info] 554 / 555 control flow checks pass",
+      "[checkct:info] 609 / 609 memory access checks pass",
+      "[checkct:info] 770 / 770 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "symmetric_gf128_multiply_not_constant_time",
+       "file": "/repo/src/symmetric/symmetric_gcm.c",
+       "line": 210,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa8ea7 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "symmetric_aes_gcm_encrypt": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth). The building blocks symmetric_aes_gf256_multiply, symmetric_aes_sbox and symmetric_aes_key_expansion are proved by Binsec separately",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sy_key",
+     "sy_input"
+    ],
+    "call": "ctw_symmetric_aes_gcm_encrypt(sy_output, sy_tag, sy_key, sy_iv, sy_associated_data, sy_input);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (5.838)",
+     "[checkct:info] 0 visited path covering 515 instructions",
+     "[checkct:info] 165100 / 165100 control flow checks pass",
+     "[checkct:info] 275480 / 275480 memory access checks pass",
+     "[checkct:info] 208 / 208 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "symmetric_aes_gcm_encrypt_not_constant_time": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "leak",
+    "note": "",
+    "reason": "S-box of AES read in a table at secret addresses; one branch per bit of the operands in GHASH",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_key",
+     "sy_input"
+    ],
+    "call": "ctw_symmetric_aes_gcm_encrypt_not_constant_time(sy_output, sy_tag, sy_key, sy_iv, sy_associated_data, sy_input);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 11 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at symmetric_aes_sbox_not_constant_time (symmetric_aes.c:342)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at symmetric_gf128_multiply_not_constant_time (symmetric_gcm.c:210)"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "symmetric_aes_sbox_not_constant_time",
+       "file": "repo/src/symmetric/symmetric_aes.c",
+       "line": 342,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "symmetric_gf128_multiply_not_constant_time",
+       "file": "repo/src/symmetric/symmetric_gcm.c",
+       "line": 210,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 126 pending paths (-sse-timeout)",
+      "Exploration incomplete: 42 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa6c7f has memory access leak (0.401s)",
+      "[checkct:result] Instruction 0x7ffff7fa8ea7 has control flow leak (1.640s)",
+      "[checkct:result] Program status is : insecure (300.422)",
+      "[checkct:info] 0 visited path covering 753 instructions",
+      "[checkct:info] 10798 / 10799 control flow checks pass",
+      "[checkct:info] 20925 / 20926 memory access checks pass",
+      "[checkct:info] 628 / 628 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "symmetric_aes_sbox_not_constant_time",
+       "file": "/repo/src/symmetric/symmetric_aes.c",
+       "line": 342,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa6c7f has memory access leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "symmetric_gf128_multiply_not_constant_time",
+       "file": "/repo/src/symmetric/symmetric_gcm.c",
+       "line": 210,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa8ea7 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "symmetric_aes_gcm_decrypt": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth). The building blocks symmetric_aes_gf256_multiply, symmetric_aes_sbox and symmetric_aes_key_expansion are proved by Binsec separately",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sy_key"
+    ],
+    "call": "ctw_symmetric_aes_gcm_decrypt(sy_output, sy_key, sy_iv, sy_associated_data, sy_input, sy_tag);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (5.921)",
+     "[checkct:info] 0 visited path covering 511 instructions",
+     "[checkct:info] 165100 / 165100 control flow checks pass",
+     "[checkct:info] 275473 / 275473 memory access checks pass",
+     "[checkct:info] 208 / 208 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "symmetric_aes_gcm_decrypt_not_constant_time": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "leak",
+    "note": "",
+    "reason": "comparison of the tags with an early exit, and a branch on its result; S-box of AES read in a table at secret addresses; one branch per bit of the operands in GHASH",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_key"
+    ],
+    "call": "ctw_symmetric_aes_gcm_decrypt_not_constant_time(sy_output, sy_key, sy_iv, sy_associated_data, sy_input, sy_tag);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 11 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at symmetric_aes_sbox_not_constant_time (symmetric_aes.c:342)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at symmetric_gf128_multiply_not_constant_time (symmetric_gcm.c:210)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at utils_memcmp_not_constant_time (utils.c:169)"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "symmetric_aes_sbox_not_constant_time",
+       "file": "repo/src/symmetric/symmetric_aes.c",
+       "line": 342,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "symmetric_gf128_multiply_not_constant_time",
+       "file": "repo/src/symmetric/symmetric_gcm.c",
+       "line": 210,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "utils_memcmp_not_constant_time",
+       "file": "repo/src/utils/utils.c",
+       "line": 169,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 126 pending paths (-sse-timeout)",
+      "Exploration incomplete: 42 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa6c7f has memory access leak (0.433s)",
+      "[checkct:result] Instruction 0x7ffff7fa8ea7 has control flow leak (1.262s)",
+      "[checkct:result] Program status is : insecure (300.321)",
+      "[checkct:info] 0 visited path covering 643 instructions",
+      "[checkct:info] 5014 / 5015 control flow checks pass",
+      "[checkct:info] 8434 / 8435 memory access checks pass",
+      "[checkct:info] 628 / 628 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "symmetric_aes_sbox_not_constant_time",
+       "file": "/repo/src/symmetric/symmetric_aes.c",
+       "line": 342,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa6c7f has memory access leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "symmetric_gf128_multiply_not_constant_time",
+       "file": "/repo/src/symmetric/symmetric_gcm.c",
+       "line": 210,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa8ea7 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "symmetric_aes_gcm_round_trip": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "Encryption followed by the decryption of its output: the path of a valid tag. Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth). The building blocks symmetric_aes_gf256_multiply, symmetric_aes_sbox and symmetric_aes_key_expansion are proved by Binsec separately",
+    "reason": "",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sy_key",
+     "sy_input"
+    ],
+    "call": "ctw_symmetric_aes_gcm_round_trip(sy_output, sy_key, sy_iv, sy_associated_data, sy_input);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "              - 1 paths have reached the maximal depth and have been cut (-sse-depth)",
+     "[checkct:result] Program status is : unknown (5.755)",
+     "[checkct:info] 0 visited path covering 514 instructions",
+     "[checkct:info] 165100 / 165100 control flow checks pass",
+     "[checkct:info] 275481 / 275481 memory access checks pass",
+     "[checkct:info] 208 / 208 division checks pass",
+     "[checkct:warning] Exploration is incomplete:",
+     "                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)"
+    ]
+   }
+  },
+  "symmetric_aes_gcm_round_trip_not_constant_time": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "leak",
+    "note": "Encryption followed by the decryption of its output: the path of a valid tag.",
+    "reason": "comparison of the tags with an early exit, and a branch on its result; S-box of AES read in a table at secret addresses; one branch per bit of the operands in GHASH",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_key",
+     "sy_input"
+    ],
+    "call": "ctw_symmetric_aes_gcm_round_trip_not_constant_time(sy_output, sy_key, sy_iv, sy_associated_data, sy_input);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 15 error(s) reported on secret (poisoned) data",
+      "  UninitValue: Use of uninitialised value of size 8",
+      "    at symmetric_aes_sbox_not_constant_time (symmetric_aes.c:342)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at symmetric_gf128_multiply_not_constant_time (symmetric_gcm.c:210)",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at utils_memcmp_not_constant_time (utils.c:169)"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "symmetric_aes_sbox_not_constant_time",
+       "file": "repo/src/symmetric/symmetric_aes.c",
+       "line": 342,
+       "status": "expected",
+       "message": "UninitValue: Use of uninitialised value of size 8"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "symmetric_gf128_multiply_not_constant_time",
+       "file": "repo/src/symmetric/symmetric_gcm.c",
+       "line": 210,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "utils_memcmp_not_constant_time",
+       "file": "repo/src/utils/utils.c",
+       "line": 169,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    },
+    "binsec": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [
+      "Exploration incomplete: timeout has left (at least) 126 pending paths (-sse-timeout)",
+      "Exploration incomplete: 42 SMT solver queries remain unsolved (-fml-solver-timeout)"
+     ],
+     "capture": [
+      "[checkct:result] Instruction 0x7ffff7fa6c7f has memory access leak (0.338s)",
+      "[checkct:result] Instruction 0x7ffff7fa8ea7 has control flow leak (1.644s)",
+      "[checkct:result] Program status is : insecure (300.325)",
+      "[checkct:info] 0 visited path covering 752 instructions",
+      "[checkct:info] 10798 / 10799 control flow checks pass",
+      "[checkct:info] 20926 / 20927 memory access checks pass",
+      "[checkct:info] 628 / 628 division checks pass",
+      "[checkct:warning] Exploration is incomplete:"
+     ],
+     "findings": [
+      {
+       "leak_class": "memory-access",
+       "function": "symmetric_aes_sbox_not_constant_time",
+       "file": "/repo/src/symmetric/symmetric_aes.c",
+       "line": 342,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa6c7f has memory access leak"
+      },
+      {
+       "leak_class": "control-flow",
+       "function": "symmetric_gf128_multiply_not_constant_time",
+       "file": "/repo/src/symmetric/symmetric_gcm.c",
+       "line": 210,
+       "status": "expected",
+       "message": "Instruction 0x7ffff7fa8ea7 has control flow leak"
+      }
+     ]
+    }
+   }
+  },
+  "symmetric_chacha20_block": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_key"
+    ],
+    "call": "symmetric_chacha20_block(sy_block, sy_key, sy_block_counter, sy_nonce);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.431)",
+      "[checkct:info] 1 visited path covering 170 instructions",
+      "[checkct:info] 246 / 246 control flow checks pass",
+      "[checkct:info] 1805 / 1805 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "symmetric_chacha20": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_input",
+     "sy_key"
+    ],
+    "call": "symmetric_chacha20(sy_output, sy_input, sy_input_len, sy_key, sy_block_counter, sy_nonce);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.602)",
+      "[checkct:info] 1 visited path covering 250 instructions",
+      "[checkct:info] 735 / 735 control flow checks pass",
+      "[checkct:info] 4014 / 4014 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "symmetric_poly1305": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_message",
+     "sy_key"
+    ],
+    "call": "symmetric_poly1305(sy_tag, sy_message, sy_message_len, sy_key);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.623)",
+      "[checkct:info] 1 visited path covering 486 instructions",
+      "[checkct:info] 364 / 364 control flow checks pass",
+      "[checkct:info] 910 / 910 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "symmetric_chacha20_poly1305_encrypt": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_key",
+     "sy_input"
+    ],
+    "call": "symmetric_chacha20_poly1305_encrypt(sy_output, sy_tag, sy_key, sy_nonce, sy_associated_data, sy_associated_data_len, sy_input, sy_input_len);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (2.748)",
+      "[checkct:info] 1 visited path covering 799 instructions",
+      "[checkct:info] 1275 / 1275 control flow checks pass",
+      "[checkct:info] 5332 / 5332 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "symmetric_chacha20_poly1305_decrypt": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "A forgery: the ciphertext and the tag are public and arbitrary.",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_key"
+    ],
+    "call": "symmetric_chacha20_poly1305_decrypt(sy_output, sy_key, sy_nonce, sy_associated_data, sy_associated_data_len, sy_input, sy_input_len, sy_tag);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.059)",
+      "[checkct:info] 1 visited path covering 828 instructions",
+      "[checkct:info] 1309 / 1309 control flow checks pass",
+      "[checkct:info] 5394 / 5394 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "symmetric_chacha20_poly1305_decrypt_not_constant_time": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "leak",
+    "note": "A forgery: the ciphertext and the tag are public and arbitrary. Binsec: unknown. Its solver does not decide, within its time limit, the two queries about the branch which compares the submitted tag with the output of Poly1305 (-fml-solver-timeout); the 907 other control-flow checks pass",
+    "reason": "comparison of the tags with an early exit, and a branch on its result",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sy_key"
+    ],
+    "call": "symmetric_chacha20_poly1305_decrypt_not_constant_time(sy_output, sy_key, sy_nonce, sy_associated_data, sy_associated_data_len, sy_input, sy_input_len, sy_tag);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at utils_memcmp_not_constant_time (utils.c:169)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "utils_memcmp_not_constant_time",
+       "file": "repo/src/utils/utils.c",
+       "line": 169,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "unknown",
+    "capture": [
+     "[checkct:result] Program status is : unknown (176.436)",
+     "[checkct:info] 17 visited paths covering 918 instructions",
+     "[checkct:info] 1456 / 1472 control flow checks pass",
+     "[checkct:info] 5789 / 5789 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass",
+     "[checkct:warning] Exploration is incomplete:"
+    ]
+   }
+  },
+  "symmetric_chacha20_poly1305_round_trip": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "Encryption followed by the decryption of its output: the path of a valid tag.",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_key",
+     "sy_input"
+    ],
+    "call": "ctw_symmetric_chacha20_poly1305_round_trip(sy_output, sy_key, sy_nonce, sy_associated_data, sy_input);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.176)",
+      "[checkct:info] 1 visited path covering 921 instructions",
+      "[checkct:info] 2586 / 2586 control flow checks pass",
+      "[checkct:info] 10737 / 10737 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "symmetric_chacha20_poly1305_round_trip_not_constant_time": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "leak",
+    "note": "Encryption followed by the decryption of its output: the path of a valid tag. Binsec: secure, and this is exact for this path. The tag which is verified was computed by the wrapper from the same key: the two tags are equal for every value of the secrets, and the early exit is never taken. The leak of this function is on the path of a forgery (target symmetric_chacha20_poly1305_decrypt_not_constant_time). Timecop follows the data flow only, and reports the conditional jump on the bytes of the tag",
+    "reason": "comparison of the tags with an early exit, and a branch on its result",
+    "tools": [
+     "timecop"
+    ],
+    "secret": [
+     "sy_key",
+     "sy_input"
+    ],
+    "call": "ctw_symmetric_chacha20_poly1305_round_trip_not_constant_time(sy_output, sy_key, sy_nonce, sy_associated_data, sy_input);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "insecure",
+     "raw_status": "insecure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 1 error(s) reported on secret (poisoned) data",
+      "  UninitCondition: Conditional jump or move depends on uninitialised value(s)",
+      "    at utils_memcmp_not_constant_time (utils.c:169)"
+     ],
+     "findings": [
+      {
+       "leak_class": "control-flow",
+       "function": "utils_memcmp_not_constant_time",
+       "file": "repo/src/utils/utils.c",
+       "line": 169,
+       "status": "expected",
+       "message": "UninitCondition: Conditional jump or move depends on uninitialised value(s)"
+      }
+     ]
+    }
+   },
+   "binsec_attempt": {
+    "status": "secure",
+    "capture": [
+     "[checkct:result] Program status is : secure (1.456)",
+     "[checkct:info] 1 visited path covering 924 instructions",
+     "[checkct:info] 2589 / 2589 control flow checks pass",
+     "[checkct:info] 10716 / 10716 memory access checks pass",
+     "[checkct:info] 0 / 0 division checks pass"
+    ]
+   }
+  },
+  "symmetric_sha256": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_message"
+    ],
+    "call": "symmetric_sha256(sy_digest, sy_message, sy_message_len);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.035)",
+      "[checkct:info] 1 visited path covering 850 instructions",
+      "[checkct:info] 1273 / 1273 control flow checks pass",
+      "[checkct:info] 4058 / 4058 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "symmetric_sha512": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_message"
+    ],
+    "call": "symmetric_sha512(sy_digest, sy_message, sy_message_len);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (0.889)",
+      "[checkct:info] 1 visited path covering 727 instructions",
+      "[checkct:info] 1220 / 1220 control flow checks pass",
+      "[checkct:info] 4102 / 4102 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "symmetric_hmac_sha256": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_key",
+     "sy_message"
+    ],
+    "call": "symmetric_hmac_sha256(sy_digest, sy_key, sy_key_len, sy_message, sy_message_len);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.160)",
+      "[checkct:info] 1 visited path covering 937 instructions",
+      "[checkct:info] 3402 / 3402 control flow checks pass",
+      "[checkct:info] 10524 / 10524 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  },
+  "symmetric_hkdf_sha256": {
+   "claim": {
+    "module": "symmetric",
+    "expect": "ct",
+    "note": "",
+    "reason": "",
+    "tools": [
+     "timecop",
+     "binsec"
+    ],
+    "secret": [
+     "sy_key"
+    ],
+    "call": "symmetric_hkdf_sha256(sy_output, sy_output_len, sy_key, sy_key_len, sy_salt, sy_salt_len, sy_info, sy_info_len);",
+    "binsec_expect": null
+   },
+   "tools": {
+    "timecop": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "valgrind (timecop): 0 error(s) reported on secret (poisoned) data"
+     ],
+     "findings": []
+    },
+    "binsec": {
+     "status": "secure",
+     "raw_status": "secure",
+     "gate": "PASS",
+     "notes": [],
+     "capture": [
+      "[checkct:result] Program status is : secure (1.532)",
+      "[checkct:info] 1 visited path covering 1080 instructions",
+      "[checkct:info] 8612 / 8612 control flow checks pass",
+      "[checkct:info] 26069 / 26069 memory access checks pass",
+      "[checkct:info] 0 / 0 division checks pass"
+     ],
+     "findings": []
+    }
+   }
+  }
+ }
+}

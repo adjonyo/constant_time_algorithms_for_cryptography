@@ -6,6 +6,9 @@
 #include "../tests/slhdsa/test_slhdsa.h"
 #include "../examples/slhdsa/example_slhdsa.h"
 #include "../benchmarks/slhdsa/benchmark_slhdsa_functions.h"
+#include "../tests/symmetric/test_symmetric.h"
+#include "../examples/symmetric/example_symmetric.h"
+#include "../benchmarks/symmetric/benchmark_symmetric_functions.h"
 #include "../tests/sha3/test_sha3.h"
 #include "../examples/sha3/example_sha3.h"
 #include "../benchmarks/sha3/benchmark_sha3_functions.h"
@@ -84,6 +87,7 @@ int main(int argc, char **argv) {
                "    test-unit -> To run all unit tests.\n"
                "    test-unit-prime_field -> To run unit tests for the module: prime_field.\n"
                "    test-unit-slhdsa -> To run unit tests for the module: slhdsa.\n"
+               "    test-unit-symmetric -> To run unit tests for the module: symmetric.\n"
                "    test-unit-sha3 -> To run unit tests for the module: sha3.\n"
                "    test-unit-bike -> To run unit tests for the module: bike.\n"
                "    test-unit-polynomial_ring -> To run unit tests for the module: polynomial_ring.\n"
@@ -100,6 +104,7 @@ int main(int argc, char **argv) {
                "    example-all -> To run all examples.\n"
                "    example-prime_field -> To print examples for the module: prime_field.\n"
                "    example-slhdsa -> To print examples for the module: slhdsa.\n"
+               "    example-symmetric -> To print examples for the module: symmetric.\n"
                "    example-sha3 -> To print examples for the module: sha3.\n"
                "    example-bike -> To print examples for the module: bike.\n"
                "    example-polynomial_ring -> To print examples for the module: polynomial_ring.\n"
@@ -128,6 +133,7 @@ int main(int argc, char **argv) {
                "    benchmark-sha3 -> To print benchmarks for the module: sha3.\n"
                "    benchmark-slhdsa -> To print benchmarks for the module: slhdsa.\n"
                "    benchmark-sqisign -> To print benchmarks for the module: sqisign.\n"
+               "    benchmark-symmetric -> To print benchmarks for the module: symmetric.\n"
                "    benchmark-utils -> To print benchmarks for the module: utils.\n"
                , argv[0]);
         printf("\n");
@@ -176,6 +182,38 @@ int main(int argc, char **argv) {
 
         printf("\nExecuting example_slhdsa_sign_and_verify... ");
         result = (int16_t) example_slhdsa_sign_and_verify();
+        total_failed += result;
+        print_example_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "example-all") == 0 || strcmp(argv[1], "example-symmetric") == 0)) {
+        printf("\nEXECUTING ALL symmetric EXAMPLES: \n");
+
+        printf("\n===== example_symmetric.h Examples ===== \n\n");
+
+        printf("\nExecuting example_symmetric_aes_sbox_two_ways... ");
+        result = (int16_t) example_symmetric_aes_sbox_two_ways();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_symmetric_ctr_drbg_seeds_a_key_generation... ");
+        result = (int16_t) example_symmetric_ctr_drbg_seeds_a_key_generation();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_symmetric_mlkem_then_aes_gcm... ");
+        result = (int16_t) example_symmetric_mlkem_then_aes_gcm();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_symmetric_mlkem_then_chacha20_poly1305... ");
+        result = (int16_t) example_symmetric_mlkem_then_chacha20_poly1305();
+        total_failed += result;
+        print_example_result(result);
+
+        printf("\nExecuting example_symmetric_tag_comparison_leak... ");
+        result = (int16_t) example_symmetric_tag_comparison_leak();
         total_failed += result;
         print_example_result(result);
 
@@ -866,6 +904,123 @@ int main(int argc, char **argv) {
 
         printf("Executing test_slhdsa_round_trip_and_tampering... ");
         result = (int16_t) test_slhdsa_round_trip_and_tampering();
+        total_failed += result;
+        print_test_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "test-all") == 0 || strcmp(argv[1], "test-unit") == 0 || strcmp(argv[1], "test-unit-symmetric") == 0)) {
+        printf("\nEXECUTING ALL symmetric TESTS: \n");
+
+        printf("\n===== test_symmetric.h Tests ===== \n\n");
+
+        printf("Executing test_symmetric_aes_gf256_multiply_pair... ");
+        result = (int16_t) test_symmetric_aes_gf256_multiply_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_aes_sbox_pair... ");
+        result = (int16_t) test_symmetric_aes_sbox_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_aes_known_answers... ");
+        result = (int16_t) test_symmetric_aes_known_answers();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_aes_pair... ");
+        result = (int16_t) test_symmetric_aes_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_aes_ctr_increment_pair... ");
+        result = (int16_t) test_symmetric_aes_ctr_increment_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_aes_ctr_known_answers... ");
+        result = (int16_t) test_symmetric_aes_ctr_known_answers();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_aes_ctr_pair... ");
+        result = (int16_t) test_symmetric_aes_ctr_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_ctr_drbg_known_answers... ");
+        result = (int16_t) test_symmetric_ctr_drbg_known_answers();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_ctr_drbg_pair... ");
+        result = (int16_t) test_symmetric_ctr_drbg_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_gf128_multiply_pair... ");
+        result = (int16_t) test_symmetric_gf128_multiply_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_aes_gcm_known_answers... ");
+        result = (int16_t) test_symmetric_aes_gcm_known_answers();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_aes_gcm_rejects_forgeries... ");
+        result = (int16_t) test_symmetric_aes_gcm_rejects_forgeries();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_aes_gcm_pair... ");
+        result = (int16_t) test_symmetric_aes_gcm_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_chacha20_known_answers... ");
+        result = (int16_t) test_symmetric_chacha20_known_answers();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_poly1305_known_answers... ");
+        result = (int16_t) test_symmetric_poly1305_known_answers();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_chacha20_poly1305_known_answers... ");
+        result = (int16_t) test_symmetric_chacha20_poly1305_known_answers();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_chacha20_poly1305_pair... ");
+        result = (int16_t) test_symmetric_chacha20_poly1305_pair();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_sha256_known_answers... ");
+        result = (int16_t) test_symmetric_sha256_known_answers();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_sha512_known_answers... ");
+        result = (int16_t) test_symmetric_sha512_known_answers();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_sha256_incremental_equals_one_shot... ");
+        result = (int16_t) test_symmetric_sha256_incremental_equals_one_shot();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_hmac_sha256_known_answers... ");
+        result = (int16_t) test_symmetric_hmac_sha256_known_answers();
+        total_failed += result;
+        print_test_result(result);
+
+        printf("Executing test_symmetric_hkdf_sha256_known_answers... ");
+        result = (int16_t) test_symmetric_hkdf_sha256_known_answers();
         total_failed += result;
         print_test_result(result);
 
@@ -2784,6 +2939,18 @@ int main(int argc, char **argv) {
 
         printf("\nExecuting benchmark_sqisign_functions... ");
         result = (int16_t) benchmark_sqisign_functions();
+        total_failed += result;
+        print_benchmark_result(result);
+
+    }
+
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-symmetric") == 0)) {
+        printf("\nEXECUTING ALL symmetric BENCHMARKS: \n");
+
+        printf("\n===== benchmark_symmetric_functions.h Benchmarks ===== \n\n");
+
+        printf("\nExecuting benchmark_symmetric_functions... ");
+        result = (int16_t) benchmark_symmetric_functions();
         total_failed += result;
         print_benchmark_result(result);
 

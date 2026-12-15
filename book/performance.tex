@@ -78,13 +78,13 @@ A constant-time function must take the same number of cycles on both.
 A variable-time function does not, and its figures are a property of the input as much as of the code.
 
 \paragraph{Quality.}
-The measurements are stable: for the median function, the interquartile range of the samples is 0.02\% of their median,
-and it is below 0.24\% for nine functions out of ten.
-Of the 273 constant-time functions measured on both inputs, 264 take the same number of cycles within 2\%.
+The measurements are stable: for the median function, the interquartile range of the samples is 0.03\% of their median,
+and it is below 0.27\% for nine functions out of ten.
+Of the 293 constant-time functions measured on both inputs, 281 take the same number of cycles within 2\%.
 Four of the others use rejection sampling, and their running time depends on the number of attempts by design
 (the sampler and the signatures of \autoref{sec:pqc_signatures}, the key generation of Classic McEliece);
-the five remaining ones differ by 2.5\% to 9.4\%.
-Over four runs, made on two days, they were not the same functions, with one exception,
+the eight remaining ones differ by 2.5\% to 14\% (one cycle out of eight, for the shortest of them).
+Over five runs, made on three days, they were not the same functions, with one exception,
 the addition modulo $2^{255} - 19$, which took 38 cycles on one input and 39 on the other each time.
 For the others this points to an effect of the measurement or of the layout of the code more than to a leak.
 The addition has been examined. Its machine code is a straight line of additions, shifts and masks,
@@ -113,8 +113,8 @@ the geometric mean, \perfGeoRatio{}, is pulled up by \perfAboveTen{} pairs with 
 \paragraph{Where constant time is free.}
 Selections, comparisons, modular reductions, compression and encoding of polynomials:
 replacing a branch by a mask costs a few cycles, and sometimes saves some.
-The complete operations of ML-KEM cost the same in both versions within 2\% (293\,000 cycles for a key generation,
-319\,000 for an encapsulation against 318\,000, 411\,000 for a decapsulation against 407\,000):
+The complete operations of ML-KEM cost the same in both versions within 2\% (294\,000 cycles for a key generation,
+318\,000 for an encapsulation in both versions, 411\,000 for a decapsulation against 406\,000):
 its arithmetic is naturally constant time, and the protection is a handful of masked operations.
 The scalar multiplication X25519 costs 10\% more (715\,000 cycles against 653\,000).
 In SQIsign, the Montgomery ladder over $GF(p^2)$ and the chain of isogenies cost the same in both versions
@@ -127,16 +127,21 @@ The cost comes from three sources, in increasing order.
 	      a reduction which always subtracts: a factor between 1 and 2.
 	\item \emph{Replacing an indexed access by a scan} (\autoref{sec:lookuptable}).
 	      The cost is the size of the table for each access:
-	      building a vector from the secret positions of its support costs 450 times more in HQC,
-	      the fixed-weight sampling of Classic McEliece 150 times more, and Gaussian elimination about 30 times more.
-	      Sorting with a network instead of a comparison sort has the same nature (19 times more in Classic McEliece).
+	      building a vector from the secret positions of its support costs 480 times more in HQC,
+	      the fixed-weight sampling of Classic McEliece 160 times more, and Gaussian elimination about 30 times more.
+	      Sorting with a network instead of a comparison sort has the same nature (22 times more in Classic McEliece).
+	      The extreme case is a table which is replaced by the computation of its entries:
+	      the S-box of AES computed from its definition costs 1\,070 cycles where reading the table costs 5,
+	      and a block of AES 301\,000 cycles against 5\,000 (\autoref{sec:symmetric_aes}); everything built on it inherits the factor 60,
+	      the random generator CTR\_DRBG (2.4 million cycles against 36\,000 for a seed and 48 bytes) as well as GCM.
+	      Real implementations avoid this cost with the AES instructions of the processor or with a bitsliced circuit, not with the table.
 	      This is the dominant cost of the code-based schemes of this library,
-	      whose constant-time operations are 1.5 to 48 times slower than the variable-time ones
+	      whose constant-time operations are 1.7 to 48 times slower than the variable-time ones
 	      (a decapsulation of HQC: 143 million cycles against 41 million; an encapsulation: 25.7 million against 0.56 million).
 	      Optimised implementations reduce it with bit-sliced and vectorised scans, and with sorting networks.
 	\item \emph{Not stopping early.} A variable-time function which validates its input, or which meets a zero,
 	      returns at once, and the ratio is then as large as one wishes:
-	      the three largest ratios of the table (6\,600, 3\,400 and 800) are functions of FN-DSA which
+	      the three largest ratios of the table (7\,400, 2\,700 and 800) are functions of FN-DSA which
 	      reject the random input after a few cycles.
 	      The inversion in the field of SQIsign is a milder case: the fixed exponentiation costs 197\,000 cycles,
 	      and the binary Euclidean algorithm 24\,000 on a random element. These ratios say nothing about valid inputs.
@@ -145,7 +150,8 @@ The cost comes from three sources, in increasing order.
 \paragraph{Where it is faster.}
 In \perfFaster{} pairs the constant-time version wins, and not by accident.
 A branch which depends on random data is mispredicted half of the time, at about fifteen cycles each:
-the branch-free reduction and squaring of the binary field are 4 to 12 times faster than the versions with branches.
+the branch-free reduction and squaring of the binary field are 5 to 9 times faster than the versions with branches,
+and GHASH with a masked multiplication in $GF(2^{128})$ is 12\% faster than with the branching one (6\,400 cycles against 7\,200 for 40 bytes).
 A constant-time algorithm also forces a regular structure, which can be exploited:
 the batched division steps of \autoref{sec:prime_field_divsteps} invert modulo a 256-bit prime in 25\,000 cycles,
 against 95\,000 for the variable-time loop and 122\,000 for the exponentiation.

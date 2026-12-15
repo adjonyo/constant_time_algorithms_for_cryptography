@@ -209,7 +209,9 @@ def tree_files():
         if by_name:
             # one line per target, in the order of the targets; a target added since the collection has no measurement
             rows = [by_name.get(t['name'], {'target': t['name'], 'measurements': 0, 'harness': 'not measured yet'}) for t in targets]
-            files['dudect/%s_runs.json' % module] = dump(dudect_runs(module, rows, collection))
+            # a module measured in another collection than the others has its own metadata
+            files['dudect/%s_runs.json' % module] = dump(dudect_runs(
+                module, rows, read_json('measurements', 'collection_%s.json' % module) or collection))
             files['rtlf/%s.json' % module] = dump(rtlf_runs(module, rows, rule))
     return files
 

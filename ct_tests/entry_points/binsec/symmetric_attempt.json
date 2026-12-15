@@ -1,0 +1,222 @@
+{
+ "targets": {
+  "symmetric_aes_encrypt_block": {
+   "initialization": [
+    "uint8_t sy_ciphertext[16] = {0}",
+    "uint8_t sy_plaintext[16] = {0}",
+    "uint8_t sy_key[32] = {0}"
+   ],
+   "function_call": "ctw_symmetric_aes_encrypt_block(sy_ciphertext, sy_plaintext, sy_key);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sy_plaintext",
+    "sy_key"
+   ],
+   "includes": [
+    "src/symmetric/symmetric.h",
+    "ctw_symmetric.h"
+   ],
+   "random_data": [
+    "sy_plaintext",
+    "sy_key"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "symmetric_aes_ctr": {
+   "initialization": [
+    "uint8_t sy_output[40] = {0}",
+    "uint8_t sy_input[40] = {0}",
+    "uint8_t sy_key[32] = {0}",
+    "uint8_t sy_counter_block[16] = {0}"
+   ],
+   "function_call": "ctw_symmetric_aes_ctr(sy_output, sy_input, sy_key, sy_counter_block);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sy_input",
+    "sy_key"
+   ],
+   "includes": [
+    "src/symmetric/symmetric.h",
+    "ctw_symmetric.h"
+   ],
+   "random_data": [
+    "sy_input",
+    "sy_key",
+    "sy_counter_block"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "symmetric_ctr_drbg": {
+   "initialization": [
+    "uint8_t sy_output[48] = {0}",
+    "uint8_t sy_entropy[48] = {0}"
+   ],
+   "function_call": "ctw_symmetric_ctr_drbg(sy_output, sy_entropy);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sy_entropy"
+   ],
+   "includes": [
+    "src/symmetric/symmetric.h",
+    "ctw_symmetric.h"
+   ],
+   "random_data": [
+    "sy_entropy"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "symmetric_aes_gcm_encrypt": {
+   "initialization": [
+    "uint8_t sy_output[40] = {0}",
+    "uint8_t sy_tag[16] = {0}",
+    "uint8_t sy_key[32] = {0}",
+    "uint8_t sy_iv[12] = {0}",
+    "uint8_t sy_associated_data[20] = {0}",
+    "uint8_t sy_input[40] = {0}"
+   ],
+   "function_call": "ctw_symmetric_aes_gcm_encrypt(sy_output, sy_tag, sy_key, sy_iv, sy_associated_data, sy_input);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sy_key",
+    "sy_input"
+   ],
+   "includes": [
+    "src/symmetric/symmetric.h",
+    "ctw_symmetric.h"
+   ],
+   "random_data": [
+    "sy_key",
+    "sy_iv",
+    "sy_associated_data",
+    "sy_input"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "symmetric_aes_gcm_decrypt": {
+   "initialization": [
+    "uint8_t sy_output[40] = {0}",
+    "uint8_t sy_key[32] = {0}",
+    "uint8_t sy_iv[12] = {0}",
+    "uint8_t sy_associated_data[20] = {0}",
+    "uint8_t sy_input[40] = {0}",
+    "uint8_t sy_tag[16] = {0}"
+   ],
+   "function_call": "ctw_symmetric_aes_gcm_decrypt(sy_output, sy_key, sy_iv, sy_associated_data, sy_input, sy_tag);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sy_key"
+   ],
+   "includes": [
+    "src/symmetric/symmetric.h",
+    "ctw_symmetric.h"
+   ],
+   "random_data": [
+    "sy_key",
+    "sy_iv",
+    "sy_associated_data",
+    "sy_input",
+    "sy_tag"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "symmetric_aes_gcm_round_trip": {
+   "initialization": [
+    "uint8_t sy_output[40] = {0}",
+    "uint8_t sy_key[32] = {0}",
+    "uint8_t sy_iv[12] = {0}",
+    "uint8_t sy_associated_data[20] = {0}",
+    "uint8_t sy_input[40] = {0}"
+   ],
+   "function_call": "ctw_symmetric_aes_gcm_round_trip(sy_output, sy_key, sy_iv, sy_associated_data, sy_input);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sy_key",
+    "sy_input"
+   ],
+   "includes": [
+    "src/symmetric/symmetric.h",
+    "ctw_symmetric.h"
+   ],
+   "random_data": [
+    "sy_key",
+    "sy_iv",
+    "sy_associated_data",
+    "sy_input"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "symmetric_chacha20_poly1305_decrypt_not_constant_time": {
+   "initialization": [
+    "uint8_t sy_output[40] = {0}",
+    "uint8_t sy_key[32] = {0}",
+    "uint8_t sy_nonce[12] = {0}",
+    "uint8_t sy_associated_data[20] = {0}",
+    "size_t sy_associated_data_len = 20",
+    "uint8_t sy_input[40] = {0}",
+    "size_t sy_input_len = 40",
+    "uint8_t sy_tag[16] = {0}"
+   ],
+   "function_call": "symmetric_chacha20_poly1305_decrypt_not_constant_time(sy_output, sy_key, sy_nonce, sy_associated_data, sy_associated_data_len, sy_input, sy_input_len, sy_tag);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sy_key"
+   ],
+   "includes": [
+    "src/symmetric/symmetric.h",
+    "ctw_symmetric.h"
+   ],
+   "random_data": [
+    "sy_key",
+    "sy_nonce",
+    "sy_associated_data",
+    "sy_input",
+    "sy_tag"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  },
+  "symmetric_chacha20_poly1305_round_trip_not_constant_time": {
+   "initialization": [
+    "uint8_t sy_output[40] = {0}",
+    "uint8_t sy_key[32] = {0}",
+    "uint8_t sy_nonce[12] = {0}",
+    "uint8_t sy_associated_data[20] = {0}",
+    "uint8_t sy_input[40] = {0}"
+   ],
+   "function_call": "ctw_symmetric_chacha20_poly1305_round_trip_not_constant_time(sy_output, sy_key, sy_nonce, sy_associated_data, sy_input);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "sy_key",
+    "sy_input"
+   ],
+   "includes": [
+    "src/symmetric/symmetric.h",
+    "ctw_symmetric.h"
+   ],
+   "random_data": [
+    "sy_key",
+    "sy_nonce",
+    "sy_associated_data",
+    "sy_input"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": null
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

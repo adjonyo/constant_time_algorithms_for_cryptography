@@ -19,6 +19,11 @@ Constant-time target & Median & Diff. & $\Delta$ & dudect ($|t|$) & R$_{0.01}$ &
 \texttt{polynomial\_\allowbreak ring\_\allowbreak inverse\_\allowbreak ntt} & 20\,163 & 2 & 6 & none (2.79) & difference & none & N \\
 \texttt{polynomial\_\allowbreak ring\_\allowbreak mul\_\allowbreak ntt\_\allowbreak domain} & 9\,897 & 4 & 6 & none (1.82) & difference & none & N \\
 \texttt{polynomial\_\allowbreak ring\_\allowbreak mul} & 53\,390 & 2 & 6 & none (2.93) & difference & none & N \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak gf256\_\allowbreak multiply} & 241 & 0 & 6 & none (1.77) & difference & error & N \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak key\_\allowbreak expansion} & 113\,187 & 2 & 6 & none (1.01) & difference & none & N \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak encrypt\_\allowbreak block} & 597\,371 & 153 & 6 & none (1.79) & difference & difference & D \\
+\texttt{symmetric\_\allowbreak aes\_\allowbreak ctr} & 1\,565\,266 & 519 & 6 & none (1.24) & difference & difference & D \\
+\texttt{symmetric\_\allowbreak poly1305} & 867 & 2 & 6 & none (2.90) & difference & none & N \\
 \texttt{lattice\_\allowbreak polynomial\_\allowbreak to\_\allowbreak message} & 5\,415 & 2 & 6 & none (4.66) & difference & none & N \\
 \texttt{mlkem\_\allowbreak byte\_\allowbreak encode} & 1\,656 & 156 & 6 & none (1.88) & difference & none & N \\
 \texttt{mlkem\_\allowbreak byte\_\allowbreak decode} & 1\,910 & 228 & 6 & leak (11.55) & difference & difference & D \\

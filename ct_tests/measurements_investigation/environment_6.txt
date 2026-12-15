@@ -1,0 +1,13 @@
+date (UTC): 2026-12-15 07:08
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Linux 6.8.0-149-generic x86_64
+taskset from util-linux 2.39.3
+isolated cores: 3-9
+measurement core: 3
+library and harness flags: gcc -g -O2
+time cap per target: 60 s
+source: commit f1242f4, digest of src/ ct_tests/wrappers/ ct_tests/targets/: 97515c3b65d23f86
+toolchain: commit 4a8c1aa
+variants: standard aa-zero aa-random recopy-random fixed-fixed
+repetitions: 2
+batches of 1000 for a fast function: 101

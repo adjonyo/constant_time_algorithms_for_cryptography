@@ -16,10 +16,11 @@ sys.path.insert(0, os.path.join(HERE, 'targets'))
 RESULTS = os.path.join(HERE, 'results')
 OUT = os.path.join(HERE, '..', 'book', 'evidence.tex')
 
-MODULES = ['utils', 'binary_field', 'prime_field', 'binary_vector_space', 'polynomial_ring', 'sha3', 'lattice',
+MODULES = ['utils', 'binary_field', 'prime_field', 'binary_vector_space', 'polynomial_ring', 'sha3', 'symmetric',
+           'lattice',
            'mlkem', 'mldsa', 'slhdsa', 'fndsa', 'sqisign', 'hqc', 'bike', 'classic_mceliece']
 TITLES = {'utils': 'Basic utilities', 'binary_field': 'Binary finite fields', 'prime_field': 'Prime finite fields',
-          'binary_vector_space': 'Binary vector spaces', 'polynomial_ring': 'Polynomial rings', 'sha3': 'SHA-3',
+          'binary_vector_space': 'Binary vector spaces', 'polynomial_ring': 'Polynomial rings', 'sha3': 'SHA-3', 'symmetric': 'Symmetric primitives',
           'lattice': 'Lattices', 'mlkem': 'ML-KEM', 'mldsa': 'ML-DSA', 'slhdsa': 'SLH-DSA', 'fndsa': 'FN-DSA', 'sqisign': 'SQIsign',
           'hqc': 'HQC', 'bike': 'BIKE', 'classic_mceliece': 'Classic McEliece'}
 CLAIMS = {'ct': 'constant time',

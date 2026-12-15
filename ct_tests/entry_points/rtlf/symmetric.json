@@ -1,0 +1,341 @@
+{
+ "module": "symmetric",
+ "what": "Runs of RTLF (SILENT.R, through the toolchain: ct-tests --tools rtlf) on the saved measurements. The entry point of RTLF is the one of the measurements, shared with dudect: the harness generated from it produced the files. The analysis itself takes no entry point, only a file. Each file is analysed twice, with the two values of Delta.",
+ "entry_point": "ct_tests/entry_points/dudect/symmetric.json",
+ "harnesses": "ct_tests/entry_points/dudect/harness/symmetric/",
+ "alpha": 0.05,
+ "bootstrap_samples": 10000,
+ "seed_file": "ct_tests/rtlf_seed.R",
+ "delta_default": 0.01,
+ "delta_noise_floor_rule": {
+  "rule": "Delta = the percentile 95 of the largest quantile difference (percentiles 5 to 95 of the two classes) of the A/A control files, rounded up to a whole tick; the same value for every target",
+  "A_ticks": 6,
+  "B_per_tick_of_median": 0.0
+ },
+ "targets": {
+  "symmetric_aes_gf256_multiply": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_gf256_multiply_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 241,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_aes_gf256_multiply_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_gf256_multiply_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 99,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_aes_sbox": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_sbox_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 2194,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_aes_sbox_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_sbox_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 65,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_aes_key_expansion": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_key_expansion_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 113187,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_aes_key_expansion_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_key_expansion_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1776,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_aes_encrypt_block": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_encrypt_block_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 597371,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_aes_encrypt_block_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_encrypt_block_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 6164,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_aes_ctr_increment": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_ctr_increment_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 99,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_aes_ctr_increment_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_ctr_increment_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 71,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_aes_ctr": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_ctr_measurements.csv.gz",
+   "measurements": 54054,
+   "median_ticks": 1565266,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_aes_ctr_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_ctr_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 15111,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_ctr_drbg": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_ctr_drbg_measurements.csv.gz",
+   "measurements": 18018,
+   "median_ticks": 4695789,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_ctr_drbg_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_ctr_drbg_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 45800,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_gf128_multiply": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_gf128_multiply_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 3389,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_gf128_multiply_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_gf128_multiply_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1041,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_ghash_update": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_ghash_update_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 10250,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_ghash_update_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_ghash_update_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 6585,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_aes_gcm_encrypt": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_gcm_encrypt_measurements.csv.gz",
+   "measurements": 33462,
+   "median_ticks": 2528199,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_aes_gcm_encrypt_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_gcm_encrypt_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 33390,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_aes_gcm_decrypt": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_gcm_decrypt_measurements.csv.gz",
+   "measurements": 33264,
+   "median_ticks": 2547750,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_aes_gcm_decrypt_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_gcm_decrypt_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 23953,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_aes_gcm_round_trip": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_gcm_round_trip_measurements.csv.gz",
+   "measurements": 17028,
+   "median_ticks": 4993039,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_aes_gcm_round_trip_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_gcm_round_trip_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 65793,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_chacha20_block": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_chacha20_block_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 1220,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_chacha20": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_chacha20_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 2668,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_poly1305": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_poly1305_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 867,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_chacha20_poly1305_encrypt": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_chacha20_poly1305_encrypt_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 3828,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_chacha20_poly1305_decrypt": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_chacha20_poly1305_decrypt_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 3871,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_chacha20_poly1305_decrypt_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_chacha20_poly1305_decrypt_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 2507,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_chacha20_poly1305_round_trip": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_chacha20_poly1305_round_trip_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 7612,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_chacha20_poly1305_round_trip_not_constant_time": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_chacha20_poly1305_round_trip_not_constant_time_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 7572,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_sha256": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_sha256_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 4529,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_sha512": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_sha512_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 4082,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_hmac_sha256": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_hmac_sha256_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 11319,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  },
+  "symmetric_hkdf_sha256": {
+   "measurements_file": "ct_tests/measurements/symmetric/symmetric_hkdf_sha256_measurements.csv.gz",
+   "measurements": 100899,
+   "median_ticks": 27701,
+   "delta": {
+    "default": 0.01,
+    "noise_floor": 6
+   }
+  }
+ }
+}

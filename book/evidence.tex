@@ -4029,6 +4029,893 @@ valgrind (timecop): 0 error(s) reported on secret (poisoned) data
 \item \texttt{sha3\_\allowbreak squeeze}: covered by the one-shot functions, which call it.
 \end{itemize}
 
+\section{Symmetric primitives}
+\label{sec:evidence_symmetric}
+
+\subsection*{\texttt{symmetric\_\allowbreak aes\_\allowbreak gf256\_\allowbreak multiply}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak a}, \texttt{sy\_\allowbreak b}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : secure (0.482)
+[checkct:info] 1 visited path covering 66 instructions
+[checkct:info] 75 / 75 control flow checks pass
+[checkct:info] 129 / 129 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 241 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 1.77$; RTLF, $\Delta = 0.01$: difference reported (statistic 8.20, threshold 4.67); noise floor: the tool stops without a decision.
+
+
+\subsection*{\texttt{symmetric\_\allowbreak aes\_\allowbreak gf256\_\allowbreak multiply\_\allowbreak not\_\allowbreak constant\_\allowbreak time}}
+
+\noindent Claim: not constant time in the source, but no leak expected in this build.
+Leak in the source: branch on each bit of b, and on the bit of a which the doubling pushes out: the compiler turns these short branches into masks and conditional moves.
+Secret inputs: \texttt{sy\_\allowbreak a}, \texttt{sy\_\allowbreak b}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : secure (0.467)
+[checkct:info] 1 visited path covering 35 instructions
+[checkct:info] 11 / 11 control flow checks pass
+[checkct:info] 9 / 9 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+\noindent Same function compiled without optimisation (\texttt{-O0}): Timecop: insecure, Binsec: insecure.
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 2 error(s) reported on secret (poisoned) data
+  UninitCondition: Conditional jump or move depends on uninitialised value(s)
+    at symmetric_aes_gf256_multiply_not_constant_time (symmetric_aes.c:308)
+  UninitCondition: Conditional jump or move depends on uninitialised value(s)
+    at symmetric_aes_gf256_multiply_not_constant_time (symmetric_aes.c:310)
+\end{Verbatim}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Instruction 0x7ffff7fa835e has control flow leak (0.174s)
+[checkct:result] Instruction 0x7ffff7fa836d has control flow leak (0.175s)
+[checkct:result] Program status is : insecure (14.484)
+[checkct:info] 13312 visited paths covering 50 instructions
+[checkct:info] 48470 / 48472 control flow checks pass
+[checkct:info] 262145 / 262145 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 99 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 1.64$; RTLF, $\Delta = 0.01$: no difference reported (statistic 2.37, threshold 4.09); noise floor: the tool stops without a decision.
+
+
+\subsection*{\texttt{symmetric\_\allowbreak aes\_\allowbreak sbox}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak x}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : secure (0.561)
+[checkct:info] 1 visited path covering 118 instructions
+[checkct:info] 821 / 821 control flow checks pass
+[checkct:info] 1367 / 1367 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 2\,194 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 1.23$; RTLF, $\Delta = 0.01$: no difference reported (statistic 1.02, threshold 6.58); noise floor ($\Delta = 6$): no difference reported (statistic -32.98, threshold 5.81).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak aes\_\allowbreak sbox\_\allowbreak not\_\allowbreak constant\_\allowbreak time}}
+
+\noindent Claim: not constant time (the tools must find a leak).
+Leak in the source: S-box of AES read in a table at secret addresses.
+Secret inputs: \texttt{sy\_\allowbreak x}.
+
+\noindent\textbf{Timecop}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+  UninitValue: Use of uninitialised value of size 8
+    at symmetric_aes_sbox_not_constant_time (symmetric_aes.c:342)
+\end{Verbatim}
+\noindent\textbf{Binsec}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Instruction 0x7ffff7fa6c7f has memory access leak (0.410s)
+[checkct:result] Program status is : insecure (0.431)
+[checkct:info] 1 visited path covering 17 instructions
+[checkct:info] 3 / 3 control flow checks pass
+[checkct:info] 8 / 9 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 65 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 1.91$; RTLF, $\Delta = 0.01$: no difference reported (statistic 1.75, threshold 4.55); noise floor: the tool stops without a decision.
+
+
+\subsection*{\texttt{symmetric\_\allowbreak aes\_\allowbreak key\_\allowbreak expansion}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak key}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : secure (5.955)
+[checkct:info] 1 visited path covering 344 instructions
+[checkct:info] 43369 / 43369 control flow checks pass
+[checkct:info] 72622 / 72622 memory access checks pass
+[checkct:info] 208 / 208 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 113\,187 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 1.01$; RTLF, $\Delta = 0.01$: difference reported (statistic 41.97, threshold 4.86); noise floor ($\Delta = 6$): no difference reported (statistic -42.59, threshold 4.83).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak aes\_\allowbreak key\_\allowbreak expansion\_\allowbreak not\_\allowbreak constant\_\allowbreak time}}
+
+\noindent Claim: not constant time (the tools must find a leak).
+Leak in the source: S-box of AES read in a table at secret addresses.
+Secret inputs: \texttt{sy\_\allowbreak key}.
+
+\noindent\textbf{Timecop}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 5 error(s) reported on secret (poisoned) data
+  UninitValue: Use of uninitialised value of size 8
+    at symmetric_aes_sbox_not_constant_time (symmetric_aes.c:342)
+\end{Verbatim}
+\noindent\textbf{Binsec}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Instruction 0x7ffff7fa6c7f has memory access leak (0.574s)
+[checkct:result] Program status is : insecure (0.809)
+[checkct:info] 1 visited path covering 261 instructions
+[checkct:info] 833 / 833 control flow checks pass
+[checkct:info] 1954 / 1955 memory access checks pass
+[checkct:info] 208 / 208 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 1\,776 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 0.91$; RTLF, $\Delta = 0.01$: difference reported (statistic 11.12, threshold 5.45); noise floor ($\Delta = 6$): difference reported (statistic 5.70, threshold 5.45).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak aes\_\allowbreak encrypt\_\allowbreak block}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak plaintext}, \texttt{sy\_\allowbreak key}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec} (not gated): unknown \textcolor{gray}{(the exploration does not complete: no conclusion)}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+              - 1 paths have reached the maximal depth and have been cut (-sse-depth)
+[checkct:result] Program status is : unknown (5.803)
+[checkct:info] 0 visited path covering 448 instructions
+[checkct:info] 165111 / 165111 control flow checks pass
+[checkct:info] 275458 / 275458 memory access checks pass
+[checkct:info] 208 / 208 division checks pass
+[checkct:warning] Exploration is incomplete:
+                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 597\,371 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 1.79$; RTLF, $\Delta = 0.01$: difference reported (statistic 648.47, threshold 4.45); noise floor ($\Delta = 6$): difference reported (statistic 623.00, threshold 4.45).
+
+\noindent\emph{Note.} Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth). The building blocks symmetric\_aes\_gf256\_multiply, symmetric\_aes\_sbox and symmetric\_aes\_key\_expansion are proved by Binsec separately
+
+\subsection*{\texttt{symmetric\_\allowbreak aes\_\allowbreak encrypt\_\allowbreak block\_\allowbreak not\_\allowbreak constant\_\allowbreak time}}
+
+\noindent Claim: not constant time (the tools must find a leak).
+Leak in the source: S-box of AES read in a table at secret addresses.
+Secret inputs: \texttt{sy\_\allowbreak plaintext}, \texttt{sy\_\allowbreak key}.
+
+\noindent\textbf{Timecop}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 6 error(s) reported on secret (poisoned) data
+  UninitValue: Use of uninitialised value of size 8
+    at symmetric_aes_sbox_not_constant_time (symmetric_aes.c:342)
+\end{Verbatim}
+\noindent\textbf{Binsec}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Instruction 0x7ffff7fa6c7f has memory access leak (0.581s)
+[checkct:result] Program status is : insecure (1.021)
+[checkct:info] 1 visited path covering 402 instructions
+[checkct:info] 2721 / 2721 control flow checks pass
+[checkct:info] 5954 / 5955 memory access checks pass
+[checkct:info] 208 / 208 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 6\,164 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 1.85$; RTLF, $\Delta = 0.01$: no difference reported (statistic 2.65, threshold 5.23); noise floor ($\Delta = 6$): no difference reported (statistic -4.14, threshold 5.23).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak aes\_\allowbreak ctr\_\allowbreak increment}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak counter}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : secure (0.587)
+[checkct:info] 1 visited path covering 34 instructions
+[checkct:info] 20 / 20 control flow checks pass
+[checkct:info] 40 / 40 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 99 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 2.99$; RTLF, $\Delta = 0.01$: no difference reported (statistic 2.24, threshold 4.37); noise floor ($\Delta = 6$): no difference reported (statistic -98.95, threshold 3.79).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak aes\_\allowbreak ctr\_\allowbreak increment\_\allowbreak not\_\allowbreak constant\_\allowbreak time}}
+
+\noindent Claim: not constant time (the tools must find a leak).
+Leak in the source: the loop stops at the first byte without carry.
+Secret inputs: \texttt{sy\_\allowbreak counter}.
+
+\noindent\textbf{Timecop}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+  UninitCondition: Conditional jump or move depends on uninitialised value(s)
+    at symmetric_aes_ctr_increment_not_constant_time (symmetric_aes.c:350)
+\end{Verbatim}
+\noindent\textbf{Binsec}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Instruction 0x7ffff7fa6cca has control flow leak (1.692s)
+[checkct:result] Program status is : insecure (2.015)
+[checkct:info] 17 visited paths covering 34 instructions
+[checkct:info] 52 / 53 control flow checks pass
+[checkct:info] 104 / 104 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 71 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 8.13$; RTLF, $\Delta = 0.01$: no difference reported (statistic 3.09, threshold 4.37); noise floor ($\Delta = 6$): no difference reported (statistic -126.75, threshold 3.60).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak aes\_\allowbreak ctr}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak input}, \texttt{sy\_\allowbreak key}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec} (not gated): unknown \textcolor{gray}{(the exploration does not complete: no conclusion)}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+              - 1 paths have reached the maximal depth and have been cut (-sse-depth)
+[checkct:result] Program status is : unknown (6.026)
+[checkct:info] 0 visited path covering 491 instructions
+[checkct:info] 165104 / 165104 control flow checks pass
+[checkct:info] 275471 / 275471 memory access checks pass
+[checkct:info] 208 / 208 division checks pass
+[checkct:warning] Exploration is incomplete:
+                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (54\,054 measurements, median 1\,565\,266 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 1.24$; RTLF, $\Delta = 0.01$: difference reported (statistic 1000.08, threshold 4.47); noise floor ($\Delta = 6$): difference reported (statistic 988.52, threshold 4.47).
+
+\noindent\emph{Note.} Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth). The building blocks symmetric\_aes\_gf256\_multiply, symmetric\_aes\_sbox and symmetric\_aes\_key\_expansion are proved by Binsec separately
+
+\subsection*{\texttt{symmetric\_\allowbreak aes\_\allowbreak ctr\_\allowbreak not\_\allowbreak constant\_\allowbreak time}}
+
+\noindent Claim: not constant time (the tools must find a leak).
+Leak in the source: S-box of AES read in a table at secret addresses.
+Secret inputs: \texttt{sy\_\allowbreak input}, \texttt{sy\_\allowbreak key}.
+
+\noindent\textbf{Timecop}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 6 error(s) reported on secret (poisoned) data
+  UninitValue: Use of uninitialised value of size 8
+    at symmetric_aes_sbox_not_constant_time (symmetric_aes.c:342)
+\end{Verbatim}
+\noindent\textbf{Binsec}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Instruction 0x7ffff7fa6c7f has memory access leak (2.146s)
+[checkct:result] Program status is : insecure (12.354)
+[checkct:info] 49 visited paths covering 500 instructions
+[checkct:info] 100777 / 100777 control flow checks pass
+[checkct:info] 216349 / 216350 memory access checks pass
+[checkct:info] 208 / 208 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 15\,111 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 2.76$; RTLF, $\Delta = 0.01$: difference reported (statistic 12.17, threshold 6.42); noise floor ($\Delta = 6$): no difference reported (statistic -5.51, threshold 6.42).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak ctr\_\allowbreak drbg}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak entropy}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec} (not gated): unknown \textcolor{gray}{(the exploration does not complete: no conclusion)}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+              - 1 paths have reached the maximal depth and have been cut (-sse-depth)
+[checkct:result] Program status is : unknown (3.724)
+[checkct:info] 0 visited path covering 507 instructions
+[checkct:info] 165101 / 165101 control flow checks pass
+[checkct:info] 275490 / 275490 memory access checks pass
+[checkct:info] 208 / 208 division checks pass
+[checkct:warning] Exploration is incomplete:
+                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (18\,018 measurements, median 4\,695\,789 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 0.44$; RTLF, $\Delta = 0.01$: no difference reported (statistic 3.24, threshold 9.27); noise floor ($\Delta = 6$): no difference reported (statistic 2.81, threshold 9.27).
+
+\noindent\emph{Note.} Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth). The building blocks symmetric\_aes\_gf256\_multiply, symmetric\_aes\_sbox and symmetric\_aes\_key\_expansion are proved by Binsec separately
+
+\subsection*{\texttt{symmetric\_\allowbreak ctr\_\allowbreak drbg\_\allowbreak not\_\allowbreak constant\_\allowbreak time}}
+
+\noindent Claim: not constant time (the tools must find a leak).
+Leak in the source: S-box of AES read in a table at secret addresses; increment of the secret counter with an early exit.
+Secret inputs: \texttt{sy\_\allowbreak entropy}.
+
+\noindent\textbf{Timecop}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 14 error(s) reported on secret (poisoned) data
+  UninitValue: Use of uninitialised value of size 8
+    at symmetric_aes_sbox_not_constant_time (symmetric_aes.c:342)
+  UninitCondition: Conditional jump or move depends on uninitialised value(s)
+    at symmetric_aes_ctr_increment_not_constant_time (symmetric_aes.c:350)
+\end{Verbatim}
+\noindent\textbf{Binsec}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Instruction 0x7ffff7fa6c7f has memory access leak (3.854s)
+[checkct:result] Instruction 0x7ffff7fa6cca has control flow leak (3.979s)
+[checkct:result] Program status is : insecure (45.075)
+[checkct:info] 97 visited paths covering 601 instructions
+[checkct:info] 726398 / 726399 control flow checks pass
+[checkct:info] 1569276 / 1569277 memory access checks pass
+[checkct:info] 10608 / 10608 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 45\,800 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 8.57$; RTLF, $\Delta = 0.01$: difference reported (statistic 15.55, threshold 4.51); noise floor ($\Delta = 6$): no difference reported (statistic -1.41, threshold 4.51).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak gf128\_\allowbreak multiply}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak x}, \texttt{sy\_\allowbreak y}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : secure (2.824)
+[checkct:info] 1 visited path covering 170 instructions
+[checkct:info] 1220 / 1220 control flow checks pass
+[checkct:info] 3301 / 3301 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 3\,389 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 1.76$; RTLF, $\Delta = 0.01$: no difference reported (statistic 3.74, threshold 4.52); noise floor ($\Delta = 6$): no difference reported (statistic -109.39, threshold 4.19).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak gf128\_\allowbreak multiply\_\allowbreak not\_\allowbreak constant\_\allowbreak time}}
+
+\noindent Claim: not constant time (the tools must find a leak).
+Leak in the source: one branch per bit of the operands.
+Secret inputs: \texttt{sy\_\allowbreak x}, \texttt{sy\_\allowbreak y}.
+
+\noindent\textbf{Timecop}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+  UninitCondition: Conditional jump or move depends on uninitialised value(s)
+    at symmetric_gf128_multiply_not_constant_time (symmetric_gcm.c:210)
+\end{Verbatim}
+\noindent\textbf{Binsec}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Instruction 0x7ffff7fa8ea7 has control flow leak (0.341s)
+[checkct:result] Program status is : insecure (300.229)
+[checkct:info] 161892 visited paths covering 86 instructions
+[checkct:info] 3237976 / 3237977 control flow checks pass
+[checkct:info] 3399873 / 3399873 memory access checks pass
+[checkct:info] 324024 / 324024 division checks pass
+[checkct:warning] Exploration is incomplete:
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 1\,041 cycles, \autoref{sec:statistical_results}): dudect: leak reported, $|t| = 842.12$; RTLF, $\Delta = 0.01$: difference reported (statistic 8023.12, threshold 4.16); noise floor ($\Delta = 6$): difference reported (statistic 7992.68, threshold 4.16).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak ghash\_\allowbreak update}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak y}, \texttt{sy\_\allowbreak h}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : secure (0.735)
+[checkct:info] 1 visited path covering 223 instructions
+[checkct:info] 3745 / 3745 control flow checks pass
+[checkct:info] 10031 / 10031 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 10\,250 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 2.06$; RTLF, $\Delta = 0.01$: no difference reported (statistic 1.94, threshold 4.82); noise floor ($\Delta = 6$): no difference reported (statistic -16.40, threshold 4.82).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak ghash\_\allowbreak update\_\allowbreak not\_\allowbreak constant\_\allowbreak time}}
+
+\noindent Claim: not constant time (the tools must find a leak).
+Leak in the source: one branch per bit of the operands in the multiplication by the hash key.
+Secret inputs: \texttt{sy\_\allowbreak y}, \texttt{sy\_\allowbreak h}.
+
+\noindent\textbf{Timecop}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+  UninitCondition: Conditional jump or move depends on uninitialised value(s)
+    at symmetric_gf128_multiply_not_constant_time (symmetric_gcm.c:210)
+\end{Verbatim}
+\noindent\textbf{Binsec}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Instruction 0x7ffff7fa8ea7 has control flow leak (0.400s)
+[checkct:result] Program status is : insecure (300.295)
+[checkct:info] 0 visited path covering 135 instructions
+[checkct:info] 554 / 555 control flow checks pass
+[checkct:info] 609 / 609 memory access checks pass
+[checkct:info] 770 / 770 division checks pass
+[checkct:warning] Exploration is incomplete:
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 6\,585 cycles, \autoref{sec:statistical_results}): dudect: leak reported, $|t| = 1448.37$; RTLF, $\Delta = 0.01$: difference reported (statistic 4760.81, threshold 4.46); noise floor ($\Delta = 6$): difference reported (statistic 4755.14, threshold 4.46).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak aes\_\allowbreak gcm\_\allowbreak encrypt}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak key}, \texttt{sy\_\allowbreak input}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec} (not gated): unknown \textcolor{gray}{(the exploration does not complete: no conclusion)}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+              - 1 paths have reached the maximal depth and have been cut (-sse-depth)
+[checkct:result] Program status is : unknown (5.838)
+[checkct:info] 0 visited path covering 515 instructions
+[checkct:info] 165100 / 165100 control flow checks pass
+[checkct:info] 275480 / 275480 memory access checks pass
+[checkct:info] 208 / 208 division checks pass
+[checkct:warning] Exploration is incomplete:
+                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (33\,462 measurements, median 2\,528\,199 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 1.31$; RTLF, $\Delta = 0.01$: no difference reported (statistic 4.49, threshold 12.33); noise floor ($\Delta = 6$): no difference reported (statistic 4.49, threshold 12.33).
+
+\noindent\emph{Note.} Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth). The building blocks symmetric\_aes\_gf256\_multiply, symmetric\_aes\_sbox and symmetric\_aes\_key\_expansion are proved by Binsec separately
+
+\subsection*{\texttt{symmetric\_\allowbreak aes\_\allowbreak gcm\_\allowbreak encrypt\_\allowbreak not\_\allowbreak constant\_\allowbreak time}}
+
+\noindent Claim: not constant time (the tools must find a leak).
+Leak in the source: S-box of AES read in a table at secret addresses; one branch per bit of the operands in GHASH.
+Secret inputs: \texttt{sy\_\allowbreak key}, \texttt{sy\_\allowbreak input}.
+
+\noindent\textbf{Timecop}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 11 error(s) reported on secret (poisoned) data
+  UninitValue: Use of uninitialised value of size 8
+    at symmetric_aes_sbox_not_constant_time (symmetric_aes.c:342)
+  UninitCondition: Conditional jump or move depends on uninitialised value(s)
+    at symmetric_gf128_multiply_not_constant_time (symmetric_gcm.c:210)
+\end{Verbatim}
+\noindent\textbf{Binsec}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Instruction 0x7ffff7fa6c7f has memory access leak (0.401s)
+[checkct:result] Instruction 0x7ffff7fa8ea7 has control flow leak (1.640s)
+[checkct:result] Program status is : insecure (300.422)
+[checkct:info] 0 visited path covering 753 instructions
+[checkct:info] 10798 / 10799 control flow checks pass
+[checkct:info] 20925 / 20926 memory access checks pass
+[checkct:info] 628 / 628 division checks pass
+[checkct:warning] Exploration is incomplete:
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 33\,390 cycles, \autoref{sec:statistical_results}): dudect: leak reported, $|t| = 692.90$; RTLF, $\Delta = 0.01$: difference reported (statistic 1189.12, threshold 4.09); noise floor ($\Delta = 6$): difference reported (statistic 1188.21, threshold 4.09).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak aes\_\allowbreak gcm\_\allowbreak decrypt}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak key}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec} (not gated): unknown \textcolor{gray}{(the exploration does not complete: no conclusion)}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+              - 1 paths have reached the maximal depth and have been cut (-sse-depth)
+[checkct:result] Program status is : unknown (5.921)
+[checkct:info] 0 visited path covering 511 instructions
+[checkct:info] 165100 / 165100 control flow checks pass
+[checkct:info] 275473 / 275473 memory access checks pass
+[checkct:info] 208 / 208 division checks pass
+[checkct:warning] Exploration is incomplete:
+                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (33\,264 measurements, median 2\,547\,750 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 0.42$; RTLF, $\Delta = 0.01$: no difference reported (statistic 4.87, threshold 13.14); noise floor ($\Delta = 6$): no difference reported (statistic 4.87, threshold 13.14).
+
+\noindent\emph{Note.} Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth). The building blocks symmetric\_aes\_gf256\_multiply, symmetric\_aes\_sbox and symmetric\_aes\_key\_expansion are proved by Binsec separately
+
+\subsection*{\texttt{symmetric\_\allowbreak aes\_\allowbreak gcm\_\allowbreak decrypt\_\allowbreak not\_\allowbreak constant\_\allowbreak time}}
+
+\noindent Claim: not constant time (the tools must find a leak).
+Leak in the source: comparison of the tags with an early exit, and a branch on its result; S-box of AES read in a table at secret addresses; one branch per bit of the operands in GHASH.
+Secret inputs: \texttt{sy\_\allowbreak key}.
+
+\noindent\textbf{Timecop}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 11 error(s) reported on secret (poisoned) data
+  UninitValue: Use of uninitialised value of size 8
+    at symmetric_aes_sbox_not_constant_time (symmetric_aes.c:342)
+  UninitCondition: Conditional jump or move depends on uninitialised value(s)
+    at symmetric_gf128_multiply_not_constant_time (symmetric_gcm.c:210)
+  UninitCondition: Conditional jump or move depends on uninitialised value(s)
+    at utils_memcmp_not_constant_time (utils.c:169)
+\end{Verbatim}
+\noindent\textbf{Binsec}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Instruction 0x7ffff7fa6c7f has memory access leak (0.433s)
+[checkct:result] Instruction 0x7ffff7fa8ea7 has control flow leak (1.262s)
+[checkct:result] Program status is : insecure (300.321)
+[checkct:info] 0 visited path covering 643 instructions
+[checkct:info] 5014 / 5015 control flow checks pass
+[checkct:info] 8434 / 8435 memory access checks pass
+[checkct:info] 628 / 628 division checks pass
+[checkct:warning] Exploration is incomplete:
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 23\,953 cycles, \autoref{sec:statistical_results}): dudect: leak reported, $|t| = 1905.84$; RTLF, $\Delta = 0.01$: difference reported (statistic 11107.17, threshold 7.06); noise floor ($\Delta = 6$): difference reported (statistic 11100.39, threshold 7.06).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak aes\_\allowbreak gcm\_\allowbreak round\_\allowbreak trip}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak key}, \texttt{sy\_\allowbreak input}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec} (not gated): unknown \textcolor{gray}{(the exploration does not complete: no conclusion)}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+              - 1 paths have reached the maximal depth and have been cut (-sse-depth)
+[checkct:result] Program status is : unknown (5.755)
+[checkct:info] 0 visited path covering 514 instructions
+[checkct:info] 165100 / 165100 control flow checks pass
+[checkct:info] 275481 / 275481 memory access checks pass
+[checkct:info] 208 / 208 division checks pass
+[checkct:warning] Exploration is incomplete:
+                  - 1 paths have reached the maximal depth and have been cut (-sse-depth)
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (17\,028 measurements, median 4\,993\,039 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 0.39$; RTLF, $\Delta = 0.01$: no difference reported (statistic 1.57, threshold 11.28); noise floor ($\Delta = 6$): no difference reported (statistic 0.46, threshold 11.28).
+
+\noindent\emph{Note.} Encryption followed by the decryption of its output: the path of a valid tag. Binsec: exploration did not complete (unknown): the execution path is longer than the limit of 1000000 instructions set by the toolchain (-sse-depth). The building blocks symmetric\_aes\_gf256\_multiply, symmetric\_aes\_sbox and symmetric\_aes\_key\_expansion are proved by Binsec separately
+
+\subsection*{\texttt{symmetric\_\allowbreak aes\_\allowbreak gcm\_\allowbreak round\_\allowbreak trip\_\allowbreak not\_\allowbreak constant\_\allowbreak time}}
+
+\noindent Claim: not constant time (the tools must find a leak).
+Leak in the source: comparison of the tags with an early exit, and a branch on its result; S-box of AES read in a table at secret addresses; one branch per bit of the operands in GHASH.
+Secret inputs: \texttt{sy\_\allowbreak key}, \texttt{sy\_\allowbreak input}.
+
+\noindent\textbf{Timecop}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 15 error(s) reported on secret (poisoned) data
+  UninitValue: Use of uninitialised value of size 8
+    at symmetric_aes_sbox_not_constant_time (symmetric_aes.c:342)
+  UninitCondition: Conditional jump or move depends on uninitialised value(s)
+    at symmetric_gf128_multiply_not_constant_time (symmetric_gcm.c:210)
+  UninitCondition: Conditional jump or move depends on uninitialised value(s)
+    at utils_memcmp_not_constant_time (utils.c:169)
+\end{Verbatim}
+\noindent\textbf{Binsec}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Instruction 0x7ffff7fa6c7f has memory access leak (0.338s)
+[checkct:result] Instruction 0x7ffff7fa8ea7 has control flow leak (1.644s)
+[checkct:result] Program status is : insecure (300.325)
+[checkct:info] 0 visited path covering 752 instructions
+[checkct:info] 10798 / 10799 control flow checks pass
+[checkct:info] 20926 / 20927 memory access checks pass
+[checkct:info] 628 / 628 division checks pass
+[checkct:warning] Exploration is incomplete:
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 65\,793 cycles, \autoref{sec:statistical_results}): dudect: leak reported, $|t| = 615.03$; RTLF, $\Delta = 0.01$: difference reported (statistic 1240.40, threshold 3.86); noise floor ($\Delta = 6$): difference reported (statistic 1239.88, threshold 3.86).
+
+\noindent\emph{Note.} Encryption followed by the decryption of its output: the path of a valid tag.
+
+\subsection*{\texttt{symmetric\_\allowbreak chacha20\_\allowbreak block}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak key}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : secure (0.431)
+[checkct:info] 1 visited path covering 170 instructions
+[checkct:info] 246 / 246 control flow checks pass
+[checkct:info] 1805 / 1805 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 1\,220 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 2.36$; RTLF, $\Delta = 0.01$: no difference reported (statistic 2.69, threshold 4.71); noise floor ($\Delta = 6$): no difference reported (statistic -21.35, threshold 4.71).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak chacha20}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak input}, \texttt{sy\_\allowbreak key}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : secure (0.602)
+[checkct:info] 1 visited path covering 250 instructions
+[checkct:info] 735 / 735 control flow checks pass
+[checkct:info] 4014 / 4014 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 2\,668 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 2.03$; RTLF, $\Delta = 0.01$: no difference reported (statistic 4.08, threshold 4.55); noise floor ($\Delta = 6$): no difference reported (statistic -16.58, threshold 4.55).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak poly1305}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak message}, \texttt{sy\_\allowbreak key}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : secure (0.623)
+[checkct:info] 1 visited path covering 486 instructions
+[checkct:info] 364 / 364 control flow checks pass
+[checkct:info] 910 / 910 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 867 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 2.90$; RTLF, $\Delta = 0.01$: difference reported (statistic 4.54, threshold 4.42); noise floor ($\Delta = 6$): no difference reported (statistic -29.64, threshold 4.42).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak chacha20\_\allowbreak poly1305\_\allowbreak encrypt}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak key}, \texttt{sy\_\allowbreak input}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : secure (2.748)
+[checkct:info] 1 visited path covering 799 instructions
+[checkct:info] 1275 / 1275 control flow checks pass
+[checkct:info] 5332 / 5332 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 3\,828 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 3.07$; RTLF, $\Delta = 0.01$: no difference reported (statistic 3.26, threshold 4.52); noise floor ($\Delta = 6$): no difference reported (statistic -17.01, threshold 4.52).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak chacha20\_\allowbreak poly1305\_\allowbreak decrypt}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak key}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : secure (1.059)
+[checkct:info] 1 visited path covering 828 instructions
+[checkct:info] 1309 / 1309 control flow checks pass
+[checkct:info] 5394 / 5394 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 3\,871 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 1.24$; RTLF, $\Delta = 0.01$: no difference reported (statistic 3.01, threshold 6.31); noise floor ($\Delta = 6$): no difference reported (statistic -18.31, threshold 6.31).
+
+\noindent\emph{Note.} A forgery: the ciphertext and the tag are public and arbitrary.
+
+\subsection*{\texttt{symmetric\_\allowbreak chacha20\_\allowbreak poly1305\_\allowbreak decrypt\_\allowbreak not\_\allowbreak constant\_\allowbreak time}}
+
+\noindent Claim: not constant time (the tools must find a leak).
+Leak in the source: comparison of the tags with an early exit, and a branch on its result.
+Secret inputs: \texttt{sy\_\allowbreak key}.
+
+\noindent\textbf{Timecop}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+  UninitCondition: Conditional jump or move depends on uninitialised value(s)
+    at utils_memcmp_not_constant_time (utils.c:169)
+\end{Verbatim}
+\noindent\textbf{Binsec} (not gated): unknown \textcolor{gray}{(the exploration does not complete: no conclusion)}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : unknown (176.436)
+[checkct:info] 17 visited paths covering 918 instructions
+[checkct:info] 1456 / 1472 control flow checks pass
+[checkct:info] 5789 / 5789 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+[checkct:warning] Exploration is incomplete:
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 2\,507 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 1.42$; RTLF, $\Delta = 0.01$: no difference reported (statistic 2.25, threshold 4.75); noise floor ($\Delta = 6$): no difference reported (statistic -17.34, threshold 4.75).
+
+\noindent\emph{Note.} A forgery: the ciphertext and the tag are public and arbitrary. Binsec: unknown. Its solver does not decide, within its time limit, the two queries about the branch which compares the submitted tag with the output of Poly1305 (-fml-solver-timeout); the 907 other control-flow checks pass
+
+\subsection*{\texttt{symmetric\_\allowbreak chacha20\_\allowbreak poly1305\_\allowbreak round\_\allowbreak trip}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak key}, \texttt{sy\_\allowbreak input}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : secure (1.176)
+[checkct:info] 1 visited path covering 921 instructions
+[checkct:info] 2586 / 2586 control flow checks pass
+[checkct:info] 10737 / 10737 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 7\,612 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 1.58$; RTLF, $\Delta = 0.01$: no difference reported (statistic 2.78, threshold 4.91); noise floor ($\Delta = 6$): no difference reported (statistic -13.89, threshold 4.91).
+
+\noindent\emph{Note.} Encryption followed by the decryption of its output: the path of a valid tag.
+
+\subsection*{\texttt{symmetric\_\allowbreak chacha20\_\allowbreak poly1305\_\allowbreak round\_\allowbreak trip\_\allowbreak not\_\allowbreak constant\_\allowbreak time}}
+
+\noindent Claim: not constant time (the tools must find a leak).
+Leak in the source: comparison of the tags with an early exit, and a branch on its result.
+Secret inputs: \texttt{sy\_\allowbreak key}, \texttt{sy\_\allowbreak input}.
+
+\noindent\textbf{Timecop}: insecure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+  UninitCondition: Conditional jump or move depends on uninitialised value(s)
+    at utils_memcmp_not_constant_time (utils.c:169)
+\end{Verbatim}
+\noindent\textbf{Binsec} (not gated): secure \textcolor{gray}{(recorded only: the analysis does not complete within the limits on every run)}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : secure (1.456)
+[checkct:info] 1 visited path covering 924 instructions
+[checkct:info] 2589 / 2589 control flow checks pass
+[checkct:info] 10716 / 10716 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 7\,572 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 2.78$; RTLF, $\Delta = 0.01$: no difference reported (statistic 4.54, threshold 5.10); noise floor ($\Delta = 6$): no difference reported (statistic -11.14, threshold 5.10).
+
+\noindent\emph{Note.} Encryption followed by the decryption of its output: the path of a valid tag. Binsec: secure, and this is exact for this path. The tag which is verified was computed by the wrapper from the same key: the two tags are equal for every value of the secrets, and the early exit is never taken. The leak of this function is on the path of a forgery (target symmetric\_chacha20\_poly1305\_decrypt\_not\_constant\_time). Timecop follows the data flow only, and reports the conditional jump on the bytes of the tag
+
+\subsection*{\texttt{symmetric\_\allowbreak sha256}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak message}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : secure (1.035)
+[checkct:info] 1 visited path covering 850 instructions
+[checkct:info] 1273 / 1273 control flow checks pass
+[checkct:info] 4058 / 4058 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 4\,529 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 1.24$; RTLF, $\Delta = 0.01$: no difference reported (statistic 1.47, threshold 4.65); noise floor ($\Delta = 6$): no difference reported (statistic -24.57, threshold 4.65).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak sha512}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak message}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : secure (0.889)
+[checkct:info] 1 visited path covering 727 instructions
+[checkct:info] 1220 / 1220 control flow checks pass
+[checkct:info] 4102 / 4102 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 4\,082 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 1.31$; RTLF, $\Delta = 0.01$: no difference reported (statistic 2.05, threshold 4.98); noise floor ($\Delta = 6$): no difference reported (statistic -16.86, threshold 4.98).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak hmac\_\allowbreak sha256}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak key}, \texttt{sy\_\allowbreak message}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : secure (1.160)
+[checkct:info] 1 visited path covering 937 instructions
+[checkct:info] 3402 / 3402 control flow checks pass
+[checkct:info] 10524 / 10524 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 11\,319 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 1.00$; RTLF, $\Delta = 0.01$: no difference reported (statistic 2.03, threshold 4.72); noise floor ($\Delta = 6$): no difference reported (statistic -13.92, threshold 4.72).
+
+
+\subsection*{\texttt{symmetric\_\allowbreak hkdf\_\allowbreak sha256}}
+
+\noindent Claim: constant time.
+Secret inputs: \texttt{sy\_\allowbreak key}.
+
+\noindent\textbf{Timecop}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+\end{Verbatim}
+\noindent\textbf{Binsec}: secure \textcolor{ctrule}{\ding{51}}
+\begin{Verbatim}[fontsize=\scriptsize,frame=leftline,framesep=4pt]
+[checkct:result] Program status is : secure (1.532)
+[checkct:info] 1 visited path covering 1080 instructions
+[checkct:info] 8612 / 8612 control flow checks pass
+[checkct:info] 26069 / 26069 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+\end{Verbatim}
+
+\noindent\textbf{Statistical tools} (100\,899 measurements, median 27\,701 cycles, \autoref{sec:statistical_results}): dudect: no evidence of a leak, $|t| = 1.00$; RTLF, $\Delta = 0.01$: no difference reported (statistic 2.84, threshold 5.13); noise floor ($\Delta = 6$): no difference reported (statistic -6.99, threshold 5.13).
+
+
+\subsection*{Functions not tested (Symmetric primitives)}
+\begin{itemize}
+\item \texttt{symmetric\_\allowbreak ctr\_\allowbreak drbg\_\allowbreak instantiate}: covered by the target symmetric\_ctr\_drbg, which calls it.
+\item \texttt{symmetric\_\allowbreak ctr\_\allowbreak drbg\_\allowbreak generate}: covered by the target symmetric\_ctr\_drbg, which calls it.
+\item \texttt{symmetric\_\allowbreak sha256\_\allowbreak init}: no secret input.
+\item \texttt{symmetric\_\allowbreak sha256\_\allowbreak update}: covered by symmetric\_sha256, which calls it.
+\item \texttt{symmetric\_\allowbreak sha256\_\allowbreak final}: covered by symmetric\_sha256, which calls it.
+\end{itemize}
+
 \section{Lattices}
 \label{sec:evidence_lattice}
 

@@ -118,6 +118,10 @@ It ends with a table of the recurring patterns, and with a method for writing a 
 	\item \textbf{Test the failure paths.}
 	      Invalid ciphertexts, decoding failures and rejected attempts are the cases which the attacker triggers on purpose,
 	      and the ones which the official test vectors cover least.
+	\item \textbf{Hold the symmetric components to the same rules.}
+	      The random generator, the key derivation and the authenticated cipher which surround the algorithm handle the same secrets:
+	      no table-based AES and no table or branch in GHASH on secret data, tags compared completely,
+	      and no plaintext released before the verification (\autoref{sec:symmetric_checklist}).
 	\item \textbf{Test the test.} A harness is code, and a timing measurement is an experiment.
 	      Read what the harness gives to the function, and run it under a sanitizer;
 	      measure two identical classes before comparing two different ones, and take the difference they show
@@ -131,7 +135,7 @@ are others, and a constant-time implementation tells the attacker where to look.
 The following points come from the study of the conditional move and swap of \autoref{sec:blinded_cswap}~\cite{santos2025sidechannel}.
 
 \begin{enumerate}
-	\setcounter{enumi}{27}
+	\setcounter{enumi}{28}
 	\item \textbf{Do not amplify a secret bit.} A mask of 32 zeros or 32 ones makes one secret bit change 32 bits of every value it touches.
 	      Let the bit change one bit: use it arithmetically, as a multiplier blinded by a value which changes at each call.
 	\item \textbf{Never write back the same value.} A conditional move which leaves its destination unchanged changes no bit of the memory,
@@ -166,6 +170,8 @@ The following points come from the study of the conditional move and swap of \au
     \texttt{return} at the first difference & accumulate with OR, test once & \autoref{sec:memcmp} \\
     \texttt{a == b}, \texttt{a < b} & sign bit of an arithmetic expression & \autoref{lst:utils_comparison} \\
     \texttt{table[s]} & scan the table, select with a mask & \autoref{lst:utils_lookup} \\
+    \texttt{sbox[s]} & compute the entry (or use the instruction of the processor) & \autoref{lst:symmetric_sbox} \\
+    decrypt, then check the tag & check the tag, mask the output with the result & \autoref{lst:symmetric_gcm_decrypt} \\
     \texttt{v[s / 8] |= 1 << (s \% 8)} & rebuild every byte with a scan & \autoref{lst:support_to_vector} \\
     \texttt{x \% q}, \texttt{x / q} & multiplication and shift & \autoref{lst:barrett_reduce}, \autoref{lst:compress} \\
     \texttt{x << s} & select fixed shifts with the bits of \texttt{s} & \autoref{lst:fndsa_shift} \\
