@@ -160,9 +160,5 @@ TSWLatexianTemp*
 # Python caches
 __pycache__/
 
-# LaTeX build of the workshop notes
-benchmarks/workshop_material/build/
-
-# Workshop transcripts stay local: only the notes are published
-benchmarks/workshop_material/*.vtt
-benchmarks/workshop_material/transcript_*.txt
+# Local material which is not distributed: the workshop material and kit, reference papers
+/local/

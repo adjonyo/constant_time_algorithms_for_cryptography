@@ -2,7 +2,8 @@
 
 This file describes the machine on which the reference performance figures of the library are collected, how it
 is configured, and the exact procedure of a run. The results are in `results/linux_i9-10900T_gcc13.{csv,md,log}`.
-The reasons behind each setting are in `workshop_material/performance_measurement_notes.pdf`.
+The reasons behind each setting are summarised in `README.md` ("What the harness does, and why") and in the
+chapter "The cost of constant time" of the book.
 
 All the values below were read from the machine on 2026-12-11, the day of the first reference run. The run was made
 again on 2026-12-14, after the wrapper of one benchmark had changed, and on 2026-12-15, with the module

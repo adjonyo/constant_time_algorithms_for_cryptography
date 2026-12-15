@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 // Measurement harness shared by all the benchmarks. It applies the rules of the performance measurement
-// workshop (see benchmarks/workshop_material/performance_measurement_notes.pdf):
+// workshop (see benchmarks/README.md):
 // - CPU cycles are read from the performance monitoring unit (PMU) of the processor, for this thread only and in
 //   user mode only, and never from RDTSC, which is a wall clock. The wall-clock time is reported next to them;
 // - the code is called before it is measured (warm-up of the caches, of the branch predictor and of the clock);

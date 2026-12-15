@@ -56,4 +56,4 @@ pdflatex -output-directory=build main.tex && bibtex build/main.aux \
 make4ht -d website -a debug main.tex "index=2,3"   # multi-page HTML; drop the last argument for a single page
 ```
 
-`TCHES2019_3_12.pdf` at the repository root is a reference paper.
+Reference papers and the workshop material are kept in the git-ignored folder `local/` (not distributed).

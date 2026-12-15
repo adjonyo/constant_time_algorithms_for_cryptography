@@ -1,6 +1,6 @@
 #!/bin/sh
 # Configuration of a Linux machine for performance measurements, following the performance measurement workshop
-# (benchmarks/workshop_material/performance_measurement_notes.pdf).
+# (see benchmarks/README.md).
 #
 #   ./benchmarks/setup_linux_machine.sh check [cpu]     print the settings which matter (no root needed)
 #   sudo ./benchmarks/setup_linux_machine.sh apply cpu   configure the machine to measure on the logical CPU <cpu>

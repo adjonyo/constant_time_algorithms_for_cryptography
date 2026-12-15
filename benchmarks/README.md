@@ -2,7 +2,7 @@
 
 Every implementation of the library is benchmarked, in its constant-time version and in its variable-time
 version. The method follows the two sessions of the *Performance measurement workshop* (20 and 24 November
-2026); the notes of the workshop are in `workshop_material/performance_measurement_notes.pdf`.
+2026), an internal workshop whose material is not distributed in this repository.
 
 ## Layout
 
@@ -17,7 +17,6 @@ version. The method follows the two sessions of the *Performance measurement wor
 | `BENCHMARK_MACHINE.md` | the reference machine, its configuration and the exact procedure of a run |
 | `results/` | the results of the runs which have been kept: `linux_i9-10900T_gcc13.*` is the reference run (CPU cycles, isolated core), `macos_*` an earlier wall-clock run on a laptop |
 | `make_book_tables.py` | generates the tables of the chapter "The cost of constant time" of the book from the reference run |
-| `workshop_material/` | the notes written from the two sessions of the workshop (the installer `install-bench.sh` and the other material of the speaker are internal and are not distributed in this repository) |
 
 ## Running
 
