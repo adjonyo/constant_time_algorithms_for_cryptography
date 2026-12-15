@@ -308,9 +308,9 @@ They must never be used with secret data.
 The code of the listings is taken from the library which accompanies the book.
 The library is organised in modules, and each module comes with its tests and its examples.
 The modules of the building blocks are
-\texttt{utils}, \texttt{binary\_field}, \texttt{prime\_field}, \texttt{binary\_vector\_space}
-and \texttt{polynomial\_ring};
-the ones of the post-quantum algorithms are \texttt{sha3}, \texttt{symmetric}, \texttt{lattice}
+\texttt{utils}, \texttt{binary\_field}, \texttt{prime\_field}, \texttt{binary\_vector\_space},
+\texttt{polynomial\_ring}, and \texttt{symmetric} and \texttt{sha3} for the symmetric primitives and the hash functions;
+the ones of the post-quantum algorithms are \texttt{lattice}
 and one module for each of the algorithms of \autoref{tab:pqc_algorithms}.
 The functions of the library are named \texttt{<module>\_<action>},
 they write their result through their first pointer argument,
@@ -417,13 +417,13 @@ Gaussian elimination, the Zassenhaus algorithm,
 and the generation of vectors of given weight and of matrices of given rank.
 \autoref{sec:polynomial rings} covers the polynomial rings of lattice-based and code-based cryptography,
 with the modular reductions and the number theoretic transform.
+\autoref{sec:symmetric} closes the part with the symmetric primitives which surround the public-key algorithms in a protocol:
+AES, the random generator, the authenticated ciphers, the key derivation and the hash functions SHA-2 and SHA-3.
 
 \autoref{part:pqc} applies the building blocks to the post-quantum algorithms.
 \autoref{sec:pqc_overview} gives the common picture:
 which algorithms have been standardised, what is secret in each of them,
-and where the Fujisaki-Okamoto transform requires care;
-it ends with the symmetric primitives which surround these algorithms in a protocol,
-the random generator, the key derivation and the authenticated cipher (\autoref{sec:symmetric}).
+and where the Fujisaki-Okamoto transform requires care.
 \autoref{sec:lattices} covers the operations which are specific to lattice-based schemes:
 sampling, compression and the encoding of the messages.
 \autoref{sec:mlkem} goes through ML-KEM,

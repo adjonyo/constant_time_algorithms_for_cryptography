@@ -1,22 +1,27 @@
-\section{Symmetric primitives around the post-quantum algorithms}
+\chapter{Symmetric primitives and hash functions}
 \label{sec:symmetric}
 
-No post-quantum algorithm works alone.
+{\itshape
+No public-key algorithm works alone.
 Inside, it calls a hash function to expand its seeds and to derive its keys;
 before, a random generator produces these seeds;
 after, a symmetric cipher uses the shared secret to protect the data.
 All these components process the same secrets as the algorithm itself, and they are attacked in the same way.
-This section says which symmetric primitives appear where,
+This chapter says which symmetric primitives appear where in the post-quantum algorithms of \autoref{part:pqc},
 and goes through the ones which are not constant time when written in the natural way:
 AES, the random generator and the authenticated encryption built on it.
-ChaCha20, Poly1305 and SHA-2, which are constant time almost by construction, close the section.
-The corresponding code is in the module \texttt{symmetric} of the library.
+ChaCha20 and Poly1305, and the hash functions SHA-3 and SHA-2,
+which are constant time almost by construction, close the chapter.
+The corresponding code is in the modules \texttt{symmetric} and \texttt{sha3} of the library.
+}
 
-\subsection{Where they appear}
+\myminitoc
+
+\section{Where they appear}
 \label{sec:symmetric_where}
 
 \paragraph{Inside the algorithms.}
-\autoref{tab:symmetric_primitives} lists the symmetric primitives of the algorithms of this part of the book.
+\autoref{tab:symmetric_primitives} lists the symmetric primitives of the post-quantum algorithms of this book (\autoref{tab:pqc_algorithms}).
 The standards and the current specifications use the SHA-3 family of \autoref{sec:sha3} almost exclusively;
 SLH-DSA, which also has parameter sets based on SHA-2, is the exception.
 This was not always so.
@@ -175,7 +180,7 @@ GHASH is different: the masked multiplication in $GF(2^{128})$ costs 2\,100 cycl
 but inside GHASH the branch is mispredicted, and the masked version is faster (6\,400 cycles against 7\,200 for 40 bytes).
 ChaCha20-Poly1305 encrypts the same 40 bytes in 2\,500 cycles, and SHA-256 hashes 64 bytes in 3\,000.
 
-\subsection{AES}
+\section{AES}
 \label{sec:symmetric_aes}
 
 AES~\cite{fips197} encrypts a block of 16 bytes in 10, 12 or 14 rounds, according to the size of the key.
@@ -329,7 +334,7 @@ BearSSL documents the choice: of its five implementations of AES, the two which 
 and the two portable constant-time ones are bitsliced, with the circuit of Boyar and Peralta~\cite{pornin2018constant}.
 
 
-\subsection{Counter mode and CTR\_DRBG}
+\section{Counter mode and CTR\_DRBG}
 \label{sec:symmetric_ctr}
 
 In counter mode~\cite{sp80038a} the cipher encrypts the successive values of a counter,
@@ -446,7 +451,7 @@ The tests instantiate the generator as the known answer tests do, and check that
 \texttt{seed = 061550234D158C5E...} which opens the response files of the submissions.
 
 
-\subsection{GCM}
+\section{GCM}
 \label{sec:symmetric_gcm}
 
 GCM~\cite{mcgrew2005gcm,sp80038d} encrypts in counter mode, and authenticates the ciphertext with GHASH:
@@ -633,7 +638,7 @@ which makes its property simple to state: the same instructions are executed for
 In both versions a forged message produces an output of zeros.
 
 
-\subsection{ChaCha20 and Poly1305}
+\section{ChaCha20 and Poly1305}
 \label{sec:symmetric_chacha20}
 
 ChaCha20~\cite{bernstein2008chacha,rfc8439} is a stream cipher designed with software and timing attacks in mind.
@@ -744,7 +749,71 @@ and its decryption has the same two versions as \autoref{lst:symmetric_gcm_decry
 the comparison of the tags is the only operation of the construction whose natural implementation leaks.
 
 
-\subsection{SHA-2, HMAC and HKDF}
+\section{Hash functions: SHA-3 and SHAKE}
+\label{sec:sha3}
+
+All the post-quantum algorithms of \autoref{part:pqc} use the hash functions of the SHA-3 family:
+to expand a seed into a matrix or into a vector, to derive the randomness of the encryption from the message,
+to compute the shared secret.
+Their inputs are often secret.
+The library implements them in the module \texttt{sha3}:
+the hash functions SHA3-256, SHA3-384 and SHA3-512, and the extendable output functions SHAKE128 and SHAKE256,
+with an interface which absorbs the input and produces the output a piece at a time.
+
+All of them are built on the permutation Keccak-$f[1600]$ of \autoref{lst:keccak},
+which acts on a state of 25 words of 64 bits.
+\naturalctlabel\ The permutation is constant time by design, and it has no variable-time counterpart in the library:
+its five steps are XORs, ANDs, NOTs and rotations by amounts which are fixed by the specification,
+with no addition, no table and no decision.
+This is a difference with respect to older designs such as AES,
+whose natural implementation uses tables indexed by the state (\autoref{sec:lookuptable}).
+
+\begin{lstlisting}[
+style=ct,
+caption={The permutation Keccak-f of SHA-3.},
+label={lst:keccak}
+]
+// the permutation Keccak-f[1600]
+// Every step is made of XOR, AND, NOT and rotations by public amounts:
+// there is no branch and no table lookup which depends on the state.
+void sha3_keccak_f1600(uint64_t state[25]) {
+    uint64_t c[5], d[5], b[25];
+
+    for (uint8_t round = 0; round < SHA3_NUMBER_OF_ROUNDS; ++round) {
+        // theta: add to each lane the parities of two neighbouring columns
+        for (uint8_t x = 0; x < 5; ++x)
+            c[x] = state[x] ^ state[x + 5] ^ state[x + 10] ^ state[x + 15] ^ state[x + 20];
+        for (uint8_t x = 0; x < 5; ++x)
+            d[x] = c[(x + 4) % 5] ^ sha3_rotate_left(c[(x + 1) % 5], 1);
+        for (uint8_t i = 0; i < 25; ++i)
+            state[i] ^= d[i % 5];
+
+        // rho and pi: rotate each lane, and move it to a new position
+        for (uint8_t x = 0; x < 5; ++x) {
+            for (uint8_t y = 0; y < 5; ++y)
+                b[y + 5 * ((2 * x + 3 * y) % 5)] = sha3_rotate_left(state[x + 5 * y], sha3_rotation_offsets[x + 5 * y]);
+        }
+
+        // chi: the only nonlinear step
+        for (uint8_t y = 0; y < 5; ++y) {
+            for (uint8_t x = 0; x < 5; ++x)
+                state[x + 5 * y] = b[x + 5 * y] ^ (~b[(x + 1) % 5 + 5 * y] & b[(x + 2) % 5 + 5 * y]);
+        }
+
+        // iota
+        state[0] ^= sha3_round_constants[round];
+    }
+}
+\end{lstlisting}
+
+In the sponge construction, the input is XORed into the state in blocks, and the output is read from it in blocks.
+The position inside a block and the number of blocks depend on the \emph{length} of the data:
+a hash function reveals the length of its input, and the length must therefore be public.
+This is the case in all the algorithms which follow, where the secret inputs have a fixed size.
+The tests of the library compare the five functions with an independent implementation,
+for messages whose lengths are around the block sizes.
+
+\section{SHA-2, HMAC and HKDF}
 \label{sec:symmetric_sha2}
 
 SHA-256 and SHA-512~\cite{fips180} are the hash functions of the SHA-2 parameter sets of SLH-DSA, of the variants of \autoref{tab:symmetric_primitives},
@@ -812,7 +881,7 @@ The remark of \autoref{sec:symmetric_gcm} on the verification applies to HMAC wh
 the receiver must compare the tags as in \autoref{sec:memcmp}.
 
 
-\subsection{Examples}
+\section{Examples}
 \label{sec:symmetric_examples}
 
 The examples of the module put the pieces of \autoref{sec:symmetric_where} together.
@@ -833,10 +902,10 @@ The examples of the module put the pieces of \autoref{sec:symmetric_where} toget
 \end{description}
 In the second example every operation on the side of Alice processes a secret:
 the decapsulation, the key derivation, the key expansion of AES, the computation of the tag, its comparison, the decryption.
-The first one is the subject of \autoref{sec:mlkem}; the others are the subject of this section.
+The first one is the subject of \autoref{sec:mlkem}; the others are the subject of this chapter.
 
 
-\subsection{Checklist}
+\section{Checklist}
 \label{sec:symmetric_checklist}
 
 \begin{itemize}
