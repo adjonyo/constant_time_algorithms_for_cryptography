@@ -72,6 +72,9 @@ f.write('               "    test-all -> To run all tests.\\n"\n')
 f.write('               "    test-unit -> To run all unit tests.\\n"\n')
 for folder in tests_folders:
     f.write('               "    test-unit-' + folder + ' -> To run unit tests for the module: ' + folder + '.\\n"\n')
+f.write('               "    test-perf -> To run all speed tests (the benchmarks of every implementation; not part of test-all).\\n"\n')
+for folder in benchmarks_folders:
+    f.write('               "    test-perf-' + folder + ' -> To run speed tests for the module: ' + folder + '.\\n"\n')
 f.write('               "    example-all -> To run all examples.\\n"\n')
 for folder in examples_folders:
     f.write('               "    example-' + folder + ' -> To print examples for the module: ' + folder + '.\\n"\n')
@@ -122,7 +125,8 @@ for folder in tests_folders:
 #benchmarks
 for folder in benchmarks_folders:
     f.write(
-        '    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-' + folder + '") == 0)) {\n')
+        '    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-' + folder + '") == 0\n'
+        '            || strcmp(argv[1], "test-perf") == 0 || strcmp(argv[1], "test-perf-' + folder + '") == 0)) {\n')
     f.write('        printf("\\nEXECUTING ALL ' + folder + ' BENCHMARKS: \\n");\n\n')
     benchmarks = glob.glob('benchmarks/' + folder + '/*.h')
     for t in benchmarks:

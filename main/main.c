@@ -101,6 +101,23 @@ int main(int argc, char **argv) {
                "    test-unit-binary_field -> To run unit tests for the module: binary_field.\n"
                "    test-unit-binary_vector_space -> To run unit tests for the module: binary_vector_space.\n"
                "    test-unit-sqisign -> To run unit tests for the module: sqisign.\n"
+               "    test-perf -> To run all speed tests (the benchmarks of every implementation; not part of test-all).\n"
+               "    test-perf-bike -> To run speed tests for the module: bike.\n"
+               "    test-perf-binary_field -> To run speed tests for the module: binary_field.\n"
+               "    test-perf-binary_vector_space -> To run speed tests for the module: binary_vector_space.\n"
+               "    test-perf-classic_mceliece -> To run speed tests for the module: classic_mceliece.\n"
+               "    test-perf-fndsa -> To run speed tests for the module: fndsa.\n"
+               "    test-perf-hqc -> To run speed tests for the module: hqc.\n"
+               "    test-perf-lattice -> To run speed tests for the module: lattice.\n"
+               "    test-perf-mldsa -> To run speed tests for the module: mldsa.\n"
+               "    test-perf-mlkem -> To run speed tests for the module: mlkem.\n"
+               "    test-perf-polynomial_ring -> To run speed tests for the module: polynomial_ring.\n"
+               "    test-perf-prime_field -> To run speed tests for the module: prime_field.\n"
+               "    test-perf-sha3 -> To run speed tests for the module: sha3.\n"
+               "    test-perf-slhdsa -> To run speed tests for the module: slhdsa.\n"
+               "    test-perf-sqisign -> To run speed tests for the module: sqisign.\n"
+               "    test-perf-symmetric -> To run speed tests for the module: symmetric.\n"
+               "    test-perf-utils -> To run speed tests for the module: utils.\n"
                "    example-all -> To run all examples.\n"
                "    example-prime_field -> To print examples for the module: prime_field.\n"
                "    example-slhdsa -> To print examples for the module: slhdsa.\n"
@@ -2562,7 +2579,8 @@ int main(int argc, char **argv) {
 
     }
 
-    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-bike") == 0)) {
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-bike") == 0
+            || strcmp(argv[1], "test-perf") == 0 || strcmp(argv[1], "test-perf-bike") == 0)) {
         printf("\nEXECUTING ALL bike BENCHMARKS: \n");
 
         printf("\n===== benchmark_bike_functions.h Benchmarks ===== \n\n");
@@ -2574,7 +2592,8 @@ int main(int argc, char **argv) {
 
     }
 
-    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-binary_field") == 0)) {
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-binary_field") == 0
+            || strcmp(argv[1], "test-perf") == 0 || strcmp(argv[1], "test-perf-binary_field") == 0)) {
         printf("\nEXECUTING ALL binary_field BENCHMARKS: \n");
 
         printf("\n===== benchmark_binary_field_functions.h Benchmarks ===== \n\n");
@@ -2798,7 +2817,8 @@ int main(int argc, char **argv) {
 
     }
 
-    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-binary_vector_space") == 0)) {
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-binary_vector_space") == 0
+            || strcmp(argv[1], "test-perf") == 0 || strcmp(argv[1], "test-perf-binary_vector_space") == 0)) {
         printf("\nEXECUTING ALL binary_vector_space BENCHMARKS: \n");
 
         printf("\n===== benchmark_binary_vector_space_functions.h Benchmarks ===== \n\n");
@@ -2812,7 +2832,8 @@ int main(int argc, char **argv) {
 
     }
 
-    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-classic_mceliece") == 0)) {
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-classic_mceliece") == 0
+            || strcmp(argv[1], "test-perf") == 0 || strcmp(argv[1], "test-perf-classic_mceliece") == 0)) {
         printf("\nEXECUTING ALL classic_mceliece BENCHMARKS: \n");
 
         printf("\n===== benchmark_classic_mceliece_functions.h Benchmarks ===== \n\n");
@@ -2824,7 +2845,8 @@ int main(int argc, char **argv) {
 
     }
 
-    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-fndsa") == 0)) {
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-fndsa") == 0
+            || strcmp(argv[1], "test-perf") == 0 || strcmp(argv[1], "test-perf-fndsa") == 0)) {
         printf("\nEXECUTING ALL fndsa BENCHMARKS: \n");
 
         printf("\n===== benchmark_fndsa_functions.h Benchmarks ===== \n\n");
@@ -2836,7 +2858,8 @@ int main(int argc, char **argv) {
 
     }
 
-    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-hqc") == 0)) {
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-hqc") == 0
+            || strcmp(argv[1], "test-perf") == 0 || strcmp(argv[1], "test-perf-hqc") == 0)) {
         printf("\nEXECUTING ALL hqc BENCHMARKS: \n");
 
         printf("\n===== benchmark_hqc_functions.h Benchmarks ===== \n\n");
@@ -2848,7 +2871,8 @@ int main(int argc, char **argv) {
 
     }
 
-    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-lattice") == 0)) {
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-lattice") == 0
+            || strcmp(argv[1], "test-perf") == 0 || strcmp(argv[1], "test-perf-lattice") == 0)) {
         printf("\nEXECUTING ALL lattice BENCHMARKS: \n");
 
         printf("\n===== benchmark_lattice_functions.h Benchmarks ===== \n\n");
@@ -2860,7 +2884,8 @@ int main(int argc, char **argv) {
 
     }
 
-    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-mldsa") == 0)) {
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-mldsa") == 0
+            || strcmp(argv[1], "test-perf") == 0 || strcmp(argv[1], "test-perf-mldsa") == 0)) {
         printf("\nEXECUTING ALL mldsa BENCHMARKS: \n");
 
         printf("\n===== benchmark_mldsa_functions.h Benchmarks ===== \n\n");
@@ -2872,7 +2897,8 @@ int main(int argc, char **argv) {
 
     }
 
-    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-mlkem") == 0)) {
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-mlkem") == 0
+            || strcmp(argv[1], "test-perf") == 0 || strcmp(argv[1], "test-perf-mlkem") == 0)) {
         printf("\nEXECUTING ALL mlkem BENCHMARKS: \n");
 
         printf("\n===== benchmark_mlkem_functions.h Benchmarks ===== \n\n");
@@ -2884,7 +2910,8 @@ int main(int argc, char **argv) {
 
     }
 
-    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-polynomial_ring") == 0)) {
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-polynomial_ring") == 0
+            || strcmp(argv[1], "test-perf") == 0 || strcmp(argv[1], "test-perf-polynomial_ring") == 0)) {
         printf("\nEXECUTING ALL polynomial_ring BENCHMARKS: \n");
 
         printf("\n===== benchmark_polynomial_ring_functions.h Benchmarks ===== \n\n");
@@ -2896,7 +2923,8 @@ int main(int argc, char **argv) {
 
     }
 
-    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-prime_field") == 0)) {
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-prime_field") == 0
+            || strcmp(argv[1], "test-perf") == 0 || strcmp(argv[1], "test-perf-prime_field") == 0)) {
         printf("\nEXECUTING ALL prime_field BENCHMARKS: \n");
 
         printf("\n===== benchmark_prime_field_functions.h Benchmarks ===== \n\n");
@@ -2908,7 +2936,8 @@ int main(int argc, char **argv) {
 
     }
 
-    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-sha3") == 0)) {
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-sha3") == 0
+            || strcmp(argv[1], "test-perf") == 0 || strcmp(argv[1], "test-perf-sha3") == 0)) {
         printf("\nEXECUTING ALL sha3 BENCHMARKS: \n");
 
         printf("\n===== benchmark_sha3_functions.h Benchmarks ===== \n\n");
@@ -2920,7 +2949,8 @@ int main(int argc, char **argv) {
 
     }
 
-    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-slhdsa") == 0)) {
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-slhdsa") == 0
+            || strcmp(argv[1], "test-perf") == 0 || strcmp(argv[1], "test-perf-slhdsa") == 0)) {
         printf("\nEXECUTING ALL slhdsa BENCHMARKS: \n");
 
         printf("\n===== benchmark_slhdsa_functions.h Benchmarks ===== \n\n");
@@ -2932,7 +2962,8 @@ int main(int argc, char **argv) {
 
     }
 
-    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-sqisign") == 0)) {
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-sqisign") == 0
+            || strcmp(argv[1], "test-perf") == 0 || strcmp(argv[1], "test-perf-sqisign") == 0)) {
         printf("\nEXECUTING ALL sqisign BENCHMARKS: \n");
 
         printf("\n===== benchmark_sqisign_functions.h Benchmarks ===== \n\n");
@@ -2944,7 +2975,8 @@ int main(int argc, char **argv) {
 
     }
 
-    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-symmetric") == 0)) {
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-symmetric") == 0
+            || strcmp(argv[1], "test-perf") == 0 || strcmp(argv[1], "test-perf-symmetric") == 0)) {
         printf("\nEXECUTING ALL symmetric BENCHMARKS: \n");
 
         printf("\n===== benchmark_symmetric_functions.h Benchmarks ===== \n\n");
@@ -2956,7 +2988,8 @@ int main(int argc, char **argv) {
 
     }
 
-    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-utils") == 0)) {
+    if (argc > 1 && (strcmp(argv[1], "benchmark-all") == 0 || strcmp(argv[1], "benchmark-utils") == 0
+            || strcmp(argv[1], "test-perf") == 0 || strcmp(argv[1], "test-perf-utils") == 0)) {
         printf("\nEXECUTING ALL utils BENCHMARKS: \n");
 
         printf("\n===== benchmark_utils_functions.h Benchmarks ===== \n\n");

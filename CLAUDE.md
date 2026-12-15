@@ -9,7 +9,7 @@ Build commands, code conventions and known gotchas live in AGENTS.md, imported h
 ## Running
 
 - The executable is built at `build/main/ct-alg-executable` (it only lands in a `bin/` directory after `make install`). Running it with no argument prints the menu of available selectors.
-- The finest granularity is one module (`test-unit-<module>`, `example-<module>`, `benchmark-<module>`). There is no selector for a single test function; to isolate one, run its module and read the `Executing test_xxx...` line.
+- The finest granularity is one module (`test-unit-<module>`, `example-<module>`, `benchmark-<module>`). `test-perf` and `test-perf-<module>` are aliases of `benchmark-all` and `benchmark-<module>` (the speed tests); `test-all` runs the unit tests only. There is no selector for a single test function; to isolate one, run its module and read the `Executing test_xxx...` line.
 - The process **always exits 0**. Failures are only visible in the output: `*** FAILED ***` after a test and `=== OVERALL SCORE: N FAILURES ===` at the end. Grep for those rather than checking the exit status.
 - There is no linter or formatter configured. `src/` modules compile with `-Werror`; tests, examples and benchmarks do not (and currently emit warnings).
 - All tests currently pass. Running the suite under `-fsanitize=address,undefined` (pass it through `-DCMAKE_C_FLAGS`) is a quick way to catch out-of-bounds indexing in the masked algorithms.

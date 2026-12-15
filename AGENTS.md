@@ -14,7 +14,7 @@ mkdir -p build && cd build && cmake -DCMAKE_BUILD_TYPE=Release ../ && make
 ./main/ct-alg-executable test-unit          # unit tests only
 ./main/ct-alg-executable test-unit-binary_field  # single module
 ./main/ct-alg-executable example-all
-./main/ct-alg-executable benchmark-all
+./main/ct-alg-executable benchmark-all      # speed tests; test-perf is the same, test-perf-<module> one module
 ```
 
 No external dependencies. Requires CMake >= 3.7 and a C compiler.

@@ -24,7 +24,7 @@ version. The method follows the two sessions of the *Performance measurement wor
 python3 benchmarks/generate_benchmarks.py && python3 create_main.py     # after a change of the targets
 mkdir -p build && cd build && cmake -DCMAKE_BUILD_TYPE=Release ../ && make
 
-./main/ct-alg-executable benchmark-all                                   # everything
+./main/ct-alg-executable benchmark-all                                   # everything (test-perf is the same)
 ./main/ct-alg-executable benchmark-mlkem                                 # one module
 BENCH_FILTER=decaps ./main/ct-alg-executable benchmark-mlkem             # the functions whose name contains "decaps"
 
