@@ -17,7 +17,7 @@
 \usepackage{pgfplots}
 \usepackage{fancyhdr}
 \pagestyle{fancy}
-\lfoot[UNCLASSIFIED]{UNCLASSIFIED}
+\lfoot[]{}
 \rfoot[TII - Crypto Team]{TII - Crypto Team}
 \lhead[\textit{\nouppercase{\leftmark}}]{\textit{\nouppercase{\leftmark}}}
 \rhead{\includegraphics[height=0.45cm]{tii_logo.png}}
@@ -104,11 +104,34 @@ language=C,           % choose the language of the code
 \newcommand{\ctlabel}{\noindent\textcolor{ctrule}{\ding{51}~\textbf{Constant time.}}}
 \newcommand{\naturalctlabel}{\noindent\textcolor{ctrule}{\ding{51}~\textbf{Naturally constant time.}}}
 
+% the exercises (part "Exercises"; their text is in ../exercises/text, their material in ../exercises)
+%   \begin{exercise}{R3}{2}{Title} ... \end{exercise}   identifier, level (1, 2 or 3), title
+\newcommand{\exstars}[1]{\ifcase#1\or\ding{72}\ding{73}\ding{73}\or\ding{72}\ding{72}\ding{73}\or\ding{72}\ding{72}\ding{72}\fi}
+\makeatletter
+\newenvironment{exercise}[3]{%
+    \par\addvspace{\bigskipamount}%
+    % long identifiers may be broken after an underscore inside an exercise
+    \emergencystretch=3em\renewcommand{\_}{\textunderscore\allowbreak}\noindent
+    \phantomsection\def\@currentlabel{#1}\label{ex:#1}%
+    \textbf{Exercise #1}\enskip{\small\exstars{#2}}\enskip\textbf{#3.}\par\nobreak\smallskip\noindent\ignorespaces
+}{\par\addvspace{\medskipamount}}
+\makeatother
+\newcommand{\exref}[1]{\hyperref[ex:#1]{Exercise~#1}}
+% a file of the folder exercises/ of the repository
+\newcommand{\exfile}[1]{\nolinkurl{#1}}
+% what the reader has to produce
+\newcommand{\exhandin}{\par\smallskip\noindent\emph{To hand in:}\ }
+\lstdefinestyle{exercise}{style=mystyle, backgroundcolor=\color{black!4}, rulecolor=\color{black!60}}
+
 \usepackage{fancyvrb}
 
 \usepackage{hyperref}
 \usepackage{hyperxmp}
-\hypersetup{colorlinks=true,
+\hypersetup{pdftitle={Constant-time algorithms for mathematical structures used in cryptography},
+      pdfauthor={Olivier Adjonyo, Gilbert Ndollane Dione, Emanuele Bellini},
+      pdfsubject={Constant-time programming, cryptographic implementations, post-quantum cryptography},
+      pdfkeywords={constant time, timing attacks, cryptography, post-quantum, verification},
+      colorlinks=true,
       citecolor=black!70!green,
       linkcolor=black!70!red}
 \setcounter{secnumdepth}{3}
@@ -128,12 +151,11 @@ language=C,           % choose the language of the code
 \newlength{\thickarrayrulewidth}
 \setlength{\thickarrayrulewidth}{2\arrayrulewidth}
 
-\subject{UNCLASSIFIED}
 \title{Constant-time algorithms for mathematical structures used in cryptography}
 \subtitle{With C code examples}
 \author{Olivier Adjonyo, Gilbert Ndollane Dione and Emanuele Bellini\\[1ex]
 {\large Technology Innovation Institute}}
-\date{\today, Abu Dhabi, UAE}
+\date{December 2026, Abu Dhabi, UAE}
 \publishers{
 \vspace{5cm}
 % \includegraphics[width=10cm]{darkmatter.png}
@@ -165,6 +187,8 @@ language=C,           % choose the language of the code
 
 \maketitle
 
+\input{frontmatter}
+
 \ifdefined\HCode
 \else
 \dominitoc
@@ -178,6 +202,7 @@ language=C,           % choose the language of the code
 
 \listoffigures
 \listoftables
+\lstlistoflistings
 
 \include{introduction}
 
@@ -202,13 +227,25 @@ language=C,           % choose the language of the code
 
 \include{practices}
 
+\include{conclusion}
+
+\part{Exercises}
+\label{part:exercises}
+
+\include{exercises}
+
 \appendix
 \include{catalogue}
 
 \include{evidence}
 
+\include{glossary}
+
 
 \Urlmuskip=0mu plus 1mu\relax
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliography}
 \bibliography{biblio} 
 \bibliographystyle{alpha}
 

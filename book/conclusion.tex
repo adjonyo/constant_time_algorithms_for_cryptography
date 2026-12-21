@@ -1,0 +1,69 @@
+\chapter{Conclusion}
+\label{sec:conclusion}
+
+{\itshape
+What the book has shown, what it has not, and where the subject is moving.
+}
+
+\section{What has been done}
+
+The starting point was three rules: no branch, no memory address and no variable-time instruction which depends on a secret.
+The first two parts applied them, operation by operation, to the structures of cryptography and to the post-quantum algorithms:
+the library contains \ctClaimedCT{} implementations claimed constant time,
+and \ctLeak{}~+~\ctNoLeak{} variable-time counterparts which show what each of them protects against.
+A small number of patterns was enough for all of them (\autoref{tab:patterns}):
+a mask in place of a branch, a full scan in place of an indexed access, a fixed number of iterations in place of an early exit,
+a multiplication in place of a division, and a rejection whose only visible effect is a public bit.
+
+The third part asked whether the claims hold once the code is compiled.
+Every implementation was submitted to Timecop and Binsec, and then measured on a dedicated machine and analysed with dudect and RTLF.
+Three lessons came out of it, and they matter more than the code.
+\begin{itemize}
+	\item \emph{The review was not enough.} The first run of the tools found leaks in functions which had been written carefully and read several times
+	      (\autoref{sec:toolchain_results}). A claim which has not been tested is a hope.
+	\item \emph{The compiler is part of the implementation.} The same source was compiled into a binary with a branch by one compiler and without by another
+	      (\autoref{sec:compiler}); some variable-time functions leak in one build and not in the next.
+	      A verdict belongs to a binary.
+	\item \emph{A tool answers a narrower question than the one which is asked.}
+	      Each of the four tools can be wrong in its own way (\autoref{sec:soundness_completeness}),
+	      and it is their combination, with a negative control for each function, which gives confidence.
+\end{itemize}
+
+\section{What has not been done}
+
+The results of this book have limits, and they are stated here in one place.
+\begin{itemize}
+	\item The constant-time tests were made on one architecture (x86-64) and one compiler (GCC 13.3), at the optimisation level \texttt{-O2};
+	      only the variable-time functions which do not leak in that build were tested again at \texttt{-O0}.
+	      The other compilers and the other processors appear in the exercises of \autoref{sec:ex_platforms}, on a few functions only.
+	\item Timecop and Binsec check the first two rules, and Binsec the operands of the divisions. The duration of the other instructions is assumed constant on the processors considered
+	      (\autoref{sec:variable_time_instructions}); the measurements are the only check of this assumption, and they were made on one machine.
+	\item Binsec does not complete its exploration on the largest operations: \ctTimecopOnly{} targets are gated by Timecop only.
+	\item A few statistical results remain unexplained and are reported as such (\autoref{sec:statistical_results}).
+	\item The attacker of this book measures time and shares a cache. Power and electromagnetic analysis, fault injection and transient execution are not covered
+	      (\autoref{sec:other_attacks}).
+	\item The library has not been audited, and it is not a product.
+\end{itemize}
+
+\section{Where the subject is moving}
+
+\begin{description}
+	\item[The hardware starts to give guarantees.]
+	      The data-independent timing modes of Arm and Intel turn an observation, ``this instruction takes a constant time'',
+	      into a documented contract, which has to be enabled by the code which needs it.
+	\item[The compiler starts to be told what is secret.]
+	      As long as a compiler knows nothing of secrecy, it may undo any source-level protection,
+	      and the value barriers of \autoref{sec:compiler} are a workaround.
+	      Languages and compiler extensions in which secrecy is a type, and in which the constant-time property is preserved by construction or by proof,
+	      address the cause.
+	\item[Verification moves into continuous integration.]
+	      A test which is run once says something of one commit. The gate of \autoref{sec:toolchain} exists so that the constant-time claims of a library
+	      are tested like its functional behaviour, at each change, with a reviewed list of what is accepted and why.
+	\item[A growing part of the code is written by agents.]
+	      An agent writes the natural version unless it is asked otherwise, and it does not measure time.
+	      The pairs, the checklist and the tests of this book are meant to be given to such an agent as much as to a human reader (\autoref{sec:ai_agents}):
+	      what is specified and verified by a machine does not depend on who wrote the code.
+\end{description}
+
+The discipline itself is not likely to change. It asks the programmer to decide, for each value, whether it is secret,
+and to make sure that nothing which can be observed depends on it. The rest is practice, and the exercises which follow are there for it.

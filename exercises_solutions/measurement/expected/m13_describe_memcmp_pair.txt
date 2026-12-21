@@ -1,0 +1,12 @@
+constant_time_memcmp (utils): 50205 static, 50694 random
+  quantile           5%         10%         25%         50%         75%         90%         95%         99%          mean
+  static            138         138         141         144         146         148         150         154        143.96
+  random            138         138         140         144         146         148         150         153        143.71
+  diff                0           0           1           0           0           0           0           1          0.25
+  distinct values: 42 static, 38 random
+utils_memcmp_not_constant_time (utils): 50630 static, 50269 random
+  quantile           5%         10%         25%         50%         75%         90%         95%         99%          mean
+  static            117         119         126         158         162         178         180         185        150.38
+  random             67          69          70          73          89          92          93         100         77.87
+  diff               50          50          56          85          73          86          87          85         72.51
+  distinct values: 115 static, 68 random

@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "library": "exercises",
+ "description": "Policy of the exercise T8: a constant-time function and its negative control.",
+ "declassification_policy": [
+  "Lengths, sizes, loop counters and parameter sets are public."
+ ],
+ "targets": {
+  "ex_bytes_compare": {
+   "expect": "ct"
+  },
+  "ex_bytes_compare_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exit at the first difference",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  }
+ },
+ "suppressions": [],
+ "baseline": [],
+ "gate": {
+  "fail_on": "open",
+  "unknown_is_failure": true,
+  "error_is_failure": true
+ }
+}

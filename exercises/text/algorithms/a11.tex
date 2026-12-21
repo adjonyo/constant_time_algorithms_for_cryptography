@@ -1,0 +1,18 @@
+\begin{exercise}{A11}{2}{Three functions with the same operator}
+The three functions \texttt{polynomial\_ring\_montgomery\_reduce\_not\_constant\_time}, \texttt{polynomial\_ring\_coefficient\_mul\_not\_constant\_time}
+and \texttt{polynomial\_ring\_barrett\_reduce\_not\_constant\_time} of \texttt{src/polynomial\_ring/polynomial\_ring.c}
+apply the operator \texttt{\%} to a secret coefficient (\autoref{lst:nct:24}, \autoref{lst:nct:25}).
+In \texttt{ct\_tests/targets/polynomial\_ring.py} the first two are declared \texttt{no-leak-in-this-build}, and the third one \texttt{leak}.
+\begin{enumerate}
+	\item Which rule forbids the operator \texttt{\%} here, and why does the fact that the divisor is the constant $q = 3329$ not help (\autoref{sec:variable_time_instructions})?
+	\item Read the reports of the first two functions in \autoref{sec:evidence_polynomial_ring}, at \texttt{-O2} and at \texttt{-O0}.
+	      Which line of the output of Binsec tells that the binary contains no division on a secret? What has the compiler done?
+	\item The third function contains the same operator. From its source, say what the tools find in it.
+	      It has two \texttt{if}: how many reports are there? Propose an explanation, and say how you would check it.
+	\item The first two functions are reported secure by both tools, even without optimisation.
+	      Why are they still not acceptable in a library? Name the attack on ML-KEM which answers the question (\autoref{sec:kyberslash}).
+	\item How do \texttt{polynomial\_ring\_montgomery\_reduce} and \texttt{polynomial\_ring\_barrett\_reduce} obtain the same results without \texttt{\%}?
+	      (\exref{A10} asks you to write such a reduction for another modulus.)
+\end{enumerate}
+\exhandin the five answers, with the lines of the outputs of the tools which you used.
+\end{exercise}

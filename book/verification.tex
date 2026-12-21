@@ -5,7 +5,8 @@
 The previous chapters explain how to write code which is constant time.
 This chapter explains how to check that it is, after the compiler has transformed it
 and on the processor on which it runs.
-It describes what can be claimed at each level and the families of tools,
+It describes what can be claimed at each level, the two ways in which the answer of a tool can be wrong
+(soundness and completeness), and the families of tools,
 with one tool of each family in more detail: Timecop (dynamic), Binsec (symbolic) and RTLF (statistical).
 These are the tools of the toolchain of~\cite{adjonyo2025systematic}, which is then used to test
 every implementation of the library of this book with Timecop and Binsec.
@@ -69,7 +70,9 @@ The division-free function never contains a division instruction.
 The function which uses the operator \texttt{/} contains one at \texttt{-O0},
 and none at \texttt{-Os}, \texttt{-O2} and \texttt{-O3}, where the compiler replaces it with a multiplication.
 With other compilers and other targets the outcome is different~\cite{bernstein2025kyberslash}:
-this is precisely why the operator cannot be trusted.
+GCC 13 for x86-64 replaces this division with a multiplication even at \texttt{-O0},
+and keeps a division at \texttt{-Os} (\autoref{sec:ex_platforms}).
+This is precisely why the operator cannot be trusted.
 
 Reading the assembly does not scale to a library, and it has to be repeated at each change.
 The rest of the chapter is about tools.
@@ -79,6 +82,218 @@ the \emph{dynamic} tools, which run the code and track the secrets,
 the \emph{statistical} tools, which measure the execution time,
 and the \emph{formal} and \emph{symbolic} tools, which reason about all the executions.
 The two first families and the symbolic tools work on the binary; a tool of each kind is described below.
+
+
+\section{Soundness and completeness: what a verdict is worth}
+\label{sec:soundness_completeness}
+
+Before the tools are described, a vocabulary is needed to say how far each of them can be trusted.
+A tool answers a question about a function, \emph{does it leak?}, and its answer can be wrong in two different ways.
+The two errors do not have the same cause, they do not have the same cost,
+and each tool of this chapter makes a different compromise between them.
+
+\subsection{The four outcomes}
+
+Throughout this book a \emph{positive} is a report: the tool says that the function leaks.
+A \emph{negative} is the absence of a report: the tool says \emph{secure}, or says nothing.
+Comparing the answer with the truth gives the four cases of \autoref{tab:confusion_matrix}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.24\textwidth}p{0.32\textwidth}p{0.32\textwidth}}
+    \toprule
+    & The function leaks & The function does not leak \\
+    \midrule
+    The tool reports a leak & \textbf{true positive} (TP): the leak is found & \textbf{false positive} (FP): a false alarm \\
+    The tool reports nothing & \textbf{false negative} (FN): the leak is missed & \textbf{true negative} (TN): the function is cleared, rightly \\
+    \bottomrule
+\end{tabular}
+\caption{The four outcomes of a tool which looks for leaks.}
+\label{tab:confusion_matrix}
+\end{table}
+
+The two errors are not symmetric.
+A false positive costs time: somebody has to read the report and understand why it is not a leak,
+and a tool which raises too many of them ends up being ignored.
+A false negative costs security: the leak is shipped, with a test report which says that everything is fine.
+For a library, the false negative is the dangerous one; the false positive is the one which decides whether the tool is used at all.
+
+Two ratios summarise a set of results.
+The \emph{recall}, $\mathrm{TP} / (\mathrm{TP} + \mathrm{FN})$, is the proportion of the leaks which are found.
+The \emph{precision}, $\mathrm{TP} / (\mathrm{TP} + \mathrm{FP})$, is the proportion of the reports which are leaks.
+A tool which reports every function has a recall of 1 and is useless; so is a tool which never reports anything, and which never raises a false alarm.
+The two numbers have to be read together.
+
+\subsection{Soundness and completeness}
+
+The two properties are the two ideals, one for each kind of error.
+For a tool which looks for leaks:
+\begin{description}
+	\item[Soundness.] The tool misses no leak: every function which leaks is reported.
+	      \[ \text{sound} \iff \mathrm{FN} = 0 \]
+	      A sound tool may raise false alarms. What it gives is a \emph{negative which can be trusted}:
+	      if it reports nothing, there is nothing.
+	\item[Completeness.] The tool raises no false alarm: every report is a leak.
+	      \[ \text{complete} \iff \mathrm{FP} = 0 \]
+	      A complete tool may miss leaks. What it gives is a \emph{positive which can be trusted}:
+	      if it reports something, it has to be fixed.
+\end{description}
+In terms of the ratios above, a sound tool has a recall of 1, and a complete tool a precision of 1.
+
+\paragraph{The same words, the other way round.}
+The reader who opens another book may find the two definitions exchanged, and both books are right.
+The words are defined relative to \emph{what the tool claims}.
+The definitions above take the point of view of a detector, whose claim is ``this function leaks''.
+A verifier is usually described from the opposite point of view: its claim is ``this function is secure'',
+and a \emph{positive} is then a certificate of security.
+With that convention, \autoref{tab:soundness_two_views} gives the same two properties with the labels exchanged:
+a sound verifier never certifies a function which leaks, which is now called ``no false positive'',
+and a complete verifier certifies every secure function, ``no false negative''.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.2\textwidth}p{0.36\textwidth}p{0.34\textwidth}}
+    \toprule
+    & The tool as a detector: a positive is ``leaks'' & The tool as a verifier: a positive is ``secure'' \\
+    \midrule
+    Sound & no leak is missed: $\mathrm{FN} = 0$ & no leaking function is certified: $\mathrm{FP} = 0$ \\
+    Complete & no secure function is reported: $\mathrm{FP} = 0$ & every secure function is certified: $\mathrm{FN} = 0$ \\
+    \bottomrule
+\end{tabular}
+\caption{The same two properties, with the two conventions for what a positive is. The rows say the same thing in the two columns; only the names of the errors change.}
+\label{tab:soundness_two_views}
+\end{table}
+
+The property itself does not change: \emph{sound} always means that the answer ``secure'' can be trusted,
+and \emph{complete} that the answer ``leaks'' can be trusted.
+Before reading a claim of the form ``this tool has no false positive'', the first thing to establish is therefore
+what the tool calls a positive. This book keeps the convention of the detector everywhere.
+
+\paragraph{No tool has both.}
+Whether a program has a given behaviour for all its inputs is undecidable in general.
+A tool which always terminates cannot be sound and complete at the same time, and each tool gives something up.
+It may over-approximate, and report things which cannot happen (false positives);
+it may look at a part of the executions only (false negatives);
+or it may keep both properties and give up the obligation to answer,
+with a third outcome, \emph{unknown}, when it runs out of time or of memory.
+An \emph{unknown} is not a negative. Counting it as ``no leak found'' turns a sound tool into one which is not.
+
+\subsection{Leaks with respect to what?}
+\label{sec:ground_truth}
+
+The table supposes that the truth is known, and ``the function leaks'' has three meanings,
+the three levels of \autoref{sec:verification_levels}.
+A report is true or false with respect to one of them, and it can be both at once with respect to two.
+\begin{itemize}
+	\item \emph{With respect to the policy of the tool.}
+	      Timecop and Binsec check a policy on a binary: no branch and no address depends on a value marked secret.
+	      A report on the accept bit of a rejection sampling is a true positive of this policy, the branch does depend on a secret value,
+	      and a false positive for the developer, because the value is public by design.
+	      Such a report is removed by declassifying the value or by a reviewed suppression, never by ignoring the tool.
+	\item \emph{With respect to the build.}
+	      Some of the variable-time functions of this book break a rule in their source
+	      and are compiled by GCC at \texttt{-O2} into a binary which does not: the tools report nothing.
+	      This negative is true for this build and false for the source; about half of these functions are reported at \texttt{-O0} (\autoref{sec:toolchain_results}).
+	      A verdict is attached to one binary, and it says nothing of the next compiler.
+	\item \emph{With respect to the processor.}
+	      A statistical tool answers another question: are the execution times of two classes of inputs distributed differently, on this machine?
+	      A difference can come from the function, and also from the way the harness prepares the inputs of the two classes.
+	      It is then a true positive of the statistical test and a false positive for the question which was asked.
+	      In the other direction, a binary which satisfies the policy can leak through an instruction whose duration depends on its operands,
+	      which the policy does not describe.
+\end{itemize}
+Soundness and completeness are therefore always \emph{relative to a model}: a set of rules, a binary, a set of inputs, a bound.
+The honest form of a result is not ``the function is constant time'', but
+``no violation of this policy, in this binary, for these public inputs, within this bound''.
+
+\subsection{Reading each tool}
+\label{sec:reading_verdicts}
+
+\autoref{tab:verdict_reading} anticipates the next sections: it says, for each tool, what each of its answers is worth.
+The reasons are given with the description of each tool.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.11\textwidth}p{0.2\textwidth}p{0.29\textwidth}p{0.29\textwidth}}
+    \toprule
+    Tool & Sound? Complete? & A report means & No report means \\
+    \midrule
+    Timecop &
+    neither &
+    a secret reaches a branch or an address on the executed path; to be reviewed, since the taint over-approximates &
+    nothing was seen for the inputs of this run; other paths are not covered, and the taint can be lost \\
+    Binsec &
+    both, within its model, when the exploration completes &
+    a leak of the policy, with two inputs which show it &
+    \emph{secure}: a proof for this binary and these public inputs; \emph{unknown}: nothing \\
+    dudect &
+    neither &
+    the mean times of the two classes differ; no bound on the probability of a false alarm &
+    no difference of the means was detected with these classes and this noise \\
+    RTLF &
+    neither; false alarms bounded by $\alpha$ &
+    the distributions differ, with a probability of false alarm of at most $\alpha$ for each test &
+    no difference larger than what the noise and the number of measurements allow to see \\
+    \bottomrule
+\end{tabular}
+\caption{What the answers of the four tools of this chapter are worth.}
+\label{tab:verdict_reading}
+\end{table}
+
+Three remarks help to read the table.
+
+\paragraph{The statistical tools use other names for the same errors.}
+A statistical test calls a false positive a \emph{type-1 error} and a false negative a \emph{type-2 error}.
+The probability of the first is the level $\alpha$, which the user chooses;
+the probability of finding a leak which exists is the \emph{power} of the test,
+and it depends on the size of the leak, on the noise of the machine, on the number of measurements and on the choice of the two classes.
+No statistical tool bounds the type-2 error for a leak of unknown size: its negative is never a proof.
+And $\alpha$ is a bound for one test: with $\alpha = 0.05$, one test out of twenty on a perfectly constant-time function
+is expected to end with a report, so that a campaign on several hundred functions produces false alarms by construction.
+
+\paragraph{A sound tool is sound for what it explored.}
+The \emph{secure} of Binsec covers all the values of the secrets, and only the public inputs which were fixed in the harness:
+a length, a parameter set, a number of iterations.
+A leak which appears for another length is outside the claim.
+
+\paragraph{The errors of a tool have to be measured, not assumed.}
+A tool which reports nothing on a function has only shown something if it is known to report the leaks of that kind.
+This is the role of the variable-time counterparts of this book.
+Each of them is a function which is known to leak, written next to a function which is claimed not to:
+a tool which reports the first one and not the second has shown, on this pair, that it is neither blind nor crying wolf.
+The pairs give an estimate of the two errors on real code.
+Timecop and Binsec, together, report every counterpart declared as leaking (\autoref{sec:toolchain_results}).
+The statistical tools do not: a few of the counterparts are reported by none of them, which are false negatives,
+and RTLF with its default threshold reports close to a quarter of the constant-time implementations,
+most of which are false positives for the question which is asked (\autoref{sec:statistical_results} gives the counts).
+
+\subsection{Using the tools accordingly}
+
+The practical rules follow from the kind of error which each answer can hide.
+\begin{enumerate}
+	\item \emph{A report is treated as true until it is explained.}
+	      It is either fixed, or closed by a written reason which names the value and says why it is public.
+	      The precision of a tool decides how long this takes, not whether it is done.
+	\item \emph{The absence of a report is worth what the coverage is worth.}
+	      For Timecop, ask which paths the test inputs exercise, and add inputs for the rare cases (a carry, a rejection, an invalid ciphertext).
+	      For Binsec, check that the exploration ended, and which public inputs were fixed.
+	      For a statistical tool, check that the two classes separate the suspected leak and that the machine is quiet enough.
+	\item \emph{An unknown, a timeout or a missing output is a failure of the test}, not a success of the function.
+	\item \emph{Every test has a negative control.}
+	      Run the tool on a version which is known to leak, with the same harness and the same options. If it reports nothing, the test is blind.
+	\item \emph{The tools are combined so that their errors do not coincide.}
+	      Timecop reaches the code which Binsec cannot explore; Binsec does not depend on the inputs of one run;
+	      the statistical tools see what the policy of the two others does not describe.
+	      A function is cleared when the tools which localise the leaks report nothing which is not explained,
+	      and when the measurements on the real processor show nothing either.
+	\item \emph{The claim which is written down is the one which was established:}
+	      the policy, the compiler and its options, the public inputs, and the tools which were run.
+\end{enumerate}
+The gate of \autoref{sec:toolchain} applies the rules 1, 3 and 4 mechanically,
+and \autoref{sec:verification_procedure} puts the whole in order.
 
 
 \section{Dynamic analysis}
@@ -115,8 +330,8 @@ the variable-time instructions executed on secret data as well.
 
 The limitation is the one of all dynamic tools:
 only the paths which are executed are checked.
-A violation in a branch which is taken for rare inputs only, such as a carry which propagates through all the words,
-is found only if the test inputs exercise it.
+A violation in code which is reached for some inputs only, such as an error path or the bytes of a message beyond its first block,
+is found only if the test inputs reach it (\autoref{sec:timecop_soundness} makes this precise).
 
 \subsection{Timecop}
 \label{sec:timecop}
@@ -133,7 +348,7 @@ A report is one of three kinds:
 \end{itemize}
 Each report comes with the source line and the stack of calls, which makes it easy to locate.
 
-Two properties of the tool matter when its output is read.
+Two properties of the tool matter when its output is read (\autoref{sec:soundness_completeness}).
 It is not \emph{complete}: Valgrind tracks the secrets with a taint attached to the memory and to the registers,
 and it approximates.
 A value computed from a secret remains tainted even when it no longer depends on it, or when it is public by design:
@@ -143,9 +358,254 @@ were not violations of the constant-time policy.
 It is not \emph{sound} either: it follows one execution, and the taint can be lost.
 An example met in this book is a table lookup: once Valgrind has reported that the address of a load is secret,
 it considers the value which was loaded as defined, and a branch on this value, later in the function, is not reported
-(\autoref{sec:toolchain_results}).
+(\autoref{sec:toolchain_results}; \autoref{sec:timecop_soundness} shows the report).
 In exchange, the tool is fast (the slowdown of Valgrind is a few tens), it needs no model of the code,
 and it scales to a complete signature or decapsulation.
+
+\subsection{Can Timecop be made complete?}
+\label{sec:declassification}
+
+The false alarms of Timecop all have the same form: a value is tainted, and it is not secret.
+The tool offers a way to say so, the macro \texttt{unpoison}, which is called \emph{declassification}.
+A natural question is whether a careful use of it, on every value which is public, removes all the false alarms,
+and makes the tool complete in the sense of \autoref{sec:soundness_completeness}.
+The answer is yes for a given function, with conditions which are worth spelling out,
+because the same macro is also the simplest way to hide a leak.
+
+\paragraph{Two kinds of false alarm.}
+\begin{itemize}
+	\item \emph{The value depends on the secret, and it is public by design.}
+	      The accept bit of a rejection sampling, the seed of the public matrix which is derived from the secret seed,
+	      a signature once it is accepted, a ciphertext.
+	      The taint is right, the dependency exists; what is missing is the knowledge that the scheme reveals this value.
+	      The justification is an argument about the \emph{scheme}.
+	\item \emph{The value does not depend on the secret, and the taint says that it does.}
+	      Valgrind propagates the taint with a rule for each operation, and some rules approximate:
+	      after a multiplication, every bit of the result from the lowest tainted bit of the operands upwards is tainted, whatever the other operand.
+	      The justification is an argument about the \emph{computation}.
+\end{itemize}
+
+\paragraph{An example.}
+\autoref{lst:declassification} is a sampler of the kind met in ML-DSA (\autoref{sec:mldsa}):
+it draws secret values in $[0, 5)$ from the half bytes of a secret stream, and it rejects the half bytes equal to 15.
+The values are secret, and they are produced without branch.
+The fact that a half byte is rejected is public: a rejected half byte is thrown away and is independent of the ones which are kept,
+so that the number of iterations says nothing about the output.
+
+\lstinputlisting[style=exercise,firstnumber=39,firstline=39,lastline=58,
+caption={A rejection sampler of secret values, with the two places where a declassification can be written.},
+label={lst:declassification}]{../ct_tests/experiments/declassification/declassification.c}
+
+The function was run under Valgrind, with the stream poisoned, in the image of the toolchain (GCC 13.3, \texttt{-O2});
+the program and its output are in \texttt{ct\_tests/experiments/declassification} in the repository.
+\autoref{tab:declassification} gives the result of six variants.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.04\textwidth}p{0.46\textwidth}p{0.4\textwidth}}
+    \toprule
+    & Variant & Report of Valgrind \\
+    \midrule
+    0 & no declassification & the branch of line 51: a false alarm \\
+    1 & the accept bit is declassified (line 49) & none \\
+    2 & as 1, and the caller branches on the first value produced & this branch: the real leak is found \\
+    3 & the candidate is declassified (line 45) instead of the accept bit & none: the real leak of variant 2 is missed \\
+    4 & a branch on the low bit of $2s$, for a secret $s$ & the branch: a false alarm of the taint \\
+    5 & as 4, with this bit declassified & none \\
+    \bottomrule
+\end{tabular}
+\caption{Six runs of the sampler of \autoref{lst:declassification} under Valgrind.}
+\label{tab:declassification}
+\end{table}
+
+The variants 0 and 1 are the use case where completeness is reached:
+the only report of the function is the accept bit, one \texttt{unpoison} on this bit removes it, and the run has no report left.
+The variant 2 shows that nothing was lost: the values remain tainted, and a branch on one of them is still reported.
+On this function, with this annotation, every report is a leak.
+The variants 4 and 5 are the second kind of false alarm: the low bit of the product of a secret by 2 is always 0,
+the tool reports the branch which tests it, and the declassification which removes the report
+is justified by arithmetic and not by the tool.
+
+The variant 3 is the warning. The \texttt{unpoison} was written four lines too early, on the candidate instead of the bit computed from it.
+The false alarm disappears exactly as in the variant 1, and the output of the tool is the same: no report.
+But the values produced are no longer tainted, and the branch on a secret of the variant 2 is not reported any more.
+A false positive has been exchanged for a false negative, and nothing in the report shows it.
+
+\paragraph{What this completeness is.}
+\begin{itemize}
+	\item \emph{It is a property of the tool together with its annotations}, not of the tool.
+	      Each \texttt{unpoison} is an assertion, ``this value is public'', which the tool trusts and does not check.
+	      The set of the declassifications is part of what is claimed, and it has to be reviewed like the code:
+	      \autoref{sec:toolchain_results} lists every accepted report of the library with its reason for that purpose.
+	\item \emph{It is established for one function}, by reviewing its reports until none is left unexplained.
+	      Nothing guarantees that the next function has no report of the second kind in a place where no simple argument applies.
+	\item \emph{A value can be declassified on two grounds only:} the attacker is given this value by the scheme,
+	      or the value is independent of the secrets. For a rejection, the second ground has to be argued:
+	      the rejected candidate must be thrown away entirely, and must be independent of the ones which are kept.
+	      A rejection whose probability depends on the secret key is a leak, and declassifying its accept bit hides it.
+	\item \emph{The declassification is written as late and as narrow as possible:}
+	      the bit which is tested and not the value it is computed from, a copy of the value and not the buffer which holds it,
+	      immediately before the branch.
+	      The variant 3 differs from the variant 1 by this only.
+	\item \emph{It does not make the tool sound.} The run still follows one path, and the taint can still be lost.
+	      Declassification acts on the false positives only, and a wrong one adds false negatives.
+\end{itemize}
+
+\paragraph{Where the annotation can be written.}
+The accept bit of \autoref{lst:declassification} is a local variable in the middle of a loop.
+It can be declassified only by somebody who can edit the function and build it again:
+this is why the question depends on the access to the source code.
+From the outside, a harness can poison the inputs and unpoison the outputs of the function under test, and nothing in between.
+Three situations follow.
+\begin{itemize}
+	\item \emph{With the source, and the right to instrument it:}
+	      the \texttt{unpoison} is written at the exact place, usually behind a macro which is empty in the released build.
+	      This is the most precise form, and the one where completeness can be reached. Its cost is test code inside the cryptographic code.
+	\item \emph{With the source, left untouched:}
+	      the public value is declassified at a boundary between functions.
+	      When the value is the output of an internal function (a seed which is expanded, a challenge which is hashed),
+	      a wrapper calls the two halves of the operation and declassifies in between.
+	      When it is not, the report is accepted by a \emph{suppression}, which names the function and the class of the leak.
+	      This is the choice made for the library of this book, whose sources contain no test code (\autoref{sec:toolchain}).
+	      A suppression is coarser than a declassification: it accepts every report of this class in this function,
+	      including one which a later change would add, and it does not stop the taint,
+	      so that the values computed from the public one are reported in turn.
+	\item \emph{With a binary only:}
+	      nothing can be declassified inside the function. The reports are sorted by hand,
+	      and completeness is out of reach.
+\end{itemize}
+
+
+\subsection{Can Timecop be made sound?}
+\label{sec:timecop_soundness}
+
+The opposite question is whether the absence of a report can be trusted.
+A leak can escape Timecop for three reasons, and they do not call for the same answer:
+the taint was lost before the leak, the leak is in code which the run did not reach,
+or the leak is of a kind which the tool does not look for.
+The functions of this section were run under Valgrind with their secrets poisoned, in the image of the toolchain
+(GCC 13.3, \texttt{-O2}); the program and its output are in \texttt{ct\_tests/experiments/taint\_loss} in the repository.
+
+\paragraph{The taint is lost by a table lookup.}
+\autoref{lst:taint_loss} reads a table at a secret index, and then branches on the value which was read.
+It contains two leaks: the address of the load (second rule) and the branch (first rule).
+
+\lstinputlisting[style=exercise,firstnumber=42,firstline=42,lastline=70,
+caption={A table lookup at a secret index, followed by a branch on the value which was read. The variant 0 is the direct lookup.},
+label={lst:taint_loss}]{../ct_tests/experiments/taint_loss/taint_loss.c}
+
+The whole output of the tool for the direct lookup (variant 0) is one report:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+Use of uninitialised value of size 8
+   at 0x10944A: substitute (taint_loss.c:45)
+   by 0x109458: lookup_then_branch (taint_loss.c:57)
+   by 0x109288: main (taint_loss.c:112)
+\end{Verbatim}
+The load of line 45 is reported, and the branch of line 64 is not.
+The reason is in the way the taint is stored: Valgrind keeps it next to the data, one shadow bit for each bit of memory.
+The table is public, so its shadow says ``defined''. When the table is read at a tainted address,
+Valgrind reports the address, and the value which comes back carries the shadow of the table: defined.
+From this point the value is public for the tool, and so is everything computed from it.
+
+When the lookup is replaced by a scan of the whole table with a mask (variant 1), the value is computed from the secret index
+by arithmetic, the taint follows, and the branch appears:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+Conditional jump or move depends on uninitialised value(s)
+   at 0x109514: lookup_then_branch (taint_loss.c:64)
+   by 0x109288: main (taint_loss.c:112)
+\end{Verbatim}
+With the branch replaced as well (variant 2), nothing is reported.
+
+This loss has to be read at two levels.
+For the \emph{verdict} it is harmless: the function of the variant 0 is reported, it is a true positive.
+What is wrong is the \emph{list} of the leaks, which is too short by one.
+It becomes a false negative in two situations, both created by the user:
+\begin{itemize}
+	\item the reported line is corrected, and the tool is not run again. The second leak was hidden behind the first one;
+	\item the report on the lookup is accepted, by a suppression or because the table is judged small enough.
+	      Everything which is computed from the value read is then outside the test, silently.
+\end{itemize}
+The remedy for the first is a rule: \emph{a list of reports is complete only when it is empty}.
+Correct, run again, and repeat until the run has no report; each run may uncover what the previous reports were hiding.
+The remedy for the second needs the source: the value is poisoned again just after the load,
+with the macro \texttt{poison}, so that the rest of the function is tested as if the lookup had kept the taint.
+This is the variant 7 (lines 58 to 60 of the listing), where the direct lookup is kept and the two leaks are reported in one run:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+Use of uninitialised value of size 8
+   at 0x10945A: substitute (taint_loss.c:45)
+   by 0x10947E: lookup_then_branch (taint_loss.c:57)
+   by 0x109289: main (taint_loss.c:112)
+Conditional jump or move depends on uninitialised value(s)
+   at 0x1094E3: lookup_then_branch (taint_loss.c:64)
+   by 0x109289: main (taint_loss.c:112)
+\end{Verbatim}
+A report on a memory access should not be suppressed without this.
+The same effect exists after a reported branch: the values assigned on each side depend on the secret condition,
+and they are not tainted.
+
+\paragraph{The paths which are not executed.}
+The usual statement, that a dynamic tool sees one execution only, is true and too pessimistic.
+A run without report says that no conditional jump and no address of this execution depended on a tainted value.
+The sequence of instructions which was executed is then the same for \emph{all} the values of the secrets, for the same public inputs:
+the run speaks for every secret, and not only for the one of the test.
+The direction which a branch takes in the run does not matter either.
+In the variant 3, the function compares a secret with a constant, and the condition is true for one value out of $2^{32}$;
+the run does not take that direction, and the branch is reported all the same, because the report is attached to the jump and not to its outcome.
+
+What a run does not cover is what the \emph{public} values select.
+The function \texttt{checksum} of the experiment branches on the bytes of a secret message beyond the sixteenth.
+Run with a length of 16 (variant 4), it is reported clean; run with a length of 17 (variant 5), the branch is reported.
+The values which play this role are the lengths, the parameter sets, the flags, the validity of an input,
+and also every value which was \emph{declassified}: the number of iterations of a rejection loop is public,
+it changes from one run to the next, and the code which follows a rejection is tested only in a run where a rejection happens.
+The requirement on the test inputs is therefore a coverage of the public choices, which is usually a short list:
+the lengths around each block boundary, the empty input, a valid and an invalid ciphertext,
+a signature with and without a restart.
+
+\paragraph{What the tool does not look for.}
+The variant 6 divides a secret by a secret, and nothing is reported: the third rule is outside the policy of an unmodified Valgrind.
+The same holds for a leak which a wrong declassification has hidden (\autoref{sec:declassification}),
+and for the builds which were not tested.
+The experiment gave an example of the last point without being asked: in its first version the branches had a body of one assignment,
+GCC compiled them without a conditional jump, and the variants 1, 3 and 5 were reported clean, rightly for that binary.
+A negative control has to be checked for being reported before the absence of a report on the real function means anything.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.04\textwidth}p{0.5\textwidth}p{0.36\textwidth}}
+    \toprule
+    & Variant & Report of Valgrind \\
+    \midrule
+    0 & lookup at a secret index, then a branch on the value read & the lookup only: the branch is missed \\
+    1 & the lookup replaced by a masked scan, the branch kept & the branch \\
+    2 & the lookup and the branch both replaced & none \\
+    3 & a branch on a secret, true for one value out of $2^{32}$ & the branch, although this direction is not taken \\
+    4 & a branch on a secret reached for a public length above 16, run with 16 & none: the leak is missed \\
+    5 & as 4, run with a length of 17 & the branch \\
+    6 & a division of a secret by a secret & none: the third rule is not checked \\
+    7 & as 0, with the value read poisoned again & the lookup and the branch \\
+    \bottomrule
+\end{tabular}
+\caption{Eight runs under Valgrind: what the absence of a report covers, and what it does not.}
+\label{tab:taint_loss}
+\end{table}
+
+\paragraph{What can be reached.}
+Timecop cannot be made sound in general: no set of runs covers all the public inputs of an arbitrary function,
+and the taint tracking of Valgrind is designed to avoid false alarms on uninitialised memory, not to guarantee that no dependency is dropped.
+On one function, the following discipline brings the absence of a report close to what it should mean, for the first two rules and for one binary:
+\begin{enumerate}
+	\item the runs are repeated, with corrections, until one of them has no report at all;
+	\item no report on a memory access is accepted without poisoning the value read again;
+	\item the test inputs cover the choices made by the public values and by the declassified ones;
+	\item the variable-time counterpart of the function, run in the same harness, is reported;
+	\item the third rule is checked by other means: a patched Valgrind, Binsec, or the measurements.
+\end{enumerate}
+What remains is an argument, and not a proof.
+The proof for all the paths is what a symbolic tool gives, within its bounds (\autoref{sec:binsec}),
+and this is why the two are run together.
 
 
 \section{Statistical analysis}
@@ -204,9 +664,9 @@ The output says whether a difference was found, at which deciles and of which si
 RTLF is a post-processing tool: it does not run the code.
 Its input is a file with one measurement on each line, labelled with its class:
 \begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
-static;268
-random;182
-static;192
+static,268
+random,182
+static,192
 \end{Verbatim}
 The measurements can be collected with the harness of dudect, or with any other one.
 What was said above about the measurements remains true, and it is the difficult part:
@@ -298,6 +758,7 @@ while its building blocks are not.
     Coverage & the test inputs & the two classes of inputs & all the secret inputs \\
     Locates the leak & yes, source line & no & yes, instruction \\
     False alarms & frequent (taint) & bounded by $\alpha$ for RTLF & none within the policy \\
+    Missed leaks & the paths not executed, and a taint which is lost & any leak below the noise or not separated by the classes & none when the exploration completes; \emph{unknown} otherwise \\
     A negative result means & no violation on the executed path & no leak larger than the noise & proof, within the model and the bound \\
     Effort & low & low to set up, high to interpret & high without a harness generator \\
     \bottomrule
@@ -360,6 +821,13 @@ Four of its tools have been used for this book.
 Timecop and Binsec gate the claims of the library, function by function (\autoref{sec:toolchain_results}).
 dudect and RTLF were then run on measurements taken on a dedicated machine, outside of a container
 (\autoref{sec:statistical_results}): they do not gate anything, and their results are reported as they are.
+
+The toolchain is distributed as a Docker image~\cite{cttoolchainimage}, which contains the tools, their dependencies and the toolchain itself:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+docker pull olivierkoffi/ct-fuzzing-toolchain:2026-12-21
+\end{Verbatim}
+It holds the tools and the version of the toolchain with which the results of this book were obtained,
+and it is all that is needed, with Docker and the repository of the library, to run the tests again and to do the exercises of \autoref{sec:ex_toolchain}.
 
 \subsection{What the toolchain does}
 

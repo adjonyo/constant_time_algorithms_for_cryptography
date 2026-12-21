@@ -1,0 +1,17 @@
+\begin{exercise}{A9}{2}{Three samplers of a vector of given weight}
+The file \texttt{src/binary\_vector\_space/binary\_vector\_space.c} contains three functions which compute the support of a vector of given weight
+(\autoref{sec:gen_vector_with_given_weight}, \autoref{lst:nct:21} and \autoref{lst:fixed_weight_support}):
+\texttt{binary\_vector\_space\_fixed\_weight\_support}, its counterpart \texttt{\ldots\_not\_constant\_time},
+and \texttt{binary\_vector\_space\_fixed\_weight\_support\_by\_rejection\_not\_constant\_time}.
+The random words are secret; the weight and the length are public.
+\begin{enumerate}
+	\item In the sampler by rejection, find the three constructs which depend on the random words. Give the rule which each of them breaks.
+	      One of them belongs to a class of leak which the other variable-time sampler does not have: which one, and how do Timecop and Binsec name it
+	      in \autoref{sec:evidence_binary_vector_space}?
+	\item The second variable-time sampler consumes a fixed number of random words. What does it still reveal, and at which line?
+	\item When is a sampler by rejection acceptable, and when is it not? Give one use of each kind in a key encapsulation mechanism (\autoref{sec:fo_transform}).
+	\item For each leak of questions 1 and 2, name the construct of the constant-time function which removes it.
+	      What is the price, and who has to pay attention to it?
+\end{enumerate}
+\exhandin a table with one row for each leak (function, line, rule, what is learnt, report of the tools, construct which removes it), and the answer to question~3.
+\end{exercise}

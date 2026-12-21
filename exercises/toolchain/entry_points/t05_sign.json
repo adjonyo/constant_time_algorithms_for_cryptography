@@ -1,0 +1,30 @@
+{
+ "targets": {
+  "ex_sign_with_aborts": {
+   "initialization": [
+    "int32_t z[EX_SIGN_N] = {0}",
+    "int8_t s[EX_SIGN_N] = {0}",
+    "uint8_t seed[16] = {0}",
+    "int32_t challenge = 1"
+   ],
+   "function_call": "ex_sign_with_aborts(z, s, seed, challenge);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "s",
+    "seed"
+   ],
+   "includes": [
+    "exercises/toolchain/toolchain.h"
+   ],
+   "random_data": [
+    "s",
+    "seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

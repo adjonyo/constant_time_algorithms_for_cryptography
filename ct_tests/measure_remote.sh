@@ -17,7 +17,7 @@
 #   CT_MEASURE_DIR   directory on the machine, relative to the home directory (default: ct_bench/ct_statistical)
 #   CT_MEASURE_OUT   name of the output directory of the collection, in CT_MEASURE_DIR (default: out)
 #   CT_TOOLCHAIN     path of a checkout of the toolchain project (default: ../adjonyok-project)
-#   CT_IMAGE         Docker image of the toolchain, from which the Python module xmltodict is taken (default: ct-fuzzing-toolchain:dev)
+#   CT_IMAGE         Docker image of the toolchain, from which the Python module xmltodict is taken (default: olivierkoffi/ct-fuzzing-toolchain:2026-12-21)
 #   CT_CORE          isolated core on which the harnesses are pinned (default: 3)
 #   CT_CAP           time cap of one target, in seconds (default: 60)
 #
@@ -29,7 +29,7 @@ REPO=$(cd "$(dirname "$0")/.." && pwd)
 DIR=${CT_MEASURE_DIR:-ct_bench/ct_statistical}
 OUT=${CT_MEASURE_OUT:-out}
 TOOLCHAIN=${CT_TOOLCHAIN:-$REPO/../adjonyok-project}
-IMAGE=${CT_IMAGE:-ct-fuzzing-toolchain:dev}
+IMAGE=${CT_IMAGE:-olivierkoffi/ct-fuzzing-toolchain:2026-12-21}
 remote() { ssh -o BatchMode=yes "$CT_MEASURE_HOST" "$@"; }
 # the files which are measured: the working tree, without the book and the files which are not needed
 shipped() { (cd "$REPO" && git ls-files -co --exclude-standard | grep -v -E '^benchmarks/workshop|^book/|\.pdf$|^ct_tests/results|^ct_tests/measurements.*\.gz$' | while read -r F; do [ -f "$F" ] && echo "$F"; done); }

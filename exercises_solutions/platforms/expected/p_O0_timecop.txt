@@ -1,0 +1,12 @@
+# Timecop on the targets of platforms/entry_points/p_O0.json (gcc -g -O0), files of exercises/
+
+=== ex_p04_select_ternary (timecop): leak [control-flow]
+    valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+      UninitCondition: Conditional jump or move depends on uninitialised value(s)
+        at ex_p04_select_ternary (p04_select.c:5)
+=== ex_p04_select_mask (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_p04_reduce_once (timecop): leak [control-flow]
+    valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+      UninitCondition: Conditional jump or move depends on uninitialised value(s)
+        at ex_p04_reduce_once (p04_select.c:16)

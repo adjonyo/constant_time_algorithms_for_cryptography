@@ -1,0 +1,36 @@
+There were 50 or more warnings (use warnings() to see the first 50)
+
+── 🗂  Input and Output Paths ──
+
+• Input file : /work/run03/csv/constant_time_memcmp_measurements.csv
+• Output folder : /work/run03/rtlf
+
+── 📈 Summary Statistics ──
+
+── Group 1 (random) (n = 50694) 
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  122.0   140.0   144.0   143.7   146.0   170.0 
+
+  Standard Deviation : 4.00
+  Interquartile Range: 6.00
+
+
+── Group 2 (static) (n = 50204) 
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  120.0   141.0   144.0   143.7   146.0   235.0 
+
+  Standard Deviation : 4.03
+  Interquartile Range: 5.00
+
+
+── 📊 Robust Quantile Test Summary ─────────────────────────────────────────────
+• Alpha level (significance) : 0.05
+• Number of bootstrap samples: 10000
+• Delta (minimum detectable difference): 6
+• Estimated block size (m) : 676
+
+── 🎯 Detailed Test Results ──
+
+Test statistic: -Inf, Threshold: -Inf, Difference: NaN
+Error in if (test_adjusted > 0) { : missing value where TRUE/FALSE needed
+Execution halted

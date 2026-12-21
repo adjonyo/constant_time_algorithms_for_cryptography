@@ -1,0 +1,21 @@
+{
+ "version": 1,
+ "library": "exercises",
+ "description": "Policy of the exercise T5.",
+ "declassification_policy": [
+  "Lengths, sizes, loop counters and parameter sets are public.",
+  "The single accept/reject bit of a rejection sampling on fresh randomness is public."
+ ],
+ "targets": {
+  "ex_sign_with_aborts": {
+   "expect": "ct"
+  }
+ },
+ "suppressions": [],
+ "baseline": [],
+ "gate": {
+  "fail_on": "open",
+  "unknown_is_failure": true,
+  "error_is_failure": true
+ }
+}

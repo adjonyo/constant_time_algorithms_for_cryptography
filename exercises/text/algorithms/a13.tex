@@ -1,0 +1,17 @@
+\begin{exercise}{A13}{1}{A table, and a function which needs none}
+Read \texttt{symmetric\_aes\_sbox\_not\_constant\_time} and \texttt{symmetric\_aes\_sbox} in the file \nolinkurl{src/symmetric/symmetric_aes.c}
+(\autoref{lst:nct:symmetric_sbox}, \autoref{lst:symmetric_sbox}, \autoref{sec:symmetric_aes}), and the permutation of \autoref{lst:keccak} (\autoref{sec:sha3}).
+\begin{enumerate}
+	\item Which rule does the table break? In the first round of AES, what is the index, and what does an attacker who knows the plaintext
+	      and sees which line of the cache was loaded learn?
+	\item How does the constant-time S-box avoid the table? Why does it need no special case for the input 0?
+	\item The key expansion is neither an encryption nor a decryption. Why does it have a variable-time counterpart too?
+	\item Give the reports of Timecop and Binsec on the two S-boxes (\autoref{sec:evidence_symmetric}). Which class of leak do they name?
+	      Why is \texttt{symmetric\_aes\_encrypt\_block} gated with Timecop only, and what makes this acceptable?
+	\item The module \texttt{sha3} has no function whose name ends with \texttt{\_not\_constant\_time}. Why?
+	      List the operations of \autoref{lst:keccak} and say which rule each of them could break.
+	\item In the targets of \texttt{ct\_tests/targets/sha3.py} the message is secret and its length is not.
+	      Which loops of a hash computation depend on the length? Why is this not a violation of the first rule?
+\end{enumerate}
+\exhandin the six answers; for question~4, copy the two lines of the tools which locate the leak.
+\end{exercise}

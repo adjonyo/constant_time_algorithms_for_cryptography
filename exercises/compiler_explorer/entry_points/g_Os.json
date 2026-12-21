@@ -1,0 +1,45 @@
+{
+ "targets": {
+  "ex_g03_otp": {
+   "initialization": [
+    "uint32_t secret_code"
+   ],
+   "function_call": "ex_g03_otp(secret_code);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "secret_code"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "secret_code"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_g03_mod": {
+   "initialization": [
+    "uint32_t secret_code",
+    "uint32_t modulus = 1000000"
+   ],
+   "function_call": "ex_g03_mod(secret_code, modulus);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "secret_code"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "secret_code"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  }
+ },
+ "compilation_flags": "-g -Os",
+ "compiler": "gcc"
+}

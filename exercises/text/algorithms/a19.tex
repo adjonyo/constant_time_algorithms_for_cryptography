@@ -1,0 +1,20 @@
+\begin{exercise}{A19}{3}{What the policy of ML-DSA accepts}
+The signature of ML-DSA is a loop with rejection (\autoref{sec:mldsa_rejection}, \autoref{lst:mldsa_sign_loop}).
+Timecop reports branches on secret data in \texttt{mldsa\_sign\_internal} and in \texttt{mldsa\_keygen\_internal}, which are claimed constant time,
+and the file \texttt{ct\_tests/entry\_points/policy/mldsa.json} accepts them with six suppressions.
+\begin{enumerate}
+	\item Group the six suppressions by reason. For each group give the line of \texttt{src/mldsa/mldsa.c} which Timecop reports (\autoref{sec:evidence_mldsa}),
+	      the value on which the branch depends, and the argument which makes this value public.
+	      In which group are the values which are \emph{kept} secret, and what exactly is declassified there?
+	\item Two of the functions named by the suppressions end with \texttt{\_not\_constant\_time} and are called by constant-time code. Is this a mistake?
+	\item ``Inside a rejected attempt everything is secret.'' List three things which this sentence forbids in the loop,
+	      and find each of them in \texttt{mldsa\_sign\_mu\_not\_constant\_time}.
+	\item The comment of \texttt{mldsa\_check\_norm\_not\_constant\_time} (\autoref{lst:nct:36}) names two leaks. Timecop reports one line: which leak is missing?
+	      Binsec visits 257 paths: where does this number come from? Which lines of \texttt{mldsa\_check\_norm} (\autoref{lst:mldsa_check_norm}) remove the two leaks?
+	      (\exref{A18} asks you to write such a function.)
+	\item A suppression names a target, a function and a class of leak, and no line.
+	      Describe a change in \texttt{mldsa\_sign\_mu} which would introduce a real leak and which the gate would not see.
+	      What follows for the review of a change in a function which has a suppression?
+\end{enumerate}
+\exhandin the table of question~1, and the answers to questions 2 to 5; for question~5, the modified lines.
+\end{exercise}

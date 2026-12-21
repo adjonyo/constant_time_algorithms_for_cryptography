@@ -1,0 +1,27 @@
+{
+ "targets": {
+  "ex_sbox_layer": {
+   "initialization": [
+    "uint8_t state[EX_BLOCK_BYTES] = {0}",
+    "uint8_t round_key[EX_BLOCK_BYTES] = {0}"
+   ],
+   "function_call": "ex_sbox_layer(state, round_key);",
+   "return_type": "void",
+   "secret_arguments": [
+    "round_key"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "state",
+    "round_key"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

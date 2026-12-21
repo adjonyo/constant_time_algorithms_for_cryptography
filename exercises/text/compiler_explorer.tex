@@ -1,0 +1,234 @@
+\chapter{Reading the assembly with Compiler Explorer}
+\label{sec:ex_compiler_explorer}
+
+{\itshape
+The constant-time property belongs to the binary (\autoref{sec:verification_levels}),
+and the first tool to look at a binary is the eye.
+The exercises of this chapter use Compiler Explorer, a web site which compiles a piece of code with hundreds of compilers
+and shows the assembly next to the source.
+They train the reader to find, in a short function, the four things listed in \autoref{sec:reading_assembly}:
+the conditional jumps, the loads at a computed address, the divisions and the calls which the compiler added,
+and to recognise the instructions by which a compiler selects without a jump.
+The last exercise goes from the web site back to the binary which is shipped.
+}
+
+\myminitoc
+
+
+\section{Before starting}
+\label{sec:ex_ce_setup}
+
+Compiler Explorer is at \url{https://godbolt.org/}. Nothing has to be installed.
+\begin{itemize}
+	\item Choose the language \emph{C} in the source pane (the default is C++, which mangles the names of the functions),
+	      and paste the file of the exercise. The files of this chapter are in the folder \exfile{compiler_explorer/};
+	      each of them is self-contained and can be pasted as it is.
+	\item In the compiler pane, choose the compiler by its name, and type the options in the field next to it.
+	      Each exercise gives the name of the compiler exactly as it appears in the list
+	      (for example \emph{x86-64 gcc 13.2}) and the options (for example \texttt{-O2}).
+	\item In the menu \emph{Output} of the compiler pane, keep \emph{Intel asm syntax} ticked:
+	      the destination of an instruction is then its first operand, as in the listings of this chapter.
+	\item The colours link each line of the source to the instructions which it produced.
+	      Hovering over an instruction highlights its line, and a right click on an instruction opens its documentation.
+	\item A second compiler pane (\emph{Add new}, then \emph{Compiler}) shows another compiler, or the same one with other options,
+	      on the same source. A \emph{Diff} pane shows the lines which differ between two of them.
+\end{itemize}
+
+What is read on this site is the output of one compiler, of one version, with one set of options.
+All the statements of this chapter were checked with the compilers which are named; with another version the output can differ,
+and the exercises are worded so that the reader looks rather than trusts.
+\autoref{tab:ex_ce_what} recalls what to look for.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.2\textwidth}p{0.33\textwidth}p{0.37\textwidth}}
+    \toprule
+    Rule & x86-64 & AArch64 \\
+    \midrule
+    Control flow & \texttt{j}\emph{cc}: \texttt{je}, \texttt{jne}, \texttt{jb}, \texttt{jae}, \texttt{js}, \ldots{} (not \texttt{jmp})
+                 & \texttt{b.}\emph{cond}, \texttt{cbz}, \texttt{cbnz}, \texttt{tbz}, \texttt{tbnz} \\
+    Memory access & an operand between square brackets whose register comes from a secret & the same, in a \texttt{ldr} or a \texttt{str} \\
+    Variable-time instruction & \texttt{div}, \texttt{idiv} & \texttt{udiv}, \texttt{sdiv} \\
+    Calls & \texttt{call} to a function which is not in the source & \texttt{bl} \\
+    \midrule
+    Selection without a jump & \texttt{cmov}\emph{cc}, \texttt{set}\emph{cc}, \texttt{sbb}, \texttt{neg} with \texttt{and}
+                 & \texttt{csel}, \texttt{cset}, \texttt{csetm}, \texttt{csneg} \\
+    \bottomrule
+\end{tabular}
+\caption{What to look for in the assembly of a function which handles secrets.}
+\label{tab:ex_ce_what}
+\end{table}
+
+
+\section{Jumps and loads}
+
+\begin{exercise}{G1}{1}{A first conditional jump}
+\autoref{lst:ex_g01} compares the authentication tag computed with a secret key with the tag received from the network, in two ways.
+Paste the file \exfile{compiler_explorer/g01_compare.c}, and select \emph{x86-64 gcc 13.2} with the option \texttt{-O2}.
+\begin{enumerate}
+	\item In \texttt{ex\_g01\_tags\_equal}, list the conditional jumps. For each of them, say which line of the source it comes from
+	      (use the colours) and which values the comparison before it reads.
+	\item Which of these jumps depend only on public values? Which one depends on the secret tag?
+	      What does an attacker who sends tags of his choice learn from it?
+	\item Do the same for \texttt{ex\_g01\_tags\_equal\_accumulate}. The function still contains conditional jumps: why are they not a violation?
+	\item Change the option to \texttt{-O0}. Is the jump which you found in the first question still there?
+\end{enumerate}
+\exhandin the list of the conditional jumps of the two functions at \texttt{-O2}, each with the values it tests and the word \emph{public} or \emph{secret}.
+\end{exercise}
+
+\lstinputlisting[style=exercise,caption={Exercise G1: two comparisons of authentication tags.},label={lst:ex_g01}]{../exercises/compiler_explorer/g01_compare.c}
+
+\begin{exercise}{G2}{1}{A load at a secret address}
+The file \exfile{compiler_explorer/g02_sbox.c} (\autoref{lst:ex_g02}) is one round of a toy cipher: the state is combined with a secret round key,
+and each half of the byte goes through a table of 16 entries.
+\begin{enumerate}
+	\item With \emph{x86-64 gcc 13.2} and \texttt{-O2}, find in \texttt{ex\_g02\_round} the two instructions which read the table.
+	      In each of them, which register holds the index, and where does its value come from?
+	      There is no conditional jump in this function: which of the three rules of \autoref{sec:three_rules} is broken?
+	\item Change the option to \texttt{-O1} and read \texttt{ex\_g02\_round\_scan}. The table is still read. Which register is the index now,
+	      and why is this load not a violation?
+	\item Go back to \texttt{-O2}. The function \texttt{ex\_g02\_round\_scan} has changed completely.
+	      Without reading every instruction, answer two questions: is there a conditional jump, and is there an operand between square brackets
+	      whose address depends on \texttt{state} or on \texttt{round\_key}?
+\end{enumerate}
+\exhandin the two instructions of the first question, and one sentence for each of the two others.
+\end{exercise}
+
+\lstinputlisting[style=exercise,caption={Exercise G2: a table indexed by a secret, and a scan of the table.},label={lst:ex_g02}]{../exercises/compiler_explorer/g02_sbox.c}
+
+
+\section{Divisions}
+
+\begin{exercise}{G3}{2}{The division which comes and goes}
+The first function of \exfile{compiler_explorer/g03_digits.c} (\autoref{lst:ex_g03}) is the last step of a one-time password:
+the secret value produced by the HMAC is reduced modulo $10^6$ to give six decimal digits.
+The second one is the same reduction with a modulus which is an argument.
+\begin{enumerate}
+	\item Compile with \emph{x86-64 gcc 13.2} and, in turn, \texttt{-O0}, \texttt{-O2} and \texttt{-Os}.
+	      For each of the two functions and each option, write whether the assembly contains a division instruction (\texttt{div})
+	      or a multiplication (\texttt{imul}) by a large constant.
+	\item Do the same with \emph{x86-64 clang 18.1.0} and the options \texttt{-O0}, \texttt{-O2}, \texttt{-Os} and \texttt{-Oz}.
+	\item A colleague says: ``the divisor is a constant, so the compiler removes the division; and to be safe we test the debug build, which is not optimised''.
+	      Use your two tables to answer both halves of the sentence.
+	\item Why can no option remove the division from \texttt{ex\_g03\_mod}? What would the programmer have to do?
+\end{enumerate}
+\exhandin the two tables (function, option, \texttt{div} or \texttt{imul}), and the answer to the colleague.
+\end{exercise}
+
+\lstinputlisting[style=exercise,caption={Exercise G3: a reduction modulo a constant, and modulo an argument.},label={lst:ex_g03}]{../exercises/compiler_explorer/g03_digits.c}
+
+
+\section{Selections and masks}
+
+\begin{exercise}{G4}{2}{The vocabulary of a selection}
+The file \exfile{compiler_explorer/g04_select.c} (\autoref{lst:ex_g04}) contains four ways of writing ``\texttt{a} if \texttt{bit} is 1, \texttt{b} otherwise'',
+and two ways of computing the bit ``\texttt{a} is smaller than \texttt{b}''.
+\begin{enumerate}
+	\item Compile with \emph{x86-64 gcc 13.2} and \texttt{-O2}. None of the six functions contains a conditional jump.
+	      For each of them, name the instruction, or the two or three instructions, which do the selection or produce the bit,
+	      among \texttt{cmov}\emph{cc}, \texttt{set}\emph{cc}, \texttt{sbb}, \texttt{neg}, \texttt{and}, \texttt{xor} and \texttt{imul}.
+	\item The function \texttt{ex\_g04\_less\_than\_mask} is two instructions long. Explain how \texttt{sbb eax, eax} produces
+	      \texttt{0xFFFFFFFF} or 0 from the comparison which precedes it.
+	\item Add a pane with \emph{ARM64 GCC 13.2.0} and \texttt{-O2}, and give the AArch64 instruction which plays the role of each x86 instruction of the first question.
+	\item Go back to \emph{x86-64 gcc 13.2} and change the option to \texttt{-O0}. Which of the six functions contain a conditional jump now?
+	      Which ones are unchanged in their structure? What does this say about the functions which rely on the compiler to remove a branch?
+\end{enumerate}
+\exhandin a table with one line for each function and three columns: the instructions at \texttt{-O2} on x86-64, on AArch64, and ``jump'' or ``no jump'' at \texttt{-O0}.
+\end{exercise}
+
+\lstinputlisting[style=exercise,caption={Exercise G4: four selections and two comparisons.},label={lst:ex_g04}]{../exercises/compiler_explorer/g04_select.c}
+
+\begin{exercise}{G5}{2}{Two compilers side by side}
+The three functions of \exfile{compiler_explorer/g05_abs.c} (\autoref{lst:ex_g05}) are written the natural way, with a comparison of a secret value.
+Open two panes, \emph{x86-64 gcc 13.2} and \emph{x86-64 clang 18.1.0}, both with \texttt{-O2}.
+\begin{enumerate}
+	\item For \texttt{ex\_g05\_abs} and \texttt{ex\_g05\_max}, do the two compilers emit a jump? Which instruction selects?
+	\item Both compilers keep a conditional jump in \texttt{ex\_g05\_conditional\_add}, although they removed it from the two other functions.
+	      What is different in this function? (Think of what the function does to the memory when \texttt{bit} is 0,
+	      and of what a compiler is allowed to add to a program.)
+	\item Change both options to \texttt{-O0}. Which of the two compilers still selects without a jump in \texttt{ex\_g05\_abs} and \texttt{ex\_g05\_max}?
+	\item Rewrite the three functions so that their source contains no comparison and no branch on a secret
+	      (the test \exfile{compiler_explorer/tests/test_compiler_explorer.c} checks their results),
+	      and check with the two compilers at \texttt{-O2} that the jump of \texttt{ex\_g05\_conditional\_add} is gone.
+	      Look also at what \emph{x86-64 clang 18.1.0} makes of your new \texttt{ex\_g05\_abs}.
+\end{enumerate}
+\exhandin the answers to the first three questions, and the rewritten file.
+\end{exercise}
+
+\lstinputlisting[style=exercise,caption={Exercise G5: three functions written with a comparison.},label={lst:ex_g05}]{../exercises/compiler_explorer/g05_abs.c}
+
+
+\section{What the compiler removes and adds}
+
+\begin{exercise}{G6}{2}{A cleaning which disappears, a call which appears}
+The file \exfile{compiler_explorer/g06_wipe.c} (\autoref{lst:ex_g06}) contains four functions.
+\begin{enumerate}
+	\item \texttt{ex\_g06\_derive} cleans its copy of the key with \texttt{memset} before it returns (\autoref{sec:secure_zero}).
+	      With \emph{x86-64 gcc 13.2} and \texttt{-O0}, find the call to \texttt{memset}.
+	      With \texttt{-O2}, look for it again, and look for any instruction which writes zeros to the stack. What happened, and why is the compiler allowed to do it?
+	\item In \texttt{ex\_g06\_derive\_wiped}, with \texttt{-O2}, find the instructions which write the zeros.
+	      Compare with \emph{x86-64 clang 18.1.0} at \texttt{-O2}: how many instructions write a zero?
+	\item \texttt{ex\_g06\_tags\_differ} is a loop with an early exit. With \emph{x86-64 clang 18.1.0} and \texttt{-O2} the loop has disappeared:
+	      what replaces it, and does the early exit remain?
+	\item \texttt{ex\_g06\_mod64} divides a 64-bit secret. With \emph{x86-64 gcc 13.2} and \texttt{-O2} it is one \texttt{div} instruction.
+	      Add the option \texttt{-m32}, which compiles for the 32-bit x86 processors: what replaces the instruction?
+	      Compile it also with \emph{ARM GCC 13.2.0 (unknown-eabi)} and \texttt{-O2 -mcpu=cortex-m4 -mthumb}.
+	      In both cases, where is the code which is executed, and can it be read on this page?
+\end{enumerate}
+\exhandin for each of the four functions, one sentence which says what the compiler removed or added, with the compiler and the option.
+\end{exercise}
+
+\lstinputlisting[style=exercise,caption={Exercise G6: a cleaning, an early exit and a division of 64 bits.},label={lst:ex_g06}]{../exercises/compiler_explorer/g06_wipe.c}
+
+\begin{exercise}{G7}{3}{A branch which is not in the source}
+The first function of \exfile{compiler_explorer/g07_decode.c} (\autoref{lst:ex_g07}) turns each bit of a secret message into a coefficient, 0 or 1665,
+with a mask: its source contains no branch on the message. It is the pattern of the function of the reference implementation of Kyber
+which was the subject of Clangover~\cite{purnal2024clangover} (\autoref{sec:message_encoding}).
+\begin{enumerate}
+	\item Compile \texttt{ex\_g07\_decode} with \emph{x86-64 gcc 13.2} and \texttt{-Os}. The function has two conditional jumps: what do they test?
+	      Which instructions build the mask and apply it?
+	\item Compile it with \emph{x86-64 clang 18.1.0} and \texttt{-Os}. There are three conditional jumps. Find the new one,
+	      the instruction which sets the flag it tests, and the two values between which it chooses.
+	      Which value of the source is tested, and is it secret?
+	\item Try \emph{x86-64 clang 14.0.0}, \emph{x86-64 clang 15.0.7} and \emph{x86-64 clang 22.1.0} with \texttt{-Os},
+	      then \emph{x86-64 clang 18.1.0} with \texttt{-O1} and with \texttt{-O2 -fno-vectorize}.
+	      In which of them is the jump on the message present?
+	\item Read \texttt{ex\_g07\_decode\_barrier} with \emph{x86-64 clang 18.1.0} and \texttt{-Os}.
+	      The bit goes through a \emph{value barrier} (\autoref{sec:compiler}) before it becomes a mask. Is the jump on the message still there?
+	      Which instruction reads the volatile variable, and why does this read prevent the compiler from doing what it did in the second question?
+\end{enumerate}
+\exhandin the instruction which jumps on the message, the list of the compilers and options of the third question with ``jump'' or ``no jump'',
+and the explanation of the fourth question in two or three sentences.
+\end{exercise}
+
+\lstinputlisting[style=exercise,caption={Exercise G7: decoding of a message with a mask, without and with a value barrier.},label={lst:ex_g07}]{../exercises/compiler_explorer/g07_decode.c}
+
+
+\section{From Compiler Explorer to the binary}
+
+\begin{exercise}{G8}{3}{What was read is not what is shipped}
+The assembly read in the previous exercises was produced by the compilers of a web site, from a file compiled alone.
+A library is built by another compiler, with the options of its build system.
+This exercise needs the Docker image of the toolchain (\autoref{sec:toolchain}), or any Linux machine with gcc and binutils.
+\begin{enumerate}
+	\item Build the files of this chapter as a shared library with the gcc of the image, and disassemble two functions
+	      (the commands are run from the folder \exfile{exercises/} of the repository):
+\begin{lstlisting}[language=bash,numbers=none,frame=none]
+docker run --rm -v "$PWD/..":/repo:ro olivierkoffi/ct-fuzzing-toolchain:2026-12-21 sh -c '
+  gcc --version | head -1
+  gcc -g -O2 -fPIC -shared -o /tmp/libg.so /repo/exercises/compiler_explorer/*.c
+  objdump -d -M intel --no-show-raw-insn --disassemble=ex_g02_round /tmp/libg.so
+  objdump -d -M intel --no-show-raw-insn --disassemble=ex_g01_tags_equal /tmp/libg.so'
+\end{lstlisting}
+	\item Compare \texttt{ex\_g02\_round} with what \emph{x86-64 gcc 13.3} shows on Compiler Explorer with \texttt{-O2}.
+	      List the differences. Which of them come from the way of printing (the names of the instructions, the addresses),
+	      and which ones are different instructions? Add \texttt{-fPIC} to the options on Compiler Explorer and compare again.
+	\item Is the conclusion of \exref{G2}, a load of the table at a secret index, still true in the library? How do you recognise the load now that the name of the table has disappeared from the instruction?
+	\item Name three things which can make a function of a shipped library differ from the same function compiled alone on Compiler Explorer,
+	      and which this comparison did not exercise.
+	\item Reading does not scale. Which tool of \autoref{sec:verification} would have reported the load of the third question without anyone reading the assembly,
+	      and on which file does it work?
+\end{enumerate}
+\exhandin the list of differences of the second question, sorted in the two kinds, and the answers to the three other questions.
+\end{exercise}

@@ -1,0 +1,594 @@
+[
+ {
+  "id": "P1",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p01_compress",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P1",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p01_compress_mul",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P2",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p02_reduce",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P2",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p02_quotient",
+  "expected": "leak",
+  "classes": [
+   "variable-latency"
+  ]
+ },
+ {
+  "id": "P3",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p03_mul_wide",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P4",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p04_select_ternary",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P4",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p04_select_mask",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P4",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p04_reduce_once",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P5",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p05_from_message",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P7",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p07_shift_left",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P7",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p07_shift_left_fixed",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P6",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p06_sub_mod_words",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P1",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p01_compress",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P1",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p01_compress_mul",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P2",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p02_reduce",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P2",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p02_quotient",
+  "expected": "leak",
+  "classes": [
+   "variable-latency"
+  ]
+ },
+ {
+  "id": "P3",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p03_mul_wide",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P4",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p04_select_ternary",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P4",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p04_select_mask",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P4",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p04_reduce_once",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P5",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p05_from_message",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P7",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p07_shift_left",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P7",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p07_shift_left_fixed",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P6",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p06_sub_mod_words",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P5",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_p05_from_message",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P7",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_p07_shift_left_fixed",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P6",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_p06_sub_mod_words",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P5",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_p05_from_message",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P7",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_p07_shift_left_fixed",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P6",
+  "entry_point": "platforms/entry_points/p_O2.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_p06_sub_mod_words",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P1",
+  "entry_point": "platforms/entry_points/p_Os.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p01_compress",
+  "expected": "leak",
+  "classes": [
+   "variable-latency"
+  ]
+ },
+ {
+  "id": "P1",
+  "entry_point": "platforms/entry_points/p_Os.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p01_compress_mul",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P2",
+  "entry_point": "platforms/entry_points/p_Os.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p02_reduce",
+  "expected": "leak",
+  "classes": [
+   "variable-latency"
+  ]
+ },
+ {
+  "id": "P2",
+  "entry_point": "platforms/entry_points/p_Os.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p02_quotient",
+  "expected": "leak",
+  "classes": [
+   "variable-latency"
+  ]
+ },
+ {
+  "id": "P1",
+  "entry_point": "platforms/entry_points/p_Os.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p01_compress",
+  "expected": "leak",
+  "classes": [
+   "variable-latency"
+  ]
+ },
+ {
+  "id": "P1",
+  "entry_point": "platforms/entry_points/p_Os.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p01_compress_mul",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P2",
+  "entry_point": "platforms/entry_points/p_Os.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p02_reduce",
+  "expected": "leak",
+  "classes": [
+   "variable-latency"
+  ]
+ },
+ {
+  "id": "P2",
+  "entry_point": "platforms/entry_points/p_Os.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p02_quotient",
+  "expected": "leak",
+  "classes": [
+   "variable-latency"
+  ]
+ },
+ {
+  "id": "P4",
+  "entry_point": "platforms/entry_points/p_O0.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p04_select_ternary",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "P4",
+  "entry_point": "platforms/entry_points/p_O0.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p04_select_mask",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P4",
+  "entry_point": "platforms/entry_points/p_O0.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p04_reduce_once",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "P4",
+  "entry_point": "platforms/entry_points/p_O0.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p04_select_ternary",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "P4",
+  "entry_point": "platforms/entry_points/p_O0.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p04_select_mask",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "P4",
+  "entry_point": "platforms/entry_points/p_O0.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p04_reduce_once",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "P6",
+  "entry_point": "platforms/entry_points/p_clang_O3.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p06_sub_mod_words",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ],
+  "runner": "platforms/run_clang.sh"
+ },
+ {
+  "id": "P5",
+  "entry_point": "platforms/entry_points/p_clang_O3.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p05_from_message",
+  "expected": "secure",
+  "classes": [],
+  "runner": "platforms/run_clang.sh"
+ },
+ {
+  "id": "P6",
+  "entry_point": "platforms/entry_points/p_clang_O3.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p06_sub_mod_words",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ],
+  "runner": "platforms/run_clang.sh"
+ },
+ {
+  "id": "P5",
+  "entry_point": "platforms/entry_points/p_clang_O3.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p05_from_message",
+  "expected": "secure",
+  "classes": [],
+  "runner": "platforms/run_clang.sh"
+ },
+ {
+  "id": "P6",
+  "entry_point": "platforms/entry_points/p_clang_O3.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_p06_sub_mod_words",
+  "expected": "secure",
+  "classes": [],
+  "runner": "platforms/run_clang.sh"
+ },
+ {
+  "id": "P5",
+  "entry_point": "platforms/entry_points/p_clang_O3.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_p05_from_message",
+  "expected": "secure",
+  "classes": [],
+  "runner": "platforms/run_clang.sh"
+ },
+ {
+  "id": "P6",
+  "entry_point": "platforms/entry_points/p_clang_O3.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_p06_sub_mod_words",
+  "expected": "secure",
+  "classes": [],
+  "runner": "platforms/run_clang.sh"
+ },
+ {
+  "id": "P5",
+  "entry_point": "platforms/entry_points/p_clang_O3.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_p05_from_message",
+  "expected": "secure",
+  "classes": [],
+  "runner": "platforms/run_clang.sh"
+ },
+ {
+  "id": "P5",
+  "entry_point": "platforms/entry_points/p_clang_Os.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p05_from_message",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ],
+  "runner": "platforms/run_clang.sh"
+ },
+ {
+  "id": "P6",
+  "entry_point": "platforms/entry_points/p_clang_Os.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_p06_sub_mod_words",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ],
+  "runner": "platforms/run_clang.sh"
+ },
+ {
+  "id": "P5",
+  "entry_point": "platforms/entry_points/p_clang_Os.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p05_from_message",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ],
+  "runner": "platforms/run_clang.sh"
+ },
+ {
+  "id": "P6",
+  "entry_point": "platforms/entry_points/p_clang_Os.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_p06_sub_mod_words",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ],
+  "runner": "platforms/run_clang.sh"
+ },
+ {
+  "id": "P5",
+  "entry_point": "platforms/entry_points/p_clang_Os.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_p05_from_message",
+  "expected": "secure",
+  "classes": [],
+  "runner": "platforms/run_clang.sh"
+ },
+ {
+  "id": "P6",
+  "entry_point": "platforms/entry_points/p_clang_Os.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_p06_sub_mod_words",
+  "expected": "secure",
+  "classes": [],
+  "runner": "platforms/run_clang.sh"
+ },
+ {
+  "id": "P5",
+  "entry_point": "platforms/entry_points/p_clang_Os.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_p05_from_message",
+  "expected": "secure",
+  "classes": [],
+  "runner": "platforms/run_clang.sh"
+ },
+ {
+  "id": "P6",
+  "entry_point": "platforms/entry_points/p_clang_Os.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_p06_sub_mod_words",
+  "expected": "secure",
+  "classes": [],
+  "runner": "platforms/run_clang.sh"
+ }
+]

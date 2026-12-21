@@ -1,0 +1,217 @@
+\chapter{Reading code}
+\label{sec:ex_reading}
+
+{\itshape
+The first skill is to see a timing leak in a piece of code, before any tool is run.
+Each exercise of this chapter is a short function, written for the exercise, with the context in which it is used.
+Some of them break one of the three rules in an obvious way, some in a way which is easy to miss,
+some only for certain compilers or certain processors, and some not at all.
+}
+
+\myminitoc
+
+\section{How to use the exercises}
+\label{sec:ex_howto}
+
+The exercises of this part are in the folder \exfile{exercises} of the repository of the library,
+with the code which they refer to: the C files which are printed here, tests, entry points for the toolchain
+of \autoref{sec:toolchain}, scripts, and a \texttt{Makefile} which compiles everything (\texttt{make check}).
+The file \exfile{exercises/README.md} says what each chapter needs:
+a C compiler for all of them, Docker and the image of the toolchain for \autoref{sec:ex_toolchain},
+a browser for \autoref{sec:ex_compiler_explorer}, and a Linux machine for a part of \autoref{sec:ex_measurement}.
+
+An exercise has an identifier made of a letter and a number, which is also the prefix of its files
+(the function of \exref{R6} is in \exfile{reading/r06_scalar_mul.c}), and a level:
+\exstars{1} for a direct application of a section of the book,
+\exstars{2} when something has to be found or written,
+\exstars{3} when the answer needs an experiment or an argument which the book does not give.
+The line \emph{To hand in} says what the answer consists of.
+
+\paragraph{The four questions.}
+In this chapter every exercise asks the same four questions about its listing.
+\begin{enumerate}
+	\item \textbf{Classify.} Which of the values handled by the function are secret, and which are public (\autoref{sec:secret_public})?
+	      The answer depends on the context given with the listing, and it comes first: nothing can be said about a function
+	      before it is known what it must hide.
+	\item \textbf{Locate.} Does the source break one of the three rules of \autoref{sec:three_rules}?
+	      Give the line, the rule (control flow, memory access, variable-time instruction), and the secret value involved.
+	      ``No rule is broken'' is a possible answer, and it has to be justified like the others: say why each branch,
+	      each index and each division of the function is harmless.
+	\item \textbf{Assess.} What does an attacker who measures the execution time, or who shares the cache, learn?
+	      One bit, a position, a length, the whole key after enough queries?
+	\item \textbf{Predict.} What will Timecop and Binsec report, with the secrets of your answer~1, on a build made with
+	      \texttt{gcc -g -O2} for x86-64, and on a build made with \texttt{-O0}?
+	      The predictions are checked in \autoref{sec:ex_toolchain}.
+\end{enumerate}
+A specific question is added where the listing calls for one.
+
+
+\section{Obvious violations}
+
+\begin{exercise}{R1}{1}{A PIN}
+A device stores a PIN of six digits and compares it with the digits typed by the user (\autoref{lst:ex_r01}).
+The user may try again after a wrong PIN, a limited number of times.
+\lstinputlisting[style=exercise,firstline=3,caption={Verification of a PIN.},label={lst:ex_r01}]{../exercises/reading/r01_pin_check.c}
+Answer the four questions.
+How many attempts does an attacker who measures the time need, at most, to find the PIN? Compare with the number of attempts without the measurement.
+\exhandin the classification, the line and the rule, the two numbers of attempts.
+\end{exercise}
+
+\begin{exercise}{R2}{1}{An exponentiation}
+\autoref{lst:ex_r02} raises an element of the field $GF(2^8)$ to a private exponent.
+The function \texttt{ex\_gf256\_multiply}, in another file, is the multiplication of the field (it is the subject of \exref{R4}).
+\lstinputlisting[style=exercise,firstline=3,caption={Square and multiply.},label={lst:ex_r02}]{../exercises/reading/r02_gf256_pow.c}
+Answer the four questions.
+Which section of the book shows the same leak, and which property of the exponent makes the exponentiations of \autoref{sec:inversion} harmless?
+\exhandin the four answers, and the number of calls of the multiplication as a function of the exponent.
+\end{exercise}
+
+\begin{exercise}{R3}{1}{A layer of S-boxes}
+\autoref{lst:ex_r03} is the first layer of a block cipher: the round key is added to the plaintext and each half-byte goes through an S-box.
+\lstinputlisting[style=exercise,firstline=3,caption={Key addition and S-box layer.},label={lst:ex_r03}]{../exercises/reading/r03_sbox_layer.c}
+Answer the four questions.
+The table has 16 entries of one byte: it fits in one line of the cache. Does this make the function safe?
+What would change with the table of 256 entries of AES?
+\exhandin the four answers, and a discussion of the size of the table in three or four sentences.
+\end{exercise}
+
+
+\section{Violations which need a second look}
+
+\begin{exercise}{R4}{2}{Short branches}
+\autoref{lst:ex_r04} is the multiplication used by \exref{R2}; \texttt{a} is a byte of the state of a cipher and \texttt{b} a byte of its key.
+\lstinputlisting[style=exercise,firstline=3,caption={Multiplication in $GF(2^8)$.},label={lst:ex_r04}]{../exercises/reading/r04_gf256_multiply.c}
+Answer the four questions.
+For the fourth one, give two predictions: what you expect at \texttt{-O0}, and what an optimising compiler is allowed to do with an \texttt{if}
+whose body is a single assignment.
+Is a function which the tools report secure on one build constant time?
+\exhandin the four answers, and one sentence on what the verdict of a tool on one build establishes.
+\end{exercise}
+
+\begin{exercise}{R5}{2}{A validity check}
+Before a key exchange, a private scalar is checked (\autoref{lst:ex_r05}).
+\lstinputlisting[style=exercise,firstline=3,caption={Validation of a private scalar.},label={lst:ex_r05}]{../exercises/reading/r05_scalar_is_valid.c}
+Answer the four questions.
+The loop reads all the bytes and has no branch: where is the problem? Which operators of C hide a branch?
+\exhandin the four answers, with the list of the comparisons which are not evaluated for some scalars.
+\end{exercise}
+
+\begin{exercise}{R6}{2}{Leading zeros}
+\autoref{lst:ex_r06} multiplies a public value by a private scalar of 256 bits.
+The addition and the doubling of integers stand for the ones of an elliptic curve; in a signature scheme the scalar is a nonce, drawn for each signature.
+\lstinputlisting[style=exercise,firstline=3,caption={Double and add.},label={lst:ex_r06}]{../exercises/reading/r06_scalar_mul.c}
+Answer the four questions.
+The addition is done with a mask, for every bit: what remains?
+Which attacks of \autoref{sec:timing_attacks} exploited this information, and how much of it do they need?
+The mask is written \texttt{0u - bit}: what does \autoref{sec:compiler} say about this way of building a mask?
+\exhandin the four answers, the names of the attacks, and a corrected loop bound.
+\end{exercise}
+
+\begin{exercise}{R7}{2}{Decimal digits}
+A one-time password is the last six decimal digits of a value derived from a secret key and a counter (\autoref{lst:ex_r07}).
+\lstinputlisting[style=exercise,firstline=3,caption={Decimal digits of a one-time password.},label={lst:ex_r07}]{../exercises/reading/r07_otp_digits.c}
+Answer the four questions. Is the password secret, and until when?
+The divisors are constants: what does a compiler usually do with such a division, and what does the language guarantee?
+\exhandin the four answers, and the list of the operators of the function which the third rule forbids on a secret.
+\end{exercise}
+
+\begin{exercise}{R8}{2}{Data-dependent rotations}
+The block cipher RC5 rotates each half of the block by an amount given by the other half (\autoref{lst:ex_r08}).
+\lstinputlisting[style=exercise,firstline=3,caption={Encryption with RC5.},label={lst:ex_r08}]{../exercises/reading/r08_rotations.c}
+Answer the four questions. The function has no branch on a secret and no table: which rule can it break, and on which processors?
+Find, in \autoref{sec:variable_time_instructions} and in its references, what is known about the duration of a shift or of a rotation by a variable amount.
+\exhandin the four answers; for the last one, say what you expect from Timecop, which follows the branches and the addresses only.
+\end{exercise}
+
+\begin{exercise}{R9}{2}{A vector of given weight}
+In the decapsulation of a code-based scheme, an error vector of fixed weight is generated again from a seed
+which is derived from the decrypted message (\autoref{lst:ex_r09}; \texttt{ex\_toy\_stream} stands for an extendable output function).
+\lstinputlisting[style=exercise,firstline=4,caption={Sampling of distinct positions by rejection.},label={lst:ex_r09}]{../exercises/reading/r09_fixed_weight.c}
+Answer the four questions. There are three places where the control flow depends on the candidates: find them.
+The same function, called with a fresh random seed during the key generation, would be judged differently: why
+(see \autoref{sec:gen_vector_with_given_weight} and the checklist of \autoref{sec:checklist})?
+\exhandin the four answers, the three places, and the difference between the two contexts.
+\end{exercise}
+
+\begin{exercise}{R10}{2}{A tag}
+\autoref{lst:ex_r10} verifies the authentication tag of a message.
+\lstinputlisting[style=exercise,firstline=5,caption={Verification of an authentication tag.},label={lst:ex_r10}]{../exercises/reading/r10_mac_verify.c}
+Answer the four questions. The function contains no loop and no \texttt{if}: where is the leak?
+The tag received is public, and the attacker chooses it. Why is the comparison a problem nevertheless, and what can the attacker build with it?
+\exhandin the four answers, and the description of the attack in a few sentences (number of messages sent, what is learned at each step).
+\end{exercise}
+
+\begin{exercise}{R11}{2}{Decrypt, then verify}
+\autoref{lst:ex_r11} is an authenticated decryption; \texttt{ex\_toy\_stream} and \texttt{ex\_toy\_mac} stand for a stream cipher and a message authentication code.
+\lstinputlisting[style=exercise,firstline=4,caption={Authenticated decryption.},label={lst:ex_r11}]{../exercises/reading/r11_aead_open.c}
+Answer the four questions.
+The comparison of the tags reads all the bytes, and the function then branches on its result: is this branch a violation?
+There is a second problem in this function, which is not a matter of timing and which no tool of this book reports. Find it
+(\autoref{sec:symmetric_gcm} and the checklist of \autoref{sec:symmetric_checklist}).
+\exhandin the four answers, the second problem, and the order in which the function should do its work.
+\end{exercise}
+
+\begin{exercise}{R12}{2}{A message authentication code}
+\autoref{lst:ex_r12} computes a (toy) message authentication code. The key and the message are both to be kept secret; the length of the message is public.
+\lstinputlisting[style=exercise,firstline=3,caption={A toy message authentication code.},label={lst:ex_r12}]{../exercises/reading/r12_mac_blocks.c}
+Answer the four questions.
+The function contains two loops, an \texttt{if}, a table, two remainders and a division: go through each of them.
+\exhandin the four answers, with one line of justification for each of the constructs listed above.
+\end{exercise}
+
+\begin{exercise}{R13}{2}{Rejection, again}
+\autoref{lst:ex_r13} expands the seed of a public key into coefficients, by rejection.
+\lstinputlisting[style=exercise,firstline=4,caption={Expansion of a public seed.},label={lst:ex_r13}]{../exercises/reading/r13_expand_public.c}
+Answer the four questions, and compare with \exref{R9}: the two functions have the same structure.
+Which line of the description of ML-KEM (\autoref{sec:mlkem_secrets}) does this function correspond to?
+\exhandin the four answers, and the sentence of the checklist of \autoref{sec:checklist} which separates this function from the one of \exref{R9}.
+\end{exercise}
+
+
+\section{Violations which are easy to miss}
+
+\begin{exercise}{R14}{3}{The length of a secret}
+After a Diffie--Hellman key exchange, the shared secret is hashed into a key (\autoref{lst:ex_r14}).
+The specification of the protocol says that the leading zero bytes of the shared secret are removed first.
+\lstinputlisting[style=exercise,firstline=4,caption={Derivation of a key from a shared secret.},label={lst:ex_r14}]{../exercises/reading/r14_kdf.c}
+Answer the four questions. There are two leaks: one in this function, and one in the function which it calls, although that function is constant time
+with respect to the content of its input.
+The book says that the time needed to hash a message depends on its length, and that this is acceptable (\autoref{sec:secret_public}): what is different here?
+\exhandin the four answers, the two leaks, and the probability that a shared secret starts with a zero byte.
+\end{exercise}
+
+\begin{exercise}{R15}{3}{A decapsulation}
+\autoref{lst:ex_r15} is the decapsulation of a toy key encapsulation mechanism, described in its comment.
+\lstinputlisting[style=exercise,firstline=4,caption={Decapsulation of a toy key encapsulation mechanism.},label={lst:ex_r15}]{../exercises/reading/r15_kem_decaps.c}
+Answer the four questions. The comparison of the two hash values is done in constant time.
+List everything which an attacker who submits chosen ciphertexts can observe: through the returned value, and through the time.
+Show how the byte \texttt{sk[15]} is recovered with at most 256 ciphertexts.
+What does the Fujisaki--Okamoto transform prescribe instead (\autoref{sec:fo_transform})? The part \texttt{z} of the secret key is not used here: what is it for?
+\exhandin the list of the observations, the attack on \texttt{sk[15]}, and the behaviour which the transform requires. \exref{A14} asks for the corrected function.
+\end{exercise}
+
+\begin{exercise}{R16}{3}{Gaussian elimination}
+\autoref{lst:ex_r16} brings a secret binary matrix to row echelon form. It has been written with care:
+the loops run over all the rows and all the columns, the comparisons are the constant-time ones of the library, and the rows are added with masks.
+\lstinputlisting[style=exercise,firstline=4,caption={Row echelon form of a secret matrix.},label={lst:ex_r16}]{../exercises/reading/r16_row_echelon.c}
+Answer the four questions. One statement of the function breaks a rule. Which one, which rule, and what does it reveal about the matrix?
+\exhandin the four answers and the statement. \exref{A8} asks for the corrected function.
+\end{exercise}
+
+\begin{exercise}{R17}{2}{A norm}
+A signature scheme with aborts rejects a candidate signature when one of its coefficients is too large (\autoref{lst:ex_r17}).
+\lstinputlisting[style=exercise,firstline=3,caption={Rejection test of a signature with aborts.},label={lst:ex_r17}]{../exercises/reading/r17_norm_check.c}
+Answer the four questions. The result of the test, accepted or rejected, is public (\autoref{sec:mldsa_rejection}).
+Is everything which the function does public then?
+There are two constructs to discuss: the conditional expression which computes the absolute value, and the \texttt{return} in the loop.
+\exhandin the four answers, and for each of the two constructs: what it reveals, and whether a compiler can remove the leak.
+\end{exercise}
+
+\begin{exercise}{R18}{3}{A mask}
+\autoref{lst:ex_r18} encodes a secret message as a polynomial (\autoref{sec:message_encoding}).
+\lstinputlisting[style=exercise,firstline=3,caption={Encoding of a message.},label={lst:ex_r18}]{../exercises/reading/r18_message_to_poly.c}
+Answer the four questions. The source has no branch, no secret index and no division.
+Can you conclude that the compiled function is constant time? What is a compiler entitled to deduce about the variable \texttt{mask}, and what may it do then?
+Name the attack of \autoref{sec:timing_attacks} which is about this function, and the countermeasure of \autoref{sec:compiler}.
+\exhandin the four answers, the name of the attack, and the function rewritten with the countermeasure. The chapters which follow come back to this function.
+\end{exercise}

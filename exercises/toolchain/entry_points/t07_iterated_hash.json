@@ -1,0 +1,29 @@
+{
+ "targets": {
+  "ex_iterated_hash": {
+   "initialization": [
+    "uint8_t out[16] = {0}",
+    "uint8_t key[16] = {0}",
+    "uint32_t iterations = ITERATIONS"
+   ],
+   "function_call": "ex_iterated_hash(out, key, iterations);",
+   "return_type": "void",
+   "secret_arguments": [
+    "key"
+   ],
+   "includes": [
+    "exercises/toolchain/toolchain.h"
+   ],
+   "random_data": [
+    "key"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "ITERATIONS": 10
+   }
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

@@ -1,0 +1,17 @@
+\begin{exercise}{A20}{2}{A shift by a secret amount}
+The module \texttt{fndsa} contains no floating-point instruction (\autoref{sec:fndsa}, \autoref{sec:fndsa_implementation}).
+Read the shifts of \texttt{src/fndsa/fndsa\_fpr.c} (\autoref{lst:nct:38}, \autoref{lst:fndsa_shift}) and the sampler \texttt{fndsa\_sampler\_z} of \texttt{src/fndsa/fndsa\_sign.c} (\autoref{lst:fndsa_sampler}).
+\begin{enumerate}
+	\item Give two reasons for which the floating-point operations of the processor are not used. Where do the secret shift amounts come from?
+	\item \texttt{fndsa\_fpr\_shift\_right\_not\_constant\_time} is one line, \texttt{x >> n}. Which rule does it break?
+	      Timecop and Binsec report it secure at \texttt{-O2} and at \texttt{-O0} (\autoref{sec:evidence_fndsa}): what do these tools check, and what do they not check?
+	      On which processors, or with which compilers, would the function leak?
+	\item Compare with the functions of \exref{A11}, which are also secure in both builds: in which of the two cases does the verdict depend on the compiler, and in which on the processor?
+	\item How does \texttt{fndsa\_fpr\_shift\_right} shift by a secret amount with shifts by public amounts only? Why does its mask go through a value barrier?
+	\item Before looking: which of \texttt{fndsa\_sampler\_base}, \texttt{fndsa\_sampler\_bernoulli\_exp} and \texttt{fndsa\_sampler\_z}, all claimed constant time,
+	      is reported by the tools? Then read the reports and the suppression of \texttt{ct\_tests/entry\_points/policy/fndsa.json}:
+	      on which value is the branch, and which property of the sampler makes this value public?
+	      What does the specification do in the rejection step which the library does not?
+\end{enumerate}
+\exhandin the five answers; for question~5, your prediction and the lines of the two tools.
+\end{exercise}

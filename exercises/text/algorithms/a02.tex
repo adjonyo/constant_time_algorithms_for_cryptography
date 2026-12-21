@@ -1,0 +1,20 @@
+\begin{exercise}{A2}{1}{The mask and the value barrier}
+Read \texttt{utils\_mask\_uint32\_t}, \texttt{utils\_mask\_uint32\_t\_not\_constant\_time} and
+\texttt{utils\_value\_barrier\_uint32\_t} in \texttt{src/utils/utils.c}
+(\autoref{lst:nct:1}, \autoref{lst:utils_select} and \autoref{lst:utils_value_barrier}), with \autoref{sec:branching} and \autoref{sec:compiler}.
+The argument \texttt{bit} is secret.
+\begin{enumerate}
+	\item Which of the three rules of \autoref{sec:three_rules} does the variable-time function break, and with which operator?
+	\item Compute \texttt{(bit | (0u - bit)) >> 31u} by hand for \texttt{bit} equal to 0, 1, 6 and \texttt{0x80000000}.
+	      Why is the mask not simply \texttt{0u - bit}?
+	\item What does the compiler know about \texttt{is\_non\_zero} before the barrier, and about the value which comes out of it?
+	      What is it allowed to do with a selection \texttt{b \^{} (mask \& (a \^{} b))} in the first case?
+	      What does the barrier cost at run time?
+	\item Before looking them up, write what you expect Timecop and Binsec to report on the two functions,
+	      for the library compiled with \texttt{-O2} and for the variable-time one compiled with \texttt{-O0}.
+	      Then compare with \autoref{sec:evidence_utils}, or run
+	      \texttt{./ct\_tests/run.sh utils utils\_mask\_uint32\_t utils\_mask\_uint32\_t\_not\_constant\_time}.
+	\item The variable-time function is reported \emph{secure} at \texttt{-O2}. Is it constant time? What exactly has been established?
+\end{enumerate}
+\exhandin the rule and the operator, the four values, your predictions next to the outputs of the tools, and three sentences for the last question.
+\end{exercise}

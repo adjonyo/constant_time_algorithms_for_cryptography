@@ -38,11 +38,15 @@ the toolchain (dudect, RTLF) are run on measurements taken on a dedicated machin
 
 ## Running
 
-Requirements: Docker, the image of the toolchain, and a checkout of the toolchain project.
+Requirements: Docker and the image of the toolchain, `docker pull olivierkoffi/ct-fuzzing-toolchain:2026-12-21`
+([Docker Hub](https://hub.docker.com/r/olivierkoffi/ct-fuzzing-toolchain)). The image contains the tools and the toolchain
+itself, at the version used for the results of this repository. When a checkout of the toolchain project is found
+(`../adjonyok-project` by default, variable `CT_TOOLCHAIN`), it is used instead of the copy of the image; the
+measurements on a dedicated machine (`measure_remote.sh`) need such a checkout.
 
 ```bash
 # one module (results copied to ct_tests/results/<module>.json)
-CT_TOOLCHAIN=../adjonyok-project CT_IMAGE=ct-fuzzing-toolchain:dev ./ct_tests/run.sh utils
+./ct_tests/run.sh utils
 
 # a few targets only, while working on them (results stay in build/ct/<module>/)
 ./ct_tests/run.sh utils constant_time_memcmp utils_memcmp_not_constant_time

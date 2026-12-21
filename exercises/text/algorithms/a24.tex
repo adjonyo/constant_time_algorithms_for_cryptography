@@ -1,0 +1,18 @@
+\begin{exercise}{A24}{2}{A decoder which stops when it has finished}
+Read \texttt{bike\_decode\_not\_constant\_time} and \texttt{bike\_decode} in \texttt{src/bike/bike.c}
+(\autoref{lst:nct:43}, \autoref{lst:bike_decode}), and the two functions which compute the threshold (\autoref{lst:nct:42}, \autoref{lst:bike_threshold}),
+with \autoref{sec:bike_implementation}.
+\begin{enumerate}
+	\item What is secret in the decoder? List the leaks of the variable-time decoder and of the functions which it calls:
+	      line, rule, and what the attacker learns about the error or about the key.
+	\item Compare your list with the lines reported by Timecop (\autoref{sec:evidence_bike} prints the first ones;
+	      the file \texttt{ct\_tests/results/bike.json} has all of them).
+	      The early exit, \texttt{if (weight == 0) break;}, is not among them. Follow the computation of \texttt{weight} and explain why (\autoref{sec:timecop}).
+	\item How many iterations does the constant-time decoder execute, and on which values does it branch? What does it do when the decoding fails?
+	\item The constant-time decoder is gated with Timecop only. What does Binsec answer on it, and why?
+	      What does a single execution of Timecop establish, and what does it not establish?
+	\item \texttt{bike\_decoder\_threshold\_not\_constant\_time} contains a division and a branch, and is reported secure at \texttt{-O2}.
+	      What do the tools report at \texttt{-O0}: the division, the branch, or both? Which line of the output of Binsec settles it?
+\end{enumerate}
+\exhandin the table of question~1 with a column ``reported by Timecop'', and the answers to the other questions.
+\end{exercise}

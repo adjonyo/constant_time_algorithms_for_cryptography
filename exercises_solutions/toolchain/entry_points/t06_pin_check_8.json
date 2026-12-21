@@ -1,0 +1,30 @@
+{
+ "targets": {
+  "ex_pin_check": {
+   "initialization": [
+    "uint8_t stored_pin[DIGITS] = {0}",
+    "uint8_t typed_pin[DIGITS] = {0}",
+    "uint16_t digits = DIGITS"
+   ],
+   "function_call": "ex_pin_check(stored_pin, typed_pin, digits);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "stored_pin"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "stored_pin",
+    "typed_pin"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "DIGITS": 8
+   }
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

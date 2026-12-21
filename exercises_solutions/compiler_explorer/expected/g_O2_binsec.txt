@@ -1,0 +1,122 @@
+# Binsec on the targets of compiler_explorer/entry_points/g_O2.json (gcc -g -O2), files of exercises/
+
+=== ex_g01_tags_equal (binsec): leak [control-flow]
+    [checkct:result] Instruction 0x7ffff7fa9e60 has control flow leak (0.275s)
+    [checkct:result] Program status is : insecure (0.326)
+    [checkct:info] 17 visited paths covering 30 instructions
+    [checkct:info] 52 / 53 control flow checks pass
+    [checkct:info] 88 / 88 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g01_tags_equal_accumulate (binsec): secure
+    [checkct:result] Program status is : secure (0.276)
+    [checkct:info] 1 visited path covering 34 instructions
+    [checkct:info] 20 / 20 control flow checks pass
+    [checkct:info] 40 / 40 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g02_round (binsec): leak [memory-access]
+    [checkct:result] Instruction 0x7ffff7fa9ec8 has memory access leak (0.282s)
+    [checkct:result] Instruction 0x7ffff7fa9ecf has memory access leak (0.283s)
+    [checkct:result] Program status is : insecure (0.314)
+    [checkct:info] 1 visited path covering 24 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 9 / 11 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g02_round_scan (binsec): secure
+    [checkct:result] Program status is : secure (0.372)
+    [checkct:info] 1 visited path covering 122 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 21 / 21 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g03_otp (binsec): secure
+    [checkct:result] Program status is : secure (0.259)
+    [checkct:info] 1 visited path covering 20 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 8 / 8 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g03_mod (binsec): leak [variable-latency]
+    [checkct:result] Instruction 0x7ffff7faa0f8 has dividend leak (0.252s)
+    [checkct:result] Program status is : insecure (0.273)
+    [checkct:info] 1 visited path covering 19 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 9 / 9 memory access checks pass
+    [checkct:info] 0 / 1 division checks pass
+=== ex_g04_select_branch (binsec): secure
+    [checkct:result] Program status is : secure (0.277)
+    [checkct:info] 1 visited path covering 19 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 10 / 10 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g04_select_ternary (binsec): secure
+    [checkct:result] Program status is : secure (0.290)
+    [checkct:info] 1 visited path covering 19 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 10 / 10 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g04_select_mask (binsec): secure
+    [checkct:result] Program status is : secure (0.412)
+    [checkct:info] 1 visited path covering 21 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 10 / 10 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g04_select_multiply (binsec): secure
+    [checkct:result] Program status is : secure (0.420)
+    [checkct:info] 1 visited path covering 21 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 10 / 10 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g04_less_than (binsec): secure
+    [checkct:result] Program status is : secure (0.409)
+    [checkct:info] 1 visited path covering 18 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 9 / 9 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g04_less_than_mask (binsec): secure
+    [checkct:result] Program status is : secure (0.430)
+    [checkct:info] 1 visited path covering 17 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 9 / 9 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g05_abs (binsec): secure
+    [checkct:result] Program status is : secure (0.403)
+    [checkct:info] 1 visited path covering 17 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 8 / 8 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g05_max (binsec): secure
+    [checkct:result] Program status is : secure (0.573)
+    [checkct:info] 1 visited path covering 18 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 9 / 9 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g05_conditional_add (binsec): leak [control-flow]
+    [checkct:result] Instruction 0x7ffff7faa196 has control flow leak (0.841s)
+    [checkct:result] Program status is : insecure (0.864)
+    [checkct:info] 2 visited paths covering 19 instructions
+    [checkct:info] 5 / 6 control flow checks pass
+    [checkct:info] 14 / 14 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g06_tags_differ (binsec): leak [control-flow]
+    [checkct:result] Instruction 0x7ffff7faa2e7 has control flow leak (0.828s)
+    [checkct:result] Program status is : insecure (0.898)
+    [checkct:info] 17 visited paths covering 26 instructions
+    [checkct:info] 51 / 52 control flow checks pass
+    [checkct:info] 87 / 87 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g06_derive_wiped (binsec): secure
+    [checkct:result] Program status is : secure (0.627)
+    [checkct:info] 1 visited path covering 56 instructions
+    [checkct:info] 53 / 53 control flow checks pass
+    [checkct:info] 91 / 91 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g07_decode (binsec): secure
+    [checkct:result] Program status is : secure (0.995)
+    [checkct:info] 1 visited path covering 33 instructions
+    [checkct:info] 291 / 291 control flow checks pass
+    [checkct:info] 519 / 519 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g07_decode_barrier (binsec): secure
+    [checkct:result] Program status is : secure (0.915)
+    [checkct:info] 1 visited path covering 35 instructions
+    [checkct:info] 291 / 291 control flow checks pass
+    [checkct:info] 775 / 775 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass

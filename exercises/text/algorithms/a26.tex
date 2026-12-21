@@ -1,0 +1,21 @@
+\begin{exercise}{A26}{3}{A permutation which is never used as an index}
+The secret key of Classic McEliece contains a permutation of 4096 elements, stored as the control bits of a Benes network
+(\autoref{sec:mceliece_implementation}, \autoref{lst:nct:45}, \autoref{lst:mceliece_benes}).
+Read \texttt{classic\_mceliece\_apply\_control\_bits}, its counterpart and \texttt{classic\_mceliece\_compose\_inverse} in \texttt{src/classic\_mceliece/classic\_mceliece.c}.
+\begin{enumerate}
+	\item A permutation is usually applied as \texttt{out[i] = in[pi[i]]}. Which rule does this line break, and what does the attacker learn?
+	      Find the line of this kind in the library, and the report of Timecop on \texttt{classic\_mceliece\_control\_bits\_not\_constant\_time}
+	      (\autoref{sec:evidence_classic_mceliece}). What replaces it in the constant-time version?
+	\item How many conditional exchanges does the network make, and how many bytes of control bits does it read?
+	      Which rule does the variable-time network break, and at which line?
+	\item Binsec proves the constant-time network with one path. On the counterpart it finds the leaking instruction in less than a second and then runs until its timeout:
+	      how many paths does the function have? Does the timeout weaken the verdict?
+	\item The mask of the constant-time network is \texttt{0u - bit}, without a value barrier (\autoref{sec:compiler}).
+	      What guarantees that the binary has no branch on the control bit? For which builds? Rewrite the line as the rest of the library does,
+	      and check with a compiler other than the one of the book whether the two forms give the same code.
+	\item Timecop reports one line of \texttt{classic\_mceliece\_keygen}, which is claimed constant time. Which one?
+	      Read the comment above \texttt{classic\_mceliece\_keygen\_internal} and the suppression of \texttt{ct\_tests/entry\_points/policy/classic\_mceliece.json}:
+	      why does the bit say nothing about the key which is returned? What more would the natural version, which stops at the first part which fails, reveal?
+\end{enumerate}
+\exhandin the answers to the five questions; for question~4, the rewritten line, the compiler and the options used, and what you observed.
+\end{exercise}

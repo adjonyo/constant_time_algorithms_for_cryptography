@@ -1,0 +1,17 @@
+\begin{exercise}{A16}{2}{A branch which the compiler removes, and a table of sixteen bytes}
+Read, in \texttt{src/lattice/lattice.c}, the encoding and the decoding of a message (\autoref{lst:nct:31}, \autoref{lst:message_encoding}, \autoref{sec:message_encoding})
+and the sampler of \autoref{lst:nct:28} and \autoref{lst:cbd} (\autoref{sec:cbd}).
+\begin{enumerate}
+	\item \texttt{lattice\_message\_to\_polynomial\_not\_constant\_time} has an \texttt{if} on each bit of the message.
+	      What do Timecop and Binsec report on it at \texttt{-O2} and at \texttt{-O0} (\autoref{sec:evidence_lattice})?
+	      At \texttt{-O0} Binsec stops after 300 seconds: how many paths would a complete exploration have?
+	\item In the Clangover attack the source had a mask and the binary had a branch. Here the source has a branch and the binary has none.
+	      What do the two cases have in common? Which line of the constant-time function is there because of the first one?
+	\item \texttt{lattice\_polynomial\_to\_message\_not\_constant\_time} contains the division of KyberSlash1.
+	      What do the tools report, with and without optimisation? Does this make the function safe?
+	\item In \texttt{lattice\_sample\_centered\_binomial\_not\_constant\_time}, what is secret, which rule is broken, and at which lines?
+	      The table has sixteen entries of one byte, less than a line of the cache: give two reasons why the lookup is still reported, and still to be avoided.
+	\item How does \texttt{lattice\_sample\_centered\_binomial} compute the same coefficients without a table?
+\end{enumerate}
+\exhandin the verdicts of question~1 and~3 in a table (function, tool, \texttt{-O2}, \texttt{-O0}), and the answers to the other questions.
+\end{exercise}

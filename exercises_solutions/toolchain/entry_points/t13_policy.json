@@ -1,0 +1,138 @@
+{
+ "version": 1,
+ "library": "exercises",
+ "description": "Policy of the exercise T13. The three references which gcc 13.3 -O2 translates without a leak (a multiplication with short branches, two divisions by a constant) are 'no leak in this build': the tools must report them secure in this build, and they cannot serve as negative controls.",
+ "declassification_policy": [
+  "Lengths, sizes, loop counters and parameter sets are public.",
+  "The validity of an authentication tag is public once the decryption has returned."
+ ],
+ "targets": {
+  "ex_bytes_compare": {
+   "expect": "ct"
+  },
+  "ex_bytes_compare_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exit at the first difference",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "ex_gf256_mul": {
+   "expect": "ct"
+  },
+  "ex_gf256_mul_not_constant_time": {
+   "expect": "ct"
+  },
+  "ex_mod_add61": {
+   "expect": "ct"
+  },
+  "ex_mod_add61_not_constant_time": {
+   "expect": "leak",
+   "reason": "the subtraction of p is executed only if needed",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "ex_row_echelon": {
+   "expect": "ct"
+  },
+  "ex_row_echelon_not_constant_time": {
+   "expect": "leak",
+   "reason": "textbook Gaussian elimination",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "ex_reduce12289": {
+   "expect": "ct"
+  },
+  "ex_reduce12289_not_constant_time": {
+   "expect": "ct"
+  },
+  "ex_aead_decrypt": {
+   "expect": "ct"
+  },
+  "ex_aead_decrypt_not_constant_time": {
+   "expect": "leak",
+   "reason": "memcmp and a branch on its result",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ]
+   }
+  },
+  "ex_kem_decaps": {
+   "expect": "ct"
+  },
+  "ex_kem_decaps_not_constant_time": {
+   "expect": "leak",
+   "reason": "branches on the validity of the ciphertext, memcmp",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "ex_compress5": {
+   "expect": "ct"
+  },
+  "ex_compress5_not_constant_time": {
+   "expect": "ct"
+  },
+  "ex_norm_exceeds": {
+   "expect": "ct"
+  },
+  "ex_norm_exceeds_not_constant_time": {
+   "expect": "leak",
+   "reason": "early exit at the first large coefficient",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  },
+  "ex_sort8": {
+   "expect": "ct"
+  },
+  "ex_sort8_not_constant_time": {
+   "expect": "leak",
+   "reason": "insertion sort",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  }
+ },
+ "suppressions": [],
+ "baseline": [],
+ "gate": {
+  "fail_on": "open",
+  "unknown_is_failure": true,
+  "error_is_failure": true
+ }
+}

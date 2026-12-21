@@ -1,0 +1,19 @@
+\begin{exercise}{A6}{3}{Seven hundred and forty-one steps}
+Read \texttt{prime\_field\_divsteps\_inv} and \texttt{prime\_field\_divsteps\_inv\_not\_constant\_time} in \texttt{src/prime\_field/prime\_field.c}
+(\autoref{lst:prime_field_divsteps_inv}, \autoref{lst:prime_field_divsteps_inv_not_constant_time}), with \autoref{sec:prime_field_divsteps}.
+The value \texttt{a} is secret and the modulus is public.
+\begin{enumerate}
+	\item Check the two numbers of steps given in the text, 741 and 738, with the formula of the section.
+	      Why does the constant-time loop not stop when $g = 0$? What do the remaining steps do to $f$, $g$, $d$ and $e$?
+	\item In the variable-time function, list the branches which depend on \texttt{a}, with their lines.
+	      Compare with the four reports of Timecop in \autoref{sec:evidence_prime_field}: in which function is the first one?
+	\item An attacker who measures only the total time learns the number of steps. Suppose now that the attacker sees the whole sequence of the branches
+	      (through the branch predictor, for instance). Show that this sequence and the modulus determine \texttt{a} completely.
+	      (Each step is an invertible linear map of $(f, g)$, and the final state is known.)
+	\item Somebody proposes to keep the masks of the constant-time loop and to add \texttt{if (g is zero) break;}, with a constant-time test, ``to save time''.
+	      What does the new function reveal? For which input is the difference the largest?
+	\item How do \texttt{prime\_field\_gcd\_not\_constant\_time} and its target differ from the inversion?
+	      How many paths does Binsec explore on \texttt{prime\_field\_divsteps\_inv}, and why can it not finish on the variable-time function?
+\end{enumerate}
+\exhandin the two computations, the list of the branches with the reports of Timecop, the argument of question~3 in a few lines, and the answers to the last two questions.
+\end{exercise}

@@ -1,0 +1,188 @@
+[
+ {
+  "id": "M14",
+  "tool": "dudect",
+  "delta": null,
+  "target": "constant_time_memcmp",
+  "measurements_file": "ct_tests/measurements/utils/constant_time_memcmp_measurements.csv.gz",
+  "result": {
+   "last_line": "meas:    0.03 M, max t:   +1.70, max tau: 1.01e-02, (5/tau)^2: 2.46e+05. For the moment, maybe constant time.",
+   "verdict": "no-evidence",
+   "max_t": 1.7
+  }
+ },
+ {
+  "id": "M14",
+  "tool": "dudect",
+  "delta": null,
+  "target": "utils_memcmp_not_constant_time",
+  "measurements_file": "ct_tests/measurements/utils/utils_memcmp_not_constant_time_measurements.csv.gz",
+  "result": {
+   "last_line": "meas:    0.01 M, max t: +228.19, max tau: 2.19e+00, (5/tau)^2: 5.22e+00. Probably not constant time.",
+   "verdict": "leak",
+   "max_t": 228.19
+  }
+ },
+ {
+  "id": "M15",
+  "tool": "rtlf",
+  "delta": 0.01,
+  "target": "constant_time_memcmp",
+  "measurements_file": "ct_tests/measurements/utils/constant_time_memcmp_measurements.csv.gz",
+  "result": {
+   "verdict": "no-difference",
+   "decision": "Failed to reject",
+   "statistic": 3.902,
+   "threshold": 5.275
+  }
+ },
+ {
+  "id": "M15",
+  "tool": "rtlf",
+  "delta": 6,
+  "target": "constant_time_memcmp",
+  "measurements_file": "ct_tests/measurements/utils/constant_time_memcmp_measurements.csv.gz",
+  "result": {
+   "verdict": "error",
+   "output": "Test statistic: -Inf, Threshold: -Inf, Difference: NaN | Error in if (test_adjusted > 0) { : missing value where TRUE/FALSE needed | Execution halted"
+  }
+ },
+ {
+  "id": "M15",
+  "tool": "rtlf",
+  "delta": 0.01,
+  "target": "utils_memcmp_not_constant_time",
+  "measurements_file": "ct_tests/measurements/utils/utils_memcmp_not_constant_time_measurements.csv.gz",
+  "result": {
+   "verdict": "difference",
+   "decision": "Rejected",
+   "statistic": 1444.185,
+   "threshold": 4.805
+  }
+ },
+ {
+  "id": "M15",
+  "tool": "rtlf",
+  "delta": 6,
+  "target": "utils_memcmp_not_constant_time",
+  "measurements_file": "ct_tests/measurements/utils/utils_memcmp_not_constant_time_measurements.csv.gz",
+  "result": {
+   "verdict": "difference",
+   "decision": "Rejected",
+   "statistic": 1342.998,
+   "threshold": 4.805
+  }
+ },
+ {
+  "id": "M16",
+  "tool": "dudect",
+  "delta": null,
+  "target": "mlkem_byte_decode",
+  "measurements_file": "ct_tests/measurements_controls/aa-zero/mlkem/mlkem_byte_decode_run1_measurements.csv.gz",
+  "result": {
+   "last_line": "meas:    0.02 M, max t:  +10.16, max tau: 6.94e-02, (5/tau)^2: 5.20e+03. Probably not constant time.",
+   "verdict": "leak",
+   "max_t": 10.16
+  }
+ },
+ {
+  "id": "M16",
+  "tool": "dudect",
+  "delta": null,
+  "target": "utils_secure_zero",
+  "measurements_file": "ct_tests/measurements_controls/aa-zero/utils/utils_secure_zero_run1_measurements.csv.gz",
+  "result": {
+   "last_line": "meas:    0.10 M, max t:   +1.83, max tau: 5.81e-03, (5/tau)^2: 7.41e+05. For the moment, maybe constant time.",
+   "verdict": "no-evidence",
+   "max_t": 1.83
+  }
+ },
+ {
+  "id": "M16",
+  "tool": "rtlf",
+  "delta": 0.01,
+  "target": "mlkem_byte_decode",
+  "measurements_file": "ct_tests/measurements_controls/aa-zero/mlkem/mlkem_byte_decode_run1_measurements.csv.gz",
+  "result": {
+   "verdict": "difference",
+   "decision": "Rejected",
+   "statistic": 35.778,
+   "threshold": 8.762
+  }
+ },
+ {
+  "id": "M16",
+  "tool": "rtlf",
+  "delta": 6,
+  "target": "mlkem_byte_decode",
+  "measurements_file": "ct_tests/measurements_controls/aa-zero/mlkem/mlkem_byte_decode_run1_measurements.csv.gz",
+  "result": {
+   "verdict": "no-difference",
+   "decision": "Failed to reject",
+   "statistic": -53.359,
+   "threshold": 3.829
+  }
+ },
+ {
+  "id": "M17",
+  "tool": "dudect",
+  "delta": null,
+  "target": "symmetric_aes_sbox_not_constant_time",
+  "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_sbox_not_constant_time_measurements.csv.gz",
+  "result": {
+   "last_line": "meas:    0.07 M, max t:   +1.91, max tau: 7.11e-03, (5/tau)^2: 4.94e+05. For the moment, maybe constant time.",
+   "verdict": "no-evidence",
+   "max_t": 1.91
+  }
+ },
+ {
+  "id": "M17",
+  "tool": "dudect",
+  "delta": null,
+  "target": "symmetric_chacha20_poly1305_decrypt_not_constant_time",
+  "measurements_file": "ct_tests/measurements/symmetric/symmetric_chacha20_poly1305_decrypt_not_constant_time_measurements.csv.gz",
+  "result": {
+   "last_line": "meas:    0.09 M, max t:   +1.42, max tau: 4.66e-03, (5/tau)^2: 1.15e+06. For the moment, maybe constant time.",
+   "verdict": "no-evidence",
+   "max_t": 1.42
+  }
+ },
+ {
+  "id": "M17",
+  "tool": "dudect",
+  "delta": null,
+  "target": "symmetric_aes_gcm_decrypt_not_constant_time",
+  "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_gcm_decrypt_not_constant_time_measurements.csv.gz",
+  "result": {
+   "last_line": "meas:    0.01 M, max t: +1905.84, max tau: 1.83e+01, (5/tau)^2: 7.49e-02. Definitely not constant time.",
+   "verdict": "leak",
+   "max_t": 1905.84
+  }
+ },
+ {
+  "id": "M17",
+  "tool": "rtlf",
+  "delta": 0.01,
+  "target": "symmetric_aes_sbox_not_constant_time",
+  "measurements_file": "ct_tests/measurements/symmetric/symmetric_aes_sbox_not_constant_time_measurements.csv.gz",
+  "result": {
+   "verdict": "no-difference",
+   "decision": "Failed to reject",
+   "statistic": 1.748,
+   "threshold": 4.55
+  }
+ },
+ {
+  "id": "M17",
+  "tool": "rtlf",
+  "delta": 0.01,
+  "target": "symmetric_chacha20_poly1305_decrypt_not_constant_time",
+  "measurements_file": "ct_tests/measurements/symmetric/symmetric_chacha20_poly1305_decrypt_not_constant_time_measurements.csv.gz",
+  "result": {
+   "verdict": "no-difference",
+   "decision": "Failed to reject",
+   "statistic": 2.245,
+   "threshold": 4.747
+  }
+ }
+]

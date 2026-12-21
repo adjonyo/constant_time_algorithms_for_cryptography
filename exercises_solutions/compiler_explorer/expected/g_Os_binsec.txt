@@ -1,0 +1,16 @@
+# Binsec on the targets of compiler_explorer/entry_points/g_Os.json (gcc -g -Os), files of exercises/
+
+=== ex_g03_otp (binsec): leak [variable-latency]
+    [checkct:result] Instruction 0x7ffff7faad68 has dividend leak (0.187s)
+    [checkct:result] Program status is : insecure (0.200)
+    [checkct:info] 1 visited path covering 19 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 9 / 9 memory access checks pass
+    [checkct:info] 0 / 1 division checks pass
+=== ex_g03_mod (binsec): leak [variable-latency]
+    [checkct:result] Instruction 0x7ffff7faad75 has dividend leak (0.200s)
+    [checkct:result] Program status is : insecure (0.208)
+    [checkct:info] 1 visited path covering 19 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 10 / 10 memory access checks pass
+    [checkct:info] 0 / 1 division checks pass

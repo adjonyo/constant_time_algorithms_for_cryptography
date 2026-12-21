@@ -1,0 +1,15 @@
+
+			 Executable: utils_memcmp_not_constant_time
+			 Dudect mode: statistics
+meas:    0.00 M, not enough measurements (9011 still to go).
+meas:    0.00 M, not enough measurements (8022 still to go).
+meas:    0.00 M, not enough measurements (7033 still to go).
+meas:    0.00 M, not enough measurements (6044 still to go).
+meas:    0.00 M, not enough measurements (5055 still to go).
+meas:    0.01 M, not enough measurements (4066 still to go).
+meas:    0.01 M, not enough measurements (3077 still to go).
+meas:    0.01 M, not enough measurements (2088 still to go).
+meas:    0.01 M, not enough measurements (1099 still to go).
+meas:    0.01 M, not enough measurements (110 still to go).
+meas:    0.01 M, max t: +228.19, max tau: 2.19e+00, (5/tau)^2: 5.22e+00. Probably not constant time.
+statistics only: 11988 measurements read from /work/run01/csv/utils_memcmp_not_constant_time_measurements.csv

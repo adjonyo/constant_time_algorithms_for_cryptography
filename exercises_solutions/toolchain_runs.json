@@ -1,0 +1,2065 @@
+[
+ {
+  "id": "R1",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_pin_check",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R2",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_gf256_pow",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R3",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_gf256_multiply",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R4",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_sbox_layer",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ]
+ },
+ {
+  "id": "R5",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_scalar_is_valid",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R6",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_scalar_mul",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R7",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_otp_digits",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R8",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_rc5_encrypt",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R9",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_fixed_weight_positions",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R10",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_mac_verify",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R11",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_aead_open",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R12",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_mac_blocks",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R13",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_expand_public",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R14",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_kdf",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R15",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_toy_kem_decaps",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R16",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_matrix_row_echelon",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ]
+ },
+ {
+  "id": "R17",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_norm_check",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R18",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_message_to_poly",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R1",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_pin_check",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R2",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_gf256_pow",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R3",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_gf256_multiply",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R4",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_sbox_layer",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ]
+ },
+ {
+  "id": "R5",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_scalar_is_valid",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R6",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_scalar_mul",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R7",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_otp_digits",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R8",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_rc5_encrypt",
+  "expected": "leak",
+  "classes": [
+   "variable-latency"
+  ]
+ },
+ {
+  "id": "R9",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_fixed_weight_positions",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R10",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_mac_verify",
+  "expected": "unknown",
+  "classes": []
+ },
+ {
+  "id": "R11",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_aead_open",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R12",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_mac_blocks",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R14",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_kdf",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R15",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_toy_kem_decaps",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R16",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_matrix_row_echelon",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ]
+ },
+ {
+  "id": "R17",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_norm_check",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R18",
+  "entry_point": "reading/entry_points/reading.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_message_to_poly",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R1",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_pin_check",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R2",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_gf256_pow",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R3",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_gf256_multiply",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R4",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_sbox_layer",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ]
+ },
+ {
+  "id": "R5",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_scalar_is_valid",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R6",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_scalar_mul",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R7",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_otp_digits",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R8",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_rc5_encrypt",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R9",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_fixed_weight_positions",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R10",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_mac_verify",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R11",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_aead_open",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R12",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_mac_blocks",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R13",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_expand_public",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R14",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_kdf",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R15",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_toy_kem_decaps",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R16",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_matrix_row_echelon",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ]
+ },
+ {
+  "id": "R17",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_norm_check",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R18",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_message_to_poly",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R1",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_pin_check",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R2",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_gf256_pow",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R3",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_gf256_multiply",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R4",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_sbox_layer",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ]
+ },
+ {
+  "id": "R5",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_scalar_is_valid",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R6",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_scalar_mul",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R7",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_otp_digits",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R8",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_rc5_encrypt",
+  "expected": "leak",
+  "classes": [
+   "variable-latency"
+  ]
+ },
+ {
+  "id": "R9",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_fixed_weight_positions",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R10",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_mac_verify",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ]
+ },
+ {
+  "id": "R11",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_aead_open",
+  "expected": "unknown",
+  "classes": []
+ },
+ {
+  "id": "R12",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_mac_blocks",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "R14",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_kdf",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R15",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_toy_kem_decaps",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R16",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_matrix_row_echelon",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ]
+ },
+ {
+  "id": "R17",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_norm_check",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "R18",
+  "entry_point": "reading/entry_points/reading_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_message_to_poly",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A1",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_bytes_compare",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A1",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_bytes_compare_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A3",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_gf256_mul",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A3",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_gf256_mul_not_constant_time",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A5",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_mod_add61",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A5",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_mod_add61_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A8",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_row_echelon",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A8",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_row_echelon_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A10",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_reduce12289",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A10",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_reduce12289_not_constant_time",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A12",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_aead_decrypt",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A12",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_aead_decrypt_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A14",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_kem_decaps",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A14",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_kem_decaps_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A15",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_compress5",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A15",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_compress5_not_constant_time",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A18",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_norm_exceeds",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A18",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_norm_exceeds_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A25",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_sort8",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A25",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_sort8_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A1",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_bytes_compare",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A1",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_bytes_compare_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A3",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_gf256_mul",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A3",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_gf256_mul_not_constant_time",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A5",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_mod_add61",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A5",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_mod_add61_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A8",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_row_echelon",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A8",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_row_echelon_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A10",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_reduce12289",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A10",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_reduce12289_not_constant_time",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A12",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_aead_decrypt",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A12",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_aead_decrypt_not_constant_time",
+  "expected": "unknown",
+  "classes": []
+ },
+ {
+  "id": "A14",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_kem_decaps",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A14",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_kem_decaps_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A15",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_compress5",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A15",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_compress5_not_constant_time",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A18",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_norm_exceeds",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A18",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_norm_exceeds_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A25",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_sort8",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A25",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_sort8_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A1",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_bytes_compare",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A1",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_bytes_compare_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A3",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_gf256_mul",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A3",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_gf256_mul_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A5",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_mod_add61",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A5",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_mod_add61_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A8",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_row_echelon",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A8",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_row_echelon_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A10",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_reduce12289",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A10",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_reduce12289_not_constant_time",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A12",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_aead_decrypt",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A12",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_aead_decrypt_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A14",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_kem_decaps",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A14",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_kem_decaps_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A15",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_compress5",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A15",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_compress5_not_constant_time",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A18",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_norm_exceeds",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A18",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_norm_exceeds_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A25",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_sort8",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A25",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_sort8_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A1",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_bytes_compare",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A1",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_bytes_compare_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A3",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_gf256_mul",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A3",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_gf256_mul_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A5",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_mod_add61",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A5",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_mod_add61_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A8",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_row_echelon",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A8",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_row_echelon_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A10",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_reduce12289",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A10",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_reduce12289_not_constant_time",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A12",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_aead_decrypt",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A12",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_aead_decrypt_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ]
+ },
+ {
+  "id": "A14",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_kem_decaps",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A14",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_kem_decaps_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ],
+  "optional_classes": [
+   "memory-access"
+  ]
+ },
+ {
+  "id": "A15",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_compress5",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A15",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_compress5_not_constant_time",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A18",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_norm_exceeds",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A18",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_norm_exceeds_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "A25",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_sort8",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "A25",
+  "entry_point": "algorithms/entry_points/algorithms_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_sort8_not_constant_time",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T1",
+  "entry_point": "toolchain/entry_points/t01_pin_check.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_pin_check",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T2",
+  "entry_point": "toolchain/entry_points/t02_sbox_layer.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_sbox_layer",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ]
+ },
+ {
+  "id": "T2",
+  "entry_point": "toolchain/entry_points/t02_sbox_layer.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_sbox_layer",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ]
+ },
+ {
+  "id": "T3",
+  "entry_point": "toolchain/entry_points/t03_scalar_mul.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_scalar_mul",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "T3",
+  "entry_point": "toolchain/entry_points/t03_scalar_mul.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_scalar_mul",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "T3",
+  "entry_point": "toolchain/entry_points/t03_scalar_mul.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_scalar_mul",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T3",
+  "entry_point": "toolchain/entry_points/t03_scalar_mul.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_scalar_mul",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T4",
+  "entry_point": "toolchain/entry_points/t04_expand_public.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_expand_public",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T4",
+  "entry_point": "toolchain/entry_points/t04_expand_public.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_expand_public",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T5",
+  "entry_point": "toolchain/entry_points/t05_sign.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_sign_with_aborts",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T5",
+  "entry_point": "toolchain/entry_points/t05_sign.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_sign_with_aborts",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T5",
+  "entry_point": "toolchain/entry_points/t05_sign.json",
+  "solutions": false,
+  "tool": "gate:timecop",
+  "target": "ex_sign_with_aborts",
+  "expected": "FAIL",
+  "classes": [],
+  "policy": "toolchain/entry_points/t05_policy.json"
+ },
+ {
+  "id": "T5",
+  "entry_point": "toolchain/entry_points/t05_sign.json",
+  "solutions": true,
+  "tool": "gate:timecop",
+  "target": "ex_sign_with_aborts",
+  "expected": "PASS",
+  "classes": [],
+  "policy": "toolchain/entry_points/t05_policy.json"
+ },
+ {
+  "id": "T6",
+  "entry_point": "toolchain/entry_points/t01_pin_check.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_pin_check",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T7",
+  "entry_point": "toolchain/entry_points/t07_iterated_hash.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_iterated_hash",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "T7",
+  "entry_point": "toolchain/entry_points/t07_iterated_hash.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_iterated_hash",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "T7",
+  "entry_point": "toolchain/entry_points/t07_iterated_hash_long.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_iterated_hash",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "T7",
+  "entry_point": "toolchain/entry_points/t07_iterated_hash_long.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_iterated_hash",
+  "expected": "unknown",
+  "classes": []
+ },
+ {
+  "id": "T8",
+  "entry_point": "toolchain/entry_points/t08_pair.json",
+  "solutions": false,
+  "tool": "gate:timecop",
+  "target": "ex_bytes_compare ex_bytes_compare_not_constant_time",
+  "expected": "FAIL",
+  "classes": [],
+  "policy": "toolchain/entry_points/t08_policy.json"
+ },
+ {
+  "id": "T8",
+  "entry_point": "toolchain/entry_points/t08_pair.json",
+  "solutions": false,
+  "tool": "gate:binsec",
+  "target": "ex_bytes_compare ex_bytes_compare_not_constant_time",
+  "expected": "FAIL",
+  "classes": [],
+  "policy": "toolchain/entry_points/t08_policy.json"
+ },
+ {
+  "id": "T8",
+  "entry_point": "toolchain/entry_points/t08_pair.json",
+  "solutions": true,
+  "tool": "gate:timecop",
+  "target": "ex_bytes_compare ex_bytes_compare_not_constant_time",
+  "expected": "PASS",
+  "classes": [],
+  "policy": "toolchain/entry_points/t08_policy.json"
+ },
+ {
+  "id": "T8",
+  "entry_point": "toolchain/entry_points/t08_pair.json",
+  "solutions": true,
+  "tool": "gate:binsec",
+  "target": "ex_bytes_compare ex_bytes_compare_not_constant_time",
+  "expected": "PASS",
+  "classes": [],
+  "policy": "toolchain/entry_points/t08_policy.json"
+ },
+ {
+  "id": "T8",
+  "entry_point": "toolchain/entry_points/t08_gf256.json",
+  "solutions": true,
+  "tool": "gate:timecop",
+  "target": "ex_gf256_mul ex_gf256_mul_not_constant_time",
+  "expected": "FAIL",
+  "classes": [],
+  "policy": "toolchain/entry_points/t08_gf256_policy.json"
+ },
+ {
+  "id": "T9",
+  "entry_point": "toolchain/entry_points/t09_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_gf256_multiply",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "T9",
+  "entry_point": "toolchain/entry_points/t09_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_aead_open",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "T9",
+  "entry_point": "toolchain/entry_points/t09_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_otp_digits",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "T9",
+  "entry_point": "toolchain/entry_points/t09_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_norm_check",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T9",
+  "entry_point": "toolchain/entry_points/t09_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_gf256_multiply",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "T9",
+  "entry_point": "toolchain/entry_points/t09_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_aead_open",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "T9",
+  "entry_point": "toolchain/entry_points/t09_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_otp_digits",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "T9",
+  "entry_point": "toolchain/entry_points/t09_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_norm_check",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T9",
+  "entry_point": "toolchain/entry_points/t09_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_gf256_multiply",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T9",
+  "entry_point": "toolchain/entry_points/t09_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_aead_open",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T9",
+  "entry_point": "toolchain/entry_points/t09_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_otp_digits",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "T9",
+  "entry_point": "toolchain/entry_points/t09_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_norm_check",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T9",
+  "entry_point": "toolchain/entry_points/t09_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_gf256_multiply",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T9",
+  "entry_point": "toolchain/entry_points/t09_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_aead_open",
+  "expected": "unknown",
+  "classes": []
+ },
+ {
+  "id": "T9",
+  "entry_point": "toolchain/entry_points/t09_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_otp_digits",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "T9",
+  "entry_point": "toolchain/entry_points/t09_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_norm_check",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T10",
+  "entry_point": "toolchain/entry_points/t10_lookup.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_lookup_then_branch",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ]
+ },
+ {
+  "id": "T10",
+  "entry_point": "toolchain/entry_points/t10_lookup.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_lookup_then_branch",
+  "expected": "leak",
+  "classes": [
+   "control-flow",
+   "memory-access"
+  ]
+ },
+ {
+  "id": "T11",
+  "entry_point": "toolchain/entry_points/t11_tag_equal.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_tag_equal",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "T11",
+  "entry_point": "toolchain/entry_points/t11_tag_equal.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_tag_equal",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "T11",
+  "entry_point": "toolchain/entry_points/t11_tag_equal_32.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_tag_equal",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T11",
+  "entry_point": "toolchain/entry_points/t11_tag_equal_32.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_tag_equal",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T12",
+  "entry_point": "toolchain/entry_points/t12_count_nonzero.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_count_nonzero",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T10",
+  "entry_point": "toolchain/entry_points/t10_lookup_O2.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_lookup_then_branch",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ]
+ },
+ {
+  "id": "T10",
+  "entry_point": "toolchain/entry_points/t10_lookup_O2.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_lookup_then_branch",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ]
+ },
+ {
+  "id": "T12",
+  "entry_point": "toolchain/entry_points/t12_count_nonzero_O2.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_count_nonzero",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "T6",
+  "entry_point": "toolchain/entry_points/t06_pin_check_8.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_pin_check",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "T7",
+  "entry_point": "toolchain/entry_points/t07_iterated_hash_940.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_iterated_hash",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "T7",
+  "entry_point": "toolchain/entry_points/t07_iterated_hash_970.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_iterated_hash",
+  "expected": "unknown",
+  "classes": []
+ },
+ {
+  "id": "T13",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "gate:timecop",
+  "target": "ex_bytes_compare ex_bytes_compare_not_constant_time ex_gf256_mul ex_gf256_mul_not_constant_time ex_mod_add61 ex_mod_add61_not_constant_time ex_row_echelon ex_row_echelon_not_constant_time ex_reduce12289 ex_reduce12289_not_constant_time ex_aead_decrypt ex_aead_decrypt_not_constant_time ex_kem_decaps ex_kem_decaps_not_constant_time ex_compress5 ex_compress5_not_constant_time ex_norm_exceeds ex_norm_exceeds_not_constant_time ex_sort8 ex_sort8_not_constant_time",
+  "expected": "PASS",
+  "classes": [],
+  "policy": "/repo/exercises_solutions/toolchain/entry_points/t13_policy.json"
+ },
+ {
+  "id": "T13",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": true,
+  "tool": "gate:binsec",
+  "target": "ex_bytes_compare ex_bytes_compare_not_constant_time ex_gf256_mul ex_gf256_mul_not_constant_time ex_mod_add61 ex_mod_add61_not_constant_time ex_row_echelon ex_row_echelon_not_constant_time ex_reduce12289 ex_reduce12289_not_constant_time ex_aead_decrypt ex_aead_decrypt_not_constant_time ex_kem_decaps ex_kem_decaps_not_constant_time ex_compress5 ex_compress5_not_constant_time ex_norm_exceeds ex_norm_exceeds_not_constant_time ex_sort8 ex_sort8_not_constant_time",
+  "expected": "PASS",
+  "classes": [],
+  "policy": "/repo/exercises_solutions/toolchain/entry_points/t13_policy.json"
+ },
+ {
+  "id": "T13",
+  "entry_point": "algorithms/entry_points/algorithms.json",
+  "solutions": false,
+  "tool": "gate:timecop",
+  "target": "ex_bytes_compare ex_bytes_compare_not_constant_time ex_gf256_mul ex_gf256_mul_not_constant_time ex_mod_add61 ex_mod_add61_not_constant_time ex_row_echelon ex_row_echelon_not_constant_time ex_reduce12289 ex_reduce12289_not_constant_time ex_aead_decrypt ex_aead_decrypt_not_constant_time ex_kem_decaps ex_kem_decaps_not_constant_time ex_compress5 ex_compress5_not_constant_time ex_norm_exceeds ex_norm_exceeds_not_constant_time ex_sort8 ex_sort8_not_constant_time",
+  "expected": "FAIL",
+  "classes": [],
+  "policy": "/repo/exercises_solutions/toolchain/entry_points/t13_policy.json"
+ }
+]

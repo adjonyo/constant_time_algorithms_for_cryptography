@@ -1,0 +1,17 @@
+\begin{exercise}{A7}{2}{A swap which the tools cannot tell from another}
+Read \texttt{prime\_field\_conditional\_swap} and \texttt{prime\_field\_conditional\_swap\_blinded} in \texttt{src/prime\_field/prime\_field.c}
+(\autoref{sec:cswap}, \autoref{lst:prime_field_conditional_swap_blinded}), with \autoref{sec:blinded_cswap}.
+The two values and the bit are secret.
+\begin{enumerate}
+	\item Check, word by word and modulo $2^{32}$, that the blinded function exchanges the two values when the bit is 1 and leaves them when it is 0.
+	      Why must \texttt{r} be even, and why does the constant \texttt{PRIME\_FIELD\_BLINDING\_INCREMENT} guarantee it?
+	\item Which two properties of the masked swap does an attacker who measures the power consumption use?
+	      Which lines of the blinded swap remove each of them? Is \texttt{r} a secret?
+	\item Is the masked swap a timing leak? Give the verdicts of Timecop and Binsec on the masked swap, on
+	      \texttt{prime\_field\_conditional\_swap\_not\_constant\_time} and on the blinded swap (\autoref{sec:evidence_prime_field}).
+	      Can these tools tell the masked swap from the blinded one? What supports the claim made for the blinded one, then?
+	\item What has to be checked in the binary, for each compiler, and what do \texttt{volatile} and \texttt{noinline} have to do with it?
+	\item On which processors does the blinded swap turn a leak in power into a leak in time (\autoref{sec:variable_time_instructions})?
+\end{enumerate}
+\exhandin the verification of question~1, the table of the three verdicts, and the answers to the other questions in one or two sentences each.
+\end{exercise}
