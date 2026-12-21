@@ -69,7 +69,9 @@ The division-free function never contains a division instruction.
 The function which uses the operator \texttt{/} contains one at \texttt{-O0},
 and none at \texttt{-Os}, \texttt{-O2} and \texttt{-O3}, where the compiler replaces it with a multiplication.
 With other compilers and other targets the outcome is different~\cite{bernstein2025kyberslash}:
-this is precisely why the operator cannot be trusted.
+GCC 13 for x86-64 replaces this division with a multiplication even at \texttt{-O0},
+and keeps a division at \texttt{-Os} (\autoref{sec:ex_platforms}).
+This is precisely why the operator cannot be trusted.
 
 Reading the assembly does not scale to a library, and it has to be repeated at each change.
 The rest of the chapter is about tools.
@@ -204,9 +206,9 @@ The output says whether a difference was found, at which deciles and of which si
 RTLF is a post-processing tool: it does not run the code.
 Its input is a file with one measurement on each line, labelled with its class:
 \begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
-static;268
-random;182
-static;192
+static,268
+random,182
+static,192
 \end{Verbatim}
 The measurements can be collected with the harness of dudect, or with any other one.
 What was said above about the measurements remains true, and it is the difficult part:

@@ -74,7 +74,7 @@ SQIsign is the exception: the library contains its building blocks, not the sche
 
 All the modules take their randomness as arguments: the library has no cryptographically secure random generator.
 With the exception of the key generation of FN-DSA, they are written following the rules of \autoref{sec:three_rules};
-none of them has been checked with the tools of \autoref{sec:verification}.
+all their implementations are targets of the tools of \autoref{sec:verification}, and the results are given in \autoref{sec:evidence}.
 
 As in the first part of the book, each module also contains the variable-time counterpart of every function
 whose natural implementation leaks, up to the top-level operations: a variable-time decapsulation for each
@@ -82,7 +82,7 @@ key encapsulation mechanism, and a variable-time signature for ML-DSA and FN-DSA
 The two versions of each operation are tested against each other, on valid and on invalid inputs,
 and the variable-time versions reproduce the same official test vectors.
 The chapters which follow show the most instructive pairs; \autoref{sec:catalogue} lists all of them.
-SLH-DSA is the exception: nothing in it needs a counterpart.
+SLH-DSA is the exception among the schemes: nothing in it needs a counterpart.
 
 
 \section{What changes for the implementer}
@@ -1670,7 +1670,8 @@ The signature is made of values obtained by hashing data derived from the seed,
 organised in chains and in trees.
 
 \naturalctlabel\ For this book, it is the simplest of the algorithms,
-and the only module of the library without a single variable-time counterpart.
+and the only scheme of the library without a single variable-time counterpart
+(among the other modules, \texttt{sha3} has none either).
 \begin{itemize}
 	\item The secret values are only ever \emph{inputs of the hash function}.
 	      The hash functions SHA-2 and SHAKE are sequences of additions, rotations by fixed amounts
@@ -2780,9 +2781,9 @@ The module is described by 92 targets: 68 implementations claimed constant time 
 	      with scalars of 2, 4 or 6 bits: the number of bits is a public parameter, and the body of the loops does not depend on it.
 	      For the exponentiation there is no such reduction: the claim rests on Timecop, on the verification of the multiplication by Binsec,
 	      and on the fact that its sequence of operations is fixed by constants.
-	\item Six counterparts are gated with Timecop only. Binsec, run without gating, reports four of them as leaking;
-	      it cannot reach the first secret-dependent branch of the two others (the discrete logarithm and the chain on 324 bits) within its depth.
-	      One of the four, the variable-time comparison, needs a solver query which was not solved in one run out of three.
+	\item Six counterparts are gated with Timecop only. Binsec, run without gating, reports three of them as leaking (the ladder, the three-point ladder and the double scalar multiplication);
+	      it cannot reach the first secret-dependent branch of two others (the discrete logarithm and the chain on 324 bits) within its depth,
+	      and the last one, the variable-time comparison, needs a solver query which was not solved in the recorded run: its status is unknown.
 	\item No report is suppressed, and no counterpart is compiled into a leak-free binary.
 \end{itemize}
 In the targets of the scalar multiplications, of the chain and of the discrete logarithm, the curve, the points and the root of unity are public and fixed,

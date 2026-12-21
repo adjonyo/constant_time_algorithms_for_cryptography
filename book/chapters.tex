@@ -567,7 +567,8 @@ Which instructions these are depends on the processor.
 	      When such processors are a target, the multiplications by secret values have to be rewritten.
 	\item[Shifts and rotations by a secret amount.]
 	      A processor without a barrel shifter shifts one bit at a time.
-	      In this library, the amounts of all the shifts are public.
+	      In this library, the amounts of the shifts are public, with one exception:
+the construction of a vector from its support (\autoref{sec:gen_vector_with_given_weight}) shifts by the three low bits of a secret position.
 	\item[Floating-point operations.]
 	      Their execution time may depend on the operands, in particular for subnormal numbers,
 	      divisions and square roots. See \autoref{sec:fndsa}.
@@ -593,7 +594,9 @@ The typical example is the selection of \autoref{sec:branching}.
 If the compiler can deduce that \texttt{mask} is either all zeros or all ones,
 it recognises that \texttt{y \^{} (mask \& (x \^{} y))} is a selection between \texttt{x} and \texttt{y},
 and it compiles it as it considers best,
-which may be a conditional move, harmless, or a conditional jump.
+which may be a conditional move or a conditional jump.
+A conditional move between two values is harmless, a conditional jump is not;
+a conditional move which selects the \emph{address} of a load is not harmless either, since the address then depends on the secret.
 This is not a theoretical concern:
 \begin{itemize}
 	\item the constant-time code of Curve25519 was compiled by Microsoft Visual C++ 2015
