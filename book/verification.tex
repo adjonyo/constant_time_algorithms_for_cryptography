@@ -5,7 +5,8 @@
 The previous chapters explain how to write code which is constant time.
 This chapter explains how to check that it is, after the compiler has transformed it
 and on the processor on which it runs.
-It describes what can be claimed at each level and the families of tools,
+It describes what can be claimed at each level, the two ways in which the answer of a tool can be wrong
+(soundness and completeness), and the families of tools,
 with one tool of each family in more detail: Timecop (dynamic), Binsec (symbolic) and RTLF (statistical).
 These are the tools of the toolchain of~\cite{adjonyo2025systematic}, which is then used to test
 every implementation of the library of this book with Timecop and Binsec.
@@ -83,6 +84,218 @@ and the \emph{formal} and \emph{symbolic} tools, which reason about all the exec
 The two first families and the symbolic tools work on the binary; a tool of each kind is described below.
 
 
+\section{Soundness and completeness: what a verdict is worth}
+\label{sec:soundness_completeness}
+
+Before the tools are described, a vocabulary is needed to say how far each of them can be trusted.
+A tool answers a question about a function, \emph{does it leak?}, and its answer can be wrong in two different ways.
+The two errors do not have the same cause, they do not have the same cost,
+and each tool of this chapter makes a different compromise between them.
+
+\subsection{The four outcomes}
+
+Throughout this book a \emph{positive} is a report: the tool says that the function leaks.
+A \emph{negative} is the absence of a report: the tool says \emph{secure}, or says nothing.
+Comparing the answer with the truth gives the four cases of \autoref{tab:confusion_matrix}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.24\textwidth}p{0.32\textwidth}p{0.32\textwidth}}
+    \toprule
+    & The function leaks & The function does not leak \\
+    \midrule
+    The tool reports a leak & \textbf{true positive} (TP): the leak is found & \textbf{false positive} (FP): a false alarm \\
+    The tool reports nothing & \textbf{false negative} (FN): the leak is missed & \textbf{true negative} (TN): the function is cleared, rightly \\
+    \bottomrule
+\end{tabular}
+\caption{The four outcomes of a tool which looks for leaks.}
+\label{tab:confusion_matrix}
+\end{table}
+
+The two errors are not symmetric.
+A false positive costs time: somebody has to read the report and understand why it is not a leak,
+and a tool which raises too many of them ends up being ignored.
+A false negative costs security: the leak is shipped, with a test report which says that everything is fine.
+For a library, the false negative is the dangerous one; the false positive is the one which decides whether the tool is used at all.
+
+Two ratios summarise a set of results.
+The \emph{recall}, $\mathrm{TP} / (\mathrm{TP} + \mathrm{FN})$, is the proportion of the leaks which are found.
+The \emph{precision}, $\mathrm{TP} / (\mathrm{TP} + \mathrm{FP})$, is the proportion of the reports which are leaks.
+A tool which reports every function has a recall of 1 and is useless; so is a tool which never reports anything, and which never raises a false alarm.
+The two numbers have to be read together.
+
+\subsection{Soundness and completeness}
+
+The two properties are the two ideals, one for each kind of error.
+For a tool which looks for leaks:
+\begin{description}
+	\item[Soundness.] The tool misses no leak: every function which leaks is reported.
+	      \[ \text{sound} \iff \mathrm{FN} = 0 \]
+	      A sound tool may raise false alarms. What it gives is a \emph{negative which can be trusted}:
+	      if it reports nothing, there is nothing.
+	\item[Completeness.] The tool raises no false alarm: every report is a leak.
+	      \[ \text{complete} \iff \mathrm{FP} = 0 \]
+	      A complete tool may miss leaks. What it gives is a \emph{positive which can be trusted}:
+	      if it reports something, it has to be fixed.
+\end{description}
+In terms of the ratios above, a sound tool has a recall of 1, and a complete tool a precision of 1.
+
+\paragraph{The same words, the other way round.}
+The reader who opens another book may find the two definitions exchanged, and both books are right.
+The words are defined relative to \emph{what the tool claims}.
+The definitions above take the point of view of a detector, whose claim is ``this function leaks''.
+A verifier is usually described from the opposite point of view: its claim is ``this function is secure'',
+and a \emph{positive} is then a certificate of security.
+With that convention, \autoref{tab:soundness_two_views} gives the same two properties with the labels exchanged:
+a sound verifier never certifies a function which leaks, which is now called ``no false positive'',
+and a complete verifier certifies every secure function, ``no false negative''.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.2\textwidth}p{0.36\textwidth}p{0.34\textwidth}}
+    \toprule
+    & The tool as a detector: a positive is ``leaks'' & The tool as a verifier: a positive is ``secure'' \\
+    \midrule
+    Sound & no leak is missed: $\mathrm{FN} = 0$ & no leaking function is certified: $\mathrm{FP} = 0$ \\
+    Complete & no secure function is reported: $\mathrm{FP} = 0$ & every secure function is certified: $\mathrm{FN} = 0$ \\
+    \bottomrule
+\end{tabular}
+\caption{The same two properties, with the two conventions for what a positive is. The rows say the same thing in the two columns; only the names of the errors change.}
+\label{tab:soundness_two_views}
+\end{table}
+
+The property itself does not change: \emph{sound} always means that the answer ``secure'' can be trusted,
+and \emph{complete} that the answer ``leaks'' can be trusted.
+Before reading a claim of the form ``this tool has no false positive'', the first thing to establish is therefore
+what the tool calls a positive. This book keeps the convention of the detector everywhere.
+
+\paragraph{No tool has both.}
+Whether a program has a given behaviour for all its inputs is undecidable in general.
+A tool which always terminates cannot be sound and complete at the same time, and each tool gives something up.
+It may over-approximate, and report things which cannot happen (false positives);
+it may look at a part of the executions only (false negatives);
+or it may keep both properties and give up the obligation to answer,
+with a third outcome, \emph{unknown}, when it runs out of time or of memory.
+An \emph{unknown} is not a negative. Counting it as ``no leak found'' turns a sound tool into one which is not.
+
+\subsection{Leaks with respect to what?}
+\label{sec:ground_truth}
+
+The table supposes that the truth is known, and ``the function leaks'' has three meanings,
+the three levels of \autoref{sec:verification_levels}.
+A report is true or false with respect to one of them, and it can be both at once with respect to two.
+\begin{itemize}
+	\item \emph{With respect to the policy of the tool.}
+	      Timecop and Binsec check a policy on a binary: no branch and no address depends on a value marked secret.
+	      A report on the accept bit of a rejection sampling is a true positive of this policy, the branch does depend on a secret value,
+	      and a false positive for the developer, because the value is public by design.
+	      Such a report is removed by declassifying the value or by a reviewed suppression, never by ignoring the tool.
+	\item \emph{With respect to the build.}
+	      Some of the variable-time functions of this book break a rule in their source
+	      and are compiled by GCC at \texttt{-O2} into a binary which does not: the tools report nothing.
+	      This negative is true for this build and false for the source; about half of these functions are reported at \texttt{-O0} (\autoref{sec:toolchain_results}).
+	      A verdict is attached to one binary, and it says nothing of the next compiler.
+	\item \emph{With respect to the processor.}
+	      A statistical tool answers another question: are the execution times of two classes of inputs distributed differently, on this machine?
+	      A difference can come from the function, and also from the way the harness prepares the inputs of the two classes.
+	      It is then a true positive of the statistical test and a false positive for the question which was asked.
+	      In the other direction, a binary which satisfies the policy can leak through an instruction whose duration depends on its operands,
+	      which the policy does not describe.
+\end{itemize}
+Soundness and completeness are therefore always \emph{relative to a model}: a set of rules, a binary, a set of inputs, a bound.
+The honest form of a result is not ``the function is constant time'', but
+``no violation of this policy, in this binary, for these public inputs, within this bound''.
+
+\subsection{Reading each tool}
+\label{sec:reading_verdicts}
+
+\autoref{tab:verdict_reading} anticipates the next sections: it says, for each tool, what each of its answers is worth.
+The reasons are given with the description of each tool.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.11\textwidth}p{0.2\textwidth}p{0.29\textwidth}p{0.29\textwidth}}
+    \toprule
+    Tool & Sound? Complete? & A report means & No report means \\
+    \midrule
+    Timecop &
+    neither &
+    a secret reaches a branch or an address on the executed path; to be reviewed, since the taint over-approximates &
+    nothing was seen for the inputs of this run; other paths are not covered, and the taint can be lost \\
+    Binsec &
+    both, within its model, when the exploration completes &
+    a leak of the policy, with two inputs which show it &
+    \emph{secure}: a proof for this binary and these public inputs; \emph{unknown}: nothing \\
+    dudect &
+    neither &
+    the mean times of the two classes differ; no bound on the probability of a false alarm &
+    no difference of the means was detected with these classes and this noise \\
+    RTLF &
+    neither; false alarms bounded by $\alpha$ &
+    the distributions differ, with a probability of false alarm of at most $\alpha$ for each test &
+    no difference larger than what the noise and the number of measurements allow to see \\
+    \bottomrule
+\end{tabular}
+\caption{What the answers of the four tools of this chapter are worth.}
+\label{tab:verdict_reading}
+\end{table}
+
+Three remarks help to read the table.
+
+\paragraph{The statistical tools use other names for the same errors.}
+A statistical test calls a false positive a \emph{type-1 error} and a false negative a \emph{type-2 error}.
+The probability of the first is the level $\alpha$, which the user chooses;
+the probability of finding a leak which exists is the \emph{power} of the test,
+and it depends on the size of the leak, on the noise of the machine, on the number of measurements and on the choice of the two classes.
+No statistical tool bounds the type-2 error for a leak of unknown size: its negative is never a proof.
+And $\alpha$ is a bound for one test: with $\alpha = 0.05$, one test out of twenty on a perfectly constant-time function
+is expected to end with a report, so that a campaign on several hundred functions produces false alarms by construction.
+
+\paragraph{A sound tool is sound for what it explored.}
+The \emph{secure} of Binsec covers all the values of the secrets, and only the public inputs which were fixed in the harness:
+a length, a parameter set, a number of iterations.
+A leak which appears for another length is outside the claim.
+
+\paragraph{The errors of a tool have to be measured, not assumed.}
+A tool which reports nothing on a function has only shown something if it is known to report the leaks of that kind.
+This is the role of the variable-time counterparts of this book.
+Each of them is a function which is known to leak, written next to a function which is claimed not to:
+a tool which reports the first one and not the second has shown, on this pair, that it is neither blind nor crying wolf.
+The pairs give an estimate of the two errors on real code.
+Timecop and Binsec, together, report every counterpart declared as leaking (\autoref{sec:toolchain_results}).
+The statistical tools do not: a few of the counterparts are reported by none of them, which are false negatives,
+and RTLF with its default threshold reports close to a quarter of the constant-time implementations,
+most of which are false positives for the question which is asked (\autoref{sec:statistical_results} gives the counts).
+
+\subsection{Using the tools accordingly}
+
+The practical rules follow from the kind of error which each answer can hide.
+\begin{enumerate}
+	\item \emph{A report is treated as true until it is explained.}
+	      It is either fixed, or closed by a written reason which names the value and says why it is public.
+	      The precision of a tool decides how long this takes, not whether it is done.
+	\item \emph{The absence of a report is worth what the coverage is worth.}
+	      For Timecop, ask which paths the test inputs exercise, and add inputs for the rare cases (a carry, a rejection, an invalid ciphertext).
+	      For Binsec, check that the exploration ended, and which public inputs were fixed.
+	      For a statistical tool, check that the two classes separate the suspected leak and that the machine is quiet enough.
+	\item \emph{An unknown, a timeout or a missing output is a failure of the test}, not a success of the function.
+	\item \emph{Every test has a negative control.}
+	      Run the tool on a version which is known to leak, with the same harness and the same options. If it reports nothing, the test is blind.
+	\item \emph{The tools are combined so that their errors do not coincide.}
+	      Timecop reaches the code which Binsec cannot explore; Binsec does not depend on the inputs of one run;
+	      the statistical tools see what the policy of the two others does not describe.
+	      A function is cleared when the tools which localise the leaks report nothing which is not explained,
+	      and when the measurements on the real processor show nothing either.
+	\item \emph{The claim which is written down is the one which was established:}
+	      the policy, the compiler and its options, the public inputs, and the tools which were run.
+\end{enumerate}
+The gate of \autoref{sec:toolchain} applies the rules 1, 3 and 4 mechanically,
+and \autoref{sec:verification_procedure} puts the whole in order.
+
+
 \section{Dynamic analysis}
 \label{sec:dynamic_analysis}
 
@@ -135,7 +348,7 @@ A report is one of three kinds:
 \end{itemize}
 Each report comes with the source line and the stack of calls, which makes it easy to locate.
 
-Two properties of the tool matter when its output is read.
+Two properties of the tool matter when its output is read (\autoref{sec:soundness_completeness}).
 It is not \emph{complete}: Valgrind tracks the secrets with a taint attached to the memory and to the registers,
 and it approximates.
 A value computed from a secret remains tainted even when it no longer depends on it, or when it is public by design:
@@ -300,6 +513,7 @@ while its building blocks are not.
     Coverage & the test inputs & the two classes of inputs & all the secret inputs \\
     Locates the leak & yes, source line & no & yes, instruction \\
     False alarms & frequent (taint) & bounded by $\alpha$ for RTLF & none within the policy \\
+    Missed leaks & the paths not executed, and a taint which is lost & any leak below the noise or not separated by the classes & none when the exploration completes; \emph{unknown} otherwise \\
     A negative result means & no violation on the executed path & no leak larger than the noise & proof, within the model and the bound \\
     Effort & low & low to set up, high to interpret & high without a harness generator \\
     \bottomrule
