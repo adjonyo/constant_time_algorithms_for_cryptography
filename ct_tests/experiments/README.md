@@ -79,3 +79,23 @@ six variants chosen at compile time; `declassification/run.sh` builds and runs t
 | 3 | the candidate is declassified instead of the accept bit | nothing: the real leak of variant 2 is missed |
 | 4 | a branch on the parity of twice a secret, which is always 0 | the branch (line 84): a false alarm of the taint tracking |
 | 5 | as 4, with the parity declassified | nothing |
+
+## What a run of Timecop without report does not cover
+
+`taint_loss/taint_loss.c` supports the section "Can Timecop be made sound?" of the book: small functions run
+under Valgrind with their secret input poisoned, in eight variants; `taint_loss/run.sh` builds and runs them in the
+image of the toolchain (`gcc -g -O2`), and `taint_loss/results.txt` is its output.
+
+| Variant | What is run | Reported |
+|---|---|---|
+| 0 | a table lookup at a secret index, then a branch on the value read | the lookup (line 45) only: the branch is missed |
+| 1 | the lookup replaced by a masked scan, the branch kept | the branch (line 64) |
+| 2 | lookup and branch both replaced | nothing |
+| 3 | a branch on a secret, true for one value out of 2^32 | the branch (line 74), although that direction is not taken |
+| 4 | a branch on a secret reached for a public length above 16 only, length 16 | nothing |
+| 5 | as 4, length 17 | the branch (line 89) |
+| 6 | a division of a secret by a secret | nothing (third rule) |
+| 7 | as 0, with the value read from the table poisoned again | the lookup (line 45) and the branch (line 64) |
+
+The branches call a function (`extra_work`): in a first version their body was a simple `return 1`, GCC compiled
+them without a conditional jump, and the variants 1, 3 and 5 were reported clean, rightly for that binary.

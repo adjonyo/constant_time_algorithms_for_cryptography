@@ -1,0 +1,38 @@
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+valgrind-3.22.0
+=== variant 0
+Use of uninitialised value of size 8
+   at 0x10944A: substitute (taint_loss.c:45)
+   by 0x109458: lookup_then_branch (taint_loss.c:57)
+   by 0x109288: main (taint_loss.c:112)
+variant 0: result 0
+=== variant 1
+Conditional jump or move depends on uninitialised value(s)
+   at 0x109514: lookup_then_branch (taint_loss.c:64)
+   by 0x109288: main (taint_loss.c:112)
+variant 1: result 0
+=== variant 2
+variant 2: result 0
+=== variant 3
+Conditional jump or move depends on uninitialised value(s)
+   at 0x109448: rare_direction (taint_loss.c:74)
+   by 0x109286: main (taint_loss.c:114)
+variant 3: result 0
+=== variant 4
+variant 4: result 32
+=== variant 5
+Conditional jump or move depends on uninitialised value(s)
+   at 0x1094A2: checksum.constprop.0 (taint_loss.c:89)
+   by 0x109280: main (taint_loss.c:118)
+variant 5: result 32
+=== variant 6
+variant 6: result 99973
+=== variant 7
+Use of uninitialised value of size 8
+   at 0x10945A: substitute (taint_loss.c:45)
+   by 0x10947E: lookup_then_branch (taint_loss.c:57)
+   by 0x109289: main (taint_loss.c:112)
+Conditional jump or move depends on uninitialised value(s)
+   at 0x1094E3: lookup_then_branch (taint_loss.c:64)
+   by 0x109289: main (taint_loss.c:112)
+variant 7: result 0

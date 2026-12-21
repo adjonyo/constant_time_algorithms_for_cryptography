@@ -330,8 +330,8 @@ the variable-time instructions executed on secret data as well.
 
 The limitation is the one of all dynamic tools:
 only the paths which are executed are checked.
-A violation in a branch which is taken for rare inputs only, such as a carry which propagates through all the words,
-is found only if the test inputs exercise it.
+A violation in code which is reached for some inputs only, such as an error path or the bytes of a message beyond its first block,
+is found only if the test inputs reach it (\autoref{sec:timecop_soundness} makes this precise).
 
 \subsection{Timecop}
 \label{sec:timecop}
@@ -358,7 +358,7 @@ were not violations of the constant-time policy.
 It is not \emph{sound} either: it follows one execution, and the taint can be lost.
 An example met in this book is a table lookup: once Valgrind has reported that the address of a load is secret,
 it considers the value which was loaded as defined, and a branch on this value, later in the function, is not reported
-(\autoref{sec:toolchain_results}).
+(\autoref{sec:toolchain_results}; \autoref{sec:timecop_soundness} shows the report).
 In exchange, the tool is fast (the slowdown of Valgrind is a few tens), it needs no model of the code,
 and it scales to a complete signature or decapsulation.
 
@@ -475,6 +475,137 @@ Three situations follow.
 	      nothing can be declassified inside the function. The reports are sorted by hand,
 	      and completeness is out of reach.
 \end{itemize}
+
+
+\subsection{Can Timecop be made sound?}
+\label{sec:timecop_soundness}
+
+The opposite question is whether the absence of a report can be trusted.
+A leak can escape Timecop for three reasons, and they do not call for the same answer:
+the taint was lost before the leak, the leak is in code which the run did not reach,
+or the leak is of a kind which the tool does not look for.
+The functions of this section were run under Valgrind with their secrets poisoned, in the image of the toolchain
+(GCC 13.3, \texttt{-O2}); the program and its output are in \texttt{ct\_tests/experiments/taint\_loss} in the repository.
+
+\paragraph{The taint is lost by a table lookup.}
+\autoref{lst:taint_loss} reads a table at a secret index, and then branches on the value which was read.
+It contains two leaks: the address of the load (second rule) and the branch (first rule).
+
+\lstinputlisting[style=exercise,firstnumber=42,firstline=42,lastline=70,
+caption={A table lookup at a secret index, followed by a branch on the value which was read. The variant 0 is the direct lookup.},
+label={lst:taint_loss}]{../ct_tests/experiments/taint_loss/taint_loss.c}
+
+The whole output of the tool for the direct lookup (variant 0) is one report:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+Use of uninitialised value of size 8
+   at 0x10944A: substitute (taint_loss.c:45)
+   by 0x109458: lookup_then_branch (taint_loss.c:57)
+   by 0x109288: main (taint_loss.c:112)
+\end{Verbatim}
+The load of line 45 is reported, and the branch of line 64 is not.
+The reason is in the way the taint is stored: Valgrind keeps it next to the data, one shadow bit for each bit of memory.
+The table is public, so its shadow says ``defined''. When the table is read at a tainted address,
+Valgrind reports the address, and the value which comes back carries the shadow of the table: defined.
+From this point the value is public for the tool, and so is everything computed from it.
+
+When the lookup is replaced by a scan of the whole table with a mask (variant 1), the value is computed from the secret index
+by arithmetic, the taint follows, and the branch appears:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+Conditional jump or move depends on uninitialised value(s)
+   at 0x109514: lookup_then_branch (taint_loss.c:64)
+   by 0x109288: main (taint_loss.c:112)
+\end{Verbatim}
+With the branch replaced as well (variant 2), nothing is reported.
+
+This loss has to be read at two levels.
+For the \emph{verdict} it is harmless: the function of the variant 0 is reported, it is a true positive.
+What is wrong is the \emph{list} of the leaks, which is too short by one.
+It becomes a false negative in two situations, both created by the user:
+\begin{itemize}
+	\item the reported line is corrected, and the tool is not run again. The second leak was hidden behind the first one;
+	\item the report on the lookup is accepted, by a suppression or because the table is judged small enough.
+	      Everything which is computed from the value read is then outside the test, silently.
+\end{itemize}
+The remedy for the first is a rule: \emph{a list of reports is complete only when it is empty}.
+Correct, run again, and repeat until the run has no report; each run may uncover what the previous reports were hiding.
+The remedy for the second needs the source: the value is poisoned again just after the load,
+with the macro \texttt{poison}, so that the rest of the function is tested as if the lookup had kept the taint.
+This is the variant 7 (lines 58 to 60 of the listing), where the direct lookup is kept and the two leaks are reported in one run:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+Use of uninitialised value of size 8
+   at 0x10945A: substitute (taint_loss.c:45)
+   by 0x10947E: lookup_then_branch (taint_loss.c:57)
+   by 0x109289: main (taint_loss.c:112)
+Conditional jump or move depends on uninitialised value(s)
+   at 0x1094E3: lookup_then_branch (taint_loss.c:64)
+   by 0x109289: main (taint_loss.c:112)
+\end{Verbatim}
+A report on a memory access should not be suppressed without this.
+The same effect exists after a reported branch: the values assigned on each side depend on the secret condition,
+and they are not tainted.
+
+\paragraph{The paths which are not executed.}
+The usual statement, that a dynamic tool sees one execution only, is true and too pessimistic.
+A run without report says that no conditional jump and no address of this execution depended on a tainted value.
+The sequence of instructions which was executed is then the same for \emph{all} the values of the secrets, for the same public inputs:
+the run speaks for every secret, and not only for the one of the test.
+The direction which a branch takes in the run does not matter either.
+In the variant 3, the function compares a secret with a constant, and the condition is true for one value out of $2^{32}$;
+the run does not take that direction, and the branch is reported all the same, because the report is attached to the jump and not to its outcome.
+
+What a run does not cover is what the \emph{public} values select.
+The function \texttt{checksum} of the experiment branches on the bytes of a secret message beyond the sixteenth.
+Run with a length of 16 (variant 4), it is reported clean; run with a length of 17 (variant 5), the branch is reported.
+The values which play this role are the lengths, the parameter sets, the flags, the validity of an input,
+and also every value which was \emph{declassified}: the number of iterations of a rejection loop is public,
+it changes from one run to the next, and the code which follows a rejection is tested only in a run where a rejection happens.
+The requirement on the test inputs is therefore a coverage of the public choices, which is usually a short list:
+the lengths around each block boundary, the empty input, a valid and an invalid ciphertext,
+a signature with and without a restart.
+
+\paragraph{What the tool does not look for.}
+The variant 6 divides a secret by a secret, and nothing is reported: the third rule is outside the policy of an unmodified Valgrind.
+The same holds for a leak which a wrong declassification has hidden (\autoref{sec:declassification}),
+and for the builds which were not tested.
+The experiment gave an example of the last point without being asked: in its first version the branches had a body of one assignment,
+GCC compiled them without a conditional jump, and the variants 1, 3 and 5 were reported clean, rightly for that binary.
+A negative control has to be checked for being reported before the absence of a report on the real function means anything.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.04\textwidth}p{0.5\textwidth}p{0.36\textwidth}}
+    \toprule
+    & Variant & Report of Valgrind \\
+    \midrule
+    0 & lookup at a secret index, then a branch on the value read & the lookup only: the branch is missed \\
+    1 & the lookup replaced by a masked scan, the branch kept & the branch \\
+    2 & the lookup and the branch both replaced & none \\
+    3 & a branch on a secret, true for one value out of $2^{32}$ & the branch, although this direction is not taken \\
+    4 & a branch on a secret reached for a public length above 16, run with 16 & none: the leak is missed \\
+    5 & as 4, run with a length of 17 & the branch \\
+    6 & a division of a secret by a secret & none: the third rule is not checked \\
+    7 & as 0, with the value read poisoned again & the lookup and the branch \\
+    \bottomrule
+\end{tabular}
+\caption{Eight runs under Valgrind: what the absence of a report covers, and what it does not.}
+\label{tab:taint_loss}
+\end{table}
+
+\paragraph{What can be reached.}
+Timecop cannot be made sound in general: no set of runs covers all the public inputs of an arbitrary function,
+and the taint tracking of Valgrind is designed to avoid false alarms on uninitialised memory, not to guarantee that no dependency is dropped.
+On one function, the following discipline brings the absence of a report close to what it should mean, for the first two rules and for one binary:
+\begin{enumerate}
+	\item the runs are repeated, with corrections, until one of them has no report at all;
+	\item no report on a memory access is accepted without poisoning the value read again;
+	\item the test inputs cover the choices made by the public values and by the declassified ones;
+	\item the variable-time counterpart of the function, run in the same harness, is reported;
+	\item the third rule is checked by other means: a patched Valgrind, Binsec, or the measurements.
+\end{enumerate}
+What remains is an argument, and not a proof.
+The proof for all the paths is what a symbolic tool gives, within its bounds (\autoref{sec:binsec}),
+and this is why the two are run together.
 
 
 \section{Statistical analysis}
