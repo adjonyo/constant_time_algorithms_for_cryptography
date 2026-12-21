@@ -1,0 +1,260 @@
+{
+ "targets": {
+  "ex_p01_compress": {
+   "initialization": [
+    "uint16_t x"
+   ],
+   "function_call": "ex_p01_compress(x);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "exercises/platforms/platforms.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_p01_compress_mul": {
+   "initialization": [
+    "uint16_t x"
+   ],
+   "function_call": "ex_p01_compress_mul(x);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "exercises/platforms/platforms.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_p02_reduce": {
+   "initialization": [
+    "uint64_t secret"
+   ],
+   "function_call": "ex_p02_reduce(secret);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "secret"
+   ],
+   "includes": [
+    "exercises/platforms/platforms.h"
+   ],
+   "random_data": [
+    "secret"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_p02_quotient": {
+   "initialization": [
+    "uint64_t secret",
+    "uint64_t divisor = 1000003"
+   ],
+   "function_call": "ex_p02_quotient(secret, divisor);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "secret"
+   ],
+   "includes": [
+    "exercises/platforms/platforms.h"
+   ],
+   "random_data": [
+    "secret"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_p03_mul_wide": {
+   "initialization": [
+    "uint32_t a",
+    "uint32_t b"
+   ],
+   "function_call": "ex_p03_mul_wide(a, b);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/platforms/platforms.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_p04_select_ternary": {
+   "initialization": [
+    "uint32_t bit",
+    "uint32_t a",
+    "uint32_t b"
+   ],
+   "function_call": "ex_p04_select_ternary(bit, a, b);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "bit",
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/platforms/platforms.h"
+   ],
+   "random_data": [
+    "bit",
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_p04_select_mask": {
+   "initialization": [
+    "uint32_t bit",
+    "uint32_t a",
+    "uint32_t b"
+   ],
+   "function_call": "ex_p04_select_mask(bit, a, b);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "bit",
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/platforms/platforms.h"
+   ],
+   "random_data": [
+    "bit",
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_p04_reduce_once": {
+   "initialization": [
+    "uint32_t x",
+    "uint32_t q = 8380417"
+   ],
+   "function_call": "ex_p04_reduce_once(x, q);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "exercises/platforms/platforms.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_p05_from_message": {
+   "initialization": [
+    "int16_t r[256] = {0}",
+    "uint8_t msg[32] = {0}"
+   ],
+   "function_call": "ex_p05_from_message(r, msg);",
+   "return_type": "void",
+   "secret_arguments": [
+    "msg"
+   ],
+   "includes": [
+    "exercises/platforms/platforms.h"
+   ],
+   "random_data": [
+    "msg"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_p07_shift_left": {
+   "initialization": [
+    "uint32_t x",
+    "uint32_t secret_amount"
+   ],
+   "function_call": "ex_p07_shift_left(x, secret_amount);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "secret_amount"
+   ],
+   "includes": [
+    "exercises/platforms/platforms.h"
+   ],
+   "random_data": [
+    "x",
+    "secret_amount"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_p07_shift_left_fixed": {
+   "initialization": [
+    "uint32_t x",
+    "uint32_t secret_amount"
+   ],
+   "function_call": "ex_p07_shift_left_fixed(x, secret_amount);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "secret_amount"
+   ],
+   "includes": [
+    "exercises/platforms/platforms.h"
+   ],
+   "random_data": [
+    "x",
+    "secret_amount"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_p06_sub_mod_words": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ex_p06_sub_mod_words(c, a, b);",
+   "return_type": "void",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/platforms/platforms.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

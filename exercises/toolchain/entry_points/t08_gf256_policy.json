@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "library": "exercises",
+ "description": "Policy of the second part of the exercise T8.",
+ "declassification_policy": [
+  "Lengths, sizes, loop counters and parameter sets are public."
+ ],
+ "targets": {
+  "ex_gf256_mul": {
+   "expect": "ct"
+  },
+  "ex_gf256_mul_not_constant_time": {
+   "expect": "leak",
+   "reason": "branch on each bit of b",
+   "expected_classes": {
+    "timecop": [
+     "control-flow"
+    ],
+    "binsec": [
+     "control-flow"
+    ]
+   }
+  }
+ },
+ "suppressions": [],
+ "baseline": [],
+ "gate": {
+  "fail_on": "open",
+  "unknown_is_failure": true,
+  "error_is_failure": true
+ }
+}

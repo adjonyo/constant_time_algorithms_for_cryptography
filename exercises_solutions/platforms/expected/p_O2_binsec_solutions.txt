@@ -1,0 +1,20 @@
+# Binsec on the targets of platforms/entry_points/p_O2.json (gcc -g -O2), files of exercises_solutions/
+
+=== ex_p05_from_message (binsec): secure
+    [checkct:result] Program status is : secure (0.647)
+    [checkct:info] 1 visited path covering 35 instructions
+    [checkct:info] 291 / 291 control flow checks pass
+    [checkct:info] 775 / 775 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_p07_shift_left_fixed (binsec): secure
+    [checkct:result] Program status is : secure (0.745)
+    [checkct:info] 1 visited path covering 69 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 14 / 14 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_p06_sub_mod_words (binsec): secure
+    [checkct:result] Program status is : secure (0.881)
+    [checkct:info] 1 visited path covering 145 instructions
+    [checkct:info] 29 / 29 control flow checks pass
+    [checkct:info] 150 / 150 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass

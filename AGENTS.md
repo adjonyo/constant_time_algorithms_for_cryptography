@@ -45,6 +45,12 @@ Building-block modules under `src/`: `utils`, `binary_field` (GF(2^23) arithmeti
 
 `main/constants.h` defines `SUCCESS`/`FAILURE`/`TEST_SUCCESS`/etc. used everywhere.
 
+## Exercises
+
+- `exercises/` holds the exercises of the last part of the book: `text/*.tex` (included by `book/exercises.tex`; one identifier per exercise, a letter and a number, written `\begin{exercise}{R3}{2}{Title}`) and the material, one folder per chapter (`reading`, `algorithms`, `toolchain`, `compiler_explorer`, `platforms`, `measurement`). `exercises_solutions/` holds the corrections, with the same sub-folders; it is **not** part of the book, and the text of the exercises does not point to it.
+- Neither folder is built by CMake or scanned by `create_main.py`. They have their own `exercises/Makefile` (`make check`; `SOLUTIONS=1` puts a file of `exercises_solutions/<series>/` in place of the file of the same name) and `exercises/ct.sh`, which runs Timecop, Binsec or the gate on their code (`EX_SOLUTIONS=1` for the corrections).
+- After a change there: `python3 exercises_solutions/check.py` (text, JSON, builds, tests, sanitizers, saved assembly excerpts); `--gcc`, `--toolchain` (every recorded Timecop/Binsec/gate verdict of `exercises_solutions/toolchain_runs.json` is checked again, in Docker), `--statistics` and `--online` (Compiler Explorer) run the slower checks. A verdict, an output or an assembly excerpt quoted in an exercise or in a correction must come from a run; record it in the manifest of its kind.
+
 ## Gotchas
 
 - `create_main.py` picks up `.DS_Store` files via `file(GLOB)`, creating phantom menu entries. Not harmful but noisy.

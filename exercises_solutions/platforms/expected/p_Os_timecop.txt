@@ -1,0 +1,16 @@
+# Timecop on the targets of platforms/entry_points/p_Os.json (gcc -g -Os), files of exercises/
+
+=== ex_p01_compress (timecop): leak [variable-latency]
+    valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+      UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised
+        at ex_p01_compress (p01_compress.c:7)
+=== ex_p01_compress_mul (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_p02_reduce (timecop): leak [variable-latency]
+    valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+      UninitValue: Variable-latency instruction operand of size 16 is secret/uninitialised
+        at ex_p02_reduce (p02_div64.c:4)
+=== ex_p02_quotient (timecop): leak [variable-latency]
+    valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+      UninitValue: Variable-latency instruction operand of size 16 is secret/uninitialised
+        at ex_p02_quotient (p02_div64.c:9)

@@ -1,0 +1,6 @@
+# Timecop on the targets of platforms/entry_points/p_clang_O3.json (clang-19 -g -O3), files of exercises_solutions/
+
+=== ex_p06_sub_mod_words (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_p05_from_message (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data

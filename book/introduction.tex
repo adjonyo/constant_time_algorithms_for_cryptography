@@ -323,6 +323,11 @@ to the fastest possible code, and it uses small parameters
 so that the examples can be followed by hand.
 It is not meant to be used in production.
 
+\subsection*{Exercises}
+
+The last part of the book is made of exercises, from the reading of a short function to the use of the tools on it.
+They can be done as the chapters are read: each one says which section it relies on.
+
 \section{Writing cryptographic code with an AI agent}
 \label{sec:ai_agents}
 
@@ -402,7 +407,7 @@ whoever, or whatever, wrote the source.
 \section{Outline of the book}
 \label{sec:outline}
 
-The book is divided in three parts.
+The book is divided in four parts.
 
 \autoref{part:building_blocks} describes the building blocks.
 \autoref{sec:util} introduces the basic tools which are used everywhere else:
@@ -437,5 +442,14 @@ which explains how to check that a piece of code,
 once compiled, is still constant time,
 and which reports the results of Timecop and Binsec on every implementation of the library,
 and \autoref{sec:practices}, which collects the good practices of the book in a checklist.
+
+\autoref{part:exercises} contains exercises, whose material is in the folder \texttt{exercises} of the repository of the library.
+\autoref{sec:ex_reading} trains the reading of code: short functions in which a timing leak has to be found, or shown to be absent.
+\autoref{sec:ex_algorithms} follows the chapters of the first two parts, with functions of the library to study and variable-time functions to rewrite in constant time.
+\autoref{sec:ex_toolchain} leads to a working use of the toolchain of \autoref{sec:toolchain}, from a first run of Timecop to the policy of a gate.
+\autoref{sec:ex_compiler_explorer} is about reading the assembly which a compiler produces,
+\autoref{sec:ex_platforms} about what changes from one compiler and one processor to another,
+and \autoref{sec:ex_measurement} about preparing a machine for timing measurements and reading the verdicts of the statistical tools.
+
 The first appendix lists all the pairs of functions of the library;
 the second one (\autoref{sec:evidence}) gives the output of the two tools for each of them.

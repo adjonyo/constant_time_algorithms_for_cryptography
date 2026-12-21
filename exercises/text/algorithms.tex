@@ -1,0 +1,212 @@
+\chapter{The algorithms of the book}
+\label{sec:ex_algorithms}
+
+{\itshape
+This chapter follows the chapters of the first two parts, with at least one exercise for each module of the library.
+The exercises are of two kinds.
+Some send the reader to a pair of functions of the library, to find what the variable-time version leaks
+and how the constant-time version avoids it.
+The others give a variable-time function, written for the exercise, and ask for its constant-time version:
+a test compares the two, and the tools of \autoref{sec:ex_toolchain} say whether the new version is what it claims.
+}
+
+\myminitoc
+
+\section{How the rewriting exercises work}
+\label{sec:ex_rewriting}
+
+Each rewriting exercise has two files in the folder \exfile{exercises/algorithms}.
+The file whose name ends with \texttt{\_reference.c} contains the natural implementation, \texttt{f\_not\_constant\_time}:
+it is the specification, and it is not to be modified.
+The other one contains the function \texttt{f} to rewrite; as distributed, it only calls its reference.
+A test in \exfile{exercises/algorithms/tests} compares \texttt{f} with its reference,
+on all the inputs when there are few of them, and on the boundary values and on random values otherwise:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+cd exercises
+make check                         # all the tests
+make build/native/test_a03_gf256_mul && ./build/native/test_a03_gf256_mul
+\end{Verbatim}
+The test passes before the exercise is done, since the two functions are then the same one:
+a functional test says nothing about the execution time (\autoref{sec:ai_agents}).
+An exercise is finished when three conditions hold:
+the test still passes;
+no secret value is the condition of a branch, an index, or an operand of \texttt{/} or \texttt{\%}, in the source;
+and Timecop and Binsec report the function secure, and its reference as leaking, on the build of the entry point
+\exfile{algorithms/entry_points/algorithms.json}:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+./ct.sh timecop algorithms/entry_points/algorithms.json ex_gf256_mul ex_gf256_mul_not_constant_time
+./ct.sh binsec  algorithms/entry_points/algorithms.json ex_gf256_mul ex_gf256_mul_not_constant_time
+\end{Verbatim}
+The script \exfile{ct.sh} and what it needs are presented in \autoref{sec:ex_toolchain}; the first two conditions can be checked without it.
+The functions of the library may be used: the masks and the comparisons of \texttt{src/utils/utils.h} in particular (\autoref{sec:util}).
+Build the masks with \texttt{utils\_mask\_uint32\_t}, which contains the value barrier of \autoref{sec:compiler}.
+
+
+\section{Basic utilities}
+
+\begin{exercise}{A1}{2}{Comparing two integers}
+The function \texttt{ex\_bytes\_compare\_not\_constant\_time} of \exfile{algorithms/a01_bytes_compare_reference.c}
+compares two integers of \texttt{len} bytes, most significant byte first, and returns $-1$, $0$ or $1$.
+It stops at the first byte which differs, as \texttt{memcmp} does.
+Rewrite \texttt{ex\_bytes\_compare} (\exfile{algorithms/a01_bytes_compare.c}) in constant time: the two integers are secret, their length is public.
+The comparison of \autoref{sec:memcmp} only says whether the arrays are equal; here the order is needed as well,
+and the byte which decides is the first one which differs.
+In which order is it convenient to read the bytes?
+\exhandin the function, with the test \texttt{test\_a01\_bytes\_compare} passing, and the verdicts of the two tools on the function and on its reference.
+\end{exercise}
+
+\input{../exercises/text/algorithms/a02}
+
+
+\section{Binary finite fields}
+
+\begin{exercise}{A3}{1}{A multiplication without branches}
+Rewrite the multiplication in $GF(2^8)$ of \exref{R4} in constant time:
+the reference is \texttt{ex\_gf256\_mul\_not\_constant\_time} (\exfile{algorithms/a03_gf256_mul_reference.c}),
+the function to write is \texttt{ex\_gf256\_mul} (\exfile{algorithms/a03_gf256_mul.c}), and both operands are secret.
+The test compares the two functions on the 65\,536 pairs of operands.
+Compare your function with the carryless multiplication and the reduction of \autoref{sec:school_book} and \autoref{sec:reduction}.
+\exhandin the function, the result of the test, and the verdicts of the two tools on the function and on its reference, at \texttt{-O2} and at \texttt{-O0}
+(\exfile{algorithms/entry_points/algorithms_O0.json}).
+Explain the verdict of the reference at \texttt{-O2}.
+\end{exercise}
+
+\input{../exercises/text/algorithms/a04}
+
+
+\section{Prime finite fields}
+
+\begin{exercise}{A5}{2}{A modular addition}
+Let $p = 2^{61} - 1$. The function \texttt{ex\_mod\_add61\_not\_constant\_time} (\exfile{algorithms/a05_mod_add61_reference.c})
+adds two elements of $[0, p)$ and subtracts $p$ if the sum is not smaller than $p$.
+Rewrite \texttt{ex\_mod\_add61} (\exfile{algorithms/a05_mod_add61.c}) in constant time, following \autoref{sec:prime_addition}:
+the subtraction is always computed, and its borrow selects the result.
+The values have 64 bits and the mask of the library has 32: build the mask of 64 bits from it, and do not write \texttt{0 - borrow}
+(why? see the last paragraphs of \autoref{sec:toolchain_results}).
+\exhandin the function, the result of the test, the verdicts of the two tools, and the answer to the question on the mask.
+\end{exercise}
+
+\input{../exercises/text/algorithms/a06}
+
+\input{../exercises/text/algorithms/a07}
+
+
+\section{Binary vector spaces}
+
+\begin{exercise}{A8}{3}{The pivot row}
+\exref{R16} showed a Gaussian elimination in which one statement uses a secret index.
+Write \texttt{ex\_row\_echelon} (\exfile{algorithms/a08_row_echelon.c}), which brings a secret matrix of 8 rows and 16 columns to row echelon form in constant time.
+The reference is the textbook algorithm (\exfile{algorithms/a08_row_echelon_reference.c}); the function of \exref{R16} is a possible starting point.
+The remark which follows \autoref{alg:gauss_to_ref} in \autoref{sec:to_ref} describes what the library does: the row which holds the pivot, and the row which receives it,
+are read and written by scanning all the rows with a mask.
+Note that the number of pivots found so far is itself secret: it is the rank of the columns already processed.
+\exhandin the function, the result of the test, and the verdicts of the two tools: both must report a memory access on the function of \exref{R16}, and nothing on yours.
+\end{exercise}
+
+\input{../exercises/text/algorithms/a09}
+
+
+\section{Polynomial rings}
+
+\begin{exercise}{A10}{2}{A reduction modulo 12289}
+The prime $q = 12289$ is the modulus of FN-DSA. The function \texttt{ex\_reduce12289\_not\_constant\_time} (\exfile{algorithms/a10_reduce12289_reference.c})
+reduces a value $x < 2^{28}$ modulo $q$ with the operator \texttt{\%}.
+Rewrite \texttt{ex\_reduce12289} (\exfile{algorithms/a10_reduce12289.c}) without \texttt{/} and \texttt{\%}, with the method of \autoref{sec:barrett_reduction}:
+choose a shift $k$ and the multiplier $m = \lfloor 2^k / q \rfloor$, estimate the quotient as $\lfloor x m / 2^k \rfloor$, and correct the remainder with one masked subtraction.
+Prove that, for your $k$, the estimate is the quotient or the quotient minus one for all $x < 2^{28}$.
+\exhandin the function, the proof of the bound in a few lines, the result of the test, and the verdicts of the two tools on the function and on its reference
+at \texttt{-O2} and at \texttt{-O0}. Is the reference reported? What do you conclude about the operator \texttt{\%} (compare with \exref{A11})?
+\end{exercise}
+
+\input{../exercises/text/algorithms/a11}
+
+
+\section{Symmetric primitives and hash functions}
+
+\begin{exercise}{A12}{2}{Verify, then decrypt}
+The function \texttt{ex\_aead\_decrypt\_not\_constant\_time} (\exfile{algorithms/a12_aead_decrypt_reference.c}) is a correct authenticated decryption:
+it verifies the tag first, and fills the output with zeros when the tag is not valid. It compares the tags with \texttt{memcmp} and branches on the result.
+Rewrite \texttt{ex\_aead\_decrypt} (\exfile{algorithms/a12_aead_decrypt.c}) on the model of \autoref{lst:symmetric_gcm_decrypt}:
+a comparison which reads all the bytes of the tag, no branch on its result, and an output which is the plaintext or zeros, selected with a mask.
+The two keys are secret; the ciphertext, the tag and the length are public; the validity of the tag is returned, and is public from then on.
+\exhandin the function, the result of the test, and the verdicts of the two tools.
+Compare with the function of \exref{R11}: which of its two problems did the reference already avoid?
+\end{exercise}
+
+\input{../exercises/text/algorithms/a13}
+
+
+\section{Post-quantum algorithms: the Fujisaki--Okamoto transform}
+
+\begin{exercise}{A14}{3}{Implicit rejection}
+The toy key encapsulation mechanism of \exref{R15} is given the behaviour which the Fujisaki--Okamoto transform requires (\autoref{sec:fo_transform}):
+the decapsulation returns nothing but a key, which is $H(m \,\|\, c_1)$ for a valid ciphertext and $H(z \,\|\, c_1)$ otherwise,
+where $z$ is the second half of the secret key.
+The reference \texttt{ex\_kem\_decaps\_not\_constant\_time} (\exfile{algorithms/a14_kem_decaps_reference.c}) computes this with two branches and \texttt{memcmp}.
+Rewrite \texttt{ex\_kem\_decaps} (\exfile{algorithms/a14_kem_decaps.c}) in constant time.
+Whether the ciphertext is valid is now a secret: it must not be visible in the branches, in the number of hash computations, or in the comparison.
+The functions \texttt{utils\_conditional\_copy} and \texttt{utils\_is\_zero\_uint32\_t} of the library are what is needed.
+\exhandin the function, the result of the test (valid ciphertexts and three kinds of invalid ones), and the verdicts of the two tools.
+Compare your function with the implicit rejection of ML-KEM (\autoref{sec:mlkem_decapsulation}).
+\end{exercise}
+
+
+\section{Lattices}
+
+\begin{exercise}{A15}{2}{A compression for another modulus}
+The compression of \autoref{sec:compression} is written for $q = 3329$.
+For $q = 7681$ and $d = 5$, the function \texttt{ex\_compress5\_not\_constant\_time} (\exfile{algorithms/a15_compress5_reference.c})
+computes $\lfloor (2^5 x + \lfloor q/2 \rfloor) / q \rfloor \bmod 2^5$ with a division.
+Rewrite \texttt{ex\_compress5} (\exfile{algorithms/a15_compress5.c}) with a multiplication and a shift.
+Find a multiplier and a shift, and check them on the $q$ possible inputs, as \autoref{sec:kyberslash} recommends: do not trust a constant which has not been tested on all of them.
+\exhandin the function, the constant with the way it was obtained, the result of the test, and the verdicts of the two tools on the function and on its reference at \texttt{-O2} and at \texttt{-O0}.
+The tools do not report the reference: why is it not acceptable nevertheless (\autoref{sec:ex_platforms})?
+\end{exercise}
+
+\input{../exercises/text/algorithms/a16}
+
+
+\section{ML-KEM}
+
+\input{../exercises/text/algorithms/a17}
+
+
+\section{ML-DSA}
+
+\begin{exercise}{A18}{2}{The norm of a candidate signature}
+Rewrite the rejection test of \exref{R17} in constant time: the reference is \texttt{ex\_norm\_exceeds\_not\_constant\_time} (\exfile{algorithms/a18_norm_exceeds_reference.c}),
+the function to write \texttt{ex\_norm\_exceeds} (\exfile{algorithms/a18_norm_exceeds.c}).
+The coefficients are secret and lie in $(-2^{20}, 2^{20})$; the bound is public; the result becomes public.
+All the coefficients are read, the absolute value is computed without a conditional expression, and the comparisons are accumulated (\autoref{sec:mldsa_implementation}).
+\exhandin the function, the result of the test, and the verdicts of the two tools on the function and on its reference.
+\end{exercise}
+
+\input{../exercises/text/algorithms/a19}
+
+
+\section{FN-DSA, SLH-DSA and SQIsign}
+
+\input{../exercises/text/algorithms/a20}
+
+\input{../exercises/text/algorithms/a21}
+
+\input{../exercises/text/algorithms/a22}
+
+
+\section{HQC, BIKE and Classic McEliece}
+
+\input{../exercises/text/algorithms/a23}
+
+\input{../exercises/text/algorithms/a24}
+
+\begin{exercise}{A25}{2}{A sorting network}
+Classic McEliece sorts secret values during its key generation (\autoref{sec:mceliece_implementation}).
+The function \texttt{ex\_sort8\_not\_constant\_time} (\exfile{algorithms/a25_sort8_reference.c}) sorts eight secret values by insertion:
+the number of moves depends on the values.
+Rewrite \texttt{ex\_sort8} (\exfile{algorithms/a25_sort8.c}) as a sorting network: a fixed sequence of compare-and-exchange steps,
+each of which puts two given positions in order with a masked swap.
+The test checks, among others, the 256 inputs made of zeros and ones: a network which sorts all of them sorts every input.
+\exhandin the function, the number of compare-and-exchange steps of your network, the result of the test, and the verdicts of the two tools.
+\end{exercise}
+
+\input{../exercises/text/algorithms/a26}

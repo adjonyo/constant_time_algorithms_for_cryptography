@@ -1,0 +1,730 @@
+[
+ {
+  "id": "G1",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g01_tags_equal",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "G1",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g01_tags_equal_accumulate",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G2",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g02_round",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ]
+ },
+ {
+  "id": "G2",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g02_round_scan",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G3",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g03_otp",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G3",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g03_mod",
+  "expected": "leak",
+  "classes": [
+   "variable-latency"
+  ]
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g04_select_branch",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g04_select_ternary",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g04_select_mask",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g04_select_multiply",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g04_less_than",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g04_less_than_mask",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g05_abs",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g05_max",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g05_conditional_add",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "G6",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g06_tags_differ",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "G6",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g06_derive_wiped",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G7",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g07_decode",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G7",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g07_decode_barrier",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G1",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g01_tags_equal",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "G1",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g01_tags_equal_accumulate",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G2",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g02_round",
+  "expected": "leak",
+  "classes": [
+   "memory-access"
+  ]
+ },
+ {
+  "id": "G2",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g02_round_scan",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G3",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g03_otp",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G3",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g03_mod",
+  "expected": "leak",
+  "classes": [
+   "variable-latency"
+  ]
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g04_select_branch",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g04_select_ternary",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g04_select_mask",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g04_select_multiply",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g04_less_than",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g04_less_than_mask",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g05_abs",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g05_max",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g05_conditional_add",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "G6",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g06_tags_differ",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "G6",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g06_derive_wiped",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G7",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g07_decode",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G7",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g07_decode_barrier",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_g05_abs",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_g05_max",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_g05_conditional_add",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_g05_abs",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_g05_max",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O2.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_g05_conditional_add",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G3",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g03_otp",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G3",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g03_mod",
+  "expected": "leak",
+  "classes": [
+   "variable-latency"
+  ]
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g04_select_branch",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g04_select_ternary",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g04_select_mask",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g04_select_multiply",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g04_less_than",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g04_less_than_mask",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g05_abs",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g05_max",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g05_conditional_add",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "G3",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g03_otp",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G3",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g03_mod",
+  "expected": "leak",
+  "classes": [
+   "variable-latency"
+  ]
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g04_select_branch",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g04_select_ternary",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g04_select_mask",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g04_select_multiply",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g04_less_than",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G4",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g04_less_than_mask",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g05_abs",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g05_max",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g05_conditional_add",
+  "expected": "leak",
+  "classes": [
+   "control-flow"
+  ]
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_g05_abs",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_g05_max",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": true,
+  "tool": "timecop",
+  "target": "ex_g05_conditional_add",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_g05_abs",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_g05_max",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G5",
+  "entry_point": "compiler_explorer/entry_points/g_O0.json",
+  "solutions": true,
+  "tool": "binsec",
+  "target": "ex_g05_conditional_add",
+  "expected": "secure",
+  "classes": []
+ },
+ {
+  "id": "G3",
+  "entry_point": "compiler_explorer/entry_points/g_Os.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g03_otp",
+  "expected": "leak",
+  "classes": [
+   "variable-latency"
+  ]
+ },
+ {
+  "id": "G3",
+  "entry_point": "compiler_explorer/entry_points/g_Os.json",
+  "solutions": false,
+  "tool": "timecop",
+  "target": "ex_g03_mod",
+  "expected": "leak",
+  "classes": [
+   "variable-latency"
+  ]
+ },
+ {
+  "id": "G3",
+  "entry_point": "compiler_explorer/entry_points/g_Os.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g03_otp",
+  "expected": "leak",
+  "classes": [
+   "variable-latency"
+  ]
+ },
+ {
+  "id": "G3",
+  "entry_point": "compiler_explorer/entry_points/g_Os.json",
+  "solutions": false,
+  "tool": "binsec",
+  "target": "ex_g03_mod",
+  "expected": "leak",
+  "classes": [
+   "variable-latency"
+  ]
+ }
+]

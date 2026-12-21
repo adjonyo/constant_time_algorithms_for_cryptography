@@ -1,0 +1,26 @@
+{
+ "targets": {
+  "ex_scalar_mul": {
+   "initialization": [
+    "uint32_t k[8] = {0}",
+    "uint32_t g = 0x9E3779B1"
+   ],
+   "function_call": "ex_scalar_mul(k, g);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "k"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "k"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

@@ -1,0 +1,32 @@
+# Timecop on the targets of compiler_explorer/entry_points/g_O0.json (gcc -g -O0), files of exercises/
+
+=== ex_g03_otp (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_g03_mod (timecop): leak [variable-latency]
+    valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+      UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised
+        at ex_g03_mod (g03_digits.c:10)
+=== ex_g04_select_branch (timecop): leak [control-flow]
+    valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+      UninitCondition: Conditional jump or move depends on uninitialised value(s)
+        at ex_g04_select_branch (g04_select.c:6)
+=== ex_g04_select_ternary (timecop): leak [control-flow]
+    valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+      UninitCondition: Conditional jump or move depends on uninitialised value(s)
+        at ex_g04_select_ternary (g04_select.c:13)
+=== ex_g04_select_mask (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_g04_select_multiply (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_g04_less_than (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_g04_less_than_mask (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_g05_abs (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_g05_max (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_g05_conditional_add (timecop): leak [control-flow]
+    valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+      UninitCondition: Conditional jump or move depends on uninitialised value(s)
+        at ex_g05_conditional_add (g05_abs.c:15)

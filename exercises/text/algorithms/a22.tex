@@ -1,0 +1,18 @@
+\begin{exercise}{A22}{2}{A logarithm which multiplies only when it has to}
+Read two pairs of the module \texttt{sqisign} (\autoref{sec:sqisign_implementation}):
+\texttt{sqisign\_fp\_add} and its counterpart in \texttt{src/sqisign/sqisign\_fp.c}, and the discrete logarithm
+\texttt{sqisign\_fp2\_dlog\_2e} and its counterpart in \texttt{src/sqisign/sqisign\_fp2.c}
+(\autoref{lst:sqisign_dlog_not_constant_time}, \autoref{lst:sqisign_dlog}).
+\begin{enumerate}
+	\item In \texttt{sqisign\_fp\_add\_not\_constant\_time}, which lines depend on the secret operands, which rule do they break, and what does the attacker learn?
+	      Timecop reports two lines of another function: which one, and what does it add to the leak? How does \texttt{sqisign\_fp\_add} do without the comparison?
+	\item In the variable-time logarithm, on which values are the two branches of a leaf? What does the number of multiplications reveal,
+	      and what does the sequence of the operations reveal? Which lines of the constant-time leaf replace the branches, and what becomes of the early exit?
+	\item In the targets of the logarithm (\texttt{ct\_tests/targets/sqisign.py}), what is secret and what is public?
+	\item Give the answers of Binsec on \texttt{sqisign\_fp2\_dlog\_2e}, on its counterpart, and on the two targets whose names contain \texttt{6\_bits}
+	      (\autoref{sec:evidence_sqisign}). Why is a logarithm of 6 bits an acceptable substitute for the one of 324 bits, and what does it leave unproved?
+	\item List the variable-time targets of the module which are gated with Timecop only, with the answer of Binsec recorded for each of them.
+	      Which of these answers is not a matter of length? Read its note.
+\end{enumerate}
+\exhandin the answers to questions 1 to 3 with the lines of the source, and the two tables of questions 4 and~5.
+\end{exercise}

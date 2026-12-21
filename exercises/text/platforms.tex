@@ -1,0 +1,258 @@
+\chapter{Platforms and compilers}
+\label{sec:ex_platforms}
+
+{\itshape
+The same C function is constant time on one platform and not on another.
+Three things decide: the instructions which the compiler chooses for the target,
+the helper functions which it calls when the target lacks an instruction,
+and the time which the processor takes to execute each of them (\autoref{sec:variable_time_instructions}, \autoref{sec:verification_compiler}).
+In the exercises of this chapter the reader compiles short functions for x86-64, AArch64, 32-bit Arm, RISC-V, AVR and MSP430,
+with several compilers and options, and reads the documentation of the vendors.
+Two of them reproduce leaks which a compiler introduced in code written with masks: Clangover, and a case found in the library of this book.
+}
+
+\myminitoc
+
+
+\section{Before starting}
+
+The files of this chapter are in the folder \exfile{platforms/}. They are compiled with Compiler Explorer,
+used as in \autoref{sec:ex_ce_setup}, so that no cross compiler has to be installed.
+\autoref{tab:ex_platform_compilers} gives the names of the compilers, as they appear in the list of the site, and the options which select each target.
+Every statement of the exercises about what a compiler emits was checked with exactly these compilers and options.
+A statement about the time which a processor takes cannot be checked in this way: it comes from the documentation which is cited,
+and the exercises which rely on one say so.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.2\textwidth}p{0.33\textwidth}p{0.37\textwidth}}
+    \toprule
+    Target & Compiler & Options \\
+    \midrule
+    x86-64 & x86-64 gcc 13.2, x86-64 clang 18.1.0 & \texttt{-O0}, \texttt{-O2}, \texttt{-O3}, \texttt{-Os}, \texttt{-Oz} \\
+    x86, 32 bits & x86-64 gcc 13.2 & \texttt{-O2 -m32} \\
+    AArch64 & ARM64 GCC 13.2.0, armv8-a clang 18.1.0 & \texttt{-O2}, \texttt{-Os} \\
+    Arm Cortex-M0 & ARM GCC 13.2.0 (unknown-eabi) & \texttt{-O2 -mcpu=cortex-m0 -mthumb} \\
+    Arm Cortex-M3 & ARM GCC 13.2.0 (unknown-eabi) & \texttt{-O2 -mcpu=cortex-m3 -mthumb} \\
+    Arm Cortex-M4 & ARM GCC 13.2.0 (unknown-eabi) & \texttt{-O2 -mcpu=cortex-m4 -mthumb} \\
+    RISC-V, 32 bits, base & RISC-V (32-bits) gcc 13.2.0 & \texttt{-O2 -ffreestanding -march=rv32i -mabi=ilp32} \\
+    RISC-V, 32 bits, with M & RISC-V (32-bits) gcc 13.2.0 & \texttt{-O2 -ffreestanding -march=rv32im -mabi=ilp32} \\
+    RISC-V, 64 bits & RISC-V (64-bits) gcc 13.2.0, RISC-V rv64gc clang 18.1.0 & \texttt{-O2} \\
+    RISC-V, 64 bits, Zicond & RISC-V (64-bits) gcc 14.2.0 & \texttt{-O2 -march=rv64gc\_zicond} \\
+    AVR, 8 bits & AVR gcc 13.2.0 & \texttt{-O2} \\
+    MSP430, 16 bits & MSP430 gcc 13.2.0 & \texttt{-O2} \\
+    \bottomrule
+\end{tabular}
+\caption{The targets of the exercises of this chapter, with the compilers of Compiler Explorer and their options.}
+\label{tab:ex_platform_compilers}
+\end{table}
+
+The option \texttt{-ffreestanding} of the 32-bit RISC-V targets only tells the compiler not to look for the headers of an operating system,
+which this compiler of the site does not have for these two variants of the processor.
+
+
+\section{Division}
+
+\begin{exercise}{P1}{2}{One division, twenty builds}
+The function \texttt{ex\_p01\_compress} of \exfile{platforms/p01_compress.c} (\autoref{lst:ex_p01}) compresses a coefficient to 4 bits with the operator \texttt{/},
+as the reference implementation of Kyber did before KyberSlash~\cite{bernstein2025kyberslash} (\autoref{sec:kyberslash}).
+The divisor is the constant 3329; the dividend is secret.
+\begin{enumerate}
+	\item Compile it for each line of \autoref{tab:ex_platform_compilers}
+	      (for x86-64, with the two compilers and the options \texttt{-O0}, \texttt{-O2}, \texttt{-Os}, and \texttt{-Oz} for clang;
+	      for AArch64 with gcc and \texttt{-O2}, \texttt{-Os}; for the Cortex-M4 also with \texttt{-Os} in place of \texttt{-O2};
+	      for the 64-bit RISC-V with the two compilers and \texttt{-O2}).
+	      Sort the builds in three groups: those which contain a division instruction
+	      (\texttt{div} on x86, \texttt{udiv} on Arm, \texttt{divu} or \texttt{divuw} on RISC-V),
+	      those which call a division routine of the runtime library, and those which multiply by a constant.
+	\item Is \texttt{-O0} the option which keeps the division? Is \texttt{-O2} the option which removes it? Give a counterexample to each from your table.
+	\item The page of KyberSlash says that on RISC-V gcc produces a division with \texttt{-Os} and with \texttt{-O3}~\cite{bernstein2025kyberslash}.
+	      Is this what you observe with \emph{RISC-V (64-bits) gcc 13.2.0} and \texttt{-O2}, \texttt{-O3} and \texttt{-Os}?
+	      What changes with \emph{RISC-V (64-bits) gcc 14.2.0} and \texttt{-O2}, and with \texttt{-Os}?
+	      What does this say about a statement of the form ``on this processor the compiler does this''?
+	\item For the builds of the second group, the division is a function. Where is its code?
+	      What does~\cite{pornin2018constant} say about such a function?
+	\item Read \texttt{ex\_p01\_compress\_mul}, and check on three builds of the first two groups that it contains neither a division nor a call.
+	      Why does the test \exfile{platforms/tests/test_platforms.c} try all the values of \texttt{x}?
+\end{enumerate}
+\exhandin the table of the builds sorted in three groups, and the answers to the four other questions.
+\end{exercise}
+
+\lstinputlisting[style=exercise,caption={Exercise P1: compression of a coefficient to 4 bits, with a division and without.},label={lst:ex_p01}]{../exercises/platforms/p01_compress.c}
+
+\begin{exercise}{P2}{2}{Sixty-four bits on a 32-bit processor}
+The file \exfile{platforms/p02_div64.c} (\autoref{lst:ex_p02}) divides 64-bit secrets: by a constant, and by a public value which is not a constant.
+\begin{enumerate}
+	\item Compile \texttt{ex\_p02\_reduce} for x86-64 with gcc and \texttt{-O2}: the division by the constant is replaced by a multiplication, as in \exref{P1}.
+	      Now compile it for the 32-bit targets: x86 with \texttt{-O2 -m32}, the Cortex-M0, the Cortex-M4, and the 32-bit RISC-V with the extension M.
+	      What does each of them contain? The Cortex-M4 and this RISC-V processor have a division instruction: why is it not used?
+	\item Compile it for the 64-bit RISC-V with gcc 13.2 and with clang 18.1.0, both with \texttt{-O2}, and for AArch64 with gcc and \texttt{-O2}, then \texttt{-Os}.
+	      Which builds contain a division or remainder instruction?
+	\item Compile \texttt{ex\_p02\_quotient} for x86-64 with clang 18.1.0 and \texttt{-O2}.
+	      Before the division, the function tests something and jumps. What does it test, and what are the two instructions between which it chooses?
+	      The source has no \texttt{if}. Which of the three rules does this build break, in addition to the third one?
+	      Compare with \texttt{-Os}, and with gcc 13.2 at \texttt{-O2}.
+	\item What would you write in the coding rules of a library which has to run on 32-bit processors about the types \texttt{uint64\_t} and the operators \texttt{/} and \texttt{\%}?
+\end{enumerate}
+\exhandin for each build of the first two questions, the name of the instruction or of the routine; the description of the jump of the third question; one rule.
+\end{exercise}
+
+\lstinputlisting[style=exercise,caption={Exercise P2: divisions of 64-bit secrets.},label={lst:ex_p02}]{../exercises/platforms/p02_div64.c}
+
+
+\section{Multiplication}
+
+\begin{exercise}{P3}{2}{Is a multiplication constant time?}
+This book assumes that the multiplications of machine words take a time which does not depend on their operands (\autoref{sec:toolchain_results}).
+The page~\cite{pornin2018ctmul} collects what is known for many processors, in a table with one column for each kind of multiplication:
+32 bits by 32 bits giving 32 bits, 32 by 32 giving 64, and 64 by 64 giving 64.
+The file \exfile{platforms/p03_mul.c} (\autoref{lst:ex_p03}) has one function for each.
+\begin{enumerate}
+	\item Compile the three functions for the Cortex-M0, the Cortex-M3 and the Cortex-M4.
+	      For each function and each processor, give the multiplication instruction, or the routine which is called.
+	\item Read the lines of the table of~\cite{pornin2018ctmul} for these three processors, and its legend.
+	      For each cell of your answer to the first question, write what the table says: constant time, not constant time, or software which is probably not.
+	      On which of the three processors can \texttt{ex\_p03\_mul\_wide} be given secret operands, according to this source?
+	\item Compile the three functions for the base 32-bit RISC-V (\texttt{rv32i}) and for MSP430. What replaces the multiplication instruction?
+	      What has to be checked before these builds are used with secrets?
+	\item Compile \texttt{ex\_p03\_mul\_64} for x86 with \texttt{-O2 -m32}. How many multiplication instructions does it contain, and is there a call?
+	      Another compiler, for the same processor, called a routine of its runtime library for this product,
+	      and the time of that routine depends on the operands~\cite{kaufmann2016constant,pornin2018ctmul}:
+	      what does this say about a statement such as ``64-bit multiplications are constant time on x86''?
+	\item The blinded selection of \autoref{sec:blinded_cswap} multiplies secret words. On which of the processors of this exercise does it need a second look?
+\end{enumerate}
+\exhandin the table of the first two questions (three functions, three processors: instruction or routine, and what the source says), and the answers to the three others.
+\end{exercise}
+
+\lstinputlisting[style=exercise,caption={Exercise P3: three multiplications.},label={lst:ex_p03}]{../exercises/platforms/p03_mul.c}
+
+
+\section{Selections}
+
+\begin{exercise}{P4}{2}{A selection on eight targets}
+The file \exfile{platforms/p04_select.c} (\autoref{lst:ex_p04}) selects between two values with the conditional operator and with a mask,
+and performs the conditional subtraction which ends a modular addition (\autoref{sec:prime_addition}), written with an \texttt{if}.
+\begin{enumerate}
+	\item Compile \texttt{ex\_p04\_select\_ternary} for x86-64 (gcc, \texttt{-O2}, then \texttt{-O0}), AArch64 (gcc, \texttt{-O2}), the Cortex-M0, the Cortex-M4,
+	      the 64-bit RISC-V (gcc 13.2 and clang 18.1.0), the line \emph{Zicond} of \autoref{tab:ex_platform_compilers}, AVR and MSP430.
+	      For each build, write ``jump'' or the name of the instruction which selects.
+	\item Which of these processors have no instruction which selects without a jump, so that the compiler had no choice?
+	      What does the extension Zicond of RISC-V add?
+	\item Compile \texttt{ex\_p04\_select\_mask} for the same builds. Is there a build with a conditional jump?
+	\item Compile \texttt{ex\_p04\_reduce\_once} for x86-64, AArch64, the Cortex-M0, the Cortex-M4, the 64-bit RISC-V with gcc 13.2 and with clang 18.1.0, and the line \emph{Zicond}.
+	      Two compilers for the same RISC-V processor disagree: which one emits a jump?
+	      With Zicond available, does gcc 14.2 use it here?
+	\item A library is tested with Timecop on x86-64 (\autoref{sec:toolchain_results}) and released for the Cortex-M0 and for RISC-V.
+	      For which of the three functions of this exercise does the result of the test carry over, and why?
+\end{enumerate}
+\exhandin a table with one line for each build and one column for each function, and the answer to the last question.
+\end{exercise}
+
+\lstinputlisting[style=exercise,caption={Exercise P4: two selections and a conditional subtraction.},label={lst:ex_p04}]{../exercises/platforms/p04_select.c}
+
+
+\section{When the compiler undoes the source}
+
+\begin{exercise}{P5}{3}{Clangover}
+The function of \exfile{platforms/p05_decode.c} (\autoref{lst:ex_p05}) has the form of the function of the reference implementation of Kyber
+which converted the decrypted message into a polynomial until 2024.
+It contains no branch on the message. Clangover~\cite{purnal2024clangover} is the observation that some versions of Clang compile it into one
+(\autoref{sec:message_encoding}, and \exref{G7} for a first reading of the assembly).
+\begin{enumerate}
+	\item Compile it for x86-64 with clang 15.0.7, 18.1.0, 20.1.0 and 22.1.0 and the option \texttt{-Os}; then with clang 18.1.0 and \texttt{-O1}, \texttt{-O2} and \texttt{-O2 -fno-vectorize}.
+	      In each case, look for a conditional jump which depends on a bit of \texttt{msg}. Then compile it with clang 14.0.0 and with gcc 13.2, with \texttt{-Os}.
+	\item Compile it with clang 18.1.0 and \texttt{-Os} for AArch64 and for the 64-bit RISC-V. Is the jump there?
+	      What does this say about a test made on one of the platforms of a library?
+	\item The attack of Clangover recovers the secret key of the decapsulation from this jump. What is the secret which the jump tests, and why does knowing it for chosen ciphertexts reveal the key
+	      (\autoref{sec:fo_transform})?
+	\item Correct the function so that clang 18.1.0 and 22.1.0 emit no jump on the message with \texttt{-Os}, \texttt{-O1}, \texttt{-O2} and \texttt{-O3}
+	      (the test \exfile{platforms/tests/test_platforms.c} checks its results). Say which countermeasure of \autoref{sec:compiler} you used.
+	\item If the image of the toolchain is available, confirm the leak and its correction with Timecop on a library built by the clang of the image:
+\begin{lstlisting}[language=bash,numbers=none,frame=none]
+platforms/run_clang.sh timecop platforms/entry_points/p_clang_Os.json ex_p05_from_message
+platforms/run_clang.sh timecop platforms/entry_points/p_clang_O3.json ex_p05_from_message
+\end{lstlisting}
+	      Then run \texttt{./ct.sh timecop platforms/entry\_points/p\_O2.json ex\_p05\_from\_message}, which uses gcc.
+	      Three builds of one source: what is the verdict on each?
+\end{enumerate}
+\exhandin the list of the builds of the first two questions with ``jump'' or ``no jump'', the corrected file, and the three verdicts of Timecop.
+\end{exercise}
+
+\lstinputlisting[style=exercise,caption={Exercise P5: conversion of a message into a polynomial, with a mask.},label={lst:ex_p05}]{../exercises/platforms/p05_decode.c}
+
+\begin{exercise}{P6}{3}{The masked copy of this library}
+\autoref{sec:toolchain_results} reports that a compiler turned the masked copy which ends the subtraction modulo $p$ of the library into a branch on the borrow.
+The file \exfile{platforms/p06_cond_copy.c} (\autoref{lst:ex_p06}) is this subtraction as it was before the correction, reduced to one file.
+\begin{enumerate}
+	\item Compile it for x86-64 with clang 18.1.0 and \texttt{-O3}, and read the end of \texttt{ex\_p06\_sub\_mod}
+	      (the helper functions have been inlined). Find a conditional jump which is not the end of a loop.
+	      Which flag does it test, which instruction sets this flag, and to which variable of the source does it correspond?
+	      What is skipped when the jump is taken?
+	\item What does an attacker learn from the time of this subtraction, and why does it matter in a scalar multiplication (\autoref{sec:ladder})?
+	\item Compile with \texttt{-O2} in place of \texttt{-O3}: which instructions select now? Is this a violation?
+	\item Compile with clang 19.1.0 and \texttt{-Os}. There is no jump on the borrow. Read the last loop: what does the instruction \texttt{cmovns} select,
+	      and what does the instruction which follows it do with the result? Which of the three rules is concerned?
+	\item Compile with gcc 13.2 at \texttt{-O2} and \texttt{-O3}, and with clang 21.1.0 for AArch64 (\emph{armv8-a clang 21.1.0}) at \texttt{-O3}. Which builds have the jump?
+	\item Correct \texttt{ex\_p06\_conditional\_copy} without changing what it computes, so that none of the builds above selects with a jump or with a conditional move,
+	      and compare your correction with \texttt{prime\_field\_mask} in the file \texttt{src/prime\_field/prime\_field.c} of the library.
+	\item If the image of the toolchain is available, run Timecop on the builds made with its clang (version 19), before and after your correction:
+\begin{lstlisting}[language=bash,numbers=none,frame=none]
+platforms/run_clang.sh timecop platforms/entry_points/p_clang_O3.json ex_p06_sub_mod_words
+platforms/run_clang.sh timecop platforms/entry_points/p_clang_Os.json ex_p06_sub_mod_words
+./ct.sh timecop platforms/entry_points/p_O2.json ex_p06_sub_mod_words
+\end{lstlisting}
+	      The three commands test the same source. Which class of leak does each report?
+\end{enumerate}
+\exhandin the jump of the first question with the variable it tests, the reading of the fourth question, the corrected file, and the verdicts of Timecop.
+\end{exercise}
+
+\lstinputlisting[style=exercise,caption={Exercise P6: subtraction modulo p with a masked copy.},label={lst:ex_p06}]{../exercises/platforms/p06_cond_copy.c}
+
+
+\section{Shifts}
+
+\begin{exercise}{P7}{3}{A shift by a secret amount}
+The third rule of \autoref{sec:three_rules} mentions the shifts and the rotations by a variable amount:
+a processor without a barrel shifter moves the bits one position at a time, and~\cite{pornin2018constant} names the Pentium~IV as a processor
+on which the amount of a shift can leak through timing.
+The file \exfile{platforms/p07_shift.c} (\autoref{lst:ex_p07}) shifts by a secret amount, and proposes a version built from shifts by constants (\autoref{sec:fndsa_implementation}).
+\begin{enumerate}
+	\item Compile \texttt{ex\_p07\_shift\_left} for x86-64, AArch64, the Cortex-M0 and the base 32-bit RISC-V: each of them has an instruction which shifts by the content of a register. Name it.
+	\item Compile it for AVR. The processor shifts by one position only: find the loop, and say how many times it is executed.
+	      Compile it for MSP430: what is called? In both cases, on what does the execution time depend?
+	\item Compile \texttt{ex\_p07\_shift\_left\_fixed} for x86-64 with gcc 13.2 and \texttt{-O2}: the selection with the mask is there.
+	      Now compile it with clang 18.1.0 and \texttt{-O2}, and with clang 18.1.0 for the 64-bit RISC-V. Describe what the compiler has made of the five masked steps.
+	      Is the amount of the shifts public?
+	\item Rewrite \texttt{ex\_p07\_shift\_left\_fixed} so that clang 18.1.0 keeps the shifts by constants, and check it on x86-64, on the 64-bit RISC-V and on AVR.
+	      On MSP430 a routine is still called: with which amount?
+	\item The tools of \autoref{sec:toolchain} run on x86-64. Would Timecop or Binsec report \texttt{ex\_p07\_shift\_left} there? What follows for a library which targets a small processor?
+\end{enumerate}
+\exhandin the instructions of the first two questions, the description of the third one, and the rewritten file.
+\end{exercise}
+
+\lstinputlisting[style=exercise,caption={Exercise P7: shifts by a secret amount.},label={lst:ex_p07}]{../exercises/platforms/p07_shift.c}
+
+
+\section{Data-independent timing modes}
+
+\begin{exercise}{P8}{1}{What the processor promises}
+Two vendors document a mode in which the time of some instructions does not depend on the values of their operands:
+Arm with the bit DIT~\cite{armdit}, Intel with the mode DOITM~\cite{inteldoit} and a list of instructions~\cite{inteldoitlist}
+(\autoref{sec:variable_time_instructions}). This exercise is a reading of these documents.
+\begin{enumerate}
+	\item In the guidance of Intel~\cite{inteldoit}: which register enumerates the mode, which register and which bit enable it, and can an application set this bit itself?
+	      What may a developer assume, according to the same page, on the processors which do not enumerate it?
+	\item In the list of Intel~\cite{inteldoitlist}, look for \texttt{ADD}, \texttt{XOR}, \texttt{IMUL}, \texttt{SHL}, \texttt{CMOVcc}, \texttt{SETcc}, \texttt{DIV} and \texttt{IDIV}. Which ones are listed?
+	      Compare with the list of the operations which this book uses (\autoref{sec:three_rules}).
+	\item The guidance says that the guarantee is about the values of the operands. Give two things, from the same page, which the mode does not hide.
+	      Which two of the three rules of \autoref{sec:three_rules} remain entirely the responsibility of the programmer?
+	\item For Arm: the file \exfile{platforms/p08_dit.c} (\autoref{lst:ex_p08}) reads and sets the bit. Compile it with \emph{ARM64 GCC 13.2.0} and \texttt{-O2 -march=armv8.4-a}, and find the two instructions which access the bit.
+	      How does a Linux program know that the processor has the feature~\cite{linuxarm64hwcaps}?
+	      Find a cryptographic library or a language runtime which sets the bit around its secret computations~\cite{godit}, and say what its documentation states that the mode does not do.
+	\item The benchmark machine of this book (\autoref{sec:performance_machine}) does not control this mode. Find in the file \texttt{benchmarks/BENCHMARK\_MACHINE.md} the reason which is given, and relate it to your answer to the first question.
+\end{enumerate}
+\exhandin the answers, each with the sentence of the document which supports it.
+\end{exercise}
+
+\lstinputlisting[style=exercise,caption={Exercise P8: reading and setting the bit DIT on AArch64.},label={lst:ex_p08}]{../exercises/platforms/p08_dit.c}

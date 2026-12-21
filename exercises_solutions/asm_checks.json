@@ -1,0 +1,3386 @@
+[
+ {
+  "id": "G1",
+  "source": "exercises/compiler_explorer/g01_compare.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g01_tags_equal",
+  "must_match": [
+   "cmp\\s+BYTE PTR \\[rdi\\+rax\\], cl",
+   "^\\s+je\\s+\\.L8"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g01_tags_equal_cg132_-O2.s",
+  "note": "the jump which follows the comparison of two bytes"
+ },
+ {
+  "id": "G1",
+  "source": "exercises/compiler_explorer/g01_compare.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O0",
+  "function": "ex_g01_tags_equal",
+  "must_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g01_tags_equal_cg132_-O0.s"
+ },
+ {
+  "id": "G1",
+  "source": "exercises/compiler_explorer/g01_compare.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g01_tags_equal_accumulate",
+  "must_match": [
+   "xor\\s+al, BYTE PTR",
+   "or\\s+r8d, eax",
+   "cmp\\s+rcx, rdx"
+  ],
+  "must_not_match": [
+   "cmp\\s+BYTE PTR"
+  ],
+  "saved": "compiler_explorer/asm/g01_tags_equal_accumulate_cg132_-O2.s",
+  "note": "the only jumps test the public length"
+ },
+ {
+  "id": "G2",
+  "source": "exercises/compiler_explorer/g02_sbox.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g02_round",
+  "must_match": [
+   "BYTE PTR ex_g02_sbox\\[rax\\]",
+   "BYTE PTR ex_g02_sbox\\[rsi\\]"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "compiler_explorer/asm/g02_round_cg132_-O2.s"
+ },
+ {
+  "id": "G2",
+  "source": "exercises/compiler_explorer/g02_sbox.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O0",
+  "function": "ex_g02_round",
+  "must_match": [
+   "BYTE PTR ex_g02_sbox\\[rax\\]"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g02_round_cg132_-O0.s"
+ },
+ {
+  "id": "G2",
+  "source": "exercises/compiler_explorer/g02_sbox.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O1",
+  "function": "ex_g02_round_scan",
+  "must_match": [
+   "BYTE PTR ex_g02_sbox\\[rcx\\]",
+   "cmp\\s+rcx, 16"
+  ],
+  "must_not_match": [
+   "ex_g02_sbox\\[r(ax|si|dx|8)\\]"
+  ],
+  "saved": "compiler_explorer/asm/g02_round_scan_cg132_-O1.s",
+  "note": "the index of the load is the loop counter"
+ },
+ {
+  "id": "G2",
+  "source": "exercises/compiler_explorer/g02_sbox.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g02_round_scan",
+  "must_match": [
+   "pxor",
+   "XMMWORD PTR \\.LC"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s",
+   "ex_g02_sbox\\["
+  ],
+  "saved": "compiler_explorer/asm/g02_round_scan_cg132_-O2.s",
+  "note": "vectorised: no jump, the table is a constant of the code"
+ },
+ {
+  "id": "G3",
+  "source": "exercises/compiler_explorer/g03_digits.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O0",
+  "function": "ex_g03_otp",
+  "must_match": [
+   "imul\\s+rax, rax, 1125899907"
+  ],
+  "must_not_match": [
+   "^\\s+i?div\\s"
+  ],
+  "saved": "compiler_explorer/asm/g03_otp_cg132_-O0.s"
+ },
+ {
+  "id": "G3",
+  "source": "exercises/compiler_explorer/g03_digits.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O0",
+  "function": "ex_g03_mod",
+  "must_match": [
+   "^\\s+i?div\\s"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g03_mod_cg132_-O0.s"
+ },
+ {
+  "id": "G3",
+  "source": "exercises/compiler_explorer/g03_digits.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g03_otp",
+  "must_match": [
+   "imul\\s+rax, rax, 1125899907"
+  ],
+  "must_not_match": [
+   "^\\s+i?div\\s"
+  ],
+  "saved": "compiler_explorer/asm/g03_otp_cg132_-O2.s"
+ },
+ {
+  "id": "G3",
+  "source": "exercises/compiler_explorer/g03_digits.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g03_mod",
+  "must_match": [
+   "^\\s+i?div\\s"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g03_mod_cg132_-O2.s"
+ },
+ {
+  "id": "G3",
+  "source": "exercises/compiler_explorer/g03_digits.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-Os",
+  "function": "ex_g03_otp",
+  "must_match": [
+   "^\\s+i?div\\s"
+  ],
+  "must_not_match": [
+   "imul"
+  ],
+  "saved": "compiler_explorer/asm/g03_otp_cg132_-Os.s"
+ },
+ {
+  "id": "G3",
+  "source": "exercises/compiler_explorer/g03_digits.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O0",
+  "function": "ex_g03_otp",
+  "must_match": [
+   "^\\s+i?div\\s"
+  ],
+  "must_not_match": [
+   "imul"
+  ],
+  "saved": "compiler_explorer/asm/g03_otp_cclang1810_-O0.s"
+ },
+ {
+  "id": "G3",
+  "source": "exercises/compiler_explorer/g03_digits.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_g03_otp",
+  "must_match": [
+   "imul\\s+rcx, rcx, 1125899907"
+  ],
+  "must_not_match": [
+   "^\\s+i?div\\s"
+  ],
+  "saved": "compiler_explorer/asm/g03_otp_cclang1810_-O2.s"
+ },
+ {
+  "id": "G3",
+  "source": "exercises/compiler_explorer/g03_digits.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-Os",
+  "function": "ex_g03_otp",
+  "must_match": [
+   "imul"
+  ],
+  "must_not_match": [
+   "^\\s+i?div\\s"
+  ],
+  "saved": "compiler_explorer/asm/g03_otp_cclang1810_-Os.s"
+ },
+ {
+  "id": "G3",
+  "source": "exercises/compiler_explorer/g03_digits.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-Oz",
+  "function": "ex_g03_otp",
+  "must_match": [
+   "^\\s+i?div\\s"
+  ],
+  "must_not_match": [
+   "imul"
+  ],
+  "saved": "compiler_explorer/asm/g03_otp_cclang1810_-Oz.s"
+ },
+ {
+  "id": "G3",
+  "source": "exercises/compiler_explorer/g03_digits.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O0",
+  "function": "ex_g03_mod",
+  "must_match": [
+   "^\\s+i?div\\s"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g03_mod_cclang1810_-O0.s"
+ },
+ {
+  "id": "G3",
+  "source": "exercises/compiler_explorer/g03_digits.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_g03_mod",
+  "must_match": [
+   "^\\s+i?div\\s"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g03_mod_cclang1810_-O2.s"
+ },
+ {
+  "id": "G3",
+  "source": "exercises/compiler_explorer/g03_digits.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-Oz",
+  "function": "ex_g03_mod",
+  "must_match": [
+   "^\\s+i?div\\s"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g03_mod_cclang1810_-Oz.s"
+ },
+ {
+  "id": "G3",
+  "source": "exercises/compiler_explorer/g03_digits.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-Os",
+  "function": "ex_g03_mod",
+  "must_match": [
+   "^\\s+i?div\\s"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g03_mod_cg132_-Os.s"
+ },
+ {
+  "id": "G8",
+  "source": "exercises/compiler_explorer/g02_sbox.c",
+  "compiler": "cg133",
+  "compiler_name": "x86-64 gcc 13.3",
+  "flags": "-O2",
+  "function": "ex_g02_round",
+  "must_match": [
+   "BYTE PTR ex_g02_sbox\\[rax\\]"
+  ],
+  "must_not_match": [
+   "endbr64",
+   "lea"
+  ],
+  "saved": "compiler_explorer/asm/g08_round_cg133_-O2.s"
+ },
+ {
+  "id": "G8",
+  "source": "exercises/compiler_explorer/g02_sbox.c",
+  "compiler": "cg133",
+  "compiler_name": "x86-64 gcc 13.3",
+  "flags": "-O2 -fPIC",
+  "function": "ex_g02_round",
+  "must_match": [
+   "lea\\s+rdx, ex_g02_sbox\\[rip\\]",
+   "BYTE PTR \\[rdx\\+rax\\]",
+   "BYTE PTR \\[rdx\\+rsi\\]"
+  ],
+  "must_not_match": [
+   "endbr64"
+  ],
+  "saved": "compiler_explorer/asm/g08_round_cg133_-O2_-fPIC.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g04_select_branch",
+  "must_match": [
+   "cmovne\\s"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "compiler_explorer/asm/g04_select_branch_cg132_-O2.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g04_select_ternary",
+  "must_match": [
+   "cmove\\s"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "compiler_explorer/asm/g04_select_ternary_cg132_-O2.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g04_select_mask",
+  "must_match": [
+   "neg\\s+edi",
+   "and\\s+esi, edi",
+   "xor\\s"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s",
+   "cmov"
+  ],
+  "saved": "compiler_explorer/asm/g04_select_mask_cg132_-O2.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g04_select_multiply",
+  "must_match": [
+   "imul\\s+edi, esi",
+   "imul\\s+eax, edx"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s",
+   "cmov"
+  ],
+  "saved": "compiler_explorer/asm/g04_select_multiply_cg132_-O2.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g04_less_than",
+  "must_match": [
+   "cmp\\s+edi, esi",
+   "setb\\s+al"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "compiler_explorer/asm/g04_less_than_cg132_-O2.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g04_less_than_mask",
+  "must_match": [
+   "cmp\\s+edi, esi",
+   "sbb\\s+eax, eax"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "compiler_explorer/asm/g04_less_than_mask_cg132_-O2.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O0",
+  "function": "ex_g04_select_branch",
+  "must_match": [
+   "cmp\\s+DWORD PTR \\[rbp-4\\], 0",
+   "^\\s+je\\s"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g04_select_branch_cg132_-O0.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O0",
+  "function": "ex_g04_select_ternary",
+  "must_match": [
+   "cmp\\s+DWORD PTR \\[rbp-4\\], 0",
+   "^\\s+je\\s"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g04_select_ternary_cg132_-O0.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O0",
+  "function": "ex_g04_select_mask",
+  "must_match": [
+   "neg\\s+eax",
+   "and\\s+eax"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "compiler_explorer/asm/g04_select_mask_cg132_-O0.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O0",
+  "function": "ex_g04_less_than",
+  "must_match": [
+   "setb\\s+al"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "compiler_explorer/asm/g04_less_than_cg132_-O0.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_g04_select_branch",
+  "must_match": [
+   "cmove\\s"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "compiler_explorer/asm/g04_select_branch_cclang1810_-O2.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_g04_select_mask",
+  "must_match": [
+   "neg\\s+edi",
+   "and\\s+eax, edi"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s",
+   "cmov"
+  ],
+  "saved": "compiler_explorer/asm/g04_select_mask_cclang1810_-O2.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_g04_less_than_mask",
+  "must_match": [
+   "sbb\\s+eax, eax"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "compiler_explorer/asm/g04_less_than_mask_cclang1810_-O2.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-O2",
+  "function": "ex_g04_select_branch",
+  "must_match": [
+   "csel\\s+w0, w1, w2, ne"
+  ],
+  "must_not_match": [
+   "^\\s+(b\\.[a-z]+|cbn?z|tbn?z)\\s"
+  ],
+  "saved": "compiler_explorer/asm/g04_select_branch_carm64g1320_-O2.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-O2",
+  "function": "ex_g04_select_ternary",
+  "must_match": [
+   "csel\\s"
+  ],
+  "must_not_match": [
+   "^\\s+(b\\.[a-z]+|cbn?z|tbn?z)\\s"
+  ],
+  "saved": "compiler_explorer/asm/g04_select_ternary_carm64g1320_-O2.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-O2",
+  "function": "ex_g04_select_mask",
+  "must_match": [
+   "neg\\s+w0, w0",
+   "and\\s",
+   "eor\\s"
+  ],
+  "must_not_match": [
+   "^\\s+(b\\.[a-z]+|cbn?z|tbn?z)\\s",
+   "csel"
+  ],
+  "saved": "compiler_explorer/asm/g04_select_mask_carm64g1320_-O2.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-O2",
+  "function": "ex_g04_select_multiply",
+  "must_match": [
+   "mul\\s",
+   "madd\\s"
+  ],
+  "must_not_match": [
+   "^\\s+(b\\.[a-z]+|cbn?z|tbn?z)\\s"
+  ],
+  "saved": "compiler_explorer/asm/g04_select_multiply_carm64g1320_-O2.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-O2",
+  "function": "ex_g04_less_than",
+  "must_match": [
+   "cset\\s+w0, cc"
+  ],
+  "must_not_match": [
+   "^\\s+(b\\.[a-z]+|cbn?z|tbn?z)\\s"
+  ],
+  "saved": "compiler_explorer/asm/g04_less_than_carm64g1320_-O2.s"
+ },
+ {
+  "id": "G4",
+  "source": "exercises/compiler_explorer/g04_select.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-O2",
+  "function": "ex_g04_less_than_mask",
+  "must_match": [
+   "csetm\\s+w0, cc"
+  ],
+  "must_not_match": [
+   "^\\s+(b\\.[a-z]+|cbn?z|tbn?z)\\s"
+  ],
+  "saved": "compiler_explorer/asm/g04_less_than_mask_carm64g1320_-O2.s"
+ },
+ {
+  "id": "G5",
+  "source": "exercises/compiler_explorer/g05_abs.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g05_abs",
+  "must_match": [
+   "neg\\s+eax",
+   "cmovs\\s+eax, edi"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "compiler_explorer/asm/g05_abs_cg132_-O2.s"
+ },
+ {
+  "id": "G5",
+  "source": "exercises/compiler_explorer/g05_abs.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g05_conditional_add",
+  "must_match": [
+   "test\\s+edx, edx",
+   "^\\s+je\\s",
+   "add\\s+(DWORD|dword) (PTR|ptr) \\[rdi\\], esi"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g05_conditional_add_cg132_-O2.s"
+ },
+ {
+  "id": "G5",
+  "source": "exercises/compiler_explorer/g05_abs.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_g05_abs",
+  "must_match": [
+   "neg\\s+eax",
+   "cmovs\\s+eax, edi"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "compiler_explorer/asm/g05_abs_cclang1810_-O2.s"
+ },
+ {
+  "id": "G5",
+  "source": "exercises/compiler_explorer/g05_abs.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_g05_conditional_add",
+  "must_match": [
+   "test\\s+edx, edx",
+   "^\\s+je\\s",
+   "add\\s+(DWORD|dword) (PTR|ptr) \\[rdi\\], esi"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g05_conditional_add_cclang1810_-O2.s"
+ },
+ {
+  "id": "G5",
+  "source": "exercises/compiler_explorer/g05_abs.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g05_max",
+  "must_match": [
+   "cmovnb\\s"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "compiler_explorer/asm/g05_max_cg132_-O2.s"
+ },
+ {
+  "id": "G5",
+  "source": "exercises/compiler_explorer/g05_abs.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_g05_max",
+  "must_match": [
+   "cmova\\s"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "compiler_explorer/asm/g05_max_cclang1810_-O2.s"
+ },
+ {
+  "id": "G5",
+  "source": "exercises/compiler_explorer/g05_abs.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O0",
+  "function": "ex_g05_abs",
+  "must_match": [
+   "cmovns\\s"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "compiler_explorer/asm/g05_abs_cg132_-O0.s",
+  "note": "gcc emits the conditional move even at -O0"
+ },
+ {
+  "id": "G5",
+  "source": "exercises/compiler_explorer/g05_abs.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O0",
+  "function": "ex_g05_abs",
+  "must_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g05_abs_cclang1810_-O0.s",
+  "note": "clang branches at -O0"
+ },
+ {
+  "id": "G5",
+  "source": "exercises/compiler_explorer/g05_abs.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O0",
+  "function": "ex_g05_max",
+  "must_match": [
+   "cmovnb\\s"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "compiler_explorer/asm/g05_max_cg132_-O0.s"
+ },
+ {
+  "id": "G5",
+  "source": "exercises/compiler_explorer/g05_abs.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O0",
+  "function": "ex_g05_max",
+  "must_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g05_max_cclang1810_-O0.s"
+ },
+ {
+  "id": "G5",
+  "source": "exercises/compiler_explorer/g05_abs.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O0",
+  "function": "ex_g05_conditional_add",
+  "must_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g05_conditional_add_cg132_-O0.s"
+ },
+ {
+  "id": "G5",
+  "source": "exercises/compiler_explorer/g05_abs.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-O2",
+  "function": "ex_g05_abs",
+  "must_match": [
+   "csneg\\s"
+  ],
+  "must_not_match": [
+   "^\\s+(b\\.[a-z]+|cbn?z|tbn?z)\\s"
+  ],
+  "saved": "compiler_explorer/asm/g05_abs_carm64g1320_-O2.s"
+ },
+ {
+  "id": "G5",
+  "source": "exercises/compiler_explorer/g05_abs.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-O2",
+  "function": "ex_g05_conditional_add",
+  "must_match": [
+   "cbz\\s+w2"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g05_conditional_add_carm64g1320_-O2.s"
+ },
+ {
+  "id": "G5",
+  "source": "exercises_solutions/compiler_explorer/g05_abs.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g05_max",
+  "must_match": [
+   "ex_g05_blocker"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s",
+   "cmov"
+  ],
+  "saved": "compiler_explorer/asm/g05_max_solution_cg132_-O2.s"
+ },
+ {
+  "id": "G5",
+  "source": "exercises_solutions/compiler_explorer/g05_abs.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g05_conditional_add",
+  "must_match": [
+   "ex_g05_blocker"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s",
+   "cmov"
+  ],
+  "saved": "compiler_explorer/asm/g05_conditional_add_solution_cg132_-O2.s"
+ },
+ {
+  "id": "G5",
+  "source": "exercises_solutions/compiler_explorer/g05_abs.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_g05_max",
+  "must_match": [
+   "ex_g05_blocker"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s",
+   "cmov"
+  ],
+  "saved": "compiler_explorer/asm/g05_max_solution_cclang1810_-O2.s"
+ },
+ {
+  "id": "G5",
+  "source": "exercises_solutions/compiler_explorer/g05_abs.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_g05_conditional_add",
+  "must_match": [
+   "ex_g05_blocker"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s",
+   "cmov"
+  ],
+  "saved": "compiler_explorer/asm/g05_conditional_add_solution_cclang1810_-O2.s"
+ },
+ {
+  "id": "G5",
+  "source": "exercises_solutions/compiler_explorer/g05_abs.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g05_abs",
+  "must_match": [
+   "sar\\s+\\w+, 31|cdq"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s",
+   "cmov"
+  ],
+  "saved": "compiler_explorer/asm/g05_abs_solution_cg132_-O2.s"
+ },
+ {
+  "id": "G5",
+  "source": "exercises_solutions/compiler_explorer/g05_abs.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_g05_abs",
+  "must_match": [
+   "cmovs\\s+eax, edi"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "compiler_explorer/asm/g05_abs_solution_cclang1810_-O2.s",
+  "note": "clang recognises the absolute value in the masks and emits the conditional move again"
+ },
+ {
+  "id": "G5",
+  "source": "exercises_solutions/compiler_explorer/g05_abs.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-O2",
+  "function": "ex_g05_conditional_add",
+  "must_match": [],
+  "must_not_match": [
+   "^\\s+(b\\.[a-z]+|cbn?z|tbn?z)\\s",
+   "csel"
+  ],
+  "saved": "compiler_explorer/asm/g05_conditional_add_solution_carm64g1320_-O2.s"
+ },
+ {
+  "id": "G6",
+  "source": "exercises/compiler_explorer/g06_wipe.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g06_derive",
+  "must_match": [
+   "movaps\\s+XMMWORD PTR \\[rsp-40\\], xmm0"
+  ],
+  "must_not_match": [
+   "memset",
+   "PTR \\[[^\\]]+\\], 0\\s*$",
+   "pxor\\s+xmm\\d, xmm\\d\\s*\\n\\s+movaps\\s+XMMWORD PTR \\[rsp-\\d+\\], xmm\\d\\s*\\n\\s+ret"
+  ],
+  "saved": "compiler_explorer/asm/g06_derive_cg132_-O2.s",
+  "note": "the key is written on the stack and never erased"
+ },
+ {
+  "id": "G6",
+  "source": "exercises/compiler_explorer/g06_wipe.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g06_derive_wiped",
+  "must_match": [
+   "mov\\s+BYTE PTR \\[rcx\\], 0"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g06_derive_wiped_cg132_-O2.s"
+ },
+ {
+  "id": "G6",
+  "source": "exercises/compiler_explorer/g06_wipe.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_g06_derive",
+  "must_match": [],
+  "must_not_match": [
+   "memset",
+   "(byte|xmmword) ptr \\[rsp - \\d+\\], 0\\s*$"
+  ],
+  "saved": "compiler_explorer/asm/g06_derive_cclang1810_-O2.s"
+ },
+ {
+  "id": "G6",
+  "source": "exercises/compiler_explorer/g06_wipe.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_g06_derive_wiped",
+  "must_match": [
+   "mov\\s+byte ptr \\[rsp - 40\\], 0",
+   "mov\\s+byte ptr \\[rsp - 9\\], 0"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g06_derive_wiped_cclang1810_-O2.s"
+ },
+ {
+  "id": "G6",
+  "source": "exercises/compiler_explorer/g06_wipe.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O0",
+  "function": "ex_g06_derive",
+  "must_match": [
+   "call\\s+memset"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g06_derive_cg132_-O0.s"
+ },
+ {
+  "id": "G6",
+  "source": "exercises/compiler_explorer/g06_wipe.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g06_tags_differ",
+  "must_match": [
+   "cmp\\s+BYTE PTR \\[rdi\\+rax\\], dl",
+   "^\\s+jne\\s"
+  ],
+  "must_not_match": [
+   "call"
+  ],
+  "saved": "compiler_explorer/asm/g06_tags_differ_cg132_-O2.s"
+ },
+ {
+  "id": "G6",
+  "source": "exercises/compiler_explorer/g06_wipe.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_g06_tags_differ",
+  "must_match": [
+   "cmp\\s+cl, byte ptr \\[rsi \\+ 15\\]",
+   "^\\s+jne\\s"
+  ],
+  "must_not_match": [
+   "call"
+  ],
+  "saved": "compiler_explorer/asm/g06_tags_differ_cclang1810_-O2.s",
+  "note": "unrolled: sixteen comparisons, each followed by a jump"
+ },
+ {
+  "id": "G6",
+  "source": "exercises/compiler_explorer/g06_wipe.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_g06_mod64",
+  "must_match": [
+   "div\\s+rsi"
+  ],
+  "must_not_match": [
+   "call"
+  ],
+  "saved": "compiler_explorer/asm/g06_mod64_cg132_-O2.s"
+ },
+ {
+  "id": "G6",
+  "source": "exercises/compiler_explorer/g06_wipe.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2 -m32",
+  "function": "ex_g06_mod64",
+  "must_match": [
+   "call\\s+__umoddi3"
+  ],
+  "must_not_match": [
+   "^\\s+i?div\\s"
+  ],
+  "saved": "compiler_explorer/asm/g06_mod64_cg132_-O2_-m32.s"
+ },
+ {
+  "id": "G6",
+  "source": "exercises/compiler_explorer/g06_wipe.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2 -m32",
+  "function": "ex_g06_mod64",
+  "must_match": [
+   "call\\s+__umoddi3"
+  ],
+  "must_not_match": [
+   "^\\s+i?div\\s"
+  ],
+  "saved": "compiler_explorer/asm/g06_mod64_cclang1810_-O2_-m32.s"
+ },
+ {
+  "id": "G6",
+  "source": "exercises/compiler_explorer/g06_wipe.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m4 -mthumb",
+  "function": "ex_g06_mod64",
+  "must_match": [
+   "bl\\s+__aeabi_uldivmod"
+  ],
+  "must_not_match": [
+   "udiv"
+  ],
+  "saved": "compiler_explorer/asm/g06_mod64_carmug1320_-O2_-mcpu_cortex-m4_-mthumb.s"
+ },
+ {
+  "id": "G7",
+  "source": "exercises/compiler_explorer/g07_decode.c",
+  "compiler": "cclang1507",
+  "compiler_name": "x86-64 clang 15.0.7",
+  "flags": "-Os",
+  "function": "ex_g07_decode",
+  "must_match": [
+   "bt\\s+\\w+, ecx",
+   "^\\s+jae\\s"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g07_decode_cclang1507_-Os.s",
+  "note": "a jump on the bit of the message"
+ },
+ {
+  "id": "G7",
+  "source": "exercises/compiler_explorer/g07_decode.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-Os",
+  "function": "ex_g07_decode",
+  "must_match": [
+   "bt\\s+\\w+, ecx",
+   "^\\s+jae\\s"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g07_decode_cclang1810_-Os.s",
+  "note": "a jump on the bit of the message"
+ },
+ {
+  "id": "G7",
+  "source": "exercises/compiler_explorer/g07_decode.c",
+  "compiler": "cclang2210",
+  "compiler_name": "x86-64 clang 22.1.0",
+  "flags": "-Os",
+  "function": "ex_g07_decode",
+  "must_match": [
+   "bt\\s+\\w+, ecx",
+   "^\\s+jae\\s"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g07_decode_cclang2210_-Os.s",
+  "note": "a jump on the bit of the message"
+ },
+ {
+  "id": "G7",
+  "source": "exercises/compiler_explorer/g07_decode.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O1",
+  "function": "ex_g07_decode",
+  "must_match": [
+   "bt\\s+\\w+, ecx",
+   "^\\s+jae\\s"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g07_decode_cclang1810_-O1.s"
+ },
+ {
+  "id": "G7",
+  "source": "exercises/compiler_explorer/g07_decode.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2 -fno-vectorize",
+  "function": "ex_g07_decode",
+  "must_match": [
+   "test\\s+byte ptr \\[rsi \\+ rax\\], 1",
+   "^\\s+je\\s"
+  ],
+  "must_not_match": [],
+  "saved": "compiler_explorer/asm/g07_decode_cclang1810_-O2_-fno-vectorize.s"
+ },
+ {
+  "id": "G7",
+  "source": "exercises/compiler_explorer/g07_decode.c",
+  "compiler": "cclang1400",
+  "compiler_name": "x86-64 clang 14.0.0",
+  "flags": "-Os",
+  "function": "ex_g07_decode",
+  "must_match": [
+   "shr\\s+edx, cl",
+   "neg\\s+edx",
+   "and\\s+edx, 1665"
+  ],
+  "must_not_match": [
+   "^\\s+j(ae|b|e)\\s",
+   "bt\\s"
+  ],
+  "saved": "compiler_explorer/asm/g07_decode_cclang1400_-Os.s"
+ },
+ {
+  "id": "G7",
+  "source": "exercises/compiler_explorer/g07_decode.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-Os",
+  "function": "ex_g07_decode",
+  "must_match": [
+   "sar\\s+eax, cl",
+   "neg\\s+eax",
+   "and\\s+ax, 1665"
+  ],
+  "must_not_match": [
+   "^\\s+j(ae|b|e)\\s"
+  ],
+  "saved": "compiler_explorer/asm/g07_decode_cg132_-Os.s"
+ },
+ {
+  "id": "G7",
+  "source": "exercises/compiler_explorer/g07_decode.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-Os",
+  "function": "ex_g07_decode_barrier",
+  "must_match": [
+   "setb\\s+r8b",
+   "ex_g07_blocker",
+   "and\\s+\\w+, 1665"
+  ],
+  "must_not_match": [
+   "^\\s+j(ae|b|e)\\s"
+  ],
+  "saved": "compiler_explorer/asm/g07_decode_barrier_cclang1810_-Os.s"
+ },
+ {
+  "id": "G7",
+  "source": "exercises/compiler_explorer/g07_decode.c",
+  "compiler": "cclang2210",
+  "compiler_name": "x86-64 clang 22.1.0",
+  "flags": "-Os",
+  "function": "ex_g07_decode_barrier",
+  "must_match": [
+   "setb\\s+r8b",
+   "ex_g07_blocker",
+   "and\\s+\\w+, 1665"
+  ],
+  "must_not_match": [
+   "^\\s+j(ae|b|e)\\s"
+  ],
+  "saved": "compiler_explorer/asm/g07_decode_barrier_cclang2210_-Os.s"
+ },
+ {
+  "id": "G7",
+  "source": "exercises/compiler_explorer/g07_decode.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2 -fno-vectorize",
+  "function": "ex_g07_decode_barrier",
+  "must_match": [
+   "ex_g07_blocker"
+  ],
+  "must_not_match": [
+   "^\\s+j(ae|b|e)\\s"
+  ],
+  "saved": "compiler_explorer/asm/g07_decode_barrier_cclang1810_-O2_-fno-vectorize.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O0",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "imul\\s+rax, rax, 989558401"
+  ],
+  "must_not_match": [
+   "^\\s+i?div\\s"
+  ],
+  "saved": "platforms/asm/p01_compress_cg132_-O0.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "imul\\s+rdx, rdx, 989558401"
+  ],
+  "must_not_match": [
+   "^\\s+i?div\\s"
+  ],
+  "saved": "platforms/asm/p01_compress_cg132_-O2.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-Os",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "mov\\s+ecx, 3329",
+   "^\\s+i?div\\s"
+  ],
+  "must_not_match": [
+   "imul"
+  ],
+  "saved": "platforms/asm/p01_compress_cg132_-Os.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O0",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "^\\s+i?div\\s"
+  ],
+  "must_not_match": [
+   "imul"
+  ],
+  "saved": "platforms/asm/p01_compress_cclang1810_-O0.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "imul\\s+rax, rdi, 1290168"
+  ],
+  "must_not_match": [
+   "^\\s+i?div\\s"
+  ],
+  "saved": "platforms/asm/p01_compress_cclang1810_-O2.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-Os",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "imul"
+  ],
+  "must_not_match": [
+   "^\\s+i?div\\s"
+  ],
+  "saved": "platforms/asm/p01_compress_cclang1810_-Os.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-Oz",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "^\\s+i?div\\s"
+  ],
+  "must_not_match": [
+   "imul"
+  ],
+  "saved": "platforms/asm/p01_compress_cclang1810_-Oz.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "umull\\s"
+  ],
+  "must_not_match": [
+   "udiv"
+  ],
+  "saved": "platforms/asm/p01_compress_carm64g1320_-O2.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-Os",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "udiv\\s+w0, w0, w1"
+  ],
+  "must_not_match": [
+   "umull"
+  ],
+  "saved": "platforms/asm/p01_compress_carm64g1320_-Os.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m0 -mthumb",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "bl\\s+__aeabi_uidiv"
+  ],
+  "must_not_match": [
+   "umull",
+   "udiv"
+  ],
+  "saved": "platforms/asm/p01_compress_carmug1320_-O2_-mcpu_cortex-m0_-mthumb.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m3 -mthumb",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "umull\\s"
+  ],
+  "must_not_match": [
+   "udiv",
+   "__aeabi_uidiv"
+  ],
+  "saved": "platforms/asm/p01_compress_carmug1320_-O2_-mcpu_cortex-m3_-mthumb.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m4 -mthumb",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "umull\\s"
+  ],
+  "must_not_match": [
+   "udiv",
+   "__aeabi_uidiv"
+  ],
+  "saved": "platforms/asm/p01_compress_carmug1320_-O2_-mcpu_cortex-m4_-mthumb.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-Os -mcpu=cortex-m4 -mthumb",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "udiv\\s+r0, r0, r3"
+  ],
+  "must_not_match": [
+   "umull"
+  ],
+  "saved": "platforms/asm/p01_compress_carmug1320_-Os_-mcpu_cortex-m4_-mthumb.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "rv32-cgcc1320",
+  "compiler_name": "RISC-V (32-bits) gcc 13.2.0",
+  "flags": "-O2 -ffreestanding -march=rv32i -mabi=ilp32",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "call\\s+__udivsi3"
+  ],
+  "must_not_match": [
+   "divu"
+  ],
+  "saved": "platforms/asm/p01_compress_rv32-cgcc1320_-O2_-ffreestanding_-march_rv32i_-mabi_ilp32.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "rv32-cgcc1320",
+  "compiler_name": "RISC-V (32-bits) gcc 13.2.0",
+  "flags": "-O2 -ffreestanding -march=rv32im -mabi=ilp32",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "divu\\s+a0,a0,a5"
+  ],
+  "must_not_match": [
+   "call"
+  ],
+  "saved": "platforms/asm/p01_compress_rv32-cgcc1320_-O2_-ffreestanding_-march_rv32im_-mabi_ilp32.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "rv64-cgcc1320",
+  "compiler_name": "RISC-V (64-bits) gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "divuw\\s+a0,a0,a5"
+  ],
+  "must_not_match": [
+   "mul"
+  ],
+  "saved": "platforms/asm/p01_compress_rv64-cgcc1320_-O2.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "rv64-cgcc1420",
+  "compiler_name": "RISC-V (64-bits) gcc 14.2.0",
+  "flags": "-O2 -march=rv64gc_zicond",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "mul\\s"
+  ],
+  "must_not_match": [
+   "div"
+  ],
+  "saved": "platforms/asm/p01_compress_rv64-cgcc1420_-O2_-march_rv64gc_zicond.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "rv64-cclang1810",
+  "compiler_name": "RISC-V rv64gc clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "mul\\s"
+  ],
+  "must_not_match": [
+   "div"
+  ],
+  "saved": "platforms/asm/p01_compress_rv64-cclang1810_-O2.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "rv64-cgcc1320",
+  "compiler_name": "RISC-V (64-bits) gcc 13.2.0",
+  "flags": "-O3",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "divuw\\s+a0,a0,a5"
+  ],
+  "must_not_match": [
+   "mul"
+  ],
+  "saved": "platforms/asm/p01_compress_rv64-cgcc1320_-O3.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "rv64-cgcc1320",
+  "compiler_name": "RISC-V (64-bits) gcc 13.2.0",
+  "flags": "-Os",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "divuw\\s+a0,a0,a5"
+  ],
+  "must_not_match": [
+   "mul"
+  ],
+  "saved": "platforms/asm/p01_compress_rv64-cgcc1320_-Os.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "rv64-cgcc1420",
+  "compiler_name": "RISC-V (64-bits) gcc 14.2.0",
+  "flags": "-O2",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "mul\\s"
+  ],
+  "must_not_match": [
+   "div"
+  ],
+  "saved": "platforms/asm/p01_compress_rv64-cgcc1420_-O2.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "rv64-cgcc1420",
+  "compiler_name": "RISC-V (64-bits) gcc 14.2.0",
+  "flags": "-Os",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "divuw\\s+a0,a0,a5"
+  ],
+  "must_not_match": [
+   "mul"
+  ],
+  "saved": "platforms/asm/p01_compress_rv64-cgcc1420_-Os.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2 -m32",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "^\\s+mul\\s+ecx"
+  ],
+  "must_not_match": [
+   "^\\s+i?div\\s",
+   "call"
+  ],
+  "saved": "platforms/asm/p01_compress_cg132_-O2_-m32.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "cavrg1320",
+  "compiler_name": "AVR gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "rcall\\s+__udivmodsi4"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p01_compress_cavrg1320_-O2.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "cmsp430g1320",
+  "compiler_name": "MSP430 gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p01_compress",
+  "must_match": [
+   "CALL\\s+#__mspabi_divul"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p01_compress_cmsp430g1320_-O2.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-Os",
+  "function": "ex_p01_compress_mul",
+  "must_match": [
+   "imul\\s+eax, eax, 80636",
+   "shr\\s+eax, 28"
+  ],
+  "must_not_match": [
+   "^\\s+i?div\\s"
+  ],
+  "saved": "platforms/asm/p01_compress_mul_cg132_-Os.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-Os",
+  "function": "ex_p01_compress_mul",
+  "must_match": [],
+  "must_not_match": [
+   "udiv"
+  ],
+  "saved": "platforms/asm/p01_compress_mul_carm64g1320_-Os.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "rv64-cgcc1320",
+  "compiler_name": "RISC-V (64-bits) gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p01_compress_mul",
+  "must_match": [],
+  "must_not_match": [
+   "div"
+  ],
+  "saved": "platforms/asm/p01_compress_mul_rv64-cgcc1320_-O2.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "rv32-cgcc1320",
+  "compiler_name": "RISC-V (32-bits) gcc 13.2.0",
+  "flags": "-O2 -ffreestanding -march=rv32i -mabi=ilp32",
+  "function": "ex_p01_compress_mul",
+  "must_match": [
+   "slli",
+   "srli\\s+a0,a0,28"
+  ],
+  "must_not_match": [
+   "call",
+   "div"
+  ],
+  "saved": "platforms/asm/p01_compress_mul_rv32-cgcc1320_-O2_-ffreestanding_-march_rv32i_-mabi_ilp32.s"
+ },
+ {
+  "id": "P1",
+  "source": "exercises/platforms/p01_compress.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m0 -mthumb",
+  "function": "ex_p01_compress_mul",
+  "must_match": [
+   "lsrs\\s+r0, r0, #28"
+  ],
+  "must_not_match": [
+   "bl\\s"
+  ],
+  "saved": "platforms/asm/p01_compress_mul_carmug1320_-O2_-mcpu_cortex-m0_-mthumb.s"
+ },
+ {
+  "id": "P2",
+  "source": "exercises/platforms/p02_div64.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_p02_reduce",
+  "must_match": [
+   "mul\\s+rdi",
+   "imul\\s+rdx, rdx, 8380417"
+  ],
+  "must_not_match": [
+   "^\\s+i?div\\s"
+  ],
+  "saved": "platforms/asm/p02_reduce_cg132_-O2.s"
+ },
+ {
+  "id": "P2",
+  "source": "exercises/platforms/p02_div64.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-Os",
+  "function": "ex_p02_reduce",
+  "must_match": [
+   "div\\s+rcx"
+  ],
+  "must_not_match": [
+   "mul"
+  ],
+  "saved": "platforms/asm/p02_reduce_cg132_-Os.s"
+ },
+ {
+  "id": "P2",
+  "source": "exercises/platforms/p02_div64.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2 -m32",
+  "function": "ex_p02_reduce",
+  "must_match": [
+   "call\\s+__umoddi3"
+  ],
+  "must_not_match": [
+   "^\\s+i?div\\s"
+  ],
+  "saved": "platforms/asm/p02_reduce_cg132_-O2_-m32.s"
+ },
+ {
+  "id": "P2",
+  "source": "exercises/platforms/p02_div64.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m0 -mthumb",
+  "function": "ex_p02_reduce",
+  "must_match": [
+   "bl\\s+__aeabi_uldivmod"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p02_reduce_carmug1320_-O2_-mcpu_cortex-m0_-mthumb.s"
+ },
+ {
+  "id": "P2",
+  "source": "exercises/platforms/p02_div64.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m4 -mthumb",
+  "function": "ex_p02_reduce",
+  "must_match": [
+   "bl\\s+__aeabi_uldivmod"
+  ],
+  "must_not_match": [
+   "udiv"
+  ],
+  "saved": "platforms/asm/p02_reduce_carmug1320_-O2_-mcpu_cortex-m4_-mthumb.s"
+ },
+ {
+  "id": "P2",
+  "source": "exercises/platforms/p02_div64.c",
+  "compiler": "rv32-cgcc1320",
+  "compiler_name": "RISC-V (32-bits) gcc 13.2.0",
+  "flags": "-O2 -ffreestanding -march=rv32im -mabi=ilp32",
+  "function": "ex_p02_reduce",
+  "must_match": [
+   "call\\s+__umoddi3"
+  ],
+  "must_not_match": [
+   "remu"
+  ],
+  "saved": "platforms/asm/p02_reduce_rv32-cgcc1320_-O2_-ffreestanding_-march_rv32im_-mabi_ilp32.s"
+ },
+ {
+  "id": "P2",
+  "source": "exercises/platforms/p02_div64.c",
+  "compiler": "rv64-cgcc1320",
+  "compiler_name": "RISC-V (64-bits) gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p02_reduce",
+  "must_match": [
+   "remu\\s+a0,a0,a5"
+  ],
+  "must_not_match": [
+   "mulhu"
+  ],
+  "saved": "platforms/asm/p02_reduce_rv64-cgcc1320_-O2.s"
+ },
+ {
+  "id": "P2",
+  "source": "exercises/platforms/p02_div64.c",
+  "compiler": "rv64-cclang1810",
+  "compiler_name": "RISC-V rv64gc clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_p02_reduce",
+  "must_match": [
+   "mulhu\\s"
+  ],
+  "must_not_match": [
+   "rem",
+   "div"
+  ],
+  "saved": "platforms/asm/p02_reduce_rv64-cclang1810_-O2.s"
+ },
+ {
+  "id": "P2",
+  "source": "exercises/platforms/p02_div64.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p02_reduce",
+  "must_match": [
+   "umulh\\s"
+  ],
+  "must_not_match": [
+   "udiv"
+  ],
+  "saved": "platforms/asm/p02_reduce_carm64g1320_-O2.s"
+ },
+ {
+  "id": "P2",
+  "source": "exercises/platforms/p02_div64.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-Os",
+  "function": "ex_p02_reduce",
+  "must_match": [
+   "udiv\\s",
+   "msub\\s"
+  ],
+  "must_not_match": [
+   "umulh"
+  ],
+  "saved": "platforms/asm/p02_reduce_carm64g1320_-Os.s"
+ },
+ {
+  "id": "P2",
+  "source": "exercises/platforms/p02_div64.c",
+  "compiler": "cmsp430g1320",
+  "compiler_name": "MSP430 gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p02_reduce",
+  "must_match": [
+   "CALL\\s+#__mspabi_remull"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p02_reduce_cmsp430g1320_-O2.s"
+ },
+ {
+  "id": "P2",
+  "source": "exercises/platforms/p02_div64.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_p02_quotient",
+  "must_match": [
+   "div\\s+rsi"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "platforms/asm/p02_quotient_cg132_-O2.s"
+ },
+ {
+  "id": "P2",
+  "source": "exercises/platforms/p02_div64.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_p02_quotient",
+  "must_match": [
+   "or\\s+rcx, rsi",
+   "shr\\s+rcx, 32",
+   "^\\s+je\\s",
+   "div\\s+rsi",
+   "div\\s+esi"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p02_quotient_cclang1810_-O2.s",
+  "note": "a jump on the size of the two operands, then a 64-bit or a 32-bit division"
+ },
+ {
+  "id": "P2",
+  "source": "exercises/platforms/p02_div64.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-Os",
+  "function": "ex_p02_quotient",
+  "must_match": [
+   "div\\s+rsi"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "platforms/asm/p02_quotient_cclang1810_-Os.s"
+ },
+ {
+  "id": "P2",
+  "source": "exercises/platforms/p02_div64.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2 -m32",
+  "function": "ex_p02_quotient",
+  "must_match": [
+   "call\\s+__udivdi3"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p02_quotient_cg132_-O2_-m32.s"
+ },
+ {
+  "id": "P2",
+  "source": "exercises/platforms/p02_div64.c",
+  "compiler": "rv32-cgcc1320",
+  "compiler_name": "RISC-V (32-bits) gcc 13.2.0",
+  "flags": "-O2 -ffreestanding -march=rv32im -mabi=ilp32",
+  "function": "ex_p02_quotient",
+  "must_match": [
+   "call\\s+__udivdi3"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p02_quotient_rv32-cgcc1320_-O2_-ffreestanding_-march_rv32im_-mabi_ilp32.s"
+ },
+ {
+  "id": "P3",
+  "source": "exercises/platforms/p03_mul.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_p03_mul_wide",
+  "must_match": [
+   "imul\\s+rax, rsi"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p03_mul_wide_cg132_-O2.s"
+ },
+ {
+  "id": "P3",
+  "source": "exercises/platforms/p03_mul.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2 -m32",
+  "function": "ex_p03_mul_wide",
+  "must_match": [
+   "^\\s+mul\\s+DWORD PTR"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p03_mul_wide_cg132_-O2_-m32.s"
+ },
+ {
+  "id": "P3",
+  "source": "exercises/platforms/p03_mul.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2 -m32",
+  "function": "ex_p03_mul_64",
+  "must_match": [
+   "imul\\s+ecx, edx",
+   "imul\\s+ebx, eax",
+   "^\\s+mul\\s+edx"
+  ],
+  "must_not_match": [
+   "call"
+  ],
+  "saved": "platforms/asm/p03_mul_64_cg132_-O2_-m32.s"
+ },
+ {
+  "id": "P3",
+  "source": "exercises/platforms/p03_mul.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p03_mul_wide",
+  "must_match": [
+   "umull\\s+x0, w0, w1"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p03_mul_wide_carm64g1320_-O2.s"
+ },
+ {
+  "id": "P3",
+  "source": "exercises/platforms/p03_mul.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m0 -mthumb",
+  "function": "ex_p03_mul_wide",
+  "must_match": [
+   "bl\\s+__aeabi_lmul"
+  ],
+  "must_not_match": [
+   "umull"
+  ],
+  "saved": "platforms/asm/p03_mul_wide_carmug1320_-O2_-mcpu_cortex-m0_-mthumb.s"
+ },
+ {
+  "id": "P3",
+  "source": "exercises/platforms/p03_mul.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m0 -mthumb",
+  "function": "ex_p03_mul_low",
+  "must_match": [
+   "muls\\s+r0, r1"
+  ],
+  "must_not_match": [
+   "bl\\s"
+  ],
+  "saved": "platforms/asm/p03_mul_low_carmug1320_-O2_-mcpu_cortex-m0_-mthumb.s"
+ },
+ {
+  "id": "P3",
+  "source": "exercises/platforms/p03_mul.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m0 -mthumb",
+  "function": "ex_p03_mul_64",
+  "must_match": [
+   "bl\\s+__aeabi_lmul"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p03_mul_64_carmug1320_-O2_-mcpu_cortex-m0_-mthumb.s"
+ },
+ {
+  "id": "P3",
+  "source": "exercises/platforms/p03_mul.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m3 -mthumb",
+  "function": "ex_p03_mul_wide",
+  "must_match": [
+   "umull\\s+r0, r1, r0, r1"
+  ],
+  "must_not_match": [
+   "bl\\s"
+  ],
+  "saved": "platforms/asm/p03_mul_wide_carmug1320_-O2_-mcpu_cortex-m3_-mthumb.s"
+ },
+ {
+  "id": "P3",
+  "source": "exercises/platforms/p03_mul.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m3 -mthumb",
+  "function": "ex_p03_mul_low",
+  "must_match": [
+   "mul\\s+r0, r1, r0"
+  ],
+  "must_not_match": [
+   "umull"
+  ],
+  "saved": "platforms/asm/p03_mul_low_carmug1320_-O2_-mcpu_cortex-m3_-mthumb.s"
+ },
+ {
+  "id": "P3",
+  "source": "exercises/platforms/p03_mul.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m3 -mthumb",
+  "function": "ex_p03_mul_64",
+  "must_match": [
+   "umull\\s",
+   "mla\\s"
+  ],
+  "must_not_match": [
+   "bl\\s"
+  ],
+  "saved": "platforms/asm/p03_mul_64_carmug1320_-O2_-mcpu_cortex-m3_-mthumb.s"
+ },
+ {
+  "id": "P3",
+  "source": "exercises/platforms/p03_mul.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m4 -mthumb",
+  "function": "ex_p03_mul_wide",
+  "must_match": [
+   "umull\\s+r0, r1, r0, r1"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p03_mul_wide_carmug1320_-O2_-mcpu_cortex-m4_-mthumb.s"
+ },
+ {
+  "id": "P3",
+  "source": "exercises/platforms/p03_mul.c",
+  "compiler": "rv32-cgcc1320",
+  "compiler_name": "RISC-V (32-bits) gcc 13.2.0",
+  "flags": "-O2 -ffreestanding -march=rv32i -mabi=ilp32",
+  "function": "ex_p03_mul_wide",
+  "must_match": [
+   "call\\s+__muldi3"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p03_mul_wide_rv32-cgcc1320_-O2_-ffreestanding_-march_rv32i_-mabi_ilp32.s"
+ },
+ {
+  "id": "P3",
+  "source": "exercises/platforms/p03_mul.c",
+  "compiler": "rv32-cgcc1320",
+  "compiler_name": "RISC-V (32-bits) gcc 13.2.0",
+  "flags": "-O2 -ffreestanding -march=rv32i -mabi=ilp32",
+  "function": "ex_p03_mul_low",
+  "must_match": [
+   "call\\s+__mulsi3"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p03_mul_low_rv32-cgcc1320_-O2_-ffreestanding_-march_rv32i_-mabi_ilp32.s"
+ },
+ {
+  "id": "P3",
+  "source": "exercises/platforms/p03_mul.c",
+  "compiler": "rv32-cgcc1320",
+  "compiler_name": "RISC-V (32-bits) gcc 13.2.0",
+  "flags": "-O2 -ffreestanding -march=rv32im -mabi=ilp32",
+  "function": "ex_p03_mul_wide",
+  "must_match": [
+   "mulhu\\s",
+   "mul\\s"
+  ],
+  "must_not_match": [
+   "call"
+  ],
+  "saved": "platforms/asm/p03_mul_wide_rv32-cgcc1320_-O2_-ffreestanding_-march_rv32im_-mabi_ilp32.s"
+ },
+ {
+  "id": "P3",
+  "source": "exercises/platforms/p03_mul.c",
+  "compiler": "cmsp430g1320",
+  "compiler_name": "MSP430 gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p03_mul_low",
+  "must_match": [
+   "CALL\\s+#__mspabi_mpyl"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p03_mul_low_cmsp430g1320_-O2.s"
+ },
+ {
+  "id": "P3",
+  "source": "exercises/platforms/p03_mul.c",
+  "compiler": "cmsp430g1320",
+  "compiler_name": "MSP430 gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p03_mul_wide",
+  "must_match": [
+   "CALL\\s+#__mspabi_mpyll"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p03_mul_wide_cmsp430g1320_-O2.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_p04_select_ternary",
+  "must_match": [
+   "cmove\\s"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "platforms/asm/p04_select_ternary_cg132_-O2.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O0",
+  "function": "ex_p04_select_ternary",
+  "must_match": [
+   "^\\s+je\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p04_select_ternary_cg132_-O0.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p04_select_ternary",
+  "must_match": [
+   "csel\\s"
+  ],
+  "must_not_match": [
+   "^\\s+(b\\.[a-z]+|cbn?z|tbn?z)\\s"
+  ],
+  "saved": "platforms/asm/p04_select_ternary_carm64g1320_-O2.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m0 -mthumb",
+  "function": "ex_p04_select_ternary",
+  "must_match": [
+   "beq\\s+\\.L2"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p04_select_ternary_carmug1320_-O2_-mcpu_cortex-m0_-mthumb.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m4 -mthumb",
+  "function": "ex_p04_select_ternary",
+  "must_match": [
+   "ite\\s+eq",
+   "moveq\\s",
+   "movne\\s"
+  ],
+  "must_not_match": [
+   "^\\s+b(eq|ne|cc|cs|hi|ls|lt|ge)\\s"
+  ],
+  "saved": "platforms/asm/p04_select_ternary_carmug1320_-O2_-mcpu_cortex-m4_-mthumb.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "rv32-cgcc1320",
+  "compiler_name": "RISC-V (32-bits) gcc 13.2.0",
+  "flags": "-O2 -ffreestanding -march=rv32i -mabi=ilp32",
+  "function": "ex_p04_select_ternary",
+  "must_match": [
+   "beq\\s+a0,zero"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p04_select_ternary_rv32-cgcc1320_-O2_-ffreestanding_-march_rv32i_-mabi_ilp32.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "rv64-cgcc1320",
+  "compiler_name": "RISC-V (64-bits) gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p04_select_ternary",
+  "must_match": [
+   "beq\\s+a0,zero"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p04_select_ternary_rv64-cgcc1320_-O2.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "rv64-cclang1810",
+  "compiler_name": "RISC-V rv64gc clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_p04_select_ternary",
+  "must_match": [
+   "beqz\\s+a0"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p04_select_ternary_rv64-cclang1810_-O2.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "rv64-cgcc1420",
+  "compiler_name": "RISC-V (64-bits) gcc 14.2.0",
+  "flags": "-O2 -march=rv64gc_zicond",
+  "function": "ex_p04_select_ternary",
+  "must_match": [
+   "czero\\.nez",
+   "czero\\.eqz"
+  ],
+  "must_not_match": [
+   "^\\s+b(eq|ne|lt|ge|ltu|geu)z?\\s"
+  ],
+  "saved": "platforms/asm/p04_select_ternary_rv64-cgcc1420_-O2_-march_rv64gc_zicond.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "cavrg1320",
+  "compiler_name": "AVR gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p04_select_ternary",
+  "must_match": [
+   "breq\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p04_select_ternary_cavrg1320_-O2.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "cmsp430g1320",
+  "compiler_name": "MSP430 gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p04_select_ternary",
+  "must_match": [
+   "JEQ\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p04_select_ternary_cmsp430g1320_-O2.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_p04_select_mask",
+  "must_match": [
+   "neg\\s+edi"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s",
+   "cmov"
+  ],
+  "saved": "platforms/asm/p04_select_mask_cg132_-O2.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O0",
+  "function": "ex_p04_select_mask",
+  "must_match": [
+   "neg\\s+eax"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "platforms/asm/p04_select_mask_cg132_-O0.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p04_select_mask",
+  "must_match": [
+   "neg\\s"
+  ],
+  "must_not_match": [
+   "^\\s+(b\\.[a-z]+|cbn?z|tbn?z)\\s",
+   "csel"
+  ],
+  "saved": "platforms/asm/p04_select_mask_carm64g1320_-O2.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m0 -mthumb",
+  "function": "ex_p04_select_mask",
+  "must_match": [
+   "rsbs\\s+r0, r0, #0",
+   "ands\\s"
+  ],
+  "must_not_match": [
+   "^\\s+b(eq|ne|cc|cs|hi|ls|lt|ge)\\s"
+  ],
+  "saved": "platforms/asm/p04_select_mask_carmug1320_-O2_-mcpu_cortex-m0_-mthumb.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m4 -mthumb",
+  "function": "ex_p04_select_mask",
+  "must_match": [
+   "rsbs\\s"
+  ],
+  "must_not_match": [
+   "^\\s+b(eq|ne|cc|cs|hi|ls|lt|ge)\\s",
+   "\\bit"
+  ],
+  "saved": "platforms/asm/p04_select_mask_carmug1320_-O2_-mcpu_cortex-m4_-mthumb.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "rv64-cgcc1320",
+  "compiler_name": "RISC-V (64-bits) gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p04_select_mask",
+  "must_match": [
+   "negw\\s"
+  ],
+  "must_not_match": [
+   "^\\s+b(eq|ne|lt|ge|ltu|geu)z?\\s"
+  ],
+  "saved": "platforms/asm/p04_select_mask_rv64-cgcc1320_-O2.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "rv64-cclang1810",
+  "compiler_name": "RISC-V rv64gc clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_p04_select_mask",
+  "must_match": [
+   "negw\\s"
+  ],
+  "must_not_match": [
+   "^\\s+b(eq|ne|lt|ge|ltu|geu)z?\\s"
+  ],
+  "saved": "platforms/asm/p04_select_mask_rv64-cclang1810_-O2.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "rv32-cgcc1320",
+  "compiler_name": "RISC-V (32-bits) gcc 13.2.0",
+  "flags": "-O2 -ffreestanding -march=rv32i -mabi=ilp32",
+  "function": "ex_p04_select_mask",
+  "must_match": [
+   "neg\\s"
+  ],
+  "must_not_match": [
+   "^\\s+b(eq|ne|lt|ge|ltu|geu)z?\\s"
+  ],
+  "saved": "platforms/asm/p04_select_mask_rv32-cgcc1320_-O2_-ffreestanding_-march_rv32i_-mabi_ilp32.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "cavrg1320",
+  "compiler_name": "AVR gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p04_select_mask",
+  "must_match": [
+   "and r2\\d,r\\d"
+  ],
+  "must_not_match": [
+   "^\\s*br(eq|ne|cc|cs|pl|mi)\\s"
+  ],
+  "saved": "platforms/asm/p04_select_mask_cavrg1320_-O2.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "cmsp430g1320",
+  "compiler_name": "MSP430 gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p04_select_mask",
+  "must_match": [
+   "AND\\.W"
+  ],
+  "must_not_match": [
+   "\\bJ(EQ|NE|LO|HS|GE|L)\\b"
+  ],
+  "saved": "platforms/asm/p04_select_mask_cmsp430g1320_-O2.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_p04_reduce_once",
+  "must_match": [
+   "cmovnb\\s"
+  ],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s"
+  ],
+  "saved": "platforms/asm/p04_reduce_once_cg132_-O2.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O0",
+  "function": "ex_p04_reduce_once",
+  "must_match": [
+   "^\\s+jb\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p04_reduce_once_cg132_-O0.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p04_reduce_once",
+  "must_match": [
+   "subs\\s",
+   "csel\\s"
+  ],
+  "must_not_match": [
+   "^\\s+(b\\.[a-z]+|cbn?z|tbn?z)\\s"
+  ],
+  "saved": "platforms/asm/p04_reduce_once_carm64g1320_-O2.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m0 -mthumb",
+  "function": "ex_p04_reduce_once",
+  "must_match": [
+   "bcc\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p04_reduce_once_carmug1320_-O2_-mcpu_cortex-m0_-mthumb.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m4 -mthumb",
+  "function": "ex_p04_reduce_once",
+  "must_match": [
+   "it\\s+cs",
+   "subcs\\s"
+  ],
+  "must_not_match": [
+   "^\\s+b(eq|ne|cc|cs|hi|ls|lt|ge)\\s"
+  ],
+  "saved": "platforms/asm/p04_reduce_once_carmug1320_-O2_-mcpu_cortex-m4_-mthumb.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "rv64-cgcc1320",
+  "compiler_name": "RISC-V (64-bits) gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p04_reduce_once",
+  "must_match": [
+   "bltu\\s+a0,a1"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p04_reduce_once_rv64-cgcc1320_-O2.s"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "rv64-cgcc1420",
+  "compiler_name": "RISC-V (64-bits) gcc 14.2.0",
+  "flags": "-O2 -march=rv64gc_zicond",
+  "function": "ex_p04_reduce_once",
+  "must_match": [
+   "bltu\\s+a0,a1"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p04_reduce_once_rv64-cgcc1420_-O2_-march_rv64gc_zicond.s",
+  "note": "the extension is there, and the compiler still chooses a branch"
+ },
+ {
+  "id": "P4",
+  "source": "exercises/platforms/p04_select.c",
+  "compiler": "rv64-cclang1810",
+  "compiler_name": "RISC-V rv64gc clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_p04_reduce_once",
+  "must_match": [
+   "sltu\\s",
+   "and\\s"
+  ],
+  "must_not_match": [
+   "^\\s+b(eq|ne|lt|ge|ltu|geu)z?\\s"
+  ],
+  "saved": "platforms/asm/p04_reduce_once_rv64-cclang1810_-O2.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises/platforms/p05_decode.c",
+  "compiler": "cclang1507",
+  "compiler_name": "x86-64 clang 15.0.7",
+  "flags": "-Os",
+  "function": "ex_p05_from_message",
+  "must_match": [
+   "bt\\s+\\w+, ecx",
+   "^\\s+jae\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p05_from_message_cclang1507_-Os.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises/platforms/p05_decode.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-Os",
+  "function": "ex_p05_from_message",
+  "must_match": [
+   "bt\\s+\\w+, ecx",
+   "^\\s+jae\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p05_from_message_cclang1810_-Os.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises/platforms/p05_decode.c",
+  "compiler": "cclang2010",
+  "compiler_name": "x86-64 clang 20.1.0",
+  "flags": "-Os",
+  "function": "ex_p05_from_message",
+  "must_match": [
+   "bt\\s+\\w+, ecx",
+   "^\\s+jae\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p05_from_message_cclang2010_-Os.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises/platforms/p05_decode.c",
+  "compiler": "cclang2210",
+  "compiler_name": "x86-64 clang 22.1.0",
+  "flags": "-Os",
+  "function": "ex_p05_from_message",
+  "must_match": [
+   "bt\\s+\\w+, ecx",
+   "^\\s+jae\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p05_from_message_cclang2210_-Os.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises/platforms/p05_decode.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O1",
+  "function": "ex_p05_from_message",
+  "must_match": [
+   "bt\\s+\\w+, ecx",
+   "^\\s+jae\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p05_from_message_cclang1810_-O1.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises/platforms/p05_decode.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_p05_from_message",
+  "must_match": [
+   "test\\s+byte ptr \\[rsi \\+ rax\\], 1",
+   "^\\s+je\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p05_from_message_cclang1810_-O2.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises/platforms/p05_decode.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2 -fno-vectorize",
+  "function": "ex_p05_from_message",
+  "must_match": [
+   "test\\s+byte ptr \\[rsi \\+ rax\\], 1",
+   "^\\s+je\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p05_from_message_cclang1810_-O2_-fno-vectorize.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises/platforms/p05_decode.c",
+  "compiler": "cclang1400",
+  "compiler_name": "x86-64 clang 14.0.0",
+  "flags": "-Os",
+  "function": "ex_p05_from_message",
+  "must_match": [
+   "neg\\s+edx",
+   "and\\s+edx, 1665"
+  ],
+  "must_not_match": [
+   "^\\s+j(ae|b|e)\\s",
+   "bt\\s"
+  ],
+  "saved": "platforms/asm/p05_from_message_cclang1400_-Os.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises/platforms/p05_decode.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-Os",
+  "function": "ex_p05_from_message",
+  "must_match": [
+   "neg\\s+eax",
+   "and\\s+ax, 1665"
+  ],
+  "must_not_match": [
+   "^\\s+j(ae|b|e)\\s"
+  ],
+  "saved": "platforms/asm/p05_from_message_cg132_-Os.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises/platforms/p05_decode.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_p05_from_message",
+  "must_match": [],
+  "must_not_match": [
+   "^\\s+j(ae|b|e)\\s",
+   "test\\s+BYTE PTR"
+  ],
+  "saved": "platforms/asm/p05_from_message_cg132_-O2.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises/platforms/p05_decode.c",
+  "compiler": "armv8-cclang1810",
+  "compiler_name": "armv8-a clang 18.1.0",
+  "flags": "-Os",
+  "function": "ex_p05_from_message",
+  "must_match": [
+   "sbfx\\s",
+   "and\\s"
+  ],
+  "must_not_match": [
+   "^\\s+(b\\.(eq|cc|cs|lo|hs)|cbn?z|tbn?z)\\s"
+  ],
+  "saved": "platforms/asm/p05_from_message_armv8-cclang1810_-Os.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises/platforms/p05_decode.c",
+  "compiler": "rv64-cclang1810",
+  "compiler_name": "RISC-V rv64gc clang 18.1.0",
+  "flags": "-Os",
+  "function": "ex_p05_from_message",
+  "must_match": [
+   "srai\\s",
+   "andi\\s+a3, a3, 1665"
+  ],
+  "must_not_match": [
+   "^\\s+b(eq|ge|lt)z\\s"
+  ],
+  "saved": "platforms/asm/p05_from_message_rv64-cclang1810_-Os.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises_solutions/platforms/p05_decode.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-Os",
+  "function": "ex_p05_from_message",
+  "must_match": [
+   "ex_p05_blocker"
+  ],
+  "must_not_match": [
+   "^\\s+j(ae|b|e)\\s+\\.LBB0_\\d+\\s*\\n\\s+mov\\s+e[cd]x, 1665",
+   "bt\\s+\\w+, ecx\\s*\\n\\s+jae"
+  ],
+  "saved": "platforms/asm/p05_from_message_solution_cclang1810_-Os.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises_solutions/platforms/p05_decode.c",
+  "compiler": "cclang2210",
+  "compiler_name": "x86-64 clang 22.1.0",
+  "flags": "-Os",
+  "function": "ex_p05_from_message",
+  "must_match": [
+   "ex_p05_blocker"
+  ],
+  "must_not_match": [
+   "^\\s+j(ae|b|e)\\s+\\.LBB0_\\d+\\s*\\n\\s+mov\\s+e[cd]x, 1665",
+   "bt\\s+\\w+, ecx\\s*\\n\\s+jae"
+  ],
+  "saved": "platforms/asm/p05_from_message_solution_cclang2210_-Os.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises_solutions/platforms/p05_decode.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O1",
+  "function": "ex_p05_from_message",
+  "must_match": [
+   "ex_p05_blocker"
+  ],
+  "must_not_match": [
+   "^\\s+j(ae|b|e)\\s+\\.LBB0_\\d+\\s*\\n\\s+mov\\s+e[cd]x, 1665",
+   "bt\\s+\\w+, ecx\\s*\\n\\s+jae"
+  ],
+  "saved": "platforms/asm/p05_from_message_solution_cclang1810_-O1.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises_solutions/platforms/p05_decode.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2 -fno-vectorize",
+  "function": "ex_p05_from_message",
+  "must_match": [
+   "ex_p05_blocker"
+  ],
+  "must_not_match": [
+   "^\\s+j(ae|b|e)\\s+\\.LBB0_\\d+\\s*\\n\\s+mov\\s+e[cd]x, 1665",
+   "bt\\s+\\w+, ecx\\s*\\n\\s+jae"
+  ],
+  "saved": "platforms/asm/p05_from_message_solution_cclang1810_-O2_-fno-vectorize.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises_solutions/platforms/p05_decode.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_p05_from_message",
+  "must_match": [
+   "ex_p05_blocker"
+  ],
+  "must_not_match": [
+   "^\\s+j(ae|b|e)\\s+\\.LBB0_\\d+\\s*\\n\\s+mov\\s+e[cd]x, 1665",
+   "bt\\s+\\w+, ecx\\s*\\n\\s+jae"
+  ],
+  "saved": "platforms/asm/p05_from_message_solution_cclang1810_-O2.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises_solutions/platforms/p05_decode.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O3",
+  "function": "ex_p05_from_message",
+  "must_match": [
+   "ex_p05_blocker"
+  ],
+  "must_not_match": [
+   "^\\s+j(ae|b|e)\\s+\\.LBB0_\\d+\\s*\\n\\s+mov\\s+e[cd]x, 1665",
+   "bt\\s+\\w+, ecx\\s*\\n\\s+jae"
+  ],
+  "saved": "platforms/asm/p05_from_message_solution_cclang1810_-O3.s"
+ },
+ {
+  "id": "P6",
+  "source": "exercises/platforms/p06_cond_copy.c",
+  "compiler": "local-cc",
+  "compiler_name": "Apple clang 21 (local cc)",
+  "flags": "-O3 -masm=intel",
+  "function": "ex_p06_sub_mod",
+  "must_match": [
+   "^\\s+jn?s\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p06_sub_mod_local-cc_-O3_-masm_intel.s",
+  "requires": "Apple clang version 21",
+  "note": "a jump on the sign of the last difference, which is the borrow"
+ },
+ {
+  "id": "P6",
+  "source": "exercises/platforms/p06_cond_copy.c",
+  "compiler": "local-cc",
+  "compiler_name": "Apple clang 21 (local cc)",
+  "flags": "-O2 -masm=intel",
+  "function": "ex_p06_sub_mod",
+  "must_match": [
+   "cmovns\\s"
+  ],
+  "must_not_match": [
+   "^\\s+jn?s\\s"
+  ],
+  "saved": "platforms/asm/p06_sub_mod_local-cc_-O2_-masm_intel.s",
+  "requires": "Apple clang version 21"
+ },
+ {
+  "id": "P6",
+  "source": "exercises/platforms/p06_cond_copy.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O3",
+  "function": "ex_p06_sub_mod",
+  "must_match": [
+   "^\\s+js\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p06_sub_mod_cclang1810_-O3.s"
+ },
+ {
+  "id": "P6",
+  "source": "exercises/platforms/p06_cond_copy.c",
+  "compiler": "cclang2010",
+  "compiler_name": "x86-64 clang 20.1.0",
+  "flags": "-O3",
+  "function": "ex_p06_sub_mod",
+  "must_match": [
+   "^\\s+js\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p06_sub_mod_cclang2010_-O3.s"
+ },
+ {
+  "id": "P6",
+  "source": "exercises/platforms/p06_cond_copy.c",
+  "compiler": "cclang2210",
+  "compiler_name": "x86-64 clang 22.1.0",
+  "flags": "-O3",
+  "function": "ex_p06_sub_mod",
+  "must_match": [
+   "^\\s+js\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p06_sub_mod_cclang2210_-O3.s"
+ },
+ {
+  "id": "P6",
+  "source": "exercises/platforms/p06_cond_copy.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_p06_sub_mod",
+  "must_match": [
+   "cmovns\\s"
+  ],
+  "must_not_match": [
+   "^\\s+jn?s\\s"
+  ],
+  "saved": "platforms/asm/p06_sub_mod_cclang1810_-O2.s"
+ },
+ {
+  "id": "P6",
+  "source": "exercises/platforms/p06_cond_copy.c",
+  "compiler": "cclang1910",
+  "compiler_name": "x86-64 clang 19.1.0",
+  "flags": "-O3",
+  "function": "ex_p06_sub_mod",
+  "must_match": [
+   "^\\s+js\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p06_sub_mod_cclang1910_-O3.s"
+ },
+ {
+  "id": "P6",
+  "source": "exercises/platforms/p06_cond_copy.c",
+  "compiler": "cclang1910",
+  "compiler_name": "x86-64 clang 19.1.0",
+  "flags": "-Os",
+  "function": "ex_p06_sub_mod",
+  "must_match": [
+   "cmovns\\s+rdx, rsi\\s*\\n\\s+movups\\s+xmm0, xmmword ptr \\[rdx\\]"
+  ],
+  "must_not_match": [
+   "^\\s+jn?s\\s"
+  ],
+  "saved": "platforms/asm/p06_sub_mod_cclang1910_-Os.s",
+  "note": "the conditional move selects an address, and the next instruction loads from it"
+ },
+ {
+  "id": "P6",
+  "source": "exercises_solutions/platforms/p06_cond_copy.c",
+  "compiler": "cclang1910",
+  "compiler_name": "x86-64 clang 19.1.0",
+  "flags": "-Os",
+  "function": "ex_p06_sub_mod",
+  "must_match": [
+   "ex_p06_blocker"
+  ],
+  "must_not_match": [
+   "^\\s+jn?s\\s",
+   "cmovn?s\\s"
+  ],
+  "saved": "platforms/asm/p06_sub_mod_solution_cclang1910_-Os.s"
+ },
+ {
+  "id": "P5",
+  "source": "exercises/platforms/p05_decode.c",
+  "compiler": "cclang1910",
+  "compiler_name": "x86-64 clang 19.1.0",
+  "flags": "-Os",
+  "function": "ex_p05_from_message",
+  "must_match": [
+   "bt\\s+\\w+, ecx",
+   "^\\s+jae\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p05_from_message_cclang1910_-Os.s"
+ },
+ {
+  "id": "P6",
+  "source": "exercises/platforms/p06_cond_copy.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O3",
+  "function": "ex_p06_sub_mod",
+  "must_match": [],
+  "must_not_match": [
+   "^\\s+j(?!mp)[a-z]+\\s",
+   "cmov"
+  ],
+  "saved": "platforms/asm/p06_sub_mod_cg132_-O3.s"
+ },
+ {
+  "id": "P6",
+  "source": "exercises/platforms/p06_cond_copy.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_p06_sub_mod",
+  "must_match": [],
+  "must_not_match": [
+   "^\\s+jn?s\\s",
+   "cmov"
+  ],
+  "saved": "platforms/asm/p06_sub_mod_cg132_-O2.s"
+ },
+ {
+  "id": "P6",
+  "source": "exercises/platforms/p06_cond_copy.c",
+  "compiler": "armv8-cclang2110",
+  "compiler_name": "armv8-a clang 21.1.0",
+  "flags": "-O3",
+  "function": "ex_p06_sub_mod",
+  "must_match": [
+   "^\\s+b\\.mi\\s"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p06_sub_mod_armv8-cclang2110_-O3.s"
+ },
+ {
+  "id": "P6",
+  "source": "exercises/platforms/p06_cond_copy.c",
+  "compiler": "armv8-cclang2110",
+  "compiler_name": "armv8-a clang 21.1.0",
+  "flags": "-O2",
+  "function": "ex_p06_sub_mod",
+  "must_match": [
+   "csel\\s"
+  ],
+  "must_not_match": [
+   "^\\s+b\\.(mi|pl)\\s"
+  ],
+  "saved": "platforms/asm/p06_sub_mod_armv8-cclang2110_-O2.s"
+ },
+ {
+  "id": "P6",
+  "source": "exercises_solutions/platforms/p06_cond_copy.c",
+  "compiler": "local-cc",
+  "compiler_name": "Apple clang 21 (local cc)",
+  "flags": "-O3 -masm=intel",
+  "function": "ex_p06_sub_mod",
+  "must_match": [
+   "ex_p06_blocker"
+  ],
+  "must_not_match": [
+   "^\\s+jn?s\\s",
+   "cmovn?s\\s"
+  ],
+  "saved": "platforms/asm/p06_sub_mod_solution_local-cc_-O3_-masm_intel.s",
+  "requires": "Apple clang version 21"
+ },
+ {
+  "id": "P6",
+  "source": "exercises_solutions/platforms/p06_cond_copy.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O3",
+  "function": "ex_p06_sub_mod",
+  "must_match": [
+   "ex_p06_blocker"
+  ],
+  "must_not_match": [
+   "^\\s+jn?s\\s",
+   "cmovn?s\\s"
+  ],
+  "saved": "platforms/asm/p06_sub_mod_solution_cclang1810_-O3.s"
+ },
+ {
+  "id": "P6",
+  "source": "exercises_solutions/platforms/p06_cond_copy.c",
+  "compiler": "cclang2210",
+  "compiler_name": "x86-64 clang 22.1.0",
+  "flags": "-O3",
+  "function": "ex_p06_sub_mod",
+  "must_match": [
+   "ex_p06_blocker"
+  ],
+  "must_not_match": [
+   "^\\s+jn?s\\s",
+   "cmovn?s\\s"
+  ],
+  "saved": "platforms/asm/p06_sub_mod_solution_cclang2210_-O3.s"
+ },
+ {
+  "id": "P6",
+  "source": "exercises_solutions/platforms/p06_cond_copy.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_p06_sub_mod",
+  "must_match": [
+   "ex_p06_blocker"
+  ],
+  "must_not_match": [
+   "^\\s+jn?s\\s",
+   "cmovn?s\\s"
+  ],
+  "saved": "platforms/asm/p06_sub_mod_solution_cclang1810_-O2.s"
+ },
+ {
+  "id": "P6",
+  "source": "exercises_solutions/platforms/p06_cond_copy.c",
+  "compiler": "armv8-cclang2110",
+  "compiler_name": "armv8-a clang 21.1.0",
+  "flags": "-O3",
+  "function": "ex_p06_sub_mod",
+  "must_match": [
+   "ex_p06_blocker"
+  ],
+  "must_not_match": [
+   "^\\s+b\\.(mi|pl)\\s",
+   "csel"
+  ],
+  "saved": "platforms/asm/p06_sub_mod_solution_armv8-cclang2110_-O3.s"
+ },
+ {
+  "id": "P7",
+  "source": "exercises/platforms/p07_shift.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_p07_shift_left",
+  "must_match": [
+   "sal\\s+eax, cl"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p07_shift_left_cg132_-O2.s"
+ },
+ {
+  "id": "P7",
+  "source": "exercises/platforms/p07_shift.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_p07_rotate_left",
+  "must_match": [
+   "rol\\s+eax, cl"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p07_rotate_left_cg132_-O2.s"
+ },
+ {
+  "id": "P7",
+  "source": "exercises/platforms/p07_shift.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p07_shift_left",
+  "must_match": [
+   "lsl\\s+w0, w0, w1"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p07_shift_left_carm64g1320_-O2.s"
+ },
+ {
+  "id": "P7",
+  "source": "exercises/platforms/p07_shift.c",
+  "compiler": "carmug1320",
+  "compiler_name": "ARM GCC 13.2.0 (unknown-eabi)",
+  "flags": "-O2 -mcpu=cortex-m0 -mthumb",
+  "function": "ex_p07_shift_left",
+  "must_match": [
+   "lsls\\s+r0, r0, r3"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p07_shift_left_carmug1320_-O2_-mcpu_cortex-m0_-mthumb.s"
+ },
+ {
+  "id": "P7",
+  "source": "exercises/platforms/p07_shift.c",
+  "compiler": "rv32-cgcc1320",
+  "compiler_name": "RISC-V (32-bits) gcc 13.2.0",
+  "flags": "-O2 -ffreestanding -march=rv32i -mabi=ilp32",
+  "function": "ex_p07_shift_left",
+  "must_match": [
+   "sll\\s+a0,a0,a1"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p07_shift_left_rv32-cgcc1320_-O2_-ffreestanding_-march_rv32i_-mabi_ilp32.s"
+ },
+ {
+  "id": "P7",
+  "source": "exercises/platforms/p07_shift.c",
+  "compiler": "cavrg1320",
+  "compiler_name": "AVR gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p07_shift_left",
+  "must_match": [
+   "lsl r22",
+   "dec r18",
+   "brpl 1b"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p07_shift_left_cavrg1320_-O2.s",
+  "note": "a loop which shifts by one position at each iteration"
+ },
+ {
+  "id": "P7",
+  "source": "exercises/platforms/p07_shift.c",
+  "compiler": "cmsp430g1320",
+  "compiler_name": "MSP430 gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p07_shift_left",
+  "must_match": [
+   "CALL\\s+#__mspabi_slll"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p07_shift_left_cmsp430g1320_-O2.s"
+ },
+ {
+  "id": "P7",
+  "source": "exercises/platforms/p07_shift.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_p07_shift_left_fixed",
+  "must_match": [
+   "and\\s+cl, 1",
+   "shl\\s+eax, cl",
+   "and\\s+cl, 8"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p07_shift_left_fixed_cclang1810_-O2.s",
+  "note": "the selection of each step has become a shift by a secret amount"
+ },
+ {
+  "id": "P7",
+  "source": "exercises/platforms/p07_shift.c",
+  "compiler": "rv64-cclang1810",
+  "compiler_name": "RISC-V rv64gc clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_p07_shift_left_fixed",
+  "must_match": [
+   "andi\\s+a2, a1, 1",
+   "sllw\\s+a0, a0, a2"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p07_shift_left_fixed_rv64-cclang1810_-O2.s"
+ },
+ {
+  "id": "P7",
+  "source": "exercises/platforms/p07_shift.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_p07_shift_left_fixed",
+  "must_match": [
+   "neg\\s+ecx",
+   "and\\s+edx, ecx"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p07_shift_left_fixed_cg132_-O2.s"
+ },
+ {
+  "id": "P7",
+  "source": "exercises_solutions/platforms/p07_shift.c",
+  "compiler": "cclang1810",
+  "compiler_name": "x86-64 clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_p07_shift_left_fixed",
+  "must_match": [
+   "ex_p07_blocker",
+   "shl\\s+\\w+, 16"
+  ],
+  "must_not_match": [
+   "sh[lr]\\s+\\w+, cl"
+  ],
+  "saved": "platforms/asm/p07_shift_left_fixed_solution_cclang1810_-O2.s"
+ },
+ {
+  "id": "P7",
+  "source": "exercises_solutions/platforms/p07_shift.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_p07_shift_left_fixed",
+  "must_match": [
+   "ex_p07_blocker"
+  ],
+  "must_not_match": [
+   "sa[lr]\\s+\\w+, cl",
+   "sh[lr]\\s+\\w+, cl"
+  ],
+  "saved": "platforms/asm/p07_shift_left_fixed_solution_cg132_-O2.s"
+ },
+ {
+  "id": "P7",
+  "source": "exercises_solutions/platforms/p07_shift.c",
+  "compiler": "rv64-cclang1810",
+  "compiler_name": "RISC-V rv64gc clang 18.1.0",
+  "flags": "-O2",
+  "function": "ex_p07_shift_left_fixed",
+  "must_match": [
+   "ex_p07_blocker"
+  ],
+  "must_not_match": [
+   "sllw\\s+a\\d, a\\d, a\\d"
+  ],
+  "saved": "platforms/asm/p07_shift_left_fixed_solution_rv64-cclang1810_-O2.s"
+ },
+ {
+  "id": "P7",
+  "source": "exercises_solutions/platforms/p07_shift.c",
+  "compiler": "cavrg1320",
+  "compiler_name": "AVR gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p07_shift_left_fixed",
+  "must_match": [
+   "ex_p07_blocker"
+  ],
+  "must_not_match": [
+   "brpl 1b"
+  ],
+  "saved": "platforms/asm/p07_shift_left_fixed_solution_cavrg1320_-O2.s"
+ },
+ {
+  "id": "P7",
+  "source": "exercises_solutions/platforms/p07_shift.c",
+  "compiler": "cmsp430g1320",
+  "compiler_name": "MSP430 gcc 13.2.0",
+  "flags": "-O2",
+  "function": "ex_p07_shift_left_fixed",
+  "must_match": [
+   "ex_p07_blocker",
+   "MOV\\.B\\s+#16, R14\\s*\\n\\s+CALL\\s+#__mspabi_slll"
+  ],
+  "must_not_match": [
+   "AND\\.B\\s+#31"
+  ],
+  "saved": "platforms/asm/p07_shift_left_fixed_solution_cmsp430g1320_-O2.s",
+  "note": "the helper is still called, with a constant amount"
+ },
+ {
+  "id": "P8",
+  "source": "exercises/platforms/p08_dit.c",
+  "compiler": "carm64g1320",
+  "compiler_name": "ARM64 GCC 13.2.0",
+  "flags": "-O2 -march=armv8.4-a",
+  "function": "ex_p08_dit_enable",
+  "must_match": [
+   "mrs\\s+x\\d+, dit",
+   "msr\\s+dit, #?1"
+  ],
+  "must_not_match": [],
+  "saved": "platforms/asm/p08_dit_enable_carm64g1320_-O2_-march_armv8.4-a.s"
+ },
+ {
+  "id": "P8",
+  "source": "exercises/platforms/p08_dit.c",
+  "compiler": "cg132",
+  "compiler_name": "x86-64 gcc 13.2",
+  "flags": "-O2",
+  "function": "ex_p08_dit_enable",
+  "must_match": [
+   "xor\\s+eax, eax"
+  ],
+  "must_not_match": [
+   "m[rs][sr]\\s"
+  ],
+  "saved": "platforms/asm/p08_dit_enable_cg132_-O2.s"
+ }
+]

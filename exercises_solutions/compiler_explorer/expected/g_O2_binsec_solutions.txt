@@ -1,0 +1,20 @@
+# Binsec on the targets of compiler_explorer/entry_points/g_O2.json (gcc -g -O2), files of exercises_solutions/
+
+=== ex_g05_abs (binsec): secure
+    [checkct:result] Program status is : secure (0.283)
+    [checkct:info] 1 visited path covering 19 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 8 / 8 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g05_max (binsec): secure
+    [checkct:result] Program status is : secure (0.333)
+    [checkct:info] 1 visited path covering 25 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 10 / 10 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g05_conditional_add (binsec): secure
+    [checkct:result] Program status is : secure (0.301)
+    [checkct:info] 1 visited path covering 25 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 12 / 12 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass

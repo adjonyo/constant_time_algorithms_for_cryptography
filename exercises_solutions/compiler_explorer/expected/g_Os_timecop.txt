@@ -1,0 +1,10 @@
+# Timecop on the targets of compiler_explorer/entry_points/g_Os.json (gcc -g -Os), files of exercises/
+
+=== ex_g03_otp (timecop): leak [variable-latency]
+    valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+      UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised
+        at ex_g03_otp (g03_digits.c:4)
+=== ex_g03_mod (timecop): leak [variable-latency]
+    valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+      UninitValue: Variable-latency instruction operand of size 8 is secret/uninitialised
+        at ex_g03_mod (g03_digits.c:9)

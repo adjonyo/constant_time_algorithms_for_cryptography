@@ -1,0 +1,18 @@
+\begin{exercise}{A21}{2}{No counterpart, and five suppressions}
+The module \texttt{slhdsa} has no variable-time counterpart (\autoref{sec:slhdsa}).
+Timecop nevertheless reports branches on secret data in \texttt{slhdsa\_ht\_sign}, \texttt{slhdsa\_sign\_internal} and \texttt{slhdsa\_sign},
+and \texttt{ct\_tests/entry\_points/policy/slhdsa.json} accepts them with five suppressions.
+\begin{enumerate}
+	\item Why does the natural implementation of the scheme already obey the three rules? Where are the secret values used?
+	\item The reports are in two functions of \texttt{src/slhdsa/slhdsa.c} (\autoref{sec:evidence_slhdsa}, \autoref{lst:slhdsa_wots}).
+	      For each of them give the line, the value on which the branch depends, the reason for which Timecop considers this value secret,
+	      and the reason for which it is public. Who else computes the same value?
+	\item On \texttt{slhdsa\_ht\_sign} only one of the two functions is reported. Read the note of this target in \texttt{ct\_tests/targets/slhdsa.py} and explain.
+	\item The targets \texttt{slhdsa\_chain} and \texttt{slhdsa\_wots\_sign} are reported secure without any suppression.
+	      What is secret and what is public in each of them? What do these two results add to the argument of the suppressions?
+	\item Binsec does not gate the three signatures. What does it answer, and why?
+	      What follows for the strength of the claim on a complete signature, compared with the claim on \texttt{slhdsa\_chain}?
+	\item The section says that the scheme is delicate in another respect. Which one, and why is it outside the reach of the tools of this exercise?
+\end{enumerate}
+\exhandin the table of question~2, and the answers to the other questions in two or three sentences each.
+\end{exercise}

@@ -1,0 +1,49 @@
+{
+ "targets": {
+  "ex_p06_sub_mod_words": {
+   "initialization": [
+    "uint32_t c[8] = {0}",
+    "uint32_t a[8] = {0}",
+    "uint32_t b[8] = {0}"
+   ],
+   "function_call": "ex_p06_sub_mod_words(c, a, b);",
+   "return_type": "void",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/platforms/platforms.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_p05_from_message": {
+   "initialization": [
+    "int16_t r[256] = {0}",
+    "uint8_t msg[32] = {0}"
+   ],
+   "function_call": "ex_p05_from_message(r, msg);",
+   "return_type": "void",
+   "secret_arguments": [
+    "msg"
+   ],
+   "includes": [
+    "exercises/platforms/platforms.h"
+   ],
+   "random_data": [
+    "msg"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  }
+ },
+ "compilation_flags": "-g -O3",
+ "compiler": "clang-19"
+}

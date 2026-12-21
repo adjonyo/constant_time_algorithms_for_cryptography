@@ -1,0 +1,10 @@
+# Timecop on the targets of platforms/entry_points/p_clang_Os.json (clang-19 -g -Os), files of exercises/
+
+=== ex_p05_from_message (timecop): leak [control-flow]
+    valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+      UninitCondition: Conditional jump or move depends on uninitialised value(s)
+        at ex_p05_from_message (p05_decode.c:12)
+=== ex_p06_sub_mod_words (timecop): leak [memory-access]
+    valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+      UninitValue: Use of uninitialised value of size 8
+        at ex_p06_conditional_copy (p06_cond_copy.c:45)

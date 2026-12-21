@@ -1,0 +1,18 @@
+symmetric_aes_sbox_not_constant_time (symmetric): 50156 static, 50743 random
+  quantile           5%         10%         25%         50%         75%         90%         95%         99%          mean
+  static             61          61          63          65          66          67          68          73         64.43
+  random             61          61          63          65          66          67          68          73         64.82
+  diff                0           0           0           0           0           0           0           0         -0.38
+  distinct values: 53 static, 54 random
+symmetric_chacha20_poly1305_decrypt_not_constant_time (symmetric): 50164 static, 50735 random
+  quantile           5%         10%         25%         50%         75%         90%         95%         99%          mean
+  static           2483        2488        2496        2507        2520        2542        2556        2581       2511.64
+  random           2483        2488        2496        2507        2521        2542        2556        2581       2512.68
+  diff                0           0           0           0          -1           0           0           0         -1.05
+  distinct values: 220 static, 248 random
+symmetric_aes_gcm_decrypt_not_constant_time (symmetric): 50441 static, 50458 random
+  quantile           5%         10%         25%         50%         75%         90%         95%         99%          mean
+  static          15264       15293       15344       15411       15510       15607       15664       15781      15434.37
+  random          24604       24731       24948       25189       25432       25653       25780       26025      25192.05
+  diff            -9340       -9438       -9604       -9778       -9922      -10046      -10116      -10244      -9757.67
+  distinct values: 819 static, 2077 random

@@ -1,0 +1,24 @@
+{
+ "targets": {
+  "ex_count_nonzero": {
+   "initialization": [
+    "uint8_t in[16] = {0}",
+    "uint16_t len = 12"
+   ],
+   "function_call": "ex_count_nonzero(in, len);",
+   "return_type": "uint8_t",
+   "secret_arguments": [],
+   "includes": [
+    "exercises/toolchain/toolchain.h"
+   ],
+   "random_data": [
+    "in"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

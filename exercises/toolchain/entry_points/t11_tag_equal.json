@@ -1,0 +1,30 @@
+{
+ "targets": {
+  "ex_tag_equal": {
+   "initialization": [
+    "uint8_t a[LEN] = {0}",
+    "uint8_t b[LEN] = {0}",
+    "uint16_t len = LEN"
+   ],
+   "function_call": "ex_tag_equal(a, b, len);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "exercises/toolchain/toolchain.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": 16
+   }
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

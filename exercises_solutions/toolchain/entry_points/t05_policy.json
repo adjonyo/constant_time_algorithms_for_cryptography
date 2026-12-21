@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "library": "exercises",
+ "description": "Policy of the exercise T5, with the reviewed suppression.",
+ "declassification_policy": [
+  "Lengths, sizes, loop counters and parameter sets are public.",
+  "The single accept/reject bit of a rejection sampling on fresh randomness is public."
+ ],
+ "targets": {
+  "ex_sign_with_aborts": {
+   "expect": "ct"
+  }
+ },
+ "suppressions": [
+  {
+   "id": "sign-with-aborts-accept-bit",
+   "tool": "timecop",
+   "target": "ex_sign_with_aborts",
+   "function": "ex_sign_with_aborts",
+   "leak_class": "control-flow",
+   "reason": "Signature with aborts: the single bit 'rejected' (computed over all the coefficients without branch) decides whether the attempt is output. Each attempt uses a fresh mask, and the number of attempts is public by design.",
+   "reviewed_by": "the reader"
+  }
+ ],
+ "baseline": [],
+ "gate": {
+  "fail_on": "open",
+  "unknown_is_failure": true,
+  "error_is_failure": true
+ }
+}

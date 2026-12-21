@@ -1,0 +1,8 @@
+# Timecop on the targets of compiler_explorer/entry_points/g_O0.json (gcc -g -O0), files of exercises_solutions/
+
+=== ex_g05_abs (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_g05_max (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_g05_conditional_add (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data

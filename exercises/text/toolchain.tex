@@ -1,0 +1,203 @@
+\chapter{The toolchain}
+\label{sec:ex_toolchain}
+
+{\itshape
+The exercises of this chapter lead, step by step, to a working use of the ct-fuzzing-toolchain of \autoref{sec:toolchain}:
+running Timecop on an entry point which is given, writing an entry point, seeing what a wrong declaration of the secrets does,
+reading the answers of Binsec, comparing two builds, and finally writing the policy of a gate.
+The targets are the functions of the two previous chapters.
+}
+
+\myminitoc
+
+\section{Setting up}
+\label{sec:ex_toolchain_setup}
+
+The exercises need Docker, the image of the toolchain~\cite{cttoolchain} and a checkout of its repository next to the one of the library,
+exactly as the constant-time tests of the library do (the file \texttt{ct\_tests/README.md} gives the details).
+The script \exfile{ct.sh} of the folder \exfile{exercises} does for the exercises what \texttt{ct\_tests/run.sh} does for the library:
+it starts the image, compiles the library of the book and all the C files of the exercises into one shared library,
+with the compiler flags written in the entry point, and runs one tool on the targets of the entry point.
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+cd exercises
+./ct.sh timecop <entry point> [target ...]
+./ct.sh binsec  <entry point> [target ...]
+./ct.sh gate <timecop|binsec> <entry point> <policy> [target ...]
+./ct.sh shell
+\end{Verbatim}
+For each target it prints a verdict (\texttt{secure}, \texttt{leak} with the classes of the leak, or \texttt{unknown}) and the lines of the report which matter.
+The files which the toolchain wrote are kept in \exfile{build/ct}, in a directory named after the entry point:
+the harness which it generated (\texttt{timecop/<target>/<target>.c}), the report of Valgrind (\texttt{.xml}),
+the script and the log of Binsec (\texttt{binsec/<target>/<target>.ini} and \texttt{.log}), and the report of the gate.
+The command which the script runs in the image is the one of the toolchain; for Timecop:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+python3 /toolchain/ct-tools/tiicttools.py ct-tests --entry_point <entry point> --tools timecop \
+    --target_basename <target> --path_to_library <directory of the library> \
+    --path_to_includes /repo /repo/exercises --libraries exercises \
+    --base-dirs /repo/src /repo/exercises --additional_tool_options timeout=300
+\end{Verbatim}
+The format of an entry point is described in \texttt{ct\_tests/entry\_points/README.md}, with the meaning of each field.
+All the results quoted in this part were obtained in the image, with GCC 13.3 on x86-64.
+
+
+\section{Timecop}
+
+\begin{exercise}{T1}{1}{A first run}
+The entry point \exfile{toolchain/entry_points/t01_pin_check.json} describes the function of \exref{R1}.
+Read it: which argument is declared secret, which ones are filled with random bytes, what is the size of the arrays?
+Run Timecop on it:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+./ct.sh timecop toolchain/entry_points/t01_pin_check.json
+\end{Verbatim}
+Then open the harness which the toolchain generated, \exfile{build/ct/t01_pin_check/timecop/ex_pin_check/ex_pin_check.c},
+and find the three steps of \autoref{sec:dynamic_analysis}: the secret is marked, the function is called, the secret is released.
+Finally run the same test by hand: start \texttt{./ct.sh shell}, and type the command of \autoref{sec:ex_toolchain_setup}
+from the directory \texttt{/work/t01\_pin\_check} (the library is in its sub-directory \texttt{lib}).
+\exhandin the verdict, the kind of the report and the source line it names; the lines of the harness which correspond to the three steps;
+and what is in the file \texttt{timecop/timecop\_report.json} after the run by hand.
+\end{exercise}
+
+\begin{exercise}{T2}{2}{Writing an entry point}
+The file \exfile{toolchain/entry_points/t02_sbox_layer.skeleton.json} is an entry point for the function of \exref{R3}
+in which five fields are empty: the declarations of the arguments, the call, the type of the returned value,
+the list of the secret arguments, and the list of the arguments which receive random bytes.
+Copy it to \texttt{t02\_sbox\_layer.json}, complete it, and run Timecop and Binsec on it.
+The arguments are declared in the order of the call, as C declarations with their initial value
+(\texttt{uint8\_t state[EX\_BLOCK\_BYTES] = \{0\}}); the call names them, and nothing else.
+\exhandin the entry point, the verdicts of the two tools, and the class of the leak. Does it agree with your answer to \exref{R3}?
+\end{exercise}
+
+\begin{exercise}{T3}{2}{A leak which is not reported}
+The entry point \exfile{toolchain/entry_points/t03_scalar_mul.json} describes the function of \exref{R6}.
+Run Timecop and Binsec on it, and compare with your answer to \exref{R6}.
+Read the entry point again: what does it declare secret? Correct it, and run the two tools again.
+\exhandin the two pairs of verdicts, the corrected entry point, and the sentence of \autoref{sec:ai_agents} or of \autoref{sec:toolchain_results} which this exercise illustrates.
+\end{exercise}
+
+\begin{exercise}{T4}{2}{A report which is not a leak}
+The entry point \exfile{toolchain/entry_points/t04_expand_public.json} describes the function of \exref{R13}, and declares its seed secret.
+Run Timecop on it. Which line is reported?
+You concluded in \exref{R13} that this function has nothing to hide: is the tool wrong?
+What is the right way to make the report disappear: to change the function, the entry point, or the policy of the gate?
+What happens with Binsec when the list of the secret arguments of an entry point is empty? Try it.
+\exhandin the report, the answer to the three questions, and what you observed with an empty list of secrets.
+\end{exercise}
+
+\begin{exercise}{T5}{3}{A public bit computed from secrets}
+The function \texttt{ex\_sign\_with\_aborts} (\autoref{lst:ex_t05}) is a toy signature with aborts, in the manner of \autoref{sec:mldsa_rejection}:
+the secret key and the seed are secret, and an attempt is rejected when a coefficient of the candidate is too large.
+\lstinputlisting[style=exercise,firstline=5,caption={A toy signature with aborts.},label={lst:ex_t05}]{../exercises/toolchain/t05_sign_with_aborts.c}
+\begin{enumerate}
+	\item Before running anything: which branches of the function depend on a secret? Is one of them a violation?
+	      Use the items of the checklist of \autoref{sec:checklist} on rejection.
+	\item Run Timecop (\exfile{toolchain/entry_points/t05_sign.json}). What is reported, and at which line?
+	\item Run the gate with the policy \exfile{toolchain/entry_points/t05_policy.json}, which has no suppression:
+	      \texttt{./ct.sh gate timecop toolchain/entry\_points/t05\_sign.json toolchain/entry\_points/t05\_policy.json}.
+	      Read the report it prints.
+	\item Add to the policy a suppression for this report, on the model of the ones of \texttt{ct\_tests/entry\_points/policy/mldsa.json}:
+	      the tool, the target, the function, the class of the leak, and a reason which a reviewer can check. Run the gate again.
+	\item A suppression names a function and a class. Suppose that someone later adds to this function an early exit in the loop over the coefficients.
+	      Would the gate fail? What does this say about the place where a public bit should be tested?
+\end{enumerate}
+\exhandin the answers to the five points, with the policy.
+\end{exercise}
+
+
+\section{Binsec}
+
+\begin{exercise}{T6}{2}{Reading the answer of Binsec}
+Run Binsec on the entry point of \exref{T1}: \texttt{./ct.sh binsec toolchain/entry\_points/t01\_pin\_check.json}.
+\begin{enumerate}
+	\item How many paths did it explore, and why this number? Change the macro \texttt{DIGITS} of a copy of the entry point to 8 and check your explanation.
+	\item The report gives the address of an instruction. Find the source line it corresponds to, in the file \texttt{binsec/binsec\_report.json} of the output directory.
+	\item Open the script \texttt{binsec/ex\_pin\_check/ex\_pin\_check.ini}: how are the secret and the public arguments declared?
+	      The typed PIN is public and is not fixed: what does Binsec do with it?
+	\item One line of the log says how many control-flow checks pass. Why do all of them pass except one, although the comparison is executed at each iteration?
+\end{enumerate}
+\exhandin the four answers.
+\end{exercise}
+
+\begin{exercise}{T7}{3}{Unknown}
+The function \texttt{ex\_iterated\_hash} (\exfile{toolchain/t07_iterated_hash.c}) applies a hash function a public number of times to a secret key.
+The entry point \exfile{toolchain/entry_points/t07_iterated_hash.json} fixes this number to 10 with a macro.
+\begin{enumerate}
+	\item Run Binsec. Note the verdict, and the number of instructions of the path which it followed:
+	      the line \texttt{max path depth} of the log \nolinkurl{binsec/ex_iterated_hash/ex_iterated_hash.log} in the output directory.
+	\item Copy the entry point, set the number of iterations to 5000, and run Binsec and Timecop again. What does each tool answer?
+	\item The toolchain gives Binsec a limit of 1\,000\,000 instructions on a path (\autoref{sec:toolchain_results}).
+	      From the result of the first point, estimate the number of iterations at which the verdict changes, and check your estimate with two runs.
+	\item What does the verdict \emph{unknown} say about the function? How does the gate treat it, and how does the library of the book
+	      deal with the functions on which Binsec does not conclude (\autoref{sec:toolchain_results})?
+\end{enumerate}
+\exhandin the verdicts, the estimate, and the answer to the last point.
+\end{exercise}
+
+
+\section{Controls}
+
+\begin{exercise}{T8}{2}{Testing the test}
+The entry point \exfile{toolchain/entry_points/t08_pair.json} holds the pair of \exref{A1}, and the policy \exfile{toolchain/entry_points/t08_policy.json}
+states what is expected of each function: the first must be reported secure, and the second is a negative control, in which the tools must find a control-flow leak.
+\begin{enumerate}
+	\item Run the gate with Timecop, then with Binsec, before doing \exref{A1}. What is the verdict, and why?
+	\item Do \exref{A1}, and run the gate again.
+	\item Do the same with \exfile{toolchain/entry_points/t08_gf256.json} and \exfile{toolchain/entry_points/t08_gf256_policy.json}, the pair of \exref{A3}, once \exref{A3} is done.
+	      Explain the verdict. Which of the three kinds of claim of the library (\texttt{ct\_tests/README.md}) fits the reference of \exref{A3}?
+	\item Why does a gate need negative controls at all? Give an example, from the previous exercises, of a test which passes without testing anything.
+\end{enumerate}
+\exhandin the verdicts and the three explanations.
+\end{exercise}
+
+\begin{exercise}{T9}{2}{Two builds}
+The entry point \exfile{toolchain/entry_points/t09_O2.json} holds four functions of \autoref{sec:ex_reading}
+(\exref{R4}, \exref{R7}, \exref{R11} and \exref{R17}), compiled with \texttt{-g -O2}.
+Run the two tools on it. Copy it, change the field \texttt{compilation\_flags} to \texttt{-g -O0}, and run them again.
+Fill a table with one row for each function and one column for each tool and each build.
+\exhandin the table, and for each function whose verdict changes, the construct of the source which the optimising compiler translated without a branch.
+Which of the four functions would you accept in a library, and what is the status of a function which is reported secure in both builds
+although its source uses \texttt{/} and \texttt{\%} on a secret?
+\end{exercise}
+
+\begin{exercise}{T10}{3}{What Timecop does not follow}
+The function \texttt{ex\_lookup\_then\_branch} (\autoref{lst:ex_t10}) reads a table at a secret index, and then branches on the value which it read.
+\lstinputlisting[style=exercise,firstline=3,caption={A lookup followed by a branch.},label={lst:ex_t10}]{../exercises/toolchain/t10_lookup_then_branch.c}
+Run Timecop and Binsec on \exfile{toolchain/entry_points/t10_lookup.json}, which compiles the library without optimisation (\texttt{-g -O0}),
+so that the branch of the source is in the binary. How many rules does the function break, and how many leaks does each tool report?
+Find in \autoref{sec:timecop} and in \autoref{sec:toolchain_results} the explanation of the difference.
+Then change the flags to \texttt{-g -O2} in a copy of the entry point and run the two tools again: what has the compiler done with the branch?
+\exhandin the reports, the explanation, and one sentence on what it implies for the correction of a function on which Timecop reports a memory access only.
+\end{exercise}
+
+\begin{exercise}{T11}{3}{The inputs which the harness fixes}
+The function \texttt{ex\_tag\_equal} (\autoref{lst:ex_t11}) compares two tags, one of which is secret.
+\lstinputlisting[style=exercise,firstline=3,caption={A comparison with two code paths.},label={lst:ex_t11}]{../exercises/toolchain/t11_tag_equal.c}
+Run Timecop and Binsec on \exfile{toolchain/entry_points/t11_tag_equal.json}. Both tools agree. Are they right about the function?
+Find the input of the harness which decides, change it in a copy of the entry point, and run the tools again.
+Binsec explores all the paths: why did it not find the leak the first time (\autoref{sec:binsec})?
+\exhandin the two pairs of verdicts, the changed entry point, and a rule for the choice of the public inputs of a harness.
+\end{exercise}
+
+\begin{exercise}{T12}{2}{A report without a secret}
+The function \texttt{ex\_count\_nonzero} (\exfile{toolchain/t12_count_nonzero.c}) handles public data only, and its entry point
+\exfile{toolchain/entry_points/t12_count_nonzero.json}, which compiles without optimisation, declares no secret.
+Run Timecop on it. Something is reported. Read the function, and recall how the tool recognises a secret (\autoref{sec:dynamic_analysis}).
+\exhandin the report, its cause, the corrected function, and the reason why such a report must never be suppressed in a policy.
+\end{exercise}
+
+
+\section{The gate}
+
+\begin{exercise}{T13}{3}{A gate for the exercises}
+Write the files which a continuous integration job would need to keep the functions of \autoref{sec:ex_algorithms} constant time once the exercises are done.
+\begin{enumerate}
+	\item A policy for the entry point \exfile{algorithms/entry_points/algorithms.json}: each rewritten function is expected constant time,
+	      and each reference is a negative control with the classes of leak which the tools report on it.
+	      The references which the tools do not report in this build cannot be negative controls (\exref{T8}): give them the status which the library gives to such functions.
+	\item Run the gate with Timecop and with Binsec on this policy. It must pass with your functions. Run it also on the functions as they are distributed: which ones make it fail, and which ones do not, although they have not been rewritten?
+	\item The gate returns 0 for PASS, 1 for FAIL and 2 for ERROR. Which situations give ERROR, and why is ERROR not the same as PASS (\autoref{sec:toolchain})?
+	\item The toolchain provides job templates for GitLab (the file \nolinkurl{templates/ct-toolchain.yml} of its repository, and the section on continuous integration of \nolinkurl{ct-tools/ct_agent/README.md}).
+	      Write the jobs for the exercises: one which builds the library, one for each tool, one for the gate. Which artefacts does the gate need from the other jobs?
+	\item Who is allowed to modify the policy, and how should a change of the policy be reviewed (\autoref{sec:ai_agents})?
+\end{enumerate}
+\exhandin the policy, the two reports of the gate, the answer to the third and fifth points, and the description of the jobs.
+\end{exercise}

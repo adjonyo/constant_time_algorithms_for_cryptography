@@ -1,0 +1,19 @@
+\begin{exercise}{A4}{2}{Three inversions and a public exponent}
+The module \texttt{binary\_field} inverts an element in three ways (\autoref{sec:inversion}). The element \texttt{a} is secret.
+\begin{enumerate}
+	\item \texttt{binary\_field\_exponentiation\_inv\_not\_constant\_time} calls the square and multiply of \autoref{lst:nct:10},
+	      which branches on each bit of the exponent. Its target is nevertheless declared constant time in
+	      \texttt{ct\_tests/targets/binary\_field.py}. What do Timecop and Binsec report on it, and on
+	      \texttt{binary\_field\_square\_multiply\_not\_constant\_time}? The code which is executed is the same: what differs between the two targets?
+	\item The comment of \texttt{binary\_field\_gcd\_inv\_not\_constant\_time} (\autoref{lst:nct:11}) names four leaks.
+	      Give the line and the rule of each of them, and say what the attacker learns.
+	      Timecop reports three lines: which constructs are they? Which of the four leaks is reported by neither tool, and why?
+	\item In \texttt{binary\_field\_gcd\_inv} (\autoref{lst:binary_field_gcd_inv}), how many times is the loop executed,
+	      and which lines replace the test ``$\delta > 0$ and $g(0) = 1$'' and the swap?
+	\item \texttt{binary\_field\_carryless\_multiplication\_schoolbook\_not\_constant\_time} (\autoref{sec:school_book})
+	      branches on each bit of an operand, and both tools report it secure.
+	      Find in \autoref{sec:evidence_binary_field} what they report when the library is compiled with \texttt{-O0},
+	      and explain why Binsec visits several hundred thousand paths there and one path at \texttt{-O2}.
+\end{enumerate}
+\exhandin the answers to the four questions, with the lines of the source and the lines of the outputs of the tools which support them.
+\end{exercise}

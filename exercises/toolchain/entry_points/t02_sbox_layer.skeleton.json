@@ -1,0 +1,19 @@
+{
+ "targets": {
+  "ex_sbox_layer": {
+   "initialization": [],
+   "function_call": "",
+   "return_type": "",
+   "secret_arguments": [],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

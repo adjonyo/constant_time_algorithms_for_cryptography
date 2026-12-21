@@ -1,0 +1,22 @@
+# Binsec on the targets of platforms/entry_points/p_O0.json (gcc -g -O0), files of exercises/
+
+=== ex_p04_select_ternary (binsec): leak [control-flow]
+    [checkct:result] Instruction 0x7ffff7faa9ae has control flow leak (0.219s)
+    [checkct:result] Program status is : insecure (0.229)
+    [checkct:info] 2 visited paths covering 27 instructions
+    [checkct:info] 5 / 6 control flow checks pass
+    [checkct:info] 24 / 24 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_p04_select_mask (binsec): secure
+    [checkct:result] Program status is : secure (0.247)
+    [checkct:info] 1 visited path covering 29 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 21 / 21 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_p04_reduce_once (binsec): leak [control-flow]
+    [checkct:result] Instruction 0x7ffff7faa9f5 has control flow leak (0.241s)
+    [checkct:result] Program status is : insecure (0.253)
+    [checkct:info] 2 visited paths covering 26 instructions
+    [checkct:info] 5 / 6 control flow checks pass
+    [checkct:info] 26 / 26 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass

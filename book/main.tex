@@ -104,6 +104,25 @@ language=C,           % choose the language of the code
 \newcommand{\ctlabel}{\noindent\textcolor{ctrule}{\ding{51}~\textbf{Constant time.}}}
 \newcommand{\naturalctlabel}{\noindent\textcolor{ctrule}{\ding{51}~\textbf{Naturally constant time.}}}
 
+% the exercises (part "Exercises"; their text is in ../exercises/text, their material in ../exercises)
+%   \begin{exercise}{R3}{2}{Title} ... \end{exercise}   identifier, level (1, 2 or 3), title
+\newcommand{\exstars}[1]{\ifcase#1\or\ding{72}\ding{73}\ding{73}\or\ding{72}\ding{72}\ding{73}\or\ding{72}\ding{72}\ding{72}\fi}
+\makeatletter
+\newenvironment{exercise}[3]{%
+    \par\addvspace{\bigskipamount}%
+    % long identifiers may be broken after an underscore inside an exercise
+    \emergencystretch=3em\renewcommand{\_}{\textunderscore\allowbreak}\noindent
+    \phantomsection\def\@currentlabel{#1}\label{ex:#1}%
+    \textbf{Exercise #1}\enskip{\small\exstars{#2}}\enskip\textbf{#3.}\par\nobreak\smallskip\noindent\ignorespaces
+}{\par\addvspace{\medskipamount}}
+\makeatother
+\newcommand{\exref}[1]{\hyperref[ex:#1]{Exercise~#1}}
+% a file of the folder exercises/ of the repository
+\newcommand{\exfile}[1]{\nolinkurl{#1}}
+% what the reader has to produce
+\newcommand{\exhandin}{\par\smallskip\noindent\emph{To hand in:}\ }
+\lstdefinestyle{exercise}{style=mystyle, backgroundcolor=\color{black!4}, rulecolor=\color{black!60}}
+
 \usepackage{fancyvrb}
 
 \usepackage{hyperref}
@@ -201,6 +220,11 @@ language=C,           % choose the language of the code
 \include{performance}
 
 \include{practices}
+
+\part{Exercises}
+\label{part:exercises}
+
+\include{exercises}
 
 \appendix
 \include{catalogue}

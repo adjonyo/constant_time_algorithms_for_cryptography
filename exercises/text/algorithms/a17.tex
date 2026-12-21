@@ -1,0 +1,17 @@
+\begin{exercise}{A17}{2}{The decapsulation, value by value}
+Read \texttt{mlkem\_decaps\_internal} and \texttt{mlkem\_decaps\_internal\_not\_constant\_time} in \texttt{src/mlkem/mlkem.c}
+(\autoref{lst:mlkem_decaps}, \autoref{lst:nct:34}), with \autoref{sec:mlkem_decapsulation} and \autoref{tab:mlkem_secrets}.
+\begin{enumerate}
+	\item For each value of the six steps of \autoref{sec:mlkem_decapsulation} ($c$, $s$, $m'$, $h$, $K'$, $r'$, $z$, $\bar{K}$, $c'$, the result of the comparison),
+	      say whether it is secret or public, and why. Which of them does the attacker choose?
+	\item The comment of the variable-time function lists its leaks. For each of them give the function in which it is, and the rule.
+	\item Timecop reports three lines on this function for a valid ciphertext, and two for a ciphertext with one bit flipped (\autoref{sec:evidence_mlkem}).
+	      Which leaks of question~2 are missing from each report? Explain each absence: there are two different reasons.
+	\item Timecop also reports two branches on \texttt{mlkem\_keygen\_internal}, which is claimed constant time, and the gate passes.
+	      In which function are they (\autoref{lst:mlkem_sample_ntt}), which value do they depend on, and why is this value tainted and public at the same time?
+	      Why is there no such report on the decapsulation?
+	\item Read the suppression in \texttt{ct\_tests/entry\_points/policy/mlkem.json}. What does it name?
+	      Describe a mistake in the key generation which it would hide.
+\end{enumerate}
+\exhandin the classification of question~1 as a table, and the answers to questions 2 to 5 with the lines of the reports.
+\end{exercise}

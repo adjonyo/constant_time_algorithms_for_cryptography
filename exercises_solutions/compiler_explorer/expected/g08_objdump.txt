@@ -1,0 +1,64 @@
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+/tmp/libg.so:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000001190 <ex_g02_round>:
+    1190:	endbr64
+    1194:	xor    esi,edi
+    1196:	lea    rdx,[rip+0xe63]        # 2000 <ex_g02_sbox>
+    119d:	mov    eax,esi
+    119f:	and    esi,0xf
+    11a2:	shr    al,0x4
+    11a5:	and    eax,0xf
+    11a8:	movzx  eax,BYTE PTR [rdx+rax*1]
+    11ac:	shl    eax,0x4
+    11af:	or     al,BYTE PTR [rdx+rsi*1]
+    11b2:	ret
+
+Disassembly of section .fini:
+
+/tmp/libg.so:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000001120 <ex_g01_tags_equal>:
+    1120:	endbr64
+    1124:	test   edx,edx
+    1126:	je     1148 <ex_g01_tags_equal+0x28>
+    1128:	mov    edx,edx
+    112a:	xor    eax,eax
+    112c:	jmp    1139 <ex_g01_tags_equal+0x19>
+    112e:	xchg   ax,ax
+    1130:	add    rax,0x1
+    1134:	cmp    rdx,rax
+    1137:	je     1148 <ex_g01_tags_equal+0x28>
+    1139:	movzx  ecx,BYTE PTR [rsi+rax*1]
+    113d:	cmp    BYTE PTR [rdi+rax*1],cl
+    1140:	je     1130 <ex_g01_tags_equal+0x10>
+    1142:	xor    eax,eax
+    1144:	ret
+    1145:	nop    DWORD PTR [rax]
+    1148:	mov    eax,0x1
+    114d:	ret
+
+Disassembly of section .fini:

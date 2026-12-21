@@ -1,0 +1,14 @@
+# Binsec on the targets of platforms/entry_points/p_clang_Os.json (clang-19 -g -Os), files of exercises_solutions/
+
+=== ex_p05_from_message (binsec): secure
+    [checkct:result] Program status is : secure (0.191)
+    [checkct:info] 1 visited path covering 26 instructions
+    [checkct:info] 291 / 291 control flow checks pass
+    [checkct:info] 773 / 773 memory access checks pass
+    [checkct:info] 512 / 512 division checks pass
+=== ex_p06_sub_mod_words (binsec): secure
+    [checkct:result] Program status is : secure (0.224)
+    [checkct:info] 1 visited path covering 79 instructions
+    [checkct:info] 23 / 23 control flow checks pass
+    [checkct:info] 133 / 133 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass

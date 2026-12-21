@@ -1,0 +1,72 @@
+# Binsec on the targets of compiler_explorer/entry_points/g_O0.json (gcc -g -O0), files of exercises/
+
+=== ex_g03_otp (binsec): secure
+    [checkct:result] Program status is : secure (0.592)
+    [checkct:info] 1 visited path covering 25 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 12 / 12 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g03_mod (binsec): leak [variable-latency]
+    [checkct:result] Instruction 0x7ffff7faa44c has dividend leak (0.432s)
+    [checkct:result] Program status is : insecure (0.470)
+    [checkct:info] 1 visited path covering 24 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 15 / 15 memory access checks pass
+    [checkct:info] 0 / 1 division checks pass
+=== ex_g04_select_branch (binsec): leak [control-flow]
+    [checkct:result] Instruction 0x7ffff7faa468 has control flow leak (0.432s)
+    [checkct:result] Program status is : insecure (0.458)
+    [checkct:info] 2 visited paths covering 27 instructions
+    [checkct:info] 5 / 6 control flow checks pass
+    [checkct:info] 24 / 24 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g04_select_ternary (binsec): leak [control-flow]
+    [checkct:result] Instruction 0x7ffff7faa489 has control flow leak (0.595s)
+    [checkct:result] Program status is : insecure (0.612)
+    [checkct:info] 2 visited paths covering 27 instructions
+    [checkct:info] 5 / 6 control flow checks pass
+    [checkct:info] 24 / 24 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g04_select_mask (binsec): secure
+    [checkct:result] Program status is : secure (0.420)
+    [checkct:info] 1 visited path covering 29 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 21 / 21 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g04_select_multiply (binsec): secure
+    [checkct:result] Program status is : secure (0.516)
+    [checkct:info] 1 visited path covering 29 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 19 / 19 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g04_less_than (binsec): secure
+    [checkct:result] Program status is : secure (0.510)
+    [checkct:info] 1 visited path covering 24 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 15 / 15 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g04_less_than_mask (binsec): secure
+    [checkct:result] Program status is : secure (0.474)
+    [checkct:info] 1 visited path covering 25 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 15 / 15 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g05_abs (binsec): secure
+    [checkct:result] Program status is : secure (0.467)
+    [checkct:info] 1 visited path covering 21 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 12 / 12 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g05_max (binsec): secure
+    [checkct:result] Program status is : secure (0.348)
+    [checkct:info] 1 visited path covering 24 instructions
+    [checkct:info] 3 / 3 control flow checks pass
+    [checkct:info] 15 / 15 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass
+=== ex_g05_conditional_add (binsec): leak [control-flow]
+    [checkct:result] Instruction 0x7ffff7faa568 has control flow leak (0.357s)
+    [checkct:result] Program status is : insecure (0.363)
+    [checkct:info] 2 visited paths covering 29 instructions
+    [checkct:info] 5 / 6 control flow checks pass
+    [checkct:info] 22 / 22 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass

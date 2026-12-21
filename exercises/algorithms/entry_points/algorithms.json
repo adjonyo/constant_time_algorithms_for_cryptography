@@ -1,0 +1,440 @@
+{
+ "targets": {
+  "ex_bytes_compare": {
+   "initialization": [
+    "uint8_t a[LEN] = {0}",
+    "uint8_t b[LEN] = {0}",
+    "uint16_t len = LEN"
+   ],
+   "function_call": "ex_bytes_compare(a, b, len);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": 32
+   }
+  },
+  "ex_bytes_compare_not_constant_time": {
+   "initialization": [
+    "uint8_t a[LEN] = {0}",
+    "uint8_t b[LEN] = {0}",
+    "uint16_t len = LEN"
+   ],
+   "function_call": "ex_bytes_compare_not_constant_time(a, b, len);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": 32
+   }
+  },
+  "ex_gf256_mul": {
+   "initialization": [
+    "uint8_t a",
+    "uint8_t b"
+   ],
+   "function_call": "ex_gf256_mul(a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_gf256_mul_not_constant_time": {
+   "initialization": [
+    "uint8_t a",
+    "uint8_t b"
+   ],
+   "function_call": "ex_gf256_mul_not_constant_time(a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_mod_add61": {
+   "initialization": [
+    "uint64_t a",
+    "uint64_t b"
+   ],
+   "function_call": "ex_mod_add61(a, b);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_mod_add61_not_constant_time": {
+   "initialization": [
+    "uint64_t a",
+    "uint64_t b"
+   ],
+   "function_call": "ex_mod_add61_not_constant_time(a, b);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_row_echelon": {
+   "initialization": [
+    "uint16_t matrix[EX_MATRIX_ROWS] = {0}"
+   ],
+   "function_call": "ex_row_echelon(matrix);",
+   "return_type": "void",
+   "secret_arguments": [
+    "matrix"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "matrix"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_row_echelon_not_constant_time": {
+   "initialization": [
+    "uint16_t matrix[EX_MATRIX_ROWS] = {0}"
+   ],
+   "function_call": "ex_row_echelon_not_constant_time(matrix);",
+   "return_type": "void",
+   "secret_arguments": [
+    "matrix"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "matrix"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_reduce12289": {
+   "initialization": [
+    "uint32_t x"
+   ],
+   "function_call": "ex_reduce12289(x);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_reduce12289_not_constant_time": {
+   "initialization": [
+    "uint32_t x"
+   ],
+   "function_call": "ex_reduce12289_not_constant_time(x);",
+   "return_type": "uint16_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_aead_decrypt": {
+   "initialization": [
+    "uint8_t plain[LEN] = {0}",
+    "uint8_t enc_key[16] = {0}",
+    "uint8_t mac_key[16] = {0}",
+    "uint8_t cipher[LEN] = {0}",
+    "uint16_t len = LEN",
+    "uint8_t tag[16] = {0}"
+   ],
+   "function_call": "ex_aead_decrypt(plain, enc_key, mac_key, cipher, len, tag);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "enc_key",
+    "mac_key"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "enc_key",
+    "mac_key",
+    "cipher",
+    "tag"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": 32
+   }
+  },
+  "ex_aead_decrypt_not_constant_time": {
+   "initialization": [
+    "uint8_t plain[LEN] = {0}",
+    "uint8_t enc_key[16] = {0}",
+    "uint8_t mac_key[16] = {0}",
+    "uint8_t cipher[LEN] = {0}",
+    "uint16_t len = LEN",
+    "uint8_t tag[16] = {0}"
+   ],
+   "function_call": "ex_aead_decrypt_not_constant_time(plain, enc_key, mac_key, cipher, len, tag);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "enc_key",
+    "mac_key"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "enc_key",
+    "mac_key",
+    "cipher",
+    "tag"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": 32
+   }
+  },
+  "ex_kem_decaps": {
+   "initialization": [
+    "uint8_t key[16] = {0}",
+    "uint8_t sk[32] = {0}",
+    "uint8_t ct[32] = {0}"
+   ],
+   "function_call": "ex_kem_decaps(key, sk, ct);",
+   "return_type": "void",
+   "secret_arguments": [
+    "sk"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "sk",
+    "ct"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_kem_decaps_not_constant_time": {
+   "initialization": [
+    "uint8_t key[16] = {0}",
+    "uint8_t sk[32] = {0}",
+    "uint8_t ct[32] = {0}"
+   ],
+   "function_call": "ex_kem_decaps_not_constant_time(key, sk, ct);",
+   "return_type": "void",
+   "secret_arguments": [
+    "sk"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "sk",
+    "ct"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_compress5": {
+   "initialization": [
+    "uint16_t x"
+   ],
+   "function_call": "ex_compress5(x);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_compress5_not_constant_time": {
+   "initialization": [
+    "uint16_t x"
+   ],
+   "function_call": "ex_compress5_not_constant_time(x);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_norm_exceeds": {
+   "initialization": [
+    "int32_t z[EX_NORM_N] = {0}",
+    "int32_t bound = 131072"
+   ],
+   "function_call": "ex_norm_exceeds(z, bound);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "z"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "z"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_norm_exceeds_not_constant_time": {
+   "initialization": [
+    "int32_t z[EX_NORM_N] = {0}",
+    "int32_t bound = 131072"
+   ],
+   "function_call": "ex_norm_exceeds_not_constant_time(z, bound);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "z"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "z"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_sort8": {
+   "initialization": [
+    "uint16_t values[8] = {0}"
+   ],
+   "function_call": "ex_sort8(values);",
+   "return_type": "void",
+   "secret_arguments": [
+    "values"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "values"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_sort8_not_constant_time": {
+   "initialization": [
+    "uint16_t values[8] = {0}"
+   ],
+   "function_call": "ex_sort8_not_constant_time(values);",
+   "return_type": "void",
+   "secret_arguments": [
+    "values"
+   ],
+   "includes": [
+    "exercises/algorithms/algorithms.h"
+   ],
+   "random_data": [
+    "values"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

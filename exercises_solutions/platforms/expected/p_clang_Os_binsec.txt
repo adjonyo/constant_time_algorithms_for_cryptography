@@ -1,0 +1,17 @@
+# Binsec on the targets of platforms/entry_points/p_clang_Os.json (clang-19 -g -Os), files of exercises/
+
+=== ex_p05_from_message (binsec): leak [control-flow]
+    [checkct:result] Instruction 0x7ffff7fb91a3 has control flow leak (0.902s)
+    [checkct:result] Program status is : insecure (300.829)
+    [checkct:info] 101520 visited paths covering 23 instructions
+    [checkct:info] 508275 / 508276 control flow checks pass
+    [checkct:info] 609615 / 609615 memory access checks pass
+    [checkct:info] 203534 / 203534 division checks pass
+    [checkct:warning] Exploration is incomplete:
+=== ex_p06_sub_mod_words (binsec): leak [memory-access]
+    [checkct:result] Instruction 0x7ffff7fb92a7 has memory access leak (1.051s)
+    [checkct:result] Program status is : insecure (1.099)
+    [checkct:info] 1 visited path covering 73 instructions
+    [checkct:info] 23 / 23 control flow checks pass
+    [checkct:info] 132 / 133 memory access checks pass
+    [checkct:info] 0 / 0 division checks pass

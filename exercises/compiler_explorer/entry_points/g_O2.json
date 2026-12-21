@@ -1,0 +1,427 @@
+{
+ "targets": {
+  "ex_g01_tags_equal": {
+   "initialization": [
+    "uint8_t expected_tag[LEN] = {0}",
+    "uint8_t received_tag[LEN] = {0}",
+    "uint32_t len = LEN"
+   ],
+   "function_call": "ex_g01_tags_equal(expected_tag, received_tag, len);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "expected_tag"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "expected_tag",
+    "received_tag"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": 16
+   }
+  },
+  "ex_g01_tags_equal_accumulate": {
+   "initialization": [
+    "uint8_t expected_tag[LEN] = {0}",
+    "uint8_t received_tag[LEN] = {0}",
+    "uint32_t len = LEN"
+   ],
+   "function_call": "ex_g01_tags_equal_accumulate(expected_tag, received_tag, len);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "expected_tag"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "expected_tag",
+    "received_tag"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": 16
+   }
+  },
+  "ex_g02_round": {
+   "initialization": [
+    "uint8_t state",
+    "uint8_t round_key"
+   ],
+   "function_call": "ex_g02_round(state, round_key);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "round_key"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "state",
+    "round_key"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_g02_round_scan": {
+   "initialization": [
+    "uint8_t state",
+    "uint8_t round_key"
+   ],
+   "function_call": "ex_g02_round_scan(state, round_key);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "round_key"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "state",
+    "round_key"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_g03_otp": {
+   "initialization": [
+    "uint32_t secret_code"
+   ],
+   "function_call": "ex_g03_otp(secret_code);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "secret_code"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "secret_code"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_g03_mod": {
+   "initialization": [
+    "uint32_t secret_code",
+    "uint32_t modulus = 1000000"
+   ],
+   "function_call": "ex_g03_mod(secret_code, modulus);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "secret_code"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "secret_code"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_g04_select_branch": {
+   "initialization": [
+    "uint32_t bit",
+    "uint32_t a",
+    "uint32_t b"
+   ],
+   "function_call": "ex_g04_select_branch(bit, a, b);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "bit",
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "bit",
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_g04_select_ternary": {
+   "initialization": [
+    "uint32_t bit",
+    "uint32_t a",
+    "uint32_t b"
+   ],
+   "function_call": "ex_g04_select_ternary(bit, a, b);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "bit",
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "bit",
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_g04_select_mask": {
+   "initialization": [
+    "uint32_t bit",
+    "uint32_t a",
+    "uint32_t b"
+   ],
+   "function_call": "ex_g04_select_mask(bit, a, b);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "bit",
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "bit",
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_g04_select_multiply": {
+   "initialization": [
+    "uint32_t bit",
+    "uint32_t a",
+    "uint32_t b"
+   ],
+   "function_call": "ex_g04_select_multiply(bit, a, b);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "bit",
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "bit",
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_g04_less_than": {
+   "initialization": [
+    "uint32_t a",
+    "uint32_t b"
+   ],
+   "function_call": "ex_g04_less_than(a, b);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_g04_less_than_mask": {
+   "initialization": [
+    "uint32_t a",
+    "uint32_t b"
+   ],
+   "function_call": "ex_g04_less_than_mask(a, b);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_g05_abs": {
+   "initialization": [
+    "int32_t x"
+   ],
+   "function_call": "ex_g05_abs(x);",
+   "return_type": "int32_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_g05_max": {
+   "initialization": [
+    "uint32_t a",
+    "uint32_t b"
+   ],
+   "function_call": "ex_g05_max(a, b);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_g05_conditional_add": {
+   "initialization": [
+    "uint32_t counter[1] = {0}",
+    "uint32_t delta",
+    "uint32_t bit"
+   ],
+   "function_call": "ex_g05_conditional_add(counter, delta, bit);",
+   "return_type": "void",
+   "secret_arguments": [
+    "counter",
+    "delta",
+    "bit"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "counter",
+    "delta",
+    "bit"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_g06_tags_differ": {
+   "initialization": [
+    "uint8_t a[16] = {0}",
+    "uint8_t b[16] = {0}"
+   ],
+   "function_call": "ex_g06_tags_differ(a, b);",
+   "return_type": "int",
+   "secret_arguments": [
+    "a"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_g06_derive_wiped": {
+   "initialization": [
+    "uint8_t master_key[32] = {0}",
+    "uint8_t nonce[32] = {0}"
+   ],
+   "function_call": "ex_g06_derive_wiped(master_key, nonce);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "master_key"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "master_key",
+    "nonce"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_g07_decode": {
+   "initialization": [
+    "int16_t r[256] = {0}",
+    "uint8_t msg[32] = {0}"
+   ],
+   "function_call": "ex_g07_decode(r, msg);",
+   "return_type": "void",
+   "secret_arguments": [
+    "msg"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "msg"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_g07_decode_barrier": {
+   "initialization": [
+    "int16_t r[256] = {0}",
+    "uint8_t msg[32] = {0}"
+   ],
+   "function_call": "ex_g07_decode_barrier(r, msg);",
+   "return_type": "void",
+   "secret_arguments": [
+    "msg"
+   ],
+   "includes": [
+    "exercises/compiler_explorer/compiler_explorer.h"
+   ],
+   "random_data": [
+    "msg"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

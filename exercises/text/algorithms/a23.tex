@@ -1,0 +1,17 @@
+\begin{exercise}{A23}{2}{Logarithm tables, and a rejection which comes back at each decapsulation}
+Read, in \texttt{src/hqc/hqc.c}, the pair \texttt{hqc\_gf256\_multiply} and the pair \texttt{hqc\_sample\_fixed\_weight\_with\_rejection}
+(\autoref{sec:hqc_implementation}; the leaks are listed in \autoref{sec:catalogue}).
+\begin{enumerate}
+	\item The variable-time multiplication is a test and a return. Give the rule which each of them breaks and what the attacker learns from each.
+	      Why does the version with tables need a branch which the constant-time version does not need? (\exref{A3} is about the same multiplication.)
+	\item Compare with the reports of Timecop and Binsec in \autoref{sec:evidence_hqc}: which classes of leak do they name, and at which lines?
+	\item \texttt{hqc\_sample\_fixed\_weight\_with\_rejection} is claimed constant time, and Timecop reports one line of it. Which one?
+	      Read the function: why is this branch the only thing which depends on the candidates?
+	      What did an earlier version of the function do with the number of accepted positions (\autoref{sec:toolchain_results})?
+	\item Read the suppression of \texttt{ct\_tests/entry\_points/policy/hqc.json}. Which targets does it cover?
+	      The same report appears on \texttt{hqc\_kem\_decapsulate}: find in the source why the decapsulation runs a sampler by rejection.
+	\item \autoref{sec:gen_vector_with_given_weight} says that a rejection is harmless ``when the randomness is fresh and never used again''.
+	      Is this the case in the decapsulation? Which part of the argument of the suppression still holds, and what differs from the attack on the vectors derived from the message?
+\end{enumerate}
+\exhandin the answers to the five questions; for question~5, an argument of five to ten lines.
+\end{exercise}

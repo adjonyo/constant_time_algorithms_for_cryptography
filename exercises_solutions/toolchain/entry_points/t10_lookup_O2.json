@@ -1,0 +1,25 @@
+{
+ "targets": {
+  "ex_lookup_then_branch": {
+   "initialization": [
+    "uint8_t key[16] = {0}"
+   ],
+   "function_call": "ex_lookup_then_branch(key);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "key"
+   ],
+   "includes": [
+    "exercises/toolchain/toolchain.h"
+   ],
+   "random_data": [
+    "key"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  }
+ },
+ "compilation_flags": "-g -O2",
+ "compiler": "gcc"
+}

@@ -1,0 +1,83 @@
+{
+ "targets": {
+  "ex_p01_compress": {
+   "initialization": [
+    "uint16_t x"
+   ],
+   "function_call": "ex_p01_compress(x);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "exercises/platforms/platforms.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_p01_compress_mul": {
+   "initialization": [
+    "uint16_t x"
+   ],
+   "function_call": "ex_p01_compress_mul(x);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "x"
+   ],
+   "includes": [
+    "exercises/platforms/platforms.h"
+   ],
+   "random_data": [
+    "x"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_p02_reduce": {
+   "initialization": [
+    "uint64_t secret"
+   ],
+   "function_call": "ex_p02_reduce(secret);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "secret"
+   ],
+   "includes": [
+    "exercises/platforms/platforms.h"
+   ],
+   "random_data": [
+    "secret"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_p02_quotient": {
+   "initialization": [
+    "uint64_t secret",
+    "uint64_t divisor = 1000003"
+   ],
+   "function_call": "ex_p02_quotient(secret, divisor);",
+   "return_type": "uint64_t",
+   "secret_arguments": [
+    "secret"
+   ],
+   "includes": [
+    "exercises/platforms/platforms.h"
+   ],
+   "random_data": [
+    "secret"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  }
+ },
+ "compilation_flags": "-g -Os",
+ "compiler": "gcc"
+}

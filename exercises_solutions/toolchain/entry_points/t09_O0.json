@@ -1,0 +1,98 @@
+{
+ "targets": {
+  "ex_gf256_multiply": {
+   "initialization": [
+    "uint8_t a",
+    "uint8_t b"
+   ],
+   "function_call": "ex_gf256_multiply(a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_aead_open": {
+   "initialization": [
+    "uint8_t plain[LEN] = {0}",
+    "uint8_t enc_key[16] = {0}",
+    "uint8_t mac_key[16] = {0}",
+    "uint8_t cipher[LEN] = {0}",
+    "uint16_t len = LEN",
+    "uint8_t tag[16] = {0}"
+   ],
+   "function_call": "ex_aead_open(plain, enc_key, mac_key, cipher, len, tag);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "enc_key",
+    "mac_key"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "enc_key",
+    "mac_key",
+    "cipher",
+    "tag"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": 32
+   }
+  },
+  "ex_otp_digits": {
+   "initialization": [
+    "uint8_t digits[6] = {0}",
+    "uint8_t truncated[4] = {0}"
+   ],
+   "function_call": "ex_otp_digits(digits, truncated);",
+   "return_type": "void",
+   "secret_arguments": [
+    "truncated"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "truncated"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_norm_check": {
+   "initialization": [
+    "int32_t z[EX_N] = {0}",
+    "int32_t bound = 131072"
+   ],
+   "function_call": "ex_norm_check(z, bound);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "z"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "z"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  }
+ },
+ "compilation_flags": "-g -O0",
+ "compiler": "gcc"
+}

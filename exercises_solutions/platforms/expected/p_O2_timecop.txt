@@ -1,0 +1,28 @@
+# Timecop on the targets of platforms/entry_points/p_O2.json (gcc -g -O2), files of exercises/
+
+=== ex_p01_compress (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_p01_compress_mul (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_p02_reduce (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_p02_quotient (timecop): leak [variable-latency]
+    valgrind (timecop): 1 error(s) reported on secret (poisoned) data
+      UninitValue: Variable-latency instruction operand of size 16 is secret/uninitialised
+        at ex_p02_quotient (p02_div64.c:9)
+=== ex_p03_mul_wide (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_p04_select_ternary (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_p04_select_mask (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_p04_reduce_once (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_p05_from_message (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_p07_shift_left (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_p07_shift_left_fixed (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data
+=== ex_p06_sub_mod_words (timecop): secure
+    valgrind (timecop): 0 error(s) reported on secret (poisoned) data

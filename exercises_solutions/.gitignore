@@ -1,0 +1,5 @@
+# outputs of the builds and of the tools
+/build/
+*.observed
+# the expected outputs of the tools are kept, whatever their extension
+!*/expected/*

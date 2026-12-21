@@ -1,0 +1,389 @@
+\chapter{Timing measurements}
+\label{sec:ex_measurement}
+
+{\itshape
+A statistical tool is only as good as the measurements it is given.
+The first series of exercises prepares a machine for timing measurements, one source of disturbance at a time,
+and ends with the two things which make a measurement usable by somebody else:
+a control in which there is nothing to find, and a record of the environment.
+The second series uses dudect and RTLF, through the toolchain, on the measurements which are saved in the repository of the library:
+how to read their verdicts, what the controls say about them, and why two classes of inputs can miss a leak which is there.
+}
+
+\myminitoc
+
+The material of this chapter is in the folder \exfile{measurement/} of the exercises:
+shell scripts which read the settings of a Linux machine, and small C programs in \exfile{measurement/programs/},
+each of which is one file and is compiled alone, for example
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+cc -O2 -o m02_counters exercises/measurement/programs/m02_counters.c
+\end{Verbatim}
+The scripts change nothing on the machine and need no privilege.
+The exercises which change a setting say so, and need the rights of the administrator.
+The method is the one of \autoref{sec:performance_method}; the machine of \autoref{sec:performance_machine},
+which is described setting by setting in the file \nolinkurl{benchmarks/BENCHMARK_MACHINE.md} of the library, is the example to follow.
+
+No exercise of the first series has a numerical answer: the figures depend on the machine.
+What is asked is an observation, its explanation, and the setting which changes it.
+
+
+\section{Preparing the machine}
+\label{sec:ex_machine}
+
+\begin{exercise}{M1}{1}{Inventory}
+The script \exfile{measurement/check_machine.sh} prints, for a logical CPU given as argument,
+the settings of a Linux machine which matter for a timing measurement, with the value which a measurement machine should have.
+\begin{enumerate}
+	\item Run it on the Linux machine which you can use, for the CPU on which you would measure.
+	      Run it also inside a container, or in a virtual machine, if you have one.
+	\item For each line, say whether the value is the wanted one, and which line of the list of \autoref{sec:performance_method} it belongs to.
+	\item Which of the settings can be changed while the machine is running, which ones need a reboot,
+	      and which ones are decided in the firmware setup?
+	      The script \nolinkurl{benchmarks/setup_linux_machine.sh} of the library and the two tables
+	      ``Boot configuration'' and ``Run-time configuration'' of \nolinkurl{benchmarks/BENCHMARK_MACHINE.md} give the answer.
+\end{enumerate}
+\exhandin the output of the script, annotated line by line, and the three lists of the last question.
+\end{exercise}
+
+\begin{exercise}{M2}{1}{Three clocks}
+The program \exfile{measurement/programs/m02_counters.c} runs the same computation eight times and measures each run in three ways:
+with the wall clock of the system, with the instruction \texttt{RDTSC}, and with the counters \emph{cycles} and \emph{instructions}
+of the performance monitoring unit (PMU), which it opens with the system call \texttt{perf\_event\_open}.
+\begin{enumerate}
+	\item Run it. If the line of the PMU says that it is not available, read \nolinkurl{/proc/sys/kernel/perf_event_paranoid}
+	      and the manual page of \texttt{perf\_event\_open}: which values allow an unprivileged user to count the cycles of their own thread in user mode?
+	      Why does the program still fail in most containers and virtual machines?
+	\item The number of instructions is the same in the eight runs, up to a few units. Why is it not a measure of time?
+	\item The last column is the ratio between the ticks of the time-stamp counter and the cycles of the PMU.
+	      Run the program on a machine where turbo is enabled, then with turbo disabled (\exref{M3}), and while another program keeps all the other cores busy.
+	      When is the ratio equal to 1, and what does a ratio different from 1 say about the instruction \texttt{RDTSC}?
+	\item The measurements saved in the library were taken with \texttt{RDTSC}, by the harness of dudect.
+	      Which settings of \nolinkurl{benchmarks/BENCHMARK_MACHINE.md} make a tick of these files equal to a cycle?
+\end{enumerate}
+\exhandin the three outputs, and one sentence for each question.
+\end{exercise}
+
+\begin{exercise}{M3}{2}{The frequency of the processor}
+A processor changes its clock frequency with the load (the \emph{governor} of the operating system asks for a frequency)
+and with the temperature and the number of active cores (\emph{turbo}).
+\begin{enumerate}
+	\item Find, under \nolinkurl{/sys/devices/system/cpu/}, the files which give the governor of each CPU, its current, minimal and maximal frequency,
+	      and the state of turbo (the file is not the same with the driver \texttt{intel\_pstate} and with the other drivers:
+	      \nolinkurl{benchmarks/setup_linux_machine.sh} reads both).
+	\item Run \texttt{m02\_counters} twice in a row after the machine has been idle for a minute, with the governor of your distribution.
+	      Compare the wall-clock time of the first runs with the one of the last runs, and do the same for the cycles.
+	      Which of the two quantities is the more stable, and why?
+	\item Apply \texttt{sudo ./benchmarks/setup\_linux\_machine.sh apply <cpu>}, and repeat. What has changed?
+	      Undo it with \texttt{restore}.
+	\item The reference machine goes one step further: \texttt{min\_perf\_pct} and \texttt{max\_perf\_pct} are both 100, with turbo off.
+	      What frequency does this give, and why is it preferred to ``the highest frequency available''?
+\end{enumerate}
+\exhandin the files of the first question, the two series of figures, and the answer to the last question.
+\end{exercise}
+
+\begin{exercise}{M4}{1}{The first calls}
+The program \exfile{measurement/programs/m04_warmup.c} times every call of a constant-time comparison of two buffers of 4096 bytes,
+starting with the very first one. It prints the first eight calls and the percentiles of the second half of the calls.
+\begin{enumerate}
+	\item Run it several times. How does the first call compare with the median? Name at least three things which the first call pays for and the following ones do not.
+	\item Print the first two lines of a file of measurements of the library, for example
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+gzip -dc ct_tests/measurements/utils/constant_time_memcmp_measurements.csv.gz \
+    | head -2
+\end{Verbatim}
+	      and compare the first value with the median given in \nolinkurl{ct_tests/measurements/index.csv}. Is this function not constant time?
+	\item dudect discards the largest measurements before its test, and RTLF compares the percentiles 5 to 95 (\autoref{sec:statistical_analysis}, \autoref{sec:statistical_results}).
+	      What happens to this first measurement in each tool? What would it do to a comparison of the two \emph{means}, with a thousand measurements?
+	\item The harness of the benchmarks calls each function for about ten milliseconds before it measures it (\autoref{sec:performance_machine}).
+	      Add a warm-up to \texttt{m04\_warmup.c} and check its effect on the first calls which are printed.
+\end{enumerate}
+\exhandin the output before and after your change, and the answers.
+\end{exercise}
+
+\begin{exercise}{M5}{2}{Two threads on one core}
+With simultaneous multithreading (SMT, or hyper-threading) one core runs two threads, which share its execution units and its caches.
+\begin{enumerate}
+	\item Read \nolinkurl{/sys/devices/system/cpu/smt/active}, and for the CPU on which you measure, \nolinkurl{topology/thread_siblings_list}.
+	      Which logical CPU shares a core with yours?
+	\item If SMT is active: pin \texttt{m09\_jitter} (\exref{M9}) on your CPU with \texttt{taskset -c}, and run it three times:
+	      alone; with a second copy pinned on the sibling; with a second copy pinned on a CPU of another core. Compare the medians.
+	\item The script of the library disables SMT by writing \texttt{off} in the file \nolinkurl{/sys/devices/system/cpu/smt/control}; the reference machine has it disabled in the firmware.
+	      Why is an idle sibling not enough?
+	\item Apart from the measurement, give one reason, related to the subject of this book, for which a server which handles secrets may want SMT disabled.
+\end{enumerate}
+\exhandin the three medians, or, without SMT, the explanation of what they would show; the two answers.
+\end{exercise}
+
+\begin{exercise}{M6}{2}{Reserving a core}
+The kernel of the reference machine is started with
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+isolcpus=domain,managed_irq,3-9 nohz_full=3-9 rcu_nocbs=3-9 rcu_nocb_poll irqaffinity=0-2
+\end{Verbatim}
+\begin{enumerate}
+	\item Say, for each parameter, what would still run on core 3 without it.
+	      The file \nolinkurl{benchmarks/BENCHMARK_MACHINE.md} gives the effect of each of them; the documentation of the kernel
+	      (\nolinkurl{Documentation/admin-guide/kernel-parameters.txt}) gives the details.
+	\item Write the same line for a machine with eight cores, numbered 0 to 7, on which the cores 0 and 1 are kept for the system.
+	\item After the reboot, which three files show that the parameters were taken into account?
+	      (Two are under \nolinkurl{/sys/devices/system/cpu/}, the third is in \texttt{/proc}.)
+	\item A process started normally never runs on an isolated core. How do you run your program there?
+	      What happens if two programs are pinned to the same isolated core?
+	\item Why does the reference machine keep three cores for the system, and why were all the harnesses compiled before the first measurement
+	      (\nolinkurl{ct_tests/measurements/README.md}, line ``Order'')?
+\end{enumerate}
+\exhandin the command line of the second question, and the answers.
+\end{exercise}
+
+\begin{exercise}{M7}{2}{Interrupts and pinning}
+The script \exfile{measurement/irq_count.sh} reads \texttt{/proc/interrupts} twice and prints the interrupts which a CPU has received in between.
+\begin{enumerate}
+	\item Run \texttt{./irq\_count.sh <cpu> 10} on an ordinary CPU of your machine while it is idle, then while \texttt{m09\_jitter} runs on it
+	      (\texttt{taskset -c <cpu> ./m09\_jitter 5000000}). Which lines grow? What is the line \texttt{LOC}, and how many of them does a CPU receive in a second?
+	\item If you have an isolated core (\exref{M6}), repeat on it. What is left?
+	\item A device interrupt can be moved: find the file of \texttt{/proc/irq/} which says on which CPUs an interrupt may be served,
+	      and the loop of \nolinkurl{benchmarks/setup_linux_machine.sh} which uses it. Why does the script ignore the errors of this loop?
+	      Which daemon would undo the work, and what does the reference machine do about it?
+	\item With a sample of about one millisecond, as in the benchmarks of the library, how many of the samples of a CPU which receives 250 timer interrupts per second contain one?
+	      And with the measurement of one call of a function of 150 cycles? Relate the answer to the statistic which each harness reports.
+\end{enumerate}
+\exhandin the outputs of the script, and the answers.
+\end{exercise}
+
+\begin{exercise}{M8}{2}{The same program at another address}
+\lstinputlisting[style=exercise,caption={A program which prints where it is in memory.},label={lst:ex_m08}]{../exercises/measurement/programs/m08_addresses.c}
+\begin{enumerate}
+	\item Compile \autoref{lst:ex_m08} and run it three times. Then run it three times under \texttt{setarch -R}. What does this command do,
+	      and which file of \texttt{/proc/sys/kernel/} sets the same thing for the whole machine?
+	\item The time of a function which accesses memory depends on the addresses of its data, and not only on their values:
+	      give two mechanisms of the processor through which an address matters.
+	\item Even without randomisation, the position of the stack changes with the length of the name of the program,
+	      of its arguments and of the environment variables~\cite{mytkowicz2009producing}.
+	      Show it with \autoref{lst:ex_m08} (\texttt{setarch -R env X=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ./m08\_addresses}).
+	      What does the harness of the benchmarks of the library do about it (\nolinkurl{benchmarks/README.md})?
+	\item \autoref{sec:statistical_results} reports a function whose time ``depends on where its data is and on how it got there, more than on what it contains''.
+	      Which function is it, and what does this imply for a test which compares a class of inputs written once with a class written twice?
+\end{enumerate}
+\exhandin the outputs, and the answers.
+\end{exercise}
+
+\begin{exercise}{M9}{2}{How regular is a constant computation?}
+The program \exfile{measurement/programs/m09_jitter.c} times a computation which never changes, a few thousand cycles long, many times,
+and prints the distribution of the samples. Its second argument pins it to a CPU.
+\begin{enumerate}
+	\item Run it on a laptop, on a Linux machine without preparation, and, if you can, on an isolated core of a prepared machine.
+	      For each run, compute the ratio of the 95th percentile to the median, and of the maximum to the median.
+	\item On the unprepared machine, apply the settings of the previous exercises one at a time
+	      (turbo and governor, SMT, pinning, isolation if you can reboot). Which one changes the ratio most? Which one changes the maximum?
+	\item The reference machine reports an interquartile range of 0.03\% of the median for the median function (\autoref{sec:performance_machine}).
+	      How far is your best configuration from this figure?
+	\item A leak of ten cycles in a function of 2\,000 cycles is to be detected. With the dispersion which you measured,
+	      is it visible in one measurement? What does a statistical tool need in order to see it, and which quantity of your output tells you whether it can?
+\end{enumerate}
+\exhandin a table with one line per configuration (median, percentiles 5, 95 and 99, maximum), and the answers.
+\end{exercise}
+
+\begin{exercise}{M10}{1}{Where not to measure}
+For each of the following environments, say what makes its timing measurements unreliable, which of the settings of \exref{M1} it prevents you from controlling,
+and whether it is still good for something:
+\begin{enumerate}
+	\item a container on a Linux server which runs other containers;
+	\item a container on a laptop whose operating system is not Linux (what is between the container and the processor?);
+	\item a virtual machine at a cloud provider;
+	\item a laptop, on its battery, then on the mains after ten minutes of compilation;
+	\item a shared runner of a continuous integration service;
+	\item the reference machine, with four targets measured at the same time on four isolated cores.
+\end{enumerate}
+The last case is the least obvious: name two resources which four isolated cores of one processor still share.
+\exhandin one or two sentences for each case.
+\end{exercise}
+
+\begin{exercise}{M11}{1}{Recording the environment}
+A figure which cannot be reproduced is not worth much, and it cannot be reproduced without the description of the machine.
+\begin{enumerate}
+	\item Read \nolinkurl{ct_tests/measurements/environment.txt} and the table at the top of \nolinkurl{ct_tests/measurements/README.md}.
+	      List what is recorded about the machine, about the software, about the source which was measured, and about the procedure.
+	\item Run \texttt{./record\_environment.sh <cpu> gcc} (\exfile{measurement/record_environment.sh}) on your machine. What does it record which \texttt{environment.txt} does not, and the converse?
+	\item The record is meant to be published. Which pieces of information about a machine must not be in it?
+	      Read the script: how does it treat the command line of the kernel, and why?
+	\item The measurements of the library identify their source by a commit \emph{and} by a digest of the files which were sent to the machine. Why both?
+\end{enumerate}
+\exhandin the record of your machine, and the answers.
+\end{exercise}
+
+\begin{exercise}{M12}{3}{A control before the experiment}
+The program \exfile{measurement/programs/m12_harness.c} is a small harness in the manner of the one of dudect:
+it measures a comparison of two buffers of 32 bytes on two classes of inputs, and writes one line \texttt{class,ticks} per measurement.
+The script \exfile{measurement/quantile_difference.py} prints, for such a file, the medians of the two classes and the largest difference
+between the same percentile of the two classes, over the percentiles 5 to 95.
+\begin{enumerate}
+	\item In the experiments \texttt{aa-zero} and \texttt{aa-random} the two classes are the same: no function can tell them apart.
+	      Collect each of them three times, with 100\,000 measurements, pinned to your CPU:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+./m12_harness aa-zero 100000 aa-zero_1.csv <cpu>
+python3 exercises/measurement/quantile_difference.py aa-zero_1.csv
+\end{Verbatim}
+	      What is the largest difference in the six files? This is the \emph{noise floor} of your measurement process.
+	\item Collect the experiment \texttt{early-exit}, which measures a comparison with an early exit on equal buffers and on random buffers.
+	      Is the difference above your noise floor? Which class is the slower one, and why?
+	\item Repeat the first two questions on the worst environment which you have (a laptop, a container). Is the noise floor the same?
+	      Is the leak still visible? What would be the smallest leak which you could report from this environment?
+	\item Read the function \texttt{main} of the harness. The inputs of a batch are prepared before the first measurement of the batch, and the classes are interleaved at random:
+	      what would go wrong if the harness measured 50\,000 inputs of one class, then 50\,000 of the other?
+	\item The controls of the library are three collections of two variants for each of \stControlTargets{} functions (\autoref{sec:statistical_results}). Why several functions, and why several collections of each?
+\end{enumerate}
+\exhandin the output of the script on your files, your noise floor in the two environments, and the answers.
+\end{exercise}
+
+
+\section{The statistical tools}
+\label{sec:ex_statistics}
+
+The exercises of this section do not measure anything: they run dudect and RTLF on the files of measurements saved in the library,
+which were collected on the machine of \autoref{sec:performance_machine}, so that their answers are the same for every reader.
+They need Docker, the image of the toolchain and a checkout of the toolchain next to the repository (\autoref{sec:toolchain}).
+The commands are the ones of the file \nolinkurl{ct_tests/entry_points/README.md}, section ``Running one target by hand''.
+A shell is opened in the image, from the root of the repository, with
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+mkdir -p exercises/build/statistics_by_hand
+docker run --rm -it -v "$PWD":/repo:ro -v "$PWD/../adjonyok-project":/toolchain:ro \
+    -v "$PWD/exercises/build/statistics_by_hand":/work -w /work ct-fuzzing-toolchain:dev bash
+\end{Verbatim}
+and, inside it, the library is compiled once, and the file of a target is decompressed:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+M=utils; T=utils_memcmp_not_constant_time; EP=/repo/ct_tests/entry_points
+mkdir -p lib csv
+gcc -g -O2 -fPIC -shared -I/repo -I/repo/ct_tests/wrappers -o lib/libctalgo.so /repo/src/*/*.c
+COMMON="--path_to_library /work/lib --path_to_includes /repo /repo/ct_tests/wrappers \
+    --libraries ctalgo --base-dirs /repo/src"
+gzip -dc /repo/ct_tests/measurements/$M/${T}_measurements.csv.gz > csv/${T}_measurements.csv
+\end{Verbatim}
+
+\begin{exercise}{M13}{1}{Reading a file of measurements}
+The pair of this exercise is the comparison of two byte arrays of \autoref{sec:memcmp}:
+\texttt{constant\_\allowbreak time\_\allowbreak memcmp} and \texttt{utils\_\allowbreak memcmp\_\allowbreak not\_\allowbreak constant\_\allowbreak time}, on arrays of 32 bytes.
+\begin{enumerate}
+	\item Read the entry of the second function in \nolinkurl{ct_tests/entry_points/dudect/utils.json}, and the paragraph ``Classes'' of \nolinkurl{ct_tests/measurements/README.md}.
+	      What are the two arrays in a measurement of the class \texttt{static}? In a measurement of the class \texttt{random}?
+	\item Without looking at the measurements: which class does the variable-time function process faster, and by how many iterations of its loop?
+	\item Run
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+python3 ct_tests/describe_measurements.py constant_time_memcmp utils_memcmp_not_constant_time
+\end{Verbatim}
+	      Check your prediction. What is the difference between the medians of the two classes for each function?
+	      How many measurements does each class have, and why are the two numbers not equal?
+	\item The file of the constant-time function has 42 distinct values in one class and 38 in the other, and all its percentiles differ by at most one tick.
+	      Is this enough to say that the function is constant time? What can be said?
+\end{enumerate}
+\exhandin the prediction, the output, and the answers.
+\end{exercise}
+
+\begin{exercise}{M14}{2}{dudect, in two steps}
+The toolchain separates the two halves of dudect: the measurements, and the test.
+\begin{enumerate}
+	\item \emph{Measurements only.} In the shell of the image, run
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+python3 /toolchain/ct-tools/tiicttools.py ct-tests --entry_point $EP/dudect/$M.json \
+    --tools dudect --target_basename $T $COMMON --dudect_mode measurements \
+    --dudect_batches 101 --dudect_measurements_file /work/own_${T}_measurements.csv \
+    --additional_tool_options measurements=1000 timeout=60
+\end{Verbatim}
+	      Read the harness which the toolchain has generated, \texttt{dudect/\$T/\$T.c}, and find where the two classes are prepared.
+	      How many lines does the file of measurements have, and why not $101 \times 1000$?
+	      Why must the figures of this file not be reported as a result? (\exref{M10}.)
+	\item \emph{Statistics only.} Run the test on the file saved in the library:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+python3 /toolchain/ct-tools/tiicttools.py ct-tests --entry_point $EP/dudect/$M.json \
+    --tools dudect --target_basename $T $COMMON --dudect_mode statistics \
+    --dudect_measurements_file /work/csv/ --additional_tool_options measurements=1000 timeout=600
+cat dudect/$T/$T.log
+\end{Verbatim}
+	      What is the verdict, and after how many measurements is it given? What do the first lines of the log say, and why?
+	\item Do the same for \texttt{T=constant\_time\_memcmp}. What is the last line of the log? Is it a proof that the function is constant time?
+	      What is the value of $|t|$, and with which thresholds does the toolchain compare it?
+	\item The option \texttt{measurements=1000} is given in both modes. What does it mean in the first one, and why does the second one need the same value?
+	      Where is the value of each target recorded?
+\end{enumerate}
+\exhandin the last lines of the two logs, with the verdicts, and the answers.
+\end{exercise}
+
+\begin{exercise}{M15}{2}{RTLF and the smallest difference of interest}
+RTLF reads the same files. In the shell of the image, from the directory which holds its scripts:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+cd /tii_dast && R_PROFILE_USER=/repo/ct_tests/rtlf_seed.R python3 \
+    /toolchain/ct-tools/tiicttools.py ct-tests --tools rtlf \
+    --input_file /work/csv/${T}_measurements.csv --output_folder /work/rtlf \
+    --alpha 0.05 --b 10000 --delta 0.01
+cat /work/rtlf/${T}_measurements_summary_results.json; cd /work
+\end{Verbatim}
+\begin{enumerate}
+	\item Run it for the two functions of \exref{M13}. Give, for each, the statistic, the threshold and the decision.
+	      What do \emph{Rejected} and \emph{Failed to reject} mean, in terms of the two classes?
+	\item What are the options \texttt{-{}-alpha} and \texttt{-{}-b}? What is the role of the file \texttt{rtlf\_seed.R}, and what would change without it?
+	\item Run the two tests again with \texttt{-{}-delta 6} and another output folder. The value 6 is the noise floor of \autoref{sec:statistical_results}.
+	      How does the statistic of the variable-time function change? In which unit is $\Delta$?
+	\item For the constant-time function, this second run does not write the file of results. Read the end of the log, \texttt{constant\_time\_memcmp\_measurements.log}, in the output folder.
+	      What is the statistic? Explain what has happened, with the output of \exref{M13} in hand.
+	      The tables of the book count such a run as an \emph{error}: what does it say about the function?
+	\item Why is a value of $\Delta$ of 0.01 tick ``less than what the counter resolves''? What question does the test answer with this value?
+\end{enumerate}
+\exhandin a table of the four runs (statistic, threshold, decision), and the answers.
+\end{exercise}
+
+\begin{exercise}{M16}{3}{What the tools say when there is nothing to find}
+The directory \nolinkurl{ct_tests/measurements_controls} of the library holds \stControlFiles{} A/A files: \stControlTargets{} constant-time functions,
+two variants (both classes all zero, both classes random), three collections of each.
+\begin{enumerate}
+	\item Run
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+python3 exercises/measurement/quantile_difference.py --controls ct_tests/measurements_controls
+\end{Verbatim}
+	      What is the largest difference of most of the files? Which files stand out, and by how much?
+	      Does the difference grow with the duration of the function?
+	\item The last line of the output is the 95th percentile of these differences. Compare it with \nolinkurl{ct_tests/rtlf_delta.json}.
+	      Read the comment at the top of \nolinkurl{ct_tests/make_delta.py}: which rule had been written first, what did it give, and when was it replaced?
+	      Why does it matter that the rule was fixed before the verdicts were computed?
+	\item Run dudect (statistics only) and RTLF, with $\Delta = 0.01$ and then with $\Delta = 6$, on the first collection of \texttt{mlkem\_byte\_decode} with both classes all zero:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+M=mlkem; T=mlkem_byte_decode; mkdir -p control
+gzip -dc /repo/ct_tests/measurements_controls/aa-zero/$M/${T}_run1_measurements.csv.gz \
+    > control/${T}_measurements.csv
+\end{Verbatim}
+	      (then the commands of \exref{M14} and \exref{M15}, with \texttt{/work/control/} in place of \texttt{/work/csv/}).
+	      What are the three verdicts? The two classes of this file are the same input: what is each verdict worth?
+	\item Look at the file with \texttt{quantile\_difference.py}: the medians are equal, and no percentile from 5 to 95 differs by more than two ticks.
+	      Where is the difference, then? Count, in each class, the measurements above 2\,200 ticks, and look at the percentiles 96 to 99.
+	      Then explain the line of the second collection of the same variant in the output of the first question.
+	      \autoref{sec:statistical_results} gives the reason; say it in your own words.
+	\item With $\alpha = 0.05$, on how many of a hundred A/A files should a test report a difference? \autoref{sec:statistical_results} gives the number of control files on which RTLF with $\Delta = 0.01$ does.
+	      What do you conclude for a report of RTLF with $\Delta = 0.01$, and of nothing else, on a function claimed constant time?
+	\item State, in three lines, a rule for reading a statistical verdict on a function which Timecop and Binsec report secure.
+\end{enumerate}
+\exhandin the output of the script (the lines which stand out and the last two), the three verdicts, and the answers.
+\end{exercise}
+
+\begin{exercise}{M17}{3}{Leaks which the two classes do not exercise}
+\autoref{sec:statistical_results} lists the variable-time functions in which Timecop or Binsec find a leak and on which no statistical test reports anything.
+Three functions of the module \texttt{symmetric} are compared here: \texttt{symmetric\_\allowbreak aes\_\allowbreak sbox\_\allowbreak not\_\allowbreak constant\_\allowbreak time} (\autoref{sec:symmetric_aes}),
+\texttt{symmetric\_\allowbreak chacha20\_\allowbreak poly1305\_\allowbreak decrypt\_\allowbreak not\_\allowbreak constant\_\allowbreak time} (\autoref{sec:symmetric_chacha20})
+and \texttt{symmetric\_\allowbreak aes\_\allowbreak gcm\_\allowbreak decrypt\_\allowbreak not\_\allowbreak constant\_\allowbreak time} (\autoref{sec:symmetric_gcm}).
+\begin{enumerate}
+	\item Run dudect (statistics only) on the saved measurements of the three (\texttt{M=symmetric}). Which one is reported?
+	\item \emph{The S-box.} The function reads one byte of a table of 256 bytes at a secret index. Its comment in \nolinkurl{src/symmetric/symmetric_aes.c} says what leaks and to whom.
+	      Why does a harness which calls the function in a loop, on a core of its own, see the same time for the index 0 and for a random index?
+	      Does this mean that the leak cannot be exploited?
+	\item \emph{The tag.} The decryption of ChaCha20-Poly1305 compares the tag which it received with the tag which it computed, and stops at the first byte which differs.
+	      Read the entry of the target in \nolinkurl{ct_tests/entry_points/dudect/symmetric.json}: what are the key, the ciphertext and the tag in each class?
+	      At which byte does the comparison stop in the class \texttt{static}? In the class \texttt{random}? Conclude.
+	\item Describe two classes which exercise this leak. What does the harness have to know in order to build them? Which argument of the function is the attacker able to choose?
+	\item \emph{GCM.} The decryption of AES-GCM has the same early exit, and it is reported, with a difference of thousands of ticks between the medians.
+	      Run \texttt{python3 ct\_tests/describe\_measurements.py} on it: which class is the faster one?
+	      The comment of the function names three variable-time constructs. Which one do the classes of the harness exercise, and why (follow what GHASH computes when the ciphertext and the associated data are all zero)?
+	      Is the early exit of the tag comparison seen in this file?
+	\item The harness of \exref{M12} has two experiments on a comparison against a fixed tag: \texttt{tag-blind}, whose classes are the ones of the toolchain (a candidate tag all zero, a random candidate),
+	      and \texttt{tag-chosen}. Read the function \texttt{prepare}, predict the outcome of each, and collect both on your machine.
+	      Which experiment is the model of an attacker?
+	\item \autoref{sec:statistical_results} says that the classes ``were not chosen for the leak which each function could have''. Choose, for one function of each of the following kinds,
+	      the two classes which you would measure: a modular subtraction with a final conditional correction; a rejection sampler; a decapsulation.
+\end{enumerate}
+\exhandin the three verdicts, the two classes of the fourth question, and the answers.
+\end{exercise}

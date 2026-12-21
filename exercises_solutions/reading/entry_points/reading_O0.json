@@ -1,0 +1,395 @@
+{
+ "targets": {
+  "ex_pin_check": {
+   "initialization": [
+    "uint8_t stored_pin[DIGITS] = {0}",
+    "uint8_t typed_pin[DIGITS] = {0}",
+    "uint16_t digits = DIGITS"
+   ],
+   "function_call": "ex_pin_check(stored_pin, typed_pin, digits);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "stored_pin"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "stored_pin",
+    "typed_pin"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "DIGITS": 6
+   }
+  },
+  "ex_gf256_pow": {
+   "initialization": [
+    "uint8_t a = 3",
+    "uint8_t e"
+   ],
+   "function_call": "ex_gf256_pow(a, e);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "e"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "e"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_gf256_multiply": {
+   "initialization": [
+    "uint8_t a",
+    "uint8_t b"
+   ],
+   "function_call": "ex_gf256_multiply(a, b);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "a",
+    "b"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "a",
+    "b"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_sbox_layer": {
+   "initialization": [
+    "uint8_t state[EX_BLOCK_BYTES] = {0}",
+    "uint8_t round_key[EX_BLOCK_BYTES] = {0}"
+   ],
+   "function_call": "ex_sbox_layer(state, round_key);",
+   "return_type": "void",
+   "secret_arguments": [
+    "round_key"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "state",
+    "round_key"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_scalar_is_valid": {
+   "initialization": [
+    "uint8_t k[32] = {0}"
+   ],
+   "function_call": "ex_scalar_is_valid(k);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "k"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "k"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_scalar_mul": {
+   "initialization": [
+    "uint32_t k[8] = {0}",
+    "uint32_t g = 0x9E3779B1"
+   ],
+   "function_call": "ex_scalar_mul(k, g);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "k"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "k"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_otp_digits": {
+   "initialization": [
+    "uint8_t digits[6] = {0}",
+    "uint8_t truncated[4] = {0}"
+   ],
+   "function_call": "ex_otp_digits(digits, truncated);",
+   "return_type": "void",
+   "secret_arguments": [
+    "truncated"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "truncated"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_rc5_encrypt": {
+   "initialization": [
+    "uint32_t block[2] = {0}",
+    "uint32_t s[2 * (EX_RC5_ROUNDS + 1)] = {0}"
+   ],
+   "function_call": "ex_rc5_encrypt(block, s);",
+   "return_type": "void",
+   "secret_arguments": [
+    "block",
+    "s"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "block",
+    "s"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_fixed_weight_positions": {
+   "initialization": [
+    "uint16_t positions[EX_WEIGHT] = {0}",
+    "uint8_t seed[16] = {0}"
+   ],
+   "function_call": "ex_fixed_weight_positions(positions, seed);",
+   "return_type": "void",
+   "secret_arguments": [
+    "seed"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "seed"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_mac_verify": {
+   "initialization": [
+    "uint8_t key[16] = {0}",
+    "uint8_t msg[LEN] = {0}",
+    "uint16_t len = LEN",
+    "uint8_t tag[16] = {0}",
+    "uint16_t tag_len = 16"
+   ],
+   "function_call": "ex_mac_verify(key, msg, len, tag, tag_len);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "key"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "key",
+    "msg",
+    "tag"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": 32
+   }
+  },
+  "ex_aead_open": {
+   "initialization": [
+    "uint8_t plain[LEN] = {0}",
+    "uint8_t enc_key[16] = {0}",
+    "uint8_t mac_key[16] = {0}",
+    "uint8_t cipher[LEN] = {0}",
+    "uint16_t len = LEN",
+    "uint8_t tag[16] = {0}"
+   ],
+   "function_call": "ex_aead_open(plain, enc_key, mac_key, cipher, len, tag);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "enc_key",
+    "mac_key"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "enc_key",
+    "mac_key",
+    "cipher",
+    "tag"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": 32
+   }
+  },
+  "ex_mac_blocks": {
+   "initialization": [
+    "uint32_t key[2] = {0}",
+    "uint8_t msg[LEN] = {0}",
+    "uint16_t len = LEN"
+   ],
+   "function_call": "ex_mac_blocks(key, msg, len);",
+   "return_type": "uint32_t",
+   "secret_arguments": [
+    "key",
+    "msg"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "key",
+    "msg"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {
+    "LEN": 30
+   }
+  },
+  "ex_expand_public": {
+   "initialization": [
+    "uint16_t a[EX_COEFFS] = {0}",
+    "uint8_t rho[16] = {0}"
+   ],
+   "function_call": "ex_expand_public(a, rho);",
+   "return_type": "uint16_t",
+   "secret_arguments": [],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "rho"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_kdf": {
+   "initialization": [
+    "uint8_t key[16] = {0}",
+    "uint8_t shared_secret[32] = {0}"
+   ],
+   "function_call": "ex_kdf(key, shared_secret);",
+   "return_type": "void",
+   "secret_arguments": [
+    "shared_secret"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "shared_secret"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_toy_kem_decaps": {
+   "initialization": [
+    "uint8_t key[16] = {0}",
+    "uint8_t sk[32] = {0}",
+    "uint8_t ct[32] = {0}"
+   ],
+   "function_call": "ex_toy_kem_decaps(key, sk, ct);",
+   "return_type": "int8_t",
+   "secret_arguments": [
+    "sk"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "sk",
+    "ct"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_matrix_row_echelon": {
+   "initialization": [
+    "uint16_t matrix[EX_ROWS] = {0}"
+   ],
+   "function_call": "ex_matrix_row_echelon(matrix);",
+   "return_type": "void",
+   "secret_arguments": [
+    "matrix"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "matrix"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_norm_check": {
+   "initialization": [
+    "int32_t z[EX_N] = {0}",
+    "int32_t bound = 131072"
+   ],
+   "function_call": "ex_norm_check(z, bound);",
+   "return_type": "uint8_t",
+   "secret_arguments": [
+    "z"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "z"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  },
+  "ex_message_to_poly": {
+   "initialization": [
+    "int16_t poly[256] = {0}",
+    "uint8_t msg[32] = {0}"
+   ],
+   "function_call": "ex_message_to_poly(poly, msg);",
+   "return_type": "void",
+   "secret_arguments": [
+    "msg"
+   ],
+   "includes": [
+    "exercises/reading/reading.h"
+   ],
+   "random_data": [
+    "msg"
+   ],
+   "additional_block": null,
+   "allocate_memory": null,
+   "macro": {}
+  }
+ },
+ "compilation_flags": "-g -O0",
+ "compiler": "gcc"
+}
