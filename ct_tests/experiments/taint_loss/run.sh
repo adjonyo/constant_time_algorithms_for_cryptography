@@ -4,7 +4,7 @@
 #   ./ct_tests/experiments/taint_loss/run.sh > ct_tests/experiments/taint_loss/results.txt
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
-image=${CT_IMAGE:-ct-fuzzing-toolchain:dev}
+image=${CT_IMAGE:-olivierkoffi/ct-fuzzing-toolchain:2026-12-21}
 docker run --entrypoint sh -v "$here":/experiment:ro "$image" -c '
     gcc --version | head -n 1
     valgrind --version

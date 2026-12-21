@@ -18,7 +18,9 @@ sys.path.insert(0, '/repo/ct_tests')
 from collect_statistics import dudect_result, rtlf_result   # noqa: E402
 
 EP = '/repo/ct_tests/entry_points'
-TOOL = ['python3', '/toolchain/ct-tools/tiicttools.py', 'ct-tests']
+# the checkout of the toolchain mounted on /toolchain when there is one, otherwise the one which the image contains
+CT_TOOLS = '/toolchain/ct-tools' if os.path.isdir('/toolchain/ct-tools') else '/tii_dast/ct-tools'
+TOOL = ['python3', CT_TOOLS + '/tiicttools.py', 'ct-tests']
 
 
 def main():

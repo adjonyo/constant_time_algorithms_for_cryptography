@@ -28,7 +28,7 @@ lower case, on two digits: `reading/r06_scalar_mul.c`, `algorithms/a14_kem_decap
 | For | You need |
 |---|---|
 | all the chapters | a C compiler (gcc or clang), `make`, Python 3 |
-| the chapter on the toolchain, and the verification of the rewriting exercises | Docker, the image of the [ct-fuzzing-toolchain](https://gitlab.com/adjonyok-group/adjonyok-project), and a checkout of the toolchain next to this repository (see below) |
+| the chapter on the toolchain, and the verification of the rewriting exercises | Docker and the image of the ct-fuzzing-toolchain, [`olivierkoffi/ct-fuzzing-toolchain`](https://hub.docker.com/r/olivierkoffi/ct-fuzzing-toolchain) (see below) |
 | the chapter on Compiler Explorer and a part of the chapter on platforms | a web browser |
 | the first half of the chapter on measurements | a Linux machine on which you may change settings as root (not a virtual machine, not a container); the programs also compile and run on macOS, where they only show the wall clock |
 | the second half of the chapter on measurements | Docker and the image of the toolchain: the statistical tools are run on the measurements saved in `../ct_tests/measurements*/` |
@@ -51,9 +51,10 @@ tests pass before any exercise is done. They must still pass afterwards.
 
 ## Running the tools
 
-`ct.sh` needs the Docker image of the toolchain (`ct-fuzzing-toolchain:dev` by default, variable `CT_IMAGE`)
-and a checkout of the toolchain project (`../../adjonyok-project` by default, variable `CT_TOOLCHAIN`), as the
-constant-time tests of the library do (`../ct_tests/README.md`).
+`ct.sh` needs the Docker image of the toolchain (`olivierkoffi/ct-fuzzing-toolchain:2026-12-21` by default, variable `CT_IMAGE`)
+(`docker pull olivierkoffi/ct-fuzzing-toolchain:2026-12-21`), which contains the tools and the toolchain itself, as the
+constant-time tests of the library do (`../ct_tests/README.md`). When a checkout of the toolchain project is found
+(`../../adjonyok-project` by default, variable `CT_TOOLCHAIN`), it is used instead of the copy of the image.
 
 ```bash
 ./ct.sh timecop toolchain/entry_points/t01_pin_check.json          # all the targets of the entry point

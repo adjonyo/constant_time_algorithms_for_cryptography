@@ -6,7 +6,7 @@ Two kinds of answers are given here.
   and why, with the public description of the reference machine (`benchmarks/BENCHMARK_MACHINE.md`) as the example.
   No figure measured on a laptop or in a container is given as a result.
 - **M13 to M17** run dudect and RTLF on the measurement files committed in `ct_tests/`. Their outputs are the same
-  for every reader: the ones quoted below were obtained with the image `ct-fuzzing-toolchain:dev` (gcc 13.3.0,
+  for every reader: the ones quoted below were obtained with the image `olivierkoffi/ct-fuzzing-toolchain:2026-12-21` (gcc 13.3.0,
   R 4.6.2, the SILENT scripts which the toolchain runs under the name RTLF) and the toolchain at commit `4a8c1aa`.
   `statistical_runs.json` lists the 15 runs with their verdicts; `python3 exercises_solutions/tools/check_statistics.py`
   runs them again (about three minutes) and compares. The raw outputs are in `expected/`.

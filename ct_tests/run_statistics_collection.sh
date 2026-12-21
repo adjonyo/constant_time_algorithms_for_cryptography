@@ -12,9 +12,11 @@ REPO=$(cd "$(dirname "$0")/.." && pwd)
 NAME=$1
 [ -d "$REPO/ct_tests/measurements_$NAME" ] || { sed -n '2,8p' "$0"; exit 2; }
 TOOLCHAIN=${CT_TOOLCHAIN:-$REPO/../adjonyok-project}
-IMAGE=${CT_IMAGE:-ct-fuzzing-toolchain:dev}
+IMAGE=${CT_IMAGE:-olivierkoffi/ct-fuzzing-toolchain:2026-12-21}
 WORK=${CT_WORK:-$REPO/build/ct_statistical/${NAME}_$(date +%Y%m%d_%H%M%S)}
 mkdir -p "$WORK"
+# without a checkout of the toolchain, an empty directory is mounted and the toolchain of the image is used
+[ -d "$TOOLCHAIN/ct-tools" ] || { TOOLCHAIN="$WORK/no_toolchain_checkout"; mkdir -p "$TOOLCHAIN"; }
 docker run --rm -e CT_RESUME -v "$REPO":/repo:ro -v "$TOOLCHAIN":/toolchain:ro -v "$WORK":/work -w /work "$IMAGE" \
   python3 /repo/ct_tests/statistics_collection.py "$NAME" "${CT_JOBS:-4}"
 CUT=$(grep -l "exceeded 1800s" "$WORK"/rtlf/*.toolchain.log "$WORK"/rtlf_noise_floor/*.toolchain.log 2>/dev/null || true)

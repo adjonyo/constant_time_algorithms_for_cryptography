@@ -8,7 +8,7 @@ or RTLF, on a file of measurements committed in ct_tests/ (nothing is measured h
 of the toolchain, with the commands of ct_tests/entry_points/README.md ("Running one target by hand"); the outputs
 go to exercises/build/statistics (ignored by git). RTLF takes about one minute per run.
 
-environment: CT_TOOLCHAIN (default: ../adjonyok-project), CT_IMAGE (default: ct-fuzzing-toolchain:dev)
+environment: CT_TOOLCHAIN (default: ../adjonyok-project), CT_IMAGE (default: olivierkoffi/ct-fuzzing-toolchain:2026-12-21)
 exit status: 0 if every verdict (and every recorded value) is the expected one, 1 otherwise, 2 if Docker is missing.
 """
 import json
@@ -28,6 +28,7 @@ MEAS = re.compile(r'meas:\s*([0-9.]+) M, max t:\s*([-+0-9.a-z]+), max tau:')
 def script(manifest, runs, jobs):
     """The shell script run in the container: /repo, /toolchain (read only) and /work."""
     lines = ['set -e', 'cd /work', 'mkdir -p lib',
+             'CT_TOOLS=/toolchain/ct-tools; [ -d "$CT_TOOLS" ] || CT_TOOLS=/tii_dast/ct-tools; export CT_TOOLS',
              # the statistics program of dudect does not call the library, but the toolchain links it
              'gcc -g -O2 -fPIC -shared -I/repo -I/repo/ct_tests/wrappers -o lib/libctalgo.so /repo/src/*/*.c '
              '/repo/ct_tests/wrappers/ctw_*.c',
@@ -39,7 +40,7 @@ def script(manifest, runs, jobs):
         lines.append('mkdir -p %s/csv %s/rtlf && gzip -dc /repo/%s > %s' % (d, d, run['measurements_file'], csv))
         if run['tool'] == 'dudect':
             lines.append(
-                '(cd %s && python3 /toolchain/ct-tools/tiicttools.py ct-tests --entry_point $EP/dudect/%s.json --tools dudect '
+                '(cd %s && python3 $CT_TOOLS/tiicttools.py ct-tests --entry_point $EP/dudect/%s.json --tools dudect '
                 '--target_basename %s --path_to_library /work/lib --path_to_includes /repo /repo/ct_tests/wrappers '
                 '--libraries ctalgo --base-dirs /repo/src --dudect_mode statistics --dudect_measurements_file /work/%s/csv/ '
                 '--additional_tool_options measurements=%d timeout=600 > toolchain.log 2>&1) || true'
@@ -50,7 +51,7 @@ def script(manifest, runs, jobs):
         lines.append("cat > rtlf_todo.txt <<'TODO'\n" + '\n'.join(rtlf) + '\nTODO')
         # RTLF is started from the directory of the image which holds its R scripts, with a fixed seed
         lines.append('cd /tii_dast && export R_PROFILE_USER=/repo/%s' % manifest['seed_file'])
-        lines.append("cat /work/rtlf_todo.txt | xargs -P %d -L 1 sh -c 'python3 /toolchain/ct-tools/tiicttools.py ct-tests "
+        lines.append("cat /work/rtlf_todo.txt | xargs -P %d -L 1 sh -c 'python3 $CT_TOOLS/tiicttools.py ct-tests "
                      "--tools rtlf --input_file $0/csv/$1_measurements.csv --output_folder $0/rtlf "
                      "--alpha %s --b %s --delta $2 > $0/toolchain.log 2>&1 || true'"
                      % (jobs, manifest['alpha'], manifest['bootstrap_samples']))
@@ -97,12 +98,15 @@ def main():
     manifest = json.load(open(MANIFEST))
     runs = [(i, r) for i, r in enumerate(manifest['runs']) if only in (None, r['id'])]
     toolchain = os.path.abspath(os.environ.get('CT_TOOLCHAIN', os.path.join(REPO, '..', 'adjonyok-project')))
-    image = os.environ.get('CT_IMAGE', 'ct-fuzzing-toolchain:dev')
-    if subprocess.run(['docker', 'image', 'inspect', image], capture_output=True).returncode != 0 \
-            or not os.path.isdir(os.path.join(toolchain, 'ct-tools')):
-        print('Docker, the image %s or the checkout of the toolchain is missing: nothing was run' % image)
+    image = os.environ.get('CT_IMAGE', 'olivierkoffi/ct-fuzzing-toolchain:2026-12-21')
+    if subprocess.run(['docker', 'image', 'inspect', image], capture_output=True).returncode != 0:
+        print('Docker or the image %s is missing: nothing was run' % image)
         return 2
     os.makedirs(WORK, exist_ok=True)
+    if not os.path.isdir(os.path.join(toolchain, 'ct-tools')):
+        # without a checkout of the toolchain, an empty directory is mounted and the toolchain of the image is used
+        toolchain = os.path.join(WORK, 'no_toolchain_checkout')
+        os.makedirs(toolchain, exist_ok=True)
     with open(os.path.join(WORK, 'runs.sh'), 'w') as f:
         f.write(script(manifest, runs, jobs))
     command = ['docker', 'run', '--rm', '-v', REPO + ':/repo:ro', '-v', toolchain + ':/toolchain:ro', '-v', WORK + ':/work',

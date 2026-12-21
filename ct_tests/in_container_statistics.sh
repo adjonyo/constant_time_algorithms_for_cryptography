@@ -5,6 +5,8 @@
 # What is run is described by the committed files of /repo/ct_tests/entry_points:
 #   dudect/<module>.json and dudect/<module>_runs.json (batch size of each target), rtlf/<module>.json (parameters, Delta)
 set -e
+# the toolchain: the checkout mounted on /toolchain when there is one, otherwise the one which the image contains
+CT_TOOLS=/toolchain/ct-tools; [ -d "$CT_TOOLS" ] || CT_TOOLS=/tii_dast/ct-tools; export CT_TOOLS
 MODULE=$1; JOBS=$2
 EP=/repo/ct_tests/entry_points
 cd /work
@@ -32,7 +34,7 @@ for N in 1000 100 20; do
   TARGETS=$(python3 -c "import json,sys; t=json.load(open(sys.argv[1]))['targets']; print(' '.join(n for n in t if t[n]['measured'] and t[n]['batch_size'] == int(sys.argv[2])))" $EP/dudect/${MODULE}_runs.json $N)
   [ -z "$TARGETS" ] && continue
   mkdir -p dudect_n$N
-  (cd dudect_n$N && python3 /toolchain/ct-tools/tiicttools.py ct-tests --entry_point $EP/dudect/$MODULE.json --tools dudect \
+  (cd dudect_n$N && python3 $CT_TOOLS/tiicttools.py ct-tests --entry_point $EP/dudect/$MODULE.json --tools dudect \
      --target_basename $TARGETS --path_to_library /work/lib --path_to_includes /repo /repo/ct_tests/wrappers \
      --libraries ctalgo --jobs "$JOBS" --dudect_mode statistics --dudect_measurements_file /work/csv/ \
      --additional_tool_options measurements=$N timeout=600 > ../dudect_n$N.log 2>&1) || echo "dudect (N=$N): the toolchain reported an error, see dudect_n$N.log"
@@ -58,7 +60,7 @@ echo "RTLF: $(wc -l < /work/rtlf_todo.txt) run(s)"
 cd /tii_dast
 export R_PROFILE_USER=/repo/ct_tests/rtlf_seed.R
 cat /work/rtlf_todo.txt | xargs -P "$JOBS" -L 1 sh -c \
-  'python3 /toolchain/ct-tools/tiicttools.py ct-tests --tools rtlf --input_file /work/csv/$0 --output_folder /work/$1 \
+  'python3 $CT_TOOLS/tiicttools.py ct-tests --tools rtlf --input_file /work/csv/$0 --output_folder /work/$1 \
      --alpha '$ALPHA' --b '$BOOTSTRAP' --delta $2 > /work/$1/$0.toolchain.log 2>&1 || true'
 cd /work
 { echo "rtlf: SILENT.R, alpha=$ALPHA, bootstrap samples B=$BOOTSTRAP, Delta=0.01 (default of the toolchain) and Delta=noise floor of the controls (ct_tests/rtlf_delta.json), seed: ct_tests/rtlf_seed.R"

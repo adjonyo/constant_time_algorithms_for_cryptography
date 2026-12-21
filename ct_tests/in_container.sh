@@ -3,6 +3,8 @@
 # /repo = this repository (read only), /toolchain = the ct-fuzzing-toolchain project, /work = output directory
 # The entry points and the policy are the committed files of /repo/ct_tests/entry_points (see its README.md).
 set -e
+# the toolchain: the checkout mounted on /toolchain when there is one, otherwise the one which the image contains
+CT_TOOLS=/toolchain/ct-tools; [ -d "$CT_TOOLS" ] || CT_TOOLS=/tii_dast/ct-tools; export CT_TOOLS
 MODULE=$1; JOBS=$2; shift 2
 cd /work
 EP=/repo/ct_tests/entry_points
@@ -28,7 +30,7 @@ for TOOL in timecop binsec; do
   fi
   [ -z "$SELECTED" ] && continue
   set +e
-  python3 /toolchain/ct-tools/ctagent.py run --workdir . --out ct_results_$TOOL --tools $TOOL \
+  python3 $CT_TOOLS/ctagent.py run --workdir . --out ct_results_$TOOL --tools $TOOL \
     --entry_point $EP/$TOOL/$MODULE.json --policy $EP/policy/$MODULE.json --targets $SELECTED \
     --base-dirs /repo/src --path_to_library /work/lib --libraries ctalgo \
     --toolchain-args="--path_to_library /work/lib $COMMON" >> gate.log 2>&1
@@ -41,7 +43,7 @@ if [ $# -eq 0 ]; then
   if [ -f $EP/binsec/${MODULE}_attempt.json ]; then
     mkdir -p attempt
     cd attempt
-    python3 /toolchain/ct-tools/tiicttools.py ct-tests --entry_point $EP/binsec/${MODULE}_attempt.json --tools binsec \
+    python3 $CT_TOOLS/tiicttools.py ct-tests --entry_point $EP/binsec/${MODULE}_attempt.json --tools binsec \
       --path_to_library /work/lib $COMMON > binsec_attempt.log 2>&1 || true
     cd ..
   fi
@@ -51,7 +53,7 @@ if [ $# -eq 0 ]; then
     gcc -g -O0 -fPIC -shared -I/repo -I/repo/ct_tests/wrappers -o O0/lib/libctalgo.so /repo/src/*/*.c $WRAPPERS
     cd O0
     for TOOL in timecop binsec; do
-      python3 /toolchain/ct-tools/tiicttools.py ct-tests --entry_point $EP/$TOOL/${MODULE}_O0.json --tools $TOOL \
+      python3 $CT_TOOLS/tiicttools.py ct-tests --entry_point $EP/$TOOL/${MODULE}_O0.json --tools $TOOL \
         --path_to_library /work/O0/lib $COMMON > ${TOOL}_O0.log 2>&1 || true
     done
     cd ..

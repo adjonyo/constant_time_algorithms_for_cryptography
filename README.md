@@ -174,8 +174,9 @@ absolute value: see `benchmarks/README.md` for what a clean measurement needs.
 
 ## To run the constant-time tests
 
-They need Docker, the image of the [ct-fuzzing-toolchain](https://gitlab.com/adjonyok-group/adjonyok-project) and a
-checkout of the toolchain next to this repository. `ct_tests/README.md` is the reference; in short:
+They need Docker and the image of the ct-fuzzing-toolchain, which contains the tools and the toolchain itself:
+`docker pull olivierkoffi/ct-fuzzing-toolchain:2026-12-21`
+([Docker Hub](https://hub.docker.com/r/olivierkoffi/ct-fuzzing-toolchain)). `ct_tests/README.md` is the reference; in short:
 
 ```
 python3 ct_tests/make_entry_point.py tree     # regenerate the entry points after a change of the targets

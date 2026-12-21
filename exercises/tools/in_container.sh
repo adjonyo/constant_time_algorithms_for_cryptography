@@ -2,6 +2,8 @@
 # Runs inside the image of the toolchain (started by ../ct.sh).
 # /repo = this repository (read only), /toolchain = the ct-fuzzing-toolchain project, /work = outputs
 set -e
+# the toolchain: the checkout mounted on /toolchain when there is one, otherwise the one which the image contains
+CT_TOOLS=/toolchain/ct-tools; [ -d "$CT_TOOLS" ] || CT_TOOLS=/tii_dast/ct-tools; export CT_TOOLS
 MODE=$1; shift
 if [ "$MODE" = shell ]; then exec bash; fi
 GATE_TOOL=""
@@ -52,13 +54,13 @@ BINSEC="--binsec_features control-flow memory-access divisor dividend"
 case "$MODE" in
 timecop)
     # shellcheck disable=SC2086
-    python3 /toolchain/ct-tools/tiicttools.py ct-tests --entry_point "$EP" --tools timecop --target_basename "$@" \
+    python3 $CT_TOOLS/tiicttools.py ct-tests --entry_point "$EP" --tools timecop --target_basename "$@" \
         $COMMON $OPTIONS > timecop.log 2>&1 || true
     python3 /repo/exercises/tools/verdict.py "$RUN" timecop "$@"
     ;;
 binsec)
     # shellcheck disable=SC2086
-    python3 /toolchain/ct-tools/tiicttools.py ct-tests --entry_point "$EP" --tools binsec --target_basename "$@" \
+    python3 $CT_TOOLS/tiicttools.py ct-tests --entry_point "$EP" --tools binsec --target_basename "$@" \
         $COMMON $OPTIONS $BINSEC > binsec.log 2>&1 || true
     python3 /repo/exercises/tools/verdict.py "$RUN" binsec "$@"
     ;;
@@ -66,7 +68,7 @@ gate)
     EXTRA=""; [ "$GATE_TOOL" = binsec ] && EXTRA=$BINSEC
     set +e
     # shellcheck disable=SC2086
-    python3 /toolchain/ct-tools/ctagent.py run --workdir . --out "ct_results_$GATE_TOOL" --tools "$GATE_TOOL" \
+    python3 $CT_TOOLS/ctagent.py run --workdir . --out "ct_results_$GATE_TOOL" --tools "$GATE_TOOL" \
         --entry_point "$EP" --policy "$POLICY" --targets "$@" \
         --base-dirs /repo/src /repo/exercises /repo/exercises_solutions --path_to_library "$RUN/lib" --libraries exercises \
         --toolchain-args="$COMMON $OPTIONS $EXTRA" > "gate_$GATE_TOOL.log" 2>&1

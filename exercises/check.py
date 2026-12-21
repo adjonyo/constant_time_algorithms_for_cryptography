@@ -22,7 +22,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-IMAGE = os.environ.get('CT_IMAGE', 'ct-fuzzing-toolchain:dev')
+IMAGE = os.environ.get('CT_IMAGE', 'olivierkoffi/ct-fuzzing-toolchain:2026-12-21')
 failures = []
 
 

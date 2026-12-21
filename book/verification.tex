@@ -822,6 +822,13 @@ Timecop and Binsec gate the claims of the library, function by function (\autore
 dudect and RTLF were then run on measurements taken on a dedicated machine, outside of a container
 (\autoref{sec:statistical_results}): they do not gate anything, and their results are reported as they are.
 
+The toolchain is distributed as a Docker image~\cite{cttoolchainimage}, which contains the tools, their dependencies and the toolchain itself:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+docker pull olivierkoffi/ct-fuzzing-toolchain:2026-12-21
+\end{Verbatim}
+It holds the tools and the version of the toolchain with which the results of this book were obtained,
+and it is all that is needed, with Docker and the repository of the library, to run the tests again and to do the exercises of \autoref{sec:ex_toolchain}.
+
 \subsection{What the toolchain does}
 
 The user provides three things: the compiled library, its headers, and an \emph{entry point},

@@ -13,8 +13,11 @@ The targets are the functions of the two previous chapters.
 \section{Setting up}
 \label{sec:ex_toolchain_setup}
 
-The exercises need Docker, the image of the toolchain~\cite{cttoolchain} and a checkout of its repository next to the one of the library,
-exactly as the constant-time tests of the library do (the file \texttt{ct\_tests/README.md} gives the details).
+The exercises need Docker and the image of the toolchain~\cite{cttoolchainimage}, which contains the tools and the toolchain itself~\cite{cttoolchain}:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
+docker pull olivierkoffi/ct-fuzzing-toolchain:2026-12-21
+\end{Verbatim}
+The constant-time tests of the library use the same image (the file \texttt{ct\_tests/README.md} gives the details).
 The script \exfile{ct.sh} of the folder \exfile{exercises} does for the exercises what \texttt{ct\_tests/run.sh} does for the library:
 it starts the image, compiles the library of the book and all the C files of the exercises into one shared library,
 with the compiler flags written in the entry point, and runs one tool on the targets of the entry point.
@@ -31,7 +34,7 @@ the harness which it generated (\texttt{timecop/<target>/<target>.c}), the repor
 the script and the log of Binsec (\texttt{binsec/<target>/<target>.ini} and \texttt{.log}), and the report of the gate.
 The command which the script runs in the image is the one of the toolchain; for Timecop:
 \begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
-python3 /toolchain/ct-tools/tiicttools.py ct-tests --entry_point <entry point> --tools timecop \
+python3 /tii_dast/ct-tools/tiicttools.py ct-tests --entry_point <entry point> --tools timecop \
     --target_basename <target> --path_to_library <directory of the library> \
     --path_to_includes /repo /repo/exercises --libraries exercises \
     --base-dirs /repo/src /repo/exercises --additional_tool_options timeout=300

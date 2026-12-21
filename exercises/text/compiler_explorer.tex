@@ -215,7 +215,7 @@ This exercise needs the Docker image of the toolchain (\autoref{sec:toolchain}),
 	\item Build the files of this chapter as a shared library with the gcc of the image, and disassemble two functions
 	      (the commands are run from the folder \exfile{exercises/} of the repository):
 \begin{lstlisting}[language=bash,numbers=none,frame=none]
-docker run --rm -v "$PWD/..":/repo:ro ct-fuzzing-toolchain:dev sh -c '
+docker run --rm -v "$PWD/..":/repo:ro olivierkoffi/ct-fuzzing-toolchain:2026-12-21 sh -c '
   gcc --version | head -1
   gcc -g -O2 -fPIC -shared -o /tmp/libg.so /repo/exercises/compiler_explorer/*.c
   objdump -d -M intel --no-show-raw-insn --disassemble=ex_g02_round /tmp/libg.so

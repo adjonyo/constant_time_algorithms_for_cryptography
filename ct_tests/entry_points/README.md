@@ -146,11 +146,11 @@ Its claim is kept in `ct_tests/results/<module>.json`.
 ## Running one target by hand
 
 All the commands run in the image of the toolchain, from a scratch directory, with this repository mounted on
-`/repo` and a checkout of the toolchain on `/toolchain`:
+`/repo`; the toolchain is the one of the image, in `/tii_dast/ct-tools`:
 
 ```bash
-mkdir -p /tmp/ct_one && docker run --rm -it -v "$PWD":/repo:ro -v "$PWD/../adjonyok-project":/toolchain:ro \
-    -v /tmp/ct_one:/work -w /work ct-fuzzing-toolchain:dev bash
+mkdir -p /tmp/ct_one && docker run --rm -it -v "$PWD":/repo:ro \
+    -v /tmp/ct_one:/work -w /work olivierkoffi/ct-fuzzing-toolchain:2026-12-21 bash
 # inside the container: the library under test, with the wrappers of the module (here utils, which has none)
 M=utils; T=constant_time_memcmp; EP=/repo/ct_tests/entry_points
 mkdir -p lib && gcc -g -O2 -fPIC -shared -I/repo -I/repo/ct_tests/wrappers -o lib/libctalgo.so /repo/src/*/*.c \
@@ -161,14 +161,14 @@ COMMON="--path_to_library /work/lib --path_to_includes /repo /repo/ct_tests/wrap
 **Timecop** (harness in `timecop/$T/$T.c`, Valgrind report in `timecop/$T/$T.xml`):
 
 ```bash
-python3 /toolchain/ct-tools/tiicttools.py ct-tests --entry_point $EP/timecop/$M.json --tools timecop \
+python3 /tii_dast/ct-tools/tiicttools.py ct-tests --entry_point $EP/timecop/$M.json --tools timecop \
     --target_basename $T $COMMON --additional_tool_options timeout=300
 ```
 
 **Binsec** (harness, script and log in `binsec/$T/`):
 
 ```bash
-python3 /toolchain/ct-tools/tiicttools.py ct-tests --entry_point $EP/binsec/$M.json --tools binsec \
+python3 /tii_dast/ct-tools/tiicttools.py ct-tests --entry_point $EP/binsec/$M.json --tools binsec \
     --target_basename $T $COMMON --additional_tool_options timeout=300 \
     --binsec_features control-flow memory-access divisor dividend
 ```
@@ -176,7 +176,7 @@ python3 /toolchain/ct-tools/tiicttools.py ct-tests --entry_point $EP/binsec/$M.j
 **The gate** on one tool and one target, with the policy (what `run.sh` does for all the targets):
 
 ```bash
-python3 /toolchain/ct-tools/ctagent.py run --workdir . --out ct_results --tools timecop \
+python3 /tii_dast/ct-tools/ctagent.py run --workdir . --out ct_results --tools timecop \
     --entry_point $EP/timecop/$M.json --policy $EP/policy/$M.json --targets $T \
     --base-dirs /repo/src --path_to_library /work/lib --libraries ctalgo \
     --toolchain-args="$COMMON --additional_tool_options timeout=300"
@@ -195,13 +195,13 @@ number of batches of `dudect/${M}_runs.json`:
 
 ```bash
 # harness (dudect/$T/$T.c) and measurements; add --dudect_cpu_core <core> on a machine with an isolated core
-python3 /toolchain/ct-tools/tiicttools.py ct-tests --entry_point $EP/dudect/$M.json --tools dudect \
+python3 /tii_dast/ct-tools/tiicttools.py ct-tests --entry_point $EP/dudect/$M.json --tools dudect \
     --target_basename $T $COMMON --dudect_mode measurements --dudect_batches 101 \
     --dudect_measurements_file /work/${T}_measurements.csv --additional_tool_options measurements=1000 timeout=60
 
 # statistics only, on the saved measurements (the directory given must hold <target>_measurements.csv)
 mkdir -p csv && gzip -dc /repo/ct_tests/measurements/$M/${T}_measurements.csv.gz > csv/${T}_measurements.csv
-python3 /toolchain/ct-tools/tiicttools.py ct-tests --entry_point $EP/dudect/$M.json --tools dudect \
+python3 /tii_dast/ct-tools/tiicttools.py ct-tests --entry_point $EP/dudect/$M.json --tools dudect \
     --target_basename $T $COMMON --dudect_mode statistics --dudect_measurements_file /work/csv/ \
     --additional_tool_options measurements=1000 timeout=600
 cat dudect/$T/$T.log
@@ -211,7 +211,7 @@ cat dudect/$T/$T.log
 (started from the directory of the image which holds the R scripts):
 
 ```bash
-cd /tii_dast && R_PROFILE_USER=/repo/ct_tests/rtlf_seed.R python3 /toolchain/ct-tools/tiicttools.py ct-tests \
+cd /tii_dast && R_PROFILE_USER=/repo/ct_tests/rtlf_seed.R python3 /tii_dast/ct-tools/tiicttools.py ct-tests \
     --tools rtlf --input_file /work/csv/${T}_measurements.csv --output_folder /work/rtlf \
     --alpha 0.05 --b 10000 --delta 0.01
 cat /work/rtlf/${T}_measurements_summary_results.json

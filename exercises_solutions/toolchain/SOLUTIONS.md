@@ -41,7 +41,7 @@ The run by hand, in `./ct.sh shell`:
 
 ```bash
 cd /work/t01_pin_check
-python3 /toolchain/ct-tools/tiicttools.py ct-tests \
+python3 /tii_dast/ct-tools/tiicttools.py ct-tests \
     --entry_point /repo/exercises/toolchain/entry_points/t01_pin_check.json --tools timecop \
     --target_basename ex_pin_check --path_to_library /work/t01_pin_check/lib \
     --path_to_includes /repo /repo/exercises --libraries exercises \

@@ -240,13 +240,13 @@ python3 exercises/measurement/quantile_difference.py aa-zero_1.csv
 
 The exercises of this section do not measure anything: they run dudect and RTLF on the files of measurements saved in the library,
 which were collected on the machine of \autoref{sec:performance_machine}, so that their answers are the same for every reader.
-They need Docker, the image of the toolchain and a checkout of the toolchain next to the repository (\autoref{sec:toolchain}).
+They need Docker and the image of the toolchain (\autoref{sec:toolchain}).
 The commands are the ones of the file \nolinkurl{ct_tests/entry_points/README.md}, section ``Running one target by hand''.
 A shell is opened in the image, from the root of the repository, with
 \begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
 mkdir -p exercises/build/statistics_by_hand
-docker run --rm -it -v "$PWD":/repo:ro -v "$PWD/../adjonyok-project":/toolchain:ro \
-    -v "$PWD/exercises/build/statistics_by_hand":/work -w /work ct-fuzzing-toolchain:dev bash
+docker run --rm -it -v "$PWD":/repo:ro -v "$PWD/exercises/build/statistics_by_hand":/work \
+    -w /work olivierkoffi/ct-fuzzing-toolchain:2026-12-21 bash
 \end{Verbatim}
 and, inside it, the library is compiled once, and the file of a target is decompressed:
 \begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
@@ -282,7 +282,7 @@ The toolchain separates the two halves of dudect: the measurements, and the test
 \begin{enumerate}
 	\item \emph{Measurements only.} In the shell of the image, run
 \begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
-python3 /toolchain/ct-tools/tiicttools.py ct-tests --entry_point $EP/dudect/$M.json \
+python3 /tii_dast/ct-tools/tiicttools.py ct-tests --entry_point $EP/dudect/$M.json \
     --tools dudect --target_basename $T $COMMON --dudect_mode measurements \
     --dudect_batches 101 --dudect_measurements_file /work/own_${T}_measurements.csv \
     --additional_tool_options measurements=1000 timeout=60
@@ -292,7 +292,7 @@ python3 /toolchain/ct-tools/tiicttools.py ct-tests --entry_point $EP/dudect/$M.j
 	      Why must the figures of this file not be reported as a result? (\exref{M10}.)
 	\item \emph{Statistics only.} Run the test on the file saved in the library:
 \begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
-python3 /toolchain/ct-tools/tiicttools.py ct-tests --entry_point $EP/dudect/$M.json \
+python3 /tii_dast/ct-tools/tiicttools.py ct-tests --entry_point $EP/dudect/$M.json \
     --tools dudect --target_basename $T $COMMON --dudect_mode statistics \
     --dudect_measurements_file /work/csv/ --additional_tool_options measurements=1000 timeout=600
 cat dudect/$T/$T.log
@@ -310,7 +310,7 @@ cat dudect/$T/$T.log
 RTLF reads the same files. In the shell of the image, from the directory which holds its scripts:
 \begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=4pt]
 cd /tii_dast && R_PROFILE_USER=/repo/ct_tests/rtlf_seed.R python3 \
-    /toolchain/ct-tools/tiicttools.py ct-tests --tools rtlf \
+    /tii_dast/ct-tools/tiicttools.py ct-tests --tools rtlf \
     --input_file /work/csv/${T}_measurements.csv --output_folder /work/rtlf \
     --alpha 0.05 --b 10000 --delta 0.01
 cat /work/rtlf/${T}_measurements_summary_results.json; cd /work
