@@ -362,6 +362,120 @@ it considers the value which was loaded as defined, and a branch on this value, 
 In exchange, the tool is fast (the slowdown of Valgrind is a few tens), it needs no model of the code,
 and it scales to a complete signature or decapsulation.
 
+\subsection{Can Timecop be made complete?}
+\label{sec:declassification}
+
+The false alarms of Timecop all have the same form: a value is tainted, and it is not secret.
+The tool offers a way to say so, the macro \texttt{unpoison}, which is called \emph{declassification}.
+A natural question is whether a careful use of it, on every value which is public, removes all the false alarms,
+and makes the tool complete in the sense of \autoref{sec:soundness_completeness}.
+The answer is yes for a given function, with conditions which are worth spelling out,
+because the same macro is also the simplest way to hide a leak.
+
+\paragraph{Two kinds of false alarm.}
+\begin{itemize}
+	\item \emph{The value depends on the secret, and it is public by design.}
+	      The accept bit of a rejection sampling, the seed of the public matrix which is derived from the secret seed,
+	      a signature once it is accepted, a ciphertext.
+	      The taint is right, the dependency exists; what is missing is the knowledge that the scheme reveals this value.
+	      The justification is an argument about the \emph{scheme}.
+	\item \emph{The value does not depend on the secret, and the taint says that it does.}
+	      Valgrind propagates the taint with a rule for each operation, and some rules approximate:
+	      after a multiplication, every bit of the result from the lowest tainted bit of the operands upwards is tainted, whatever the other operand.
+	      The justification is an argument about the \emph{computation}.
+\end{itemize}
+
+\paragraph{An example.}
+\autoref{lst:declassification} is a sampler of the kind met in ML-DSA (\autoref{sec:mldsa}):
+it draws secret values in $[0, 5)$ from the half bytes of a secret stream, and it rejects the half bytes equal to 15.
+The values are secret, and they are produced without branch.
+The fact that a half byte is rejected is public: a rejected half byte is thrown away and is independent of the ones which are kept,
+so that the number of iterations says nothing about the output.
+
+\lstinputlisting[style=exercise,firstnumber=39,firstline=39,lastline=58,
+caption={A rejection sampler of secret values, with the two places where a declassification can be written.},
+label={lst:declassification}]{../ct_tests/experiments/declassification/declassification.c}
+
+The function was run under Valgrind, with the stream poisoned, in the image of the toolchain (GCC 13.3, \texttt{-O2});
+the program and its output are in \texttt{ct\_tests/experiments/declassification} in the repository.
+\autoref{tab:declassification} gives the result of six variants.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.04\textwidth}p{0.46\textwidth}p{0.4\textwidth}}
+    \toprule
+    & Variant & Report of Valgrind \\
+    \midrule
+    0 & no declassification & the branch of line 51: a false alarm \\
+    1 & the accept bit is declassified (line 49) & none \\
+    2 & as 1, and the caller branches on the first value produced & this branch: the real leak is found \\
+    3 & the candidate is declassified (line 45) instead of the accept bit & none: the real leak of variant 2 is missed \\
+    4 & a branch on the low bit of $2s$, for a secret $s$ & the branch: a false alarm of the taint \\
+    5 & as 4, with this bit declassified & none \\
+    \bottomrule
+\end{tabular}
+\caption{Six runs of the sampler of \autoref{lst:declassification} under Valgrind.}
+\label{tab:declassification}
+\end{table}
+
+The variants 0 and 1 are the use case where completeness is reached:
+the only report of the function is the accept bit, one \texttt{unpoison} on this bit removes it, and the run has no report left.
+The variant 2 shows that nothing was lost: the values remain tainted, and a branch on one of them is still reported.
+On this function, with this annotation, every report is a leak.
+The variants 4 and 5 are the second kind of false alarm: the low bit of the product of a secret by 2 is always 0,
+the tool reports the branch which tests it, and the declassification which removes the report
+is justified by arithmetic and not by the tool.
+
+The variant 3 is the warning. The \texttt{unpoison} was written four lines too early, on the candidate instead of the bit computed from it.
+The false alarm disappears exactly as in the variant 1, and the output of the tool is the same: no report.
+But the values produced are no longer tainted, and the branch on a secret of the variant 2 is not reported any more.
+A false positive has been exchanged for a false negative, and nothing in the report shows it.
+
+\paragraph{What this completeness is.}
+\begin{itemize}
+	\item \emph{It is a property of the tool together with its annotations}, not of the tool.
+	      Each \texttt{unpoison} is an assertion, ``this value is public'', which the tool trusts and does not check.
+	      The set of the declassifications is part of what is claimed, and it has to be reviewed like the code:
+	      \autoref{sec:toolchain_results} lists every accepted report of the library with its reason for that purpose.
+	\item \emph{It is established for one function}, by reviewing its reports until none is left unexplained.
+	      Nothing guarantees that the next function has no report of the second kind in a place where no simple argument applies.
+	\item \emph{A value can be declassified on two grounds only:} the attacker is given this value by the scheme,
+	      or the value is independent of the secrets. For a rejection, the second ground has to be argued:
+	      the rejected candidate must be thrown away entirely, and must be independent of the ones which are kept.
+	      A rejection whose probability depends on the secret key is a leak, and declassifying its accept bit hides it.
+	\item \emph{The declassification is written as late and as narrow as possible:}
+	      the bit which is tested and not the value it is computed from, a copy of the value and not the buffer which holds it,
+	      immediately before the branch.
+	      The variant 3 differs from the variant 1 by this only.
+	\item \emph{It does not make the tool sound.} The run still follows one path, and the taint can still be lost.
+	      Declassification acts on the false positives only, and a wrong one adds false negatives.
+\end{itemize}
+
+\paragraph{Where the annotation can be written.}
+The accept bit of \autoref{lst:declassification} is a local variable in the middle of a loop.
+It can be declassified only by somebody who can edit the function and build it again:
+this is why the question depends on the access to the source code.
+From the outside, a harness can poison the inputs and unpoison the outputs of the function under test, and nothing in between.
+Three situations follow.
+\begin{itemize}
+	\item \emph{With the source, and the right to instrument it:}
+	      the \texttt{unpoison} is written at the exact place, usually behind a macro which is empty in the released build.
+	      This is the most precise form, and the one where completeness can be reached. Its cost is test code inside the cryptographic code.
+	\item \emph{With the source, left untouched:}
+	      the public value is declassified at a boundary between functions.
+	      When the value is the output of an internal function (a seed which is expanded, a challenge which is hashed),
+	      a wrapper calls the two halves of the operation and declassifies in between.
+	      When it is not, the report is accepted by a \emph{suppression}, which names the function and the class of the leak.
+	      This is the choice made for the library of this book, whose sources contain no test code (\autoref{sec:toolchain}).
+	      A suppression is coarser than a declassification: it accepts every report of this class in this function,
+	      including one which a later change would add, and it does not stop the taint,
+	      so that the values computed from the public one are reported in turn.
+	\item \emph{With a binary only:}
+	      nothing can be declassified inside the function. The reports are sorted by hand,
+	      and completeness is out of reach.
+\end{itemize}
+
 
 \section{Statistical analysis}
 \label{sec:statistical_analysis}

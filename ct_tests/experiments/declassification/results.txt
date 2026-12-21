@@ -1,0 +1,20 @@
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+valgrind-3.22.0
+=== variant 0
+Conditional jump or move depends on uninitialised value(s)
+   at 0x109159: sample (declassification.c:51)
+variant 0: 8 half bytes read, sink 0
+=== variant 1
+variant 1: 8 half bytes read, sink 0
+=== variant 2
+Conditional jump or move depends on uninitialised value(s)
+   at 0x109216: main (declassification.c:72)
+variant 2: 8 half bytes read, sink 0
+=== variant 3
+variant 3: 8 half bytes read, sink 0
+=== variant 4
+Conditional jump or move depends on uninitialised value(s)
+   at 0x109141: main (declassification.c:84)
+variant 4: 0 half bytes read, sink 0
+=== variant 5
+variant 5: 0 half bytes read, sink 0

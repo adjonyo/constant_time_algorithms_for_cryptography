@@ -63,3 +63,19 @@ about 273,905 cycles with one array and 273,850 with the other (three rounds). T
 content class in `apply_control_bits_contents.c` and no such difference: what changed the time by 55 cycles was the
 address of the array. It is kept as a reminder that the placement of the data moves the time of this function by
 more than the difference which was being looked for.
+
+## Declassification and the false alarms of Timecop
+
+`declassification/declassification.c` supports the section "Can Timecop be made complete?" of the book. A
+rejection sampler of secret values is run under Valgrind (the tool behind Timecop) with its input poisoned, in
+six variants chosen at compile time; `declassification/run.sh` builds and runs them in the image of the toolchain
+(`gcc -g -O2`), and `declassification/results.txt` is its output.
+
+| Variant | What changes | Reported |
+|---|---|---|
+| 0 | no declassification | the branch on the accept bit (line 51): a false alarm |
+| 1 | the accept bit is declassified | nothing |
+| 2 | as 1, plus a branch on an accepted value | that branch (line 72): the real leak is still found |
+| 3 | the candidate is declassified instead of the accept bit | nothing: the real leak of variant 2 is missed |
+| 4 | a branch on the parity of twice a secret, which is always 0 | the branch (line 84): a false alarm of the taint tracking |
+| 5 | as 4, with the parity declassified | nothing |
