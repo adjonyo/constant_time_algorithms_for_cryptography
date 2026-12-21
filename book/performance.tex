@@ -20,8 +20,7 @@ and for related reasons: the processor and the operating system adapt to what is
 The clock frequency follows the load and the temperature; the caches and the branch predictor have to be warmed up;
 interrupts and other processes share the core; a sibling thread shares its resources;
 even the name of the executable moves the stack and can change the speed of a loop~\cite{mytkowicz2009producing}.
-The method used here follows an internal workshop on performance measurement given at the Technology Innovation Institute
-by D\'ecio Gazzoni; its rules are the following.
+The method used here follows the internal rules which we apply to our performance measurements; they are the following.
 \begin{itemize}
 	\item Count \emph{CPU cycles}, read from the performance monitoring unit of the processor, and not time.
 	      The instruction \texttt{RDTSC} is not a cycle counter: on current processors it is a clock with a fixed rate.
