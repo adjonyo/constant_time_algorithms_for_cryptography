@@ -144,6 +144,7 @@ the shifts by a public amount and, with the caveat above, the multiplications.
 All the algorithms of this book are built from these operations.
 
 \subsection{What the rules do not cover}
+\label{sec:other_attacks}
 
 The rules are stated on the source code, but the attacker observes the machine code.
 A compiler is free to transform a sequence of bitwise operations into a branch,
@@ -441,7 +442,8 @@ HQC, BIKE and Classic McEliece.
 which explains how to check that a piece of code,
 once compiled, is still constant time,
 and which reports the results of Timecop and Binsec on every implementation of the library,
-and \autoref{sec:practices}, which collects the good practices of the book in a checklist.
+\autoref{sec:practices}, which collects the good practices of the book in a checklist,
+and \autoref{sec:conclusion}, which states what has been established, what has not, and where the subject is moving.
 
 \autoref{part:exercises} contains exercises, whose material is in the folder \texttt{exercises} of the repository of the library.
 \autoref{sec:ex_reading} trains the reading of code: short functions in which a timing leak has to be found, or shown to be absent.
@@ -452,4 +454,5 @@ and \autoref{sec:practices}, which collects the good practices of the book in a 
 and \autoref{sec:ex_measurement} about preparing a machine for timing measurements and reading the verdicts of the statistical tools.
 
 The first appendix lists all the pairs of functions of the library;
-the second one (\autoref{sec:evidence}) gives the output of the two tools for each of them.
+the second one (\autoref{sec:evidence}) gives the output of the two tools for each of them,
+and the third one (\autoref{sec:glossary}) is a glossary of the terms used throughout the book.

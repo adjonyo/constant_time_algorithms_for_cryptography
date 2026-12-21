@@ -1,0 +1,92 @@
+% Imprint page and preface. Included by main.tex after the title page.
+\thispagestyle{empty}
+\null\vfill
+\noindent
+\textbf{Constant-time algorithms for mathematical structures used in cryptography}\\
+With C code examples\\[1ex]
+Olivier Adjonyo, Gilbert Ndollane Dione and Emanuele Bellini\\
+Technology Innovation Institute, Abu Dhabi, UAE
+
+\bigskip
+\noindent
+Edition of December 2026.
+
+\bigskip
+\noindent
+\textbf{Companion material.}
+The library, its tests, the measurements, the exercises and the sources of this book are in one repository:\\
+\url{https://github.com/adjonyo/constant_time_algorithms_for_cryptography}\\[0.5ex]
+The tools used to verify the code are distributed as a Docker image~\cite{cttoolchainimage}:\\
+\texttt{docker pull olivierkoffi/ct-fuzzing-toolchain:2026-12-21}
+
+\bigskip
+\noindent
+\textbf{Notice.}
+The code of this book is written to be read and to be studied. It has not been audited, it uses small parameters in several places,
+and its variable-time versions leak secrets by design: it must not be used in production.
+The results of the tools which are reported hold for the builds which were tested, as explained in \autoref{sec:verification}.
+
+\bigskip
+\noindent
+\textbf{How to cite this book.}
+\begin{Verbatim}[fontsize=\footnotesize]
+@book{ctalgorithms2026,
+  title     = {Constant-time algorithms for mathematical structures
+               used in cryptography, with C code examples},
+  author    = {Adjonyo, Olivier and Dione, Gilbert Ndollane and Bellini, Emanuele},
+  publisher = {Technology Innovation Institute},
+  year      = {2026},
+  note      = {Available at:
+    https://github.com/adjonyo/constant_time_algorithms_for_cryptography}
+}
+\end{Verbatim}
+\clearpage
+
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{Preface}
+
+A cryptographic algorithm can be correct, proved secure, and broken by a stopwatch.
+The time which an implementation takes, the branches which it follows and the memory which it touches
+can reveal the key it is supposed to protect, and they have done so, repeatedly, in libraries used by everyone.
+The answer is known under the name of \emph{constant-time programming}.
+Its principles fit in three rules; applying them to real algorithms, and checking that they still hold in the binary,
+is a craft which is mostly learned by reading the code of others.
+
+This book tries to make that craft explicit.
+It takes the mathematical structures on which cryptography is built, and the post-quantum algorithms which are now standardised,
+and it shows each operation twice: the way one would naturally write it, with what it leaks,
+and the way it has to be written. The two versions are real code, in a library which accompanies the book,
+and every one of them has been submitted to verification tools, whose answers are reported as they are, including the ones we did not expect.
+
+\paragraph{Who this book is for.}
+\begin{itemize}
+	\item \emph{The developer of cryptographic code}, who will find a pattern for each situation,
+	      a checklist (\autoref{sec:practices}) and a procedure to verify a function (\autoref{sec:verification_procedure}).
+	\item \emph{The developer who writes code with an AI agent}, and who has to specify, review and test
+	      what the agent produces (\autoref{sec:ai_agents}).
+	\item \emph{The student and the teacher}: the pairs can be read as worked examples,
+	      and \autoref{part:exercises} contains ninety exercises, from the reading of a short function to the use of the tools.
+	\item \emph{The reviewer and the evaluator}, who need to know what a tool establishes and what it does not
+	      (\autoref{sec:soundness_completeness}).
+\end{itemize}
+The reader is expected to read C and to know what a finite field is.
+No knowledge of side-channel attacks is assumed, and the cryptographic schemes are recalled before they are implemented.
+
+\paragraph{How to read it.}
+The introduction and \autoref{sec:util} should be read first: all the other chapters use their vocabulary and their masks.
+After that the chapters are largely independent.
+A reader interested in one scheme can go directly to its chapter in \autoref{part:pqc} and follow the references to the building blocks;
+a reader interested in testing can go to \autoref{part:verification};
+a reader in a hurry can read \autoref{sec:practices}, which is the book in a few pages.
+The exercises say which section they rely on, and can be done along the way.
+
+\paragraph{What the book does not cover.}
+The attacker considered here measures time and observes the cache.
+Power analysis, electromagnetic emanations, fault injection and the transient-execution attacks are other subjects,
+with other countermeasures; \autoref{sec:other_attacks} says where they begin.
+The library is not a product: it has no secure random generator and no key management, and it favours clarity over speed.
+
+\paragraph{Corrections.}
+A book of this kind contains errors, and the tools found several of ours while it was written (\autoref{sec:toolchain_results}).
+Reports and corrections are welcome through the repository given on the previous page.

@@ -12,7 +12,7 @@ The book can be generated in two formats:
 
 ### PDF
 
-The documentation can be found in the `doc` folder, and it is written in latex, starting from the `main.tex` file. 
+The book is in this folder (`book`), and it is written in latex, starting from the `main.tex` file. 
 It is possible to compile it using your favourite latex editor, or with the following commands:
 ```
 mkdir build

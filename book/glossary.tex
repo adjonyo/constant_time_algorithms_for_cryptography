@@ -1,0 +1,36 @@
+\chapter{Glossary}
+\label{sec:glossary}
+
+{\itshape
+The terms which are used throughout the book, with the place where each of them is introduced.
+}
+
+\begin{description}
+	\item[Binary level.] The property that the machine code of one build obeys the three rules, as opposed to its source (\autoref{sec:verification_levels}).
+	\item[Claim.] What the library asserts of an implementation: constant time, leaking, or leaking in its source and not in the tested build (\autoref{sec:toolchain_results}).
+	\item[Complete (tool).] A tool which raises no false alarm: every report is a leak (\autoref{sec:soundness_completeness}).
+	\item[Constant time.] Said of code whose control flow, memory addresses and variable-time instructions do not depend on secret values.
+	      It does not mean that the execution time is a constant: it may depend on public values (\autoref{sec:three_rules}).
+	\item[Counterpart, sibling.] The variable-time version of a constant-time function, with the same inputs and outputs,
+	      named with the suffix \texttt{\_not\_constant\_time} (\autoref{sec:summary}).
+	\item[Declassification.] The statement, made to a tool, that a value computed from a secret is public (\autoref{sec:declassification}).
+	\item[Entry point.] The file which describes, for a tool, how a function is called and which of its arguments are secret (\autoref{sec:toolchain}).
+	\item[False negative, false positive.] A leak which a tool misses; a report which is not a leak (\autoref{sec:soundness_completeness}).
+	\item[Gate.] The program which compares the reports of the tools with a policy and answers PASS, FAIL or ERROR (\autoref{sec:toolchain}).
+	\item[Harness.] The program generated around a function to run it under a tool.
+	\item[Mask.] A word which is all ones or all zeros, computed without branch from a condition, and used to select a value (\autoref{sec:util}).
+	\item[Negative control.] A function known to leak, run with the same harness, to show that the test is not blind (\autoref{sec:toolchain}).
+	\item[Noise floor.] The largest difference which the measurements show between two identical classes; a difference below it cannot be attributed to the function (\autoref{sec:statistical_results}).
+	\item[Pair.] A constant-time function and its counterpart (\autoref{sec:catalogue}).
+	\item[Policy.] The reviewed file which states, for each target, what the gate expects (\autoref{sec:toolchain}).
+	\item[Public value.] A value which the attacker knows or may learn: a length, a parameter, a ciphertext, a public key (\autoref{sec:secret_public}).
+	\item[Rejection sampling.] The generation of a value by drawing candidates until one is accepted. The accept bit is public when a rejected candidate is independent of the result (\autoref{sec:checklist}).
+	\item[Secret value.] A value which the attacker must not learn, and everything computed from it until it is published (\autoref{sec:secret_public}).
+	\item[Sound (tool).] A tool which misses no leak: its absence of report can be trusted (\autoref{sec:soundness_completeness}).
+	\item[Suppression.] An entry of the policy which accepts a report, with its reason (\autoref{sec:toolchain}).
+	\item[Taint.] The mark which a dynamic tool attaches to the values computed from a secret (\autoref{sec:dynamic_analysis}).
+	\item[Target.] One implementation, as it is described to the tools (\autoref{sec:toolchain}).
+	\item[Three rules.] No secret-dependent branch, memory address or variable-time instruction (\autoref{sec:three_rules}).
+	\item[Value barrier.] A construction which prevents the compiler from deducing the value of a mask, and from turning a selection back into a branch (\autoref{sec:compiler}).
+	\item[Variable-time instruction.] An instruction whose duration depends on its operands on some processors, such as a division (\autoref{sec:variable_time_instructions}).
+\end{description}

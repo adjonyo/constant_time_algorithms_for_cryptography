@@ -17,7 +17,7 @@
 \usepackage{pgfplots}
 \usepackage{fancyhdr}
 \pagestyle{fancy}
-\lfoot[UNCLASSIFIED]{UNCLASSIFIED}
+\lfoot[]{}
 \rfoot[TII - Crypto Team]{TII - Crypto Team}
 \lhead[\textit{\nouppercase{\leftmark}}]{\textit{\nouppercase{\leftmark}}}
 \rhead{\includegraphics[height=0.45cm]{tii_logo.png}}
@@ -127,7 +127,11 @@ language=C,           % choose the language of the code
 
 \usepackage{hyperref}
 \usepackage{hyperxmp}
-\hypersetup{colorlinks=true,
+\hypersetup{pdftitle={Constant-time algorithms for mathematical structures used in cryptography},
+      pdfauthor={Olivier Adjonyo, Gilbert Ndollane Dione, Emanuele Bellini},
+      pdfsubject={Constant-time programming, cryptographic implementations, post-quantum cryptography},
+      pdfkeywords={constant time, timing attacks, cryptography, post-quantum, verification},
+      colorlinks=true,
       citecolor=black!70!green,
       linkcolor=black!70!red}
 \setcounter{secnumdepth}{3}
@@ -147,12 +151,11 @@ language=C,           % choose the language of the code
 \newlength{\thickarrayrulewidth}
 \setlength{\thickarrayrulewidth}{2\arrayrulewidth}
 
-\subject{UNCLASSIFIED}
 \title{Constant-time algorithms for mathematical structures used in cryptography}
 \subtitle{With C code examples}
 \author{Olivier Adjonyo, Gilbert Ndollane Dione and Emanuele Bellini\\[1ex]
 {\large Technology Innovation Institute}}
-\date{\today, Abu Dhabi, UAE}
+\date{December 2026, Abu Dhabi, UAE}
 \publishers{
 \vspace{5cm}
 % \includegraphics[width=10cm]{darkmatter.png}
@@ -184,6 +187,8 @@ language=C,           % choose the language of the code
 
 \maketitle
 
+\input{frontmatter}
+
 \ifdefined\HCode
 \else
 \dominitoc
@@ -197,6 +202,7 @@ language=C,           % choose the language of the code
 
 \listoffigures
 \listoftables
+\lstlistoflistings
 
 \include{introduction}
 
@@ -221,6 +227,8 @@ language=C,           % choose the language of the code
 
 \include{practices}
 
+\include{conclusion}
+
 \part{Exercises}
 \label{part:exercises}
 
@@ -231,8 +239,13 @@ language=C,           % choose the language of the code
 
 \include{evidence}
 
+\include{glossary}
+
 
 \Urlmuskip=0mu plus 1mu\relax
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliography}
 \bibliography{biblio} 
 \bibliographystyle{alpha}
 
