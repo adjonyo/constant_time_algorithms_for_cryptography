@@ -72,6 +72,7 @@ language=C,           % choose the language of the code
 \usepackage{color}
 
 \usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usetikzlibrary{positioning}
 
 \lstdefinestyle{mystyle}{
@@ -185,7 +186,12 @@ language=C,           % choose the language of the code
 \pgfplotsset{compat=1.16}
 \begin{document}
 
+% the cover is drawn with TikZ; the HTML build keeps the standard title page
+\ifdefined\HCode
 \maketitle
+\else
+\input{cover}
+\fi
 
 \input{frontmatter}
 
