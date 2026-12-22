@@ -1,0 +1,120 @@
+% Cover of the book, drawn with TikZ (no external image except the logo). Included by main.tex in place of \maketitle
+% for the PDF; the HTML build keeps \maketitle.
+%
+% The picture: the execution of a square-and-multiply on the bits of a key. In the upper trace each bit set adds a
+% multiplication, and the key can be read from the durations; in the lower trace every bit costs the same.
+\definecolor{coverbg}{HTML}{0B1730}
+\definecolor{coverpanel}{HTML}{101F3F}
+\definecolor{covergrid}{HTML}{22355F}
+\definecolor{coverred}{HTML}{FF6B5E}
+\definecolor{covergreen}{HTML}{3DDC97}
+\definecolor{coveraccent}{HTML}{7C5CFF}
+\definecolor{coverdim}{HTML}{8FA3C8}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay, x=1cm, y=1cm]
+    % background
+    \fill[coverbg] (current page.south west) rectangle (current page.north east);
+
+    % a lattice of points, fading towards the bottom left
+    \begin{scope}[shift={(current page.north east)}]
+        \foreach \i in {0,...,13} {
+            \foreach \j in {0,...,9} {
+                \pgfmathsetmacro{\px}{-0.9 - 0.95*\i - 0.32*\j}
+                \pgfmathsetmacro{\py}{-0.8 - 0.82*\j}
+                \pgfmathsetmacro{\op}{max(0, 0.95 - 0.06*\i - 0.085*\j)}
+                \fill[coveraccent, opacity=\op] (\px, \py) circle (0.055);
+            }
+        }
+    \end{scope}
+
+    % title block
+    \begin{scope}[shift={(current page.north west)}]
+        \node[anchor=north west, text=coverdim, font=\sffamily\small] at (2.0, -2.2)
+            {\textls[180]{TECHNOLOGY INNOVATION INSTITUTE}};
+        \fill[coveraccent] (2.0, -3.05) rectangle (3.6, -3.13);
+        \node[anchor=north west, text=white, font=\sffamily\bfseries\fontsize{40}{38}\selectfont, align=left] at (1.9, -3.6)
+            {Constant-time\\algorithms};
+        \node[anchor=north west, text=white, font=\sffamily\fontsize{19}{20}\selectfont, align=left] at (2.0, -7.1)
+            {for mathematical structures\\used in cryptography};
+        \node[anchor=north west, text=covergreen, font=\sffamily\large] at (2.0, -9.2)
+            {With C code examples, verification tools and exercises};
+    \end{scope}
+
+    % the two traces
+    \begin{scope}[shift={(current page.south west)}, shift={(2.0, 9.3)}]
+        % panel
+        \fill[coverpanel, rounded corners=6pt] (-0.5, -0.9) rectangle (17.5, 8.4);
+        \foreach \x in {0,...,17} { \draw[covergrid, line width=0.3pt] (\x, -0.5) -- (\x, 8.0); }
+        \foreach \y in {0,...,8} { \draw[covergrid, line width=0.3pt] (-0.2, \y) -- (17.2, \y); }
+
+        % bits of the key
+        \node[anchor=west, text=coverdim, font=\ttfamily\footnotesize] at (0, 7.55) {square-and-multiply on the bits of a secret exponent};
+        % upper trace: square (width 0.9), then multiply (width 1.1) only when the bit is 1
+        \node[anchor=west, text=coverred, font=\sffamily\bfseries\small] at (0, 6.85) {not constant time};
+        \draw[coverred, line width=1.4pt, line join=round]
+            (0, 4.4)
+            % bit 1
+            -- ++(0.15, 0) -- ++(0, 1.1) -- ++(0.75, 0) -- ++(0, -1.1) -- ++(0.15, 0) -- ++(0, 1.9) -- ++(1.0, 0) -- ++(0, -1.9)
+            % bit 0
+            -- ++(0.15, 0) -- ++(0, 1.1) -- ++(0.75, 0) -- ++(0, -1.1)
+            % bit 1
+            -- ++(0.15, 0) -- ++(0, 1.1) -- ++(0.75, 0) -- ++(0, -1.1) -- ++(0.15, 0) -- ++(0, 1.9) -- ++(1.0, 0) -- ++(0, -1.9)
+            % bit 1
+            -- ++(0.15, 0) -- ++(0, 1.1) -- ++(0.75, 0) -- ++(0, -1.1) -- ++(0.15, 0) -- ++(0, 1.9) -- ++(1.0, 0) -- ++(0, -1.9)
+            % bit 0
+            -- ++(0.15, 0) -- ++(0, 1.1) -- ++(0.75, 0) -- ++(0, -1.1)
+            % bit 0
+            -- ++(0.15, 0) -- ++(0, 1.1) -- ++(0.75, 0) -- ++(0, -1.1)
+            % bit 1
+            -- ++(0.15, 0) -- ++(0, 1.1) -- ++(0.75, 0) -- ++(0, -1.1) -- ++(0.15, 0) -- ++(0, 1.9) -- ++(1.0, 0) -- ++(0, -1.9)
+            % bit 0
+            -- ++(0.15, 0) -- ++(0, 1.1) -- ++(0.75, 0) -- ++(0, -1.1)
+            -- ++(0.3, 0);
+        % the bits, above their part of the trace, and the separators
+        \foreach \b/\x/\w in {1/0/2.05, 0/2.05/0.9, 1/2.95/2.05, 1/5.0/2.05, 0/7.05/0.9, 0/7.95/0.9, 1/8.85/2.05, 0/10.9/0.9} {
+            \node[text=white, font=\ttfamily\bfseries\small] at (\x + 0.5*\w + 0.08, 4.05) {\b};
+            \draw[coverred, opacity=0.35, line width=0.4pt, dash pattern=on 2pt off 2pt] (\x + 0.08, 3.85) -- (\x + 0.08, 6.5);
+        }
+        \draw[coverred, opacity=0.35, line width=0.4pt, dash pattern=on 2pt off 2pt] (11.88, 3.85) -- (11.88, 6.5);
+        \node[anchor=west, text=coverred, font=\sffamily\footnotesize, align=left] at (13.0, 5.2) {the durations\\spell the key};
+
+        % lower trace: square and multiply for every bit
+        \node[anchor=west, text=covergreen, font=\sffamily\bfseries\small] at (0, 2.75) {constant time};
+        \draw[covergreen, line width=1.4pt, line join=round] (0, 0.3)
+            \foreach \k in {1,...,8} {
+                -- ++(0.1, 0) -- ++(0, 1.1) -- ++(0.55, 0) -- ++(0, -1.1) -- ++(0.1, 0) -- ++(0, 1.9) -- ++(0.7, 0) -- ++(0, -1.9) -- ++(0.11, 0)
+            }
+            -- ++(0.3, 0);
+        \foreach \k in {0,...,8} {
+            \draw[covergreen, opacity=0.35, line width=0.4pt, dash pattern=on 2pt off 2pt] (0.05 + 1.56*\k, -0.25) -- (0.05 + 1.56*\k, 2.4);
+        }
+        \foreach \k in {0,...,7} {
+            \node[text=white, font=\ttfamily\bfseries\small] at (0.83 + 1.56*\k, -0.05) {?};
+        }
+        \node[anchor=west, text=covergreen, font=\sffamily\footnotesize, align=left] at (13.0, 1.1) {every bit\\costs the same};
+
+        % time axis
+        \draw[coverdim, line width=0.6pt, -{Stealth[length=6pt]}] (0, -0.55) -- (17.0, -0.55);
+        \node[anchor=east, text=coverdim, font=\sffamily\footnotesize] at (17.0, -0.3) {time};
+    \end{scope}
+
+    % a mask: the tool of the trade
+    \begin{scope}[shift={(current page.south west)}]
+        \node[anchor=west, text=coverdim, font=\ttfamily\small] at (2.0, 7.55)
+            {result = y \char`\^\ (mask \& (x \char`\^\ y));\quad /* mask = 0xFFFFFFFF or 0x00000000 */};
+    \end{scope}
+
+    % authors and bottom band
+    \begin{scope}[shift={(current page.south west)}]
+        \node[anchor=west, text=white, font=\sffamily\Large] at (2.0, 6.15) {Olivier Adjonyo};
+        \node[anchor=west, text=white, font=\sffamily\Large] at (2.0, 5.4) {Gilbert Ndollane Dione};
+        \node[anchor=west, text=white, font=\sffamily\Large] at (2.0, 4.65) {Emanuele Bellini};
+        \fill[white] (0, 0) rectangle (21.0, 3.3);
+        \fill[coveraccent] (0, 3.3) rectangle (21.0, 3.38);
+        \node[anchor=west] at (1.7, 1.65) {\includegraphics[height=1.9cm]{tii.png}};
+        \node[anchor=east, text=coverbg, font=\sffamily, align=right] at (19.0, 1.65) {Abu Dhabi, UAE\\December 2026};
+    \end{scope}
+\end{tikzpicture}
+\end{titlepage}
